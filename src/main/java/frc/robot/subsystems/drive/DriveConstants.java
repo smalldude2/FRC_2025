@@ -37,27 +37,27 @@ public class DriveConstants {
 
   // Zeroed rotation values for each module, see setup instructions
   public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0.0);
-  public static final Rotation2d frontRightZeroRotation = new Rotation2d(0.0);
+  public static final Rotation2d frontRightZeroRotation = new Rotation2d(Math.PI);
   public static final Rotation2d backLeftZeroRotation = new Rotation2d(0.0);
-  public static final Rotation2d backRightZeroRotation = new Rotation2d(0.0);
+  public static final Rotation2d backRightZeroRotation = new Rotation2d(Math.PI);
 
   // Device CAN IDs
   public static final int pigeonCanId = 9;
 
   public static final int frontLeftDriveCanId = 1;
-  public static final int backLeftDriveCanId = 3;
-  public static final int frontRightDriveCanId = 5;
+  public static final int backLeftDriveCanId = 5;
+  public static final int frontRightDriveCanId = 3;
   public static final int backRightDriveCanId = 7;
 
   public static final int frontLeftTurnCanId = 2;
-  public static final int backLeftTurnCanId = 4;
-  public static final int frontRightTurnCanId = 6;
+  public static final int backLeftTurnCanId = 6;
+  public static final int frontRightTurnCanId = 4;
   public static final int backRightTurnCanId = 8;
 
   public static final int frontLeftEncoderCanId = 1;
-  public static final int backLeftEncoderCanId = 2;
+  public static final int backLeftEncoderCanId = 5;
   public static final int frontRightEncoderCanId = 3;
-  public static final int backRightEncoderCanId = 4;
+  public static final int backRightEncoderCanId = 7;
 
   // Drive motor configuration
   public static final int driveMotorCurrentLimit = 50;
@@ -83,18 +83,21 @@ public class DriveConstants {
   public static final double driveSimKv = 0.0789;
 
   // Turn motor configuration
-  public static final boolean turnInverted = false;
+  public static final boolean turnInverted = true;
   public static final int turnMotorCurrentLimit = 20;
   public static final double turnMotorReduction = 150.0 / 7.0; // Mk4i
   //   public static final double turnMotorReduction = 18.75; // Mk4n
   public static final DCMotor turnGearbox = DCMotor.getNeo550(1);
 
   // Turn encoder configuration
-  public static final boolean turnEncoderInverted = true;
-//   public static final double turnEncoderPositionFactor = 2 * Math.PI; // Rotations -> Radians
-//   public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0; // RPM -> Rad/Sec
-  public static final double turnEncoderPositionFactor = 2 * Math.PI / turnMotorReduction; // Rotations -> Radians
-  public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0 / turnMotorReduction; // RPM -> Rad/Sec
+  public static final boolean turnEncoderInverted = false;
+  //   public static final double turnEncoderPositionFactor = 2 * Math.PI; // Rotations -> Radians
+  //   public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0; // RPM ->
+  // Rad/Sec
+  public static final double turnEncoderPositionFactor =
+      2 * Math.PI / turnMotorReduction; // Rotations -> Radians
+  public static final double turnEncoderVelocityFactor =
+      (2 * Math.PI) / 60.0 / turnMotorReduction; // RPM -> Rad/Sec
 
   // Turn PID configuration
   public static final double turnKp = 2.0;
