@@ -59,6 +59,8 @@ public class DriveConstants {
   public static final int frontRightEncoderCanId = 3;
   public static final int backRightEncoderCanId = 7;
 
+  public static final boolean navxInverted = true;
+
   // Drive motor configuration
   public static final int driveMotorCurrentLimit = 50;
   public static final double wheelRadiusMeters = Units.inchesToMeters(2);
