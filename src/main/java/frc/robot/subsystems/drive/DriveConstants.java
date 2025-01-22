@@ -21,8 +21,8 @@ import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.util.Units;
 
 public class DriveConstants {
-  //   public static final double maxSpeedMetersPerSec = 5.25; // Mk4n
-  public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
+  public static final double maxSpeedMetersPerSec = 5.25; // Mk4n
+  //   public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
   public static final double odometryFrequency = 100.0; // Hz
   public static final double trackWidth = Units.inchesToMeters(24.75);
   public static final double wheelBase = Units.inchesToMeters(24.75);
@@ -37,9 +37,9 @@ public class DriveConstants {
 
   // Zeroed rotation values for each module, see setup instructions
   public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0.0);
-  public static final Rotation2d frontRightZeroRotation = new Rotation2d(Math.PI);
+  public static final Rotation2d frontRightZeroRotation = new Rotation2d(0.0);
   public static final Rotation2d backLeftZeroRotation = new Rotation2d(0.0);
-  public static final Rotation2d backRightZeroRotation = new Rotation2d(Math.PI);
+  public static final Rotation2d backRightZeroRotation = new Rotation2d(0.0);
 
   // Device CAN IDs
   public static final int pigeonCanId = 10;
@@ -64,8 +64,8 @@ public class DriveConstants {
   // Drive motor configuration
   public static final int driveMotorCurrentLimit = 50;
   public static final double wheelRadiusMeters = Units.inchesToMeters(2);
-  public static final double driveMotorReduction = 6.75; // MK4i L2 gear ratio
-  //   public static final double driveMotorReduction = 5.9; // MK4n L2 gear ratio
+  //   public static final double driveMotorReduction = 6.75; // MK4i L2 gear ratio
+  public static final double driveMotorReduction = 5.9; // MK4n L2 gear ratio
   public static final DCMotor driveGearbox = DCMotor.getNeoVortex(1);
 
   // Drive encoder configuration
@@ -87,8 +87,8 @@ public class DriveConstants {
   // Turn motor configuration
   public static final boolean turnInverted = true;
   public static final int turnMotorCurrentLimit = 20;
-  public static final double turnMotorReduction = 150.0 / 7.0; // Mk4i
-  //   public static final double turnMotorReduction = 18.75; // Mk4n
+  //   public static final double turnMotorReduction = 150.0 / 7.0; // Mk4i
+  public static final double turnMotorReduction = 18.75; // Mk4n
   public static final DCMotor turnGearbox = DCMotor.getNeo550(1);
 
   // Turn encoder configuration
