@@ -7,7 +7,7 @@ public class ElevatorConstants {
   // TODO: Need to know the actual values
 
   // output rotations per meter
-  public static final double elevatorRotationsPerMeter = 1.0;
+  public static final double elevatorRotationsPerMeter = 36.0;
   public static final double maxHomingCurrent = 10.0;
   public static final double maxCurrentSoft = 25.0;
   public static final double maxCurrent = 30.0;
@@ -16,7 +16,7 @@ public class ElevatorConstants {
   public static final double homeOpenLoopPower = -0.1;
   public static final int currentLimitMaxCycles = 3;
 
-  public static final int elevatorMotorCanId = -1;
+  public static final int elevatorMotorCanId = 30;
 
   public static final ForwardLimitTypeValue forwardLimitType = ForwardLimitTypeValue.NormallyOpen;
   public static final ReverseLimitTypeValue reverseLimitType = ReverseLimitTypeValue.NormallyOpen;

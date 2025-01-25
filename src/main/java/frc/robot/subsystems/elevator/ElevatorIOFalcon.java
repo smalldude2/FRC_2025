@@ -1,6 +1,7 @@
 package frc.robot.subsystems.elevator;
 
-import static frc.robot.util.TalonUtil.*;
+import static frc.robot.util.TalonUtil.ifOk;
+import static frc.robot.util.TalonUtil.talonStickyFault;
 
 import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.FeedbackConfigs;
@@ -44,9 +45,9 @@ public class ElevatorIOFalcon implements ElevatorIO {
 
     // TODO:
     var motionMagicConfig = new MotionMagicConfigs();
-    motionMagicConfig.MotionMagicAcceleration = 0.0;
-    motionMagicConfig.MotionMagicCruiseVelocity = 0.0;
-    motionMagicConfig.MotionMagicJerk = 0.0;
+    motionMagicConfig.MotionMagicAcceleration = 4.0;
+    motionMagicConfig.MotionMagicCruiseVelocity = 1.0;
+    motionMagicConfig.MotionMagicJerk = 10.0;
 
     // TODO:
     var pidSlotConfig = new Slot0Configs();
@@ -57,6 +58,34 @@ public class ElevatorIOFalcon implements ElevatorIO {
     pidSlotConfig.kV = 0.0;
     pidSlotConfig.kA = 0.0;
     pidSlotConfig.kG = 0.0;
+
+    pidSlotConfig.kS =
+        0.25 * ElevatorConstants.elevatorRotationsPerMeter; // Add 0.25 V output to overcome static
+    // friction
+    pidSlotConfig.kV =
+        0.12
+            * ElevatorConstants
+                .elevatorRotationsPerMeter; // A velocity target of 1 rps results in 0.12
+    // V output
+    pidSlotConfig.kA =
+        0.01
+            * ElevatorConstants
+                .elevatorRotationsPerMeter; // An acceleration of 1 rps/s requires 0.01 V
+    // output
+    pidSlotConfig.kP =
+        4.8
+            * ElevatorConstants
+                .elevatorRotationsPerMeter; // A position error of 2.5 rotations results
+    // in 12 V output
+    pidSlotConfig.kI =
+        0 * ElevatorConstants.elevatorRotationsPerMeter; // no output for integrated error
+    pidSlotConfig.kD =
+        0.1
+            * ElevatorConstants
+                .elevatorRotationsPerMeter; // A velocity error of 1 rps results in 0.1 V
+    // output
+
+    // TODO: Software limits as well
 
     elevatorMotor
         .getConfigurator()

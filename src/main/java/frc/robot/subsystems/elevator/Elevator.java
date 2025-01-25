@@ -89,6 +89,10 @@ public class Elevator extends SubsystemBase {
     elevatorIO.setHeightMeters(meters);
   }
 
+  public double getHeightMeters() {
+    return elevatorInputs.positionMeters;
+  }
+
   public void stop() {
     elevatorIO.setOpenLoop(0.0);
   }
