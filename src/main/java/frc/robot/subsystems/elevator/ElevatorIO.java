@@ -9,10 +9,11 @@ public interface ElevatorIO {
     public double positionMeters = 0.0;
     public double velocityMetersPerSec = 0.0;
     public double appliedVolts = 0.0;
-    public double currentAmps = 0.0;
+    public double currentSupplyAmps = 0.0;
+    public double currentStatorAmps = 0.0;
 
-    public boolean lowerLimitSwitch = false;
-    public boolean upperLimitSwitch = false;
+    public boolean forwardLimitSwitch = false;
+    public boolean reverseLimitSwitch = false;
   }
 
   public default void updateInputs(ElevatorIOInputs inputs) {}

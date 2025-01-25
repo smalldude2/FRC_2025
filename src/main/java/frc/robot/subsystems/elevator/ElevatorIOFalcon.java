@@ -1,54 +1,113 @@
 package frc.robot.subsystems.elevator;
 
-import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
-import com.ctre.phoenix6.configs.HardwareLimitSwitchConfigs;
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.NeutralModeValue;
+import static frc.robot.util.TalonUtil.*;
 
-import edu.wpi.first.math.filter.Debouncer;
+import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
+import com.ctre.phoenix6.configs.FeedbackConfigs;
+import com.ctre.phoenix6.configs.HardwareLimitSwitchConfigs;
+import com.ctre.phoenix6.configs.MotionMagicConfigs;
+import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.MotionMagicVoltage;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.ForwardLimitTypeValue;
+import com.ctre.phoenix6.signals.ForwardLimitValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
+import com.ctre.phoenix6.signals.ReverseLimitValue;
 
 public class ElevatorIOFalcon implements ElevatorIO {
-    private final TalonFX elevatorMotor = new TalonFX(ElevatorConstants.elevatorMotorCanId);
+  private final TalonFX elevatorMotor = new TalonFX(ElevatorConstants.elevatorMotorCanId);
 
-    private final Debouncer elevatorConnectedDebounce = new Debouncer(0.5);
+  private boolean isHomed = false;
 
-    public ElevatorIOFalcon() {
-        var currentLimitConfig = new CurrentLimitsConfigs()
-                .withSupplyCurrentLimit(ElevatorConstants.maxCurrent)
-                .withSupplyCurrentLowerLimit(ElevatorConstants.maxCurrent / 4.0)
-                .withSupplyCurrentLimitEnable(true)
-                .withSupplyCurrentLowerTime(ElevatorConstants.maxCurrentTime)
-                .withStatorCurrentLimit(ElevatorConstants.maxStatorCurrent)
-                .withStatorCurrentLimitEnable(true);
+  public ElevatorIOFalcon() {
+    var currentLimitConfig =
+        new CurrentLimitsConfigs()
+            .withSupplyCurrentLimit(ElevatorConstants.maxCurrent)
+            .withSupplyCurrentLowerLimit(ElevatorConstants.maxCurrent / 4.0)
+            .withSupplyCurrentLimitEnable(true)
+            .withSupplyCurrentLowerTime(ElevatorConstants.maxCurrentTime)
+            .withStatorCurrentLimit(ElevatorConstants.maxStatorCurrent)
+            .withStatorCurrentLimitEnable(true);
 
-        var limitSwitchConfig = new HardwareLimitSwitchConfigs()
-                .withForwardLimitType(ElevatorConstants.forwardLimitType)
-                .withForwardLimitEnable(true)
-                .withReverseLimitType(ElevatorConstants.reverseLimitType)
-                .withReverseLimitEnable(true);
+    var limitSwitchConfig =
+        new HardwareLimitSwitchConfigs()
+            .withForwardLimitType(ForwardLimitTypeValue.NormallyOpen)
+            .withForwardLimitEnable(true)
+            .withReverseLimitType(ReverseLimitTypeValue.NormallyOpen)
+            .withReverseLimitEnable(true);
 
-        elevatorMotor.getConfigurator().apply(
-                new TalonFXConfiguration()
-                        .withCurrentLimits(currentLimitConfig)
-                        .withHardwareLimitSwitch(limitSwitchConfig));
+    var feedbackConfig =
+        new FeedbackConfigs()
+            .withSensorToMechanismRatio(ElevatorConstants.elevatorRotationsPerMeter);
 
-        // TODO: Set gear ratio and conversion factor
+    // TODO:
+    var motionMagicConfig = new MotionMagicConfigs();
+    motionMagicConfig.MotionMagicAcceleration = 0.0;
+    motionMagicConfig.MotionMagicCruiseVelocity = 0.0;
+    motionMagicConfig.MotionMagicJerk = 0.0;
 
-        elevatorMotor.setNeutralMode(NeutralModeValue.Brake);
+    // TODO:
+    var pidSlotConfig = new Slot0Configs();
+    pidSlotConfig.kP = 0.0;
+    pidSlotConfig.kI = 0.0;
+    pidSlotConfig.kD = 0.0;
+    pidSlotConfig.kS = 0.0;
+    pidSlotConfig.kV = 0.0;
+    pidSlotConfig.kA = 0.0;
+    pidSlotConfig.kG = 0.0;
+
+    elevatorMotor
+        .getConfigurator()
+        .apply(
+            new TalonFXConfiguration()
+                .withCurrentLimits(currentLimitConfig)
+                .withHardwareLimitSwitch(limitSwitchConfig)
+                .withFeedback(feedbackConfig)
+                .withMotionMagic(motionMagicConfig)
+                .withSlot0(pidSlotConfig));
+
+    elevatorMotor.setNeutralMode(NeutralModeValue.Brake);
+  }
+
+  public void updateInputs(ElevatorIOInputs inputs) {
+    talonStickyFault = false;
+
+    ifOk(elevatorMotor::getPosition, (double value) -> inputs.positionMeters = value);
+    ifOk(elevatorMotor::getVelocity, (double value) -> inputs.velocityMetersPerSec = value);
+    ifOk(elevatorMotor::getMotorVoltage, (double value) -> inputs.appliedVolts = value);
+    ifOk(elevatorMotor::getSupplyCurrent, (double value) -> inputs.currentSupplyAmps = value);
+    ifOk(elevatorMotor::getStatorCurrent, (double value) -> inputs.currentStatorAmps = value);
+
+    ifOk(
+        elevatorMotor::getForwardLimit,
+        (ForwardLimitValue value) ->
+            inputs.forwardLimitSwitch = value == ForwardLimitValue.ClosedToGround);
+    ifOk(
+        elevatorMotor::getReverseLimit,
+        (ReverseLimitValue value) ->
+            inputs.reverseLimitSwitch = value == ReverseLimitValue.ClosedToGround);
+
+    inputs.connected = !talonStickyFault;
+  }
+
+  public void setHeightMeters(double meters) {
+    if (isHomed) {
+      // Create a Motion Magic request, voltage output
+      final MotionMagicVoltage request = new MotionMagicVoltage(0);
+
+      // Set target position
+      elevatorMotor.setControl(request.withPosition(meters));
     }
+  }
 
-    public void updateInputs(ElevatorIOInputs inputs) {
-        throw new Exception();
-    }
+  public void setOpenLoop(double output) {
+    elevatorMotor.set(output);
+  }
 
-    public void setHeightMeters(double meters) {
-    }
-
-    public void setOpenLoop(double output) {
-        elevatorMotor.set(output);
-    }
-
-    public void setHome() {
-    }
+  public void setHome() {
+    elevatorMotor.setPosition(0);
+    isHomed = true;
+  }
 }
