@@ -16,14 +16,28 @@ public interface ElevatorIO {
     public boolean reverseLimitSwitch = false;
   }
 
-  public default void updateInputs(ElevatorIOInputs inputs) {}
+  public void updateInputs(ElevatorIOInputs inputs);
 
   /** Set the elevator motor height setpoint. */
-  public default void setHeightMeters(double meters) {}
+  public void setHeightMeters(double meters);
 
   /** Run the elevator motor at the specified open loop value. */
-  public default void setOpenLoop(double output) {}
+  public void setOpenLoop(double output);
 
   /** Run the elevator motor's home position. */
-  public default void setHome() {}
+  public void setHome();
+
+  public class ElevatorIONoop implements ElevatorIO {
+    @Override
+    public void updateInputs(ElevatorIOInputs inputs) {}
+
+    @Override
+    public void setHeightMeters(double meters) {}
+
+    @Override
+    public void setOpenLoop(double output) {}
+
+    @Override
+    public void setHome() {}
+  }
 }

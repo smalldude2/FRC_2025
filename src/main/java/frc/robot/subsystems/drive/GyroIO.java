@@ -26,5 +26,10 @@ public interface GyroIO {
     public Rotation2d[] odometryYawPositions = new Rotation2d[] {};
   }
 
-  public default void updateInputs(GyroIOInputs inputs) {}
+  public void updateInputs(GyroIOInputs inputs);
+
+  public class GyroIONoop implements GyroIO {
+    @Override
+    public void updateInputs(GyroIOInputs inputs) {}
+  }
 }

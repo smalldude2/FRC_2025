@@ -45,5 +45,10 @@ public interface VisionIO {
     PHOTONVISION
   }
 
-  public default void updateInputs(VisionIOInputs inputs) {}
+  public void updateInputs(VisionIOInputs inputs);
+
+  public class VisionIONoop implements VisionIO {
+    @Override
+    public void updateInputs(VisionIOInputs inputs) {}
+  }
 }
