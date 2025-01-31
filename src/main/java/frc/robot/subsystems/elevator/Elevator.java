@@ -1,18 +1,27 @@
 package frc.robot.subsystems.elevator;
 
+import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.Volts;
+
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Translation3d;
+import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.Log;
+import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
-public class Elevator extends SubsystemBase {
+public class Elevator extends SubsystemDM {
   private final ElevatorIO elevatorIO;
   private final ElevatorIOInputsAutoLogged elevatorInputs = new ElevatorIOInputsAutoLogged();
+  private final SysIdRoutine sysId;
   private final Alert badHomeAlert =
       new Alert(
           "Hit current limit while homing elevator. Home may be set incorrectly.",
@@ -28,6 +37,17 @@ public class Elevator extends SubsystemBase {
 
   public Elevator(ElevatorIO elevatorIO) {
     this.elevatorIO = elevatorIO;
+
+    // Configure SysId
+    sysId =
+        new SysIdRoutine(
+            new SysIdRoutine.Config(
+                null,
+                null,
+                Time.ofBaseUnits(3.0, Seconds),
+                (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
+            new SysIdRoutine.Mechanism(
+                (voltage) -> elevatorIO.setOpenLoop(voltage.in(Volts)), null, this));
   }
 
   @Override
@@ -85,7 +105,9 @@ public class Elevator extends SubsystemBase {
     }
   }
 
+  // TODO: Implement bound checking
   public void setHeightMeters(double meters) {
+    Logger.recordOutput("Elevator/LastSetpoint", meters);
     elevatorIO.setHeightMeters(meters);
   }
 
@@ -99,5 +121,44 @@ public class Elevator extends SubsystemBase {
 
   public void home() {
     state = State.Homing;
+  }
+
+  public Command stopCommand() {
+    return runOnce(this::stop);
+  }
+
+  public Command homeCommand() {
+    return runOnce(this::home);
+  }
+
+  public Command homeBlockingCommand() {
+    return runOnce(this::home).andThen(Commands.waitUntil(() -> state == State.Ready));
+  }
+
+  /** Returns a command to run a quasistatic test in the specified direction. */
+  public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
+    return run(() -> elevatorIO.setOpenLoop(0.0))
+        .withTimeout(1.0)
+        .andThen(sysId.quasistatic(direction));
+  }
+
+  /** Returns a command to run a dynamic test in the specified direction. */
+  public Command sysIdDynamic(SysIdRoutine.Direction direction) {
+    return run(() -> elevatorIO.setOpenLoop(0.0))
+        .withTimeout(1.0)
+        .andThen(sysId.dynamic(direction));
+  }
+
+  // Set up SysId routines
+  @Override
+  public void exportDevelopmentAutonomous(LoggedDashboardChooser<Command> autoChooser) {
+    autoChooser.addOption(
+        "Elevator SysId (Quasistatic Forward)", sysIdQuasistatic(SysIdRoutine.Direction.kForward));
+    autoChooser.addOption(
+        "Elevator SysId (Quasistatic Reverse)", sysIdQuasistatic(SysIdRoutine.Direction.kReverse));
+    autoChooser.addOption(
+        "Elevator SysId (Dynamic Forward)", sysIdDynamic(SysIdRoutine.Direction.kForward));
+    autoChooser.addOption(
+        "Elevator SysId (Dynamic Reverse)", sysIdDynamic(SysIdRoutine.Direction.kReverse));
   }
 }

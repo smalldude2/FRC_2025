@@ -19,9 +19,9 @@ import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.Supplier;
 
-public class TalonUtil {
+public class Phoenix6Util {
   /** Stores whether any error was has been detected by other utility methods. */
-  public static boolean talonStickyFault = false;
+  public static boolean phoenix6StickyFault = false;
 
   /** Processes a value from a Talon only if the value is valid. */
   public static <T> void ifOk(Supplier<StatusSignal<T>> supplier, Consumer<T> consumer) {
@@ -30,7 +30,7 @@ public class TalonUtil {
         || value.getStatus() == StatusCode.StatusCodeNotInitialized) {
       consumer.accept(value.getValue());
     } else {
-      talonStickyFault = true;
+      phoenix6StickyFault = true;
     }
   }
 
@@ -41,20 +41,19 @@ public class TalonUtil {
         || value.getStatus() == StatusCode.StatusCodeNotInitialized) {
       consumer.accept(value.getValueAsDouble());
     } else {
-      talonStickyFault = true;
+      phoenix6StickyFault = true;
     }
   }
 
-  // /** Attempts to run the command until no error is produced. */
-  // public static void tryUntilOk(int maxAttempts, Supplier<REVLibError> command)
-  // {
-  // for (int i = 0; i < maxAttempts; i++) {
-  // var error = command.get();
-  // if (error == REVLibError.kOk) {
-  // break;
-  // } else {
-  // talonStickyFault = true;
-  // }
-  // }
-  // }
+  /** Attempts to run the command until no error is produced. */
+  public static void tryUntilOk(int maxAttempts, Supplier<StatusCode> command) {
+    for (int i = 0; i < maxAttempts; i++) {
+      var error = command.get();
+      if (error == StatusCode.OK || error == StatusCode.StatusCodeNotInitialized) {
+        break;
+      } else {
+        phoenix6StickyFault = true;
+      }
+    }
+  }
 }

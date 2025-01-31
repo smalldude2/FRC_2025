@@ -33,6 +33,8 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.wpilibj.Alert;
+import edu.wpi.first.wpilibj.Alert.AlertType;
 import java.util.Queue;
 import java.util.function.DoubleSupplier;
 
@@ -60,6 +62,7 @@ public class ModuleIOSpark implements ModuleIO {
   private final Queue<Double> drivePositionQueue;
   private final Queue<Double> turnPositionQueue;
 
+  @SuppressWarnings("resource")
   public ModuleIOSpark(int module) {
     zeroRotation =
         switch (module) {
@@ -103,6 +106,8 @@ public class ModuleIOSpark implements ModuleIO {
     turnEncoder = turnSpark.getEncoder();
     driveController = driveSpark.getClosedLoopController();
     turnController = turnSpark.getClosedLoopController();
+
+    sparkStickyFault = false;
 
     // Configure drive motor
     var driveConfig = new SparkMaxConfig();
@@ -185,6 +190,13 @@ public class ModuleIOSpark implements ModuleIO {
         () ->
             turnEncoder.setPosition(
                 customEncoder.getAbsolutePosition().getValue().in(Units.Radians)));
+
+    if (sparkStickyFault) {
+      // Its okay to leak this resource because this code will only run once and we
+      // are already in a failure mode if this is hit
+      new Alert("Swerve module " + module + " did not initialize correctly", AlertType.kError)
+          .set(true);
+    }
 
     // Create odometry queues
     timestampQueue = SparkOdometryThread.getInstance().makeTimestampQueue();
