@@ -28,15 +28,19 @@ public class AlgaeIntake extends SubsystemDM {
     this.algaeIntakeIOs = algaeIntakeIO;
     this.algaeIntakeInputs = new AlgaeIntakeIOInputsAutoLogged[algaeIntakeIO.length];
 
+    // I love java :(
+    for (int i = 0; i < algaeIntakeIOs.length; i++) {
+      this.algaeIntakeInputs[i] = new AlgaeIntakeIOInputsAutoLogged();
+    }
+
     // Configure SysId
-    sysId =
-        new SysIdRoutine(
-            new SysIdRoutine.Config(
-                null,
-                null,
-                Time.ofBaseUnits(3.0, Seconds),
-                (state) -> Logger.recordOutput("AlgaeIntake/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage.in(Volts)), null, this));
+    sysId = new SysIdRoutine(
+        new SysIdRoutine.Config(
+            null,
+            null,
+            Time.ofBaseUnits(3.0, Seconds),
+            (state) -> Logger.recordOutput("AlgaeIntake/SysIdState", state.toString())),
+        new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage.in(Volts)), null, this));
   }
 
   @Override
