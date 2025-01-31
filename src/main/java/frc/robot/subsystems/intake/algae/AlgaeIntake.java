@@ -34,13 +34,14 @@ public class AlgaeIntake extends SubsystemDM {
     }
 
     // Configure SysId
-    sysId = new SysIdRoutine(
-        new SysIdRoutine.Config(
-            null,
-            null,
-            Time.ofBaseUnits(3.0, Seconds),
-            (state) -> Logger.recordOutput("AlgaeIntake/SysIdState", state.toString())),
-        new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage.in(Volts)), null, this));
+    sysId =
+        new SysIdRoutine(
+            new SysIdRoutine.Config(
+                null,
+                null,
+                Time.ofBaseUnits(3.0, Seconds),
+                (state) -> Logger.recordOutput("AlgaeIntake/SysIdState", state.toString())),
+            new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage.in(Volts)), null, this));
   }
 
   @Override
