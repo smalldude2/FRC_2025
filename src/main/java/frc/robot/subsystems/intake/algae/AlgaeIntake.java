@@ -84,12 +84,20 @@ public class AlgaeIntake extends SubsystemDM {
     openLoopAll(0.0);
   }
 
-  public Command intakeCommand() {
+  public Command startIntakeCommand() {
     return runOnce(this::intake);
   }
 
-  public Command ejectCommand() {
+  public Command startEjectCommand() {
     return runOnce(this::eject);
+  }
+
+  public Command intakeCommand() {
+    return startEnd(this::intake, this::stop);
+  }
+
+  public Command ejectCommand() {
+    return startEnd(this::eject, this::stop);
   }
 
   public Command stopCommand() {
