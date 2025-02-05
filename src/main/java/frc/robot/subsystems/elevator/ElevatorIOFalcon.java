@@ -9,6 +9,7 @@ import com.ctre.phoenix6.configs.FeedbackConfigs;
 import com.ctre.phoenix6.configs.HardwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
 import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -44,40 +45,21 @@ public class ElevatorIOFalcon implements ElevatorIO {
             .withReverseLimitEnable(true);
 
     var feedbackConfig =
-        new FeedbackConfigs()
-            .withSensorToMechanismRatio(ElevatorConstants.elevatorRotationsPerMeter);
+        new FeedbackConfigs().withSensorToMechanismRatio(ElevatorConstants.motorRotationsPerMeter);
 
-    // TODO:
     var motionMagicConfig = new MotionMagicConfigs();
     motionMagicConfig.MotionMagicAcceleration = 4.0;
     motionMagicConfig.MotionMagicCruiseVelocity = 1.0;
     motionMagicConfig.MotionMagicJerk = 10.0;
 
-    // TODO:
     var pidSlotConfig = new Slot0Configs();
-    pidSlotConfig.kP = 0.0;
+    pidSlotConfig.kP = 57.991;
     pidSlotConfig.kI = 0.0;
     pidSlotConfig.kD = 0.0;
-    pidSlotConfig.kS = 0.0;
-    pidSlotConfig.kV = 0.0;
-    pidSlotConfig.kA = 0.0;
-    pidSlotConfig.kG = 0.0;
-
-    // Add 0.25 V output to overcome static friction
-    pidSlotConfig.kS = 0.25;
-    // A velocity target of 1 rps results in 0.12 V output
-    pidSlotConfig.kV = 0.48;
-    // An acceleration of 1 rps/s requires 0.01 V output
-    pidSlotConfig.kA = 0.08;
-
-    // A position error of 2.5 rotations results in 12 V output
-    pidSlotConfig.kP = 12.0;
-    // no output for integrated error
-    pidSlotConfig.kI = 0.0;
-    // A velocity error of 1 rps results in 0.1 V
-    pidSlotConfig.kD = 0.1;
-
-    // TODO: Software limits as well
+    pidSlotConfig.kS = 0.1507;
+    pidSlotConfig.kV = 24.76;
+    pidSlotConfig.kA = 0.35156;
+    pidSlotConfig.kG = 0.09184;
 
     phoenix6StickyFault = false;
 
@@ -146,5 +128,25 @@ public class ElevatorIOFalcon implements ElevatorIO {
   public void setHome() {
     elevatorMotor.setPosition(0);
     isHomed = true;
+  }
+
+  public void enableOpenLoopSoftwareLimitSwitches() {
+    elevatorMotor
+        .getConfigurator()
+        .apply(
+            new SoftwareLimitSwitchConfigs()
+                .withForwardSoftLimitEnable(true)
+                .withForwardSoftLimitThreshold(ElevatorConstants.topLimit - 0.05)
+                .withReverseSoftLimitEnable(true)
+                .withReverseSoftLimitThreshold(0.05));
+  }
+
+  public void disableOpenLoopSoftwareLimitSwitches() {
+    elevatorMotor
+        .getConfigurator()
+        .apply(
+            new SoftwareLimitSwitchConfigs()
+                .withForwardSoftLimitEnable(false)
+                .withReverseSoftLimitEnable(false));
   }
 }

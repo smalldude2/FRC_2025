@@ -189,12 +189,12 @@ public class RobotContainer {
         .povUp()
         .onTrue(
             Commands.runOnce(
-                () -> elevator.setHeightMeters(elevator.getHeightMeters() + 1.0), elevator));
+                () -> elevator.setHeightMeters(elevator.getHeightMeters() + 0.1), elevator));
     controller
         .povDown()
         .onTrue(
             Commands.runOnce(
-                () -> elevator.setHeightMeters(elevator.getHeightMeters() - 1.0), elevator));
+                () -> elevator.setHeightMeters(elevator.getHeightMeters() - 0.1), elevator));
 
     controller.leftBumper().whileTrue(algaeIntake.intakeCommand());
     controller.rightBumper().whileTrue(algaeIntake.ejectCommand());

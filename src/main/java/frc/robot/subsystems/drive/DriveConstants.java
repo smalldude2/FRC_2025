@@ -22,7 +22,7 @@ import edu.wpi.first.math.util.Units;
 
 public class DriveConstants {
   public static final double maxSpeedMetersPerSec = 5.25; // Mk4n
-  //   public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
+  // public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
   public static final double odometryFrequency = 100.0; // Hz
   public static final double trackWidth = Units.inchesToMeters(24.75);
   public static final double wheelBase = Units.inchesToMeters(24.75);
@@ -64,15 +64,17 @@ public class DriveConstants {
   // Drive motor configuration
   public static final int driveMotorCurrentLimit = 50;
   public static final double wheelRadiusMeters = Units.inchesToMeters(2);
-  //   public static final double driveMotorReduction = 6.75; // MK4i L2 gear ratio
+  // public static final double driveMotorReduction = 6.75; // MK4i L2 gear ratio
   public static final double driveMotorReduction = 5.9; // MK4n L2 gear ratio
-  public static final DCMotor driveGearbox = DCMotor.getNeoVortex(1);
+  public static final DCMotor driveGearbox = DCMotor.getNEO(1);
 
   // Drive encoder configuration
   public static final double driveEncoderPositionFactor =
-      2 * Math.PI / driveMotorReduction; // Rotor Rotations -> Wheel Radians
+      2 * Math.PI / driveMotorReduction; // Rotor Rotations ->
+  // Wheel Radians
   public static final double driveEncoderVelocityFactor =
-      (2 * Math.PI) / 60.0 / driveMotorReduction; // Rotor RPM -> Wheel Rad/Sec
+      (2 * Math.PI) / 60.0 / driveMotorReduction; // Rotor RPM ->
+  // Wheel Rad/Sec
 
   // Drive PID configuration
   public static final double driveKp = 0.0;
@@ -87,14 +89,16 @@ public class DriveConstants {
   // Turn motor configuration
   public static final boolean turnInverted = true;
   public static final int turnMotorCurrentLimit = 20;
-  //   public static final double turnMotorReduction = 150.0 / 7.0; // Mk4i
+  // public static final double turnMotorReduction = 150.0 / 7.0; // Mk4i
   public static final double turnMotorReduction = 18.75; // Mk4n
-  public static final DCMotor turnGearbox = DCMotor.getNeo550(1);
+  public static final DCMotor turnGearbox = DCMotor.getNEO(1);
 
   // Turn encoder configuration
   public static final boolean turnEncoderInverted = false;
-  //   public static final double turnEncoderPositionFactor = 2 * Math.PI; // Rotations -> Radians
-  //   public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0; // RPM ->
+  // public static final double turnEncoderPositionFactor = 2 * Math.PI; //
+  // Rotations -> Radians
+  // public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0;
+  // // RPM ->
   // Rad/Sec
   public static final double turnEncoderPositionFactor =
       2 * Math.PI / turnMotorReduction; // Rotations -> Radians

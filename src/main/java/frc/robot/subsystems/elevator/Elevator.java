@@ -3,6 +3,7 @@ package frc.robot.subsystems.elevator;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Translation3d;
@@ -107,6 +108,8 @@ public class Elevator extends SubsystemDM {
 
   // TODO: Implement bound checking
   public void setHeightMeters(double meters) {
+    meters = MathUtil.clamp(meters, ElevatorConstants.bottomLimit, ElevatorConstants.topLimit);
+
     Logger.recordOutput("Elevator/LastSetpoint", meters);
     elevatorIO.setHeightMeters(meters);
   }
@@ -137,16 +140,46 @@ public class Elevator extends SubsystemDM {
 
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return run(() -> elevatorIO.setOpenLoop(0.0))
-        .withTimeout(1.0)
-        .andThen(sysId.quasistatic(direction));
+    return run(() -> {
+          elevatorIO.setOpenLoop(0.0);
+          state = State.Ready;
+        })
+        .withTimeout(0.5)
+        .andThen(sysId.quasistatic(direction))
+        .beforeStarting(
+            () -> {
+              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+                falcon.enableOpenLoopSoftwareLimitSwitches();
+              }
+            })
+        .finallyDo(
+            () -> {
+              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+                falcon.disableOpenLoopSoftwareLimitSwitches();
+              }
+            });
   }
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return run(() -> elevatorIO.setOpenLoop(0.0))
-        .withTimeout(1.0)
-        .andThen(sysId.dynamic(direction));
+    return run(() -> {
+          elevatorIO.setOpenLoop(0.0);
+          state = State.Ready;
+        })
+        .withTimeout(0.5)
+        .andThen(sysId.dynamic(direction))
+        .beforeStarting(
+            () -> {
+              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+                falcon.enableOpenLoopSoftwareLimitSwitches();
+              }
+            })
+        .finallyDo(
+            () -> {
+              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+                falcon.disableOpenLoopSoftwareLimitSwitches();
+              }
+            });
   }
 
   // Set up SysId routines

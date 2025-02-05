@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 public class AlgaeIntake extends SubsystemDM {
   private final AlgaeIntakeIO[] algaeIntakeIOs;
@@ -131,5 +132,18 @@ public class AlgaeIntake extends SubsystemDM {
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(() -> openLoopAll(0.0)).withTimeout(1.0).andThen(sysId.dynamic(direction));
+  }
+
+  // Set up SysId routines
+  @Override
+  public void exportDevelopmentAutonomous(LoggedDashboardChooser<Command> autoChooser) {
+    autoChooser.addOption(
+        "Algae SysId (Quasistatic Forward)", sysIdQuasistatic(SysIdRoutine.Direction.kForward));
+    autoChooser.addOption(
+        "Algae SysId (Quasistatic Reverse)", sysIdQuasistatic(SysIdRoutine.Direction.kReverse));
+    autoChooser.addOption(
+        "Algae SysId (Dynamic Forward)", sysIdDynamic(SysIdRoutine.Direction.kForward));
+    autoChooser.addOption(
+        "Algae SysId (Dynamic Reverse)", sysIdDynamic(SysIdRoutine.Direction.kReverse));
   }
 }

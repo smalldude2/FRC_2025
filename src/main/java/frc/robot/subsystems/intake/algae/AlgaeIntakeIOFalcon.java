@@ -2,6 +2,7 @@ package frc.robot.subsystems.intake.algae;
 
 import static frc.robot.util.Phoenix5Util.ifOk;
 import static frc.robot.util.Phoenix5Util.phoenix5StickyFault;
+import static frc.robot.util.Phoenix5Util.tryUntilOk;
 
 import com.ctre.phoenix.motorcontrol.ControlMode;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
@@ -21,17 +22,27 @@ public class AlgaeIntakeIOFalcon implements AlgaeIntakeIO {
 
     phoenix5StickyFault = false;
 
-    intakeMotor.configContinuousCurrentLimit(AlgaeIntakeConstants.maxStatorCurrent);
-    intakeMotor.enableCurrentLimit(true);
-    intakeMotor.configSupplyCurrentLimit(
-        new SupplyCurrentLimitConfiguration(
-            true,
-            AlgaeIntakeConstants.maxCurrent / 4.0,
-            AlgaeIntakeConstants.maxCurrent,
-            AlgaeIntakeConstants.maxCurrentTime));
+    tryUntilOk(
+        intakeMotor,
+        5,
+        () -> {
+          // TODO: Consider using configAllSettings() to avoid making multiple calls
 
-    intakeMotor.setNeutralMode(NeutralMode.Brake);
-    intakeMotor.setInverted(position.inverted());
+          intakeMotor.configFactoryDefault();
+          intakeMotor.configContinuousCurrentLimit(AlgaeIntakeConstants.maxStatorCurrent);
+          intakeMotor.enableCurrentLimit(true);
+          intakeMotor.configSupplyCurrentLimit(
+              new SupplyCurrentLimitConfiguration(
+                  true,
+                  AlgaeIntakeConstants.maxCurrent / 4.0,
+                  AlgaeIntakeConstants.maxCurrent,
+                  AlgaeIntakeConstants.maxCurrentTime));
+
+          intakeMotor.setNeutralMode(NeutralMode.Brake);
+          intakeMotor.setInverted(position.inverted());
+
+          // intakeMotor.configAllSettings(TalonSRXConfiguration)
+        });
 
     if (phoenix5StickyFault) {
       // Its okay to leak this resource because this code will only run once and we
