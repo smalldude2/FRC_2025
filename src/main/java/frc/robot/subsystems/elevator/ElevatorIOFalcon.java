@@ -8,6 +8,7 @@ import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.FeedbackConfigs;
 import com.ctre.phoenix6.configs.HardwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
+import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -15,6 +16,7 @@ import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.ForwardLimitTypeValue;
 import com.ctre.phoenix6.signals.ForwardLimitValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
 import com.ctre.phoenix6.signals.ReverseLimitValue;
@@ -28,6 +30,9 @@ public class ElevatorIOFalcon implements ElevatorIO {
 
   @SuppressWarnings("resource")
   public ElevatorIOFalcon() {
+    var motorOutputConfig =
+        new MotorOutputConfigs().withInverted(InvertedValue.CounterClockwise_Positive);
+
     var currentLimitConfig =
         new CurrentLimitsConfigs()
             .withSupplyCurrentLimit(ElevatorConstants.maxCurrent)
@@ -70,6 +75,7 @@ public class ElevatorIOFalcon implements ElevatorIO {
                 .getConfigurator()
                 .apply(
                     new TalonFXConfiguration()
+                        .withMotorOutput(motorOutputConfig)
                         .withCurrentLimits(currentLimitConfig)
                         .withHardwareLimitSwitch(limitSwitchConfig)
                         .withFeedback(feedbackConfig)
