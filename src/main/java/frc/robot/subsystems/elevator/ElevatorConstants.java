@@ -17,7 +17,7 @@ public class ElevatorConstants {
   public static final double maxCurrent = 30.0;
   public static final double maxCurrentTime = 1.0;
   public static final double maxStatorCurrent = 60.0;
-  public static final double homeOpenLoopPower = -0.1 * 12.0;
+  public static final double homeOpenLoopPower = -0.2 * 12.0;
   public static final int currentLimitMaxCycles = 3;
 
   public static final int elevatorMotorCanId = 30;
