@@ -13,12 +13,17 @@
 
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.*;
+
 import com.pathplanner.lib.config.ModuleConfig;
 import com.pathplanner.lib.config.RobotConfig;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.util.Units;
+import org.ironmaple.simulation.drivesims.COTS;
+import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
+import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 
 public class DriveConstants {
   public static final double maxSpeedMetersPerSec = 5.25; // Mk4n
@@ -59,7 +64,7 @@ public class DriveConstants {
   public static final int frontRightEncoderCanId = 3;
   public static final int backRightEncoderCanId = 7;
 
-  public static final boolean navxInverted = true;
+  public static final boolean navxInverted = false;
 
   // Drive motor configuration
   public static final int driveMotorCurrentLimit = 50;
@@ -81,10 +86,10 @@ public class DriveConstants {
   public static final double driveKd = 0.0;
   public static final double driveKs = 0.0;
   public static final double driveKv = 0.1;
-  public static final double driveSimP = 0.05;
+  public static final double driveSimP = 0.236;
   public static final double driveSimD = 0.0;
-  public static final double driveSimKs = 0.0;
-  public static final double driveSimKv = 0.0789;
+  public static final double driveSimKs = 0.0343;
+  public static final double driveSimKv = 0.1695;
 
   // Turn motor configuration
   public static final boolean turnInverted = true;
@@ -129,4 +134,22 @@ public class DriveConstants {
               driveMotorCurrentLimit,
               1),
           moduleTranslations);
+
+  public static final DriveTrainSimulationConfig mapleSimConfig =
+      DriveTrainSimulationConfig.Default()
+          .withCustomModuleTranslations(moduleTranslations)
+          .withRobotMass(Kilogram.of(robotMassKg))
+          // TODO: Make this depend on if we use a navx or pigeon
+          .withGyro(COTS.ofPigeon2())
+          .withSwerveModule(
+              new SwerveModuleSimulationConfig(
+                  driveGearbox,
+                  turnGearbox,
+                  driveMotorReduction,
+                  turnMotorReduction,
+                  Volts.of(0.1),
+                  Volts.of(0.2),
+                  Meters.of(wheelRadiusMeters),
+                  KilogramSquareMeters.of(0.03),
+                  wheelCOF));
 }

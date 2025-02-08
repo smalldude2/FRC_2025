@@ -13,7 +13,10 @@
 
 package frc.robot;
 
-import static frc.robot.subsystems.vision.VisionConstants.*;
+import static frc.robot.subsystems.vision.VisionConstants.camera0Name;
+import static frc.robot.subsystems.vision.VisionConstants.camera1Name;
+import static frc.robot.subsystems.vision.VisionConstants.robotToCamera0;
+import static frc.robot.subsystems.vision.VisionConstants.robotToCamera1;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -25,25 +28,26 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.GyroIO.GyroIONoop;
 import frc.robot.subsystems.drive.GyroIONavX;
+import frc.robot.subsystems.drive.GyroIOSim;
 import frc.robot.subsystems.drive.ModuleIO.ModuleIONoop;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOSpark;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOFalcon;
-import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
-import frc.robot.subsystems.intake.algae.AlgaeIntakeConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
-import frc.robot.subsystems.intake.algae.AlgaeIntakeIOFalcon;
-import frc.robot.subsystems.intake.algae.AlgaeIntakeIOSim;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
 import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.SubsystemDM;
+import org.ironmaple.simulation.SimulatedArena;
+import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
+import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -58,6 +62,8 @@ public class RobotContainer {
   private Vision vision;
   private Elevator elevator;
   private AlgaeIntake algaeIntake;
+
+  private SwerveDriveSimulation driveSimulation = null;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -96,35 +102,52 @@ public class RobotContainer {
             new ModuleIOSpark(0),
             new ModuleIOSpark(1),
             new ModuleIOSpark(2),
-            new ModuleIOSpark(3));
+            new ModuleIOSpark(3),
+            (pose) -> {});
     vision =
         new Vision(
-            drive::addVisionMeasurement,
-            new VisionIOLimelight(camera0Name, drive::getRotation),
-            new VisionIOLimelight(camera1Name, drive::getRotation));
+            drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
+            // new VisionIOLimelight(camera1Name, drive::getRotation)
+            );
     elevator = new Elevator(new ElevatorIOFalcon());
     algaeIntake =
         new AlgaeIntake(
-            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
-            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
+            // new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
+            // new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom)
+            );
   }
 
   void setupSimulatedRobot() {
+    // create a maple-sim swerve drive simulation instance
+    driveSimulation =
+        new SwerveDriveSimulation(
+            DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
+    // add the simulated drivetrain to the simulation field
+    SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
+
     // Sim robot, instantiate physics sim IO implementations
     drive =
         new Drive(
-            new GyroIONoop(),
-            new ModuleIOSim(),
-            new ModuleIOSim(),
-            new ModuleIOSim(),
-            new ModuleIOSim());
+            new GyroIOSim(driveSimulation.getGyroSimulation()),
+            new ModuleIOSim(driveSimulation.getModules()[0]),
+            new ModuleIOSim(driveSimulation.getModules()[1]),
+            new ModuleIOSim(driveSimulation.getModules()[2]),
+            new ModuleIOSim(driveSimulation.getModules()[3]),
+            driveSimulation::setSimulationWorldPose);
+
     vision =
         new Vision(
             drive::addVisionMeasurement,
-            new VisionIOPhotonVisionSim(camera0Name, robotToCamera0, drive::getPose),
-            new VisionIOPhotonVisionSim(camera1Name, robotToCamera1, drive::getPose));
-    elevator = new Elevator(new ElevatorIOSim());
-    algaeIntake = new AlgaeIntake(new AlgaeIntakeIOSim(), new AlgaeIntakeIOSim());
+            new VisionIOPhotonVisionSim(
+                camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
+            new VisionIOPhotonVisionSim(
+                camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
+
+    // elevator = new Elevator(new ElevatorIOSim());
+    elevator = new Elevator(new ElevatorIONoop());
+    // algaeIntake = new AlgaeIntake(new AlgaeIntakeIOSim(), new
+    // AlgaeIntakeIOSim());
+    algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
   }
 
   void setupReplayRobot() {
@@ -135,7 +158,8 @@ public class RobotContainer {
             new ModuleIONoop(),
             new ModuleIONoop(),
             new ModuleIONoop(),
-            new ModuleIONoop());
+            new ModuleIONoop(),
+            (pose) -> {});
     vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
     elevator = new Elevator(new ElevatorIONoop());
     algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
@@ -207,5 +231,17 @@ public class RobotContainer {
    */
   Command getAutonomousCommand() {
     return autoChooser.get();
+  }
+
+  public void updateSimulation() {
+    if (Constants.currentMode != Constants.Mode.SIM) return;
+
+    SimulatedArena.getInstance().simulationPeriodic();
+    Logger.recordOutput(
+        "FieldSimulation/RobotPosition", driveSimulation.getSimulatedDriveTrainPose());
+    Logger.recordOutput(
+        "FieldSimulation/Coral", SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
+    Logger.recordOutput(
+        "FieldSimulation/Algae", SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
   }
 }
