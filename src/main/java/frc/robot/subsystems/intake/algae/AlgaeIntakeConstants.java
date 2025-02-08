@@ -17,7 +17,7 @@ public class AlgaeIntakeConstants {
 
   public enum Position {
     Top(false, algaeIntakeTopMotorCanId),
-    Bottom(false, algaeIntakeBottomMotorCanId);
+    Bottom(true, algaeIntakeBottomMotorCanId);
 
     private final boolean inverted;
     private final int canid;

@@ -38,15 +38,15 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOSpark;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
-import frc.robot.subsystems.elevator.ElevatorIOFalcon;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
+import frc.robot.subsystems.intake.algae.AlgaeIntakeConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
+import frc.robot.subsystems.intake.algae.AlgaeIntakeIOFalcon;
 import frc.robot.subsystems.intake.coral.CoralIntake;
 import frc.robot.subsystems.intake.coral.CoralIntakeConstants;
-import frc.robot.subsystems.intake.coral.CoralIntakeIOFalcon;
 import frc.robot.subsystems.intake.coral.CoralIntakeIO.CoralIntakeIONoop;
+import frc.robot.subsystems.intake.coral.CoralIntakeIOFalcon;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
-import frc.robot.subsystems.intake.end_effector.EndEffectorIOFalcon;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
@@ -59,12 +59,9 @@ import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
- * This class is where the bulk of the robot should be declared. Since
- * Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in
- * the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of
- * the robot (including
+ * This class is where the bulk of the robot should be declared. Since Command-based is a
+ * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
+ * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
@@ -84,9 +81,7 @@ public class RobotContainer {
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
 
-  /**
-   * The container for the robot. Contains subsystems, OI devices, and commands.
-   */
+  /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     switch (Constants.currentMode) {
       case REAL -> setupRealRobot();
@@ -110,89 +105,90 @@ public class RobotContainer {
 
   void setupRealRobot() {
     // Real robot, instantiate hardware IO implementations
-    drive = new Drive(
-        // new GyroIOPigeon2(),
-        new GyroIONavX(),
-        new ModuleIOSpark(0),
-        new ModuleIOSpark(1),
-        new ModuleIOSpark(2),
-        new ModuleIOSpark(3),
-        (pose) -> {
-        });
-    vision = new Vision(
-        drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
-    // new VisionIOLimelight(camera1Name, drive::getRotation)
-    );
-    elevator = new Elevator(new ElevatorIOFalcon());
-    algaeIntake = new AlgaeIntake(
-    // new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
-    // new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom)
-    );
-    coralIntake = new CoralIntake(
-        new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
-        new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
-    endEffector = new EndEffector(new EndEffectorIOFalcon());
+    drive =
+        new Drive(
+            // new GyroIOPigeon2(),
+            new GyroIONavX(),
+            new ModuleIOSpark(0),
+            new ModuleIOSpark(1),
+            new ModuleIOSpark(2),
+            new ModuleIOSpark(3),
+            (pose) -> {});
+    vision =
+        new Vision(
+            drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
+            // new VisionIOLimelight(camera1Name, drive::getRotation)
+            );
+    // elevator = new Elevator(new ElevatorIOFalcon());
+    elevator = new Elevator(new ElevatorIONoop());
+    algaeIntake =
+        new AlgaeIntake(
+            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
+            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
+    coralIntake =
+        new CoralIntake(
+            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
+            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
+    // endEffector = new EndEffector(new EndEffectorIOFalcon());
+    endEffector = new EndEffector(new EndEffectorIONoop());
   }
 
   void setupSimulatedRobot() {
     // create a maple-sim swerve drive simulation instance
-    driveSimulation = new SwerveDriveSimulation(
-        DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
+    driveSimulation =
+        new SwerveDriveSimulation(
+            DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
     // add the simulated drivetrain to the simulation field
     SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
 
     // Sim robot, instantiate physics sim IO implementations
-    drive = new Drive(
-        new GyroIOSim(driveSimulation.getGyroSimulation()),
-        new ModuleIOSim(driveSimulation.getModules()[0]),
-        new ModuleIOSim(driveSimulation.getModules()[1]),
-        new ModuleIOSim(driveSimulation.getModules()[2]),
-        new ModuleIOSim(driveSimulation.getModules()[3]),
-        driveSimulation::setSimulationWorldPose);
+    drive =
+        new Drive(
+            new GyroIOSim(driveSimulation.getGyroSimulation()),
+            new ModuleIOSim(driveSimulation.getModules()[0]),
+            new ModuleIOSim(driveSimulation.getModules()[1]),
+            new ModuleIOSim(driveSimulation.getModules()[2]),
+            new ModuleIOSim(driveSimulation.getModules()[3]),
+            driveSimulation::setSimulationWorldPose);
 
-    vision = new Vision(
-        drive::addVisionMeasurement,
-        new VisionIOPhotonVisionSim(
-            camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
-        new VisionIOPhotonVisionSim(
-            camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
+    vision =
+        new Vision(
+            drive::addVisionMeasurement,
+            new VisionIOPhotonVisionSim(
+                camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
+            new VisionIOPhotonVisionSim(
+                camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
 
     // elevator = new Elevator(new ElevatorIOSim());
     elevator = new Elevator(new ElevatorIONoop());
     // algaeIntake = new AlgaeIntake(new AlgaeIntakeIOSim(), new
     // AlgaeIntakeIOSim());
     algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
-    coralIntake = new CoralIntake(
-        new CoralIntakeIONoop(),
-        new CoralIntakeIONoop());
+    coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
     endEffector = new EndEffector(new EndEffectorIONoop());
   }
 
   void setupReplayRobot() {
     // Replayed robot, disable IO implementations
-    drive = new Drive(
-        new GyroIONoop(),
-        new ModuleIONoop(),
-        new ModuleIONoop(),
-        new ModuleIONoop(),
-        new ModuleIONoop(),
-        (pose) -> {
-        });
+    drive =
+        new Drive(
+            new GyroIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            (pose) -> {});
     vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
     elevator = new Elevator(new ElevatorIONoop());
     algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
-    coralIntake = new CoralIntake(
-        new CoralIntakeIONoop(),
-        new CoralIntakeIONoop());
+    coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
     endEffector = new EndEffector(new EndEffectorIONoop());
   }
 
   /**
-   * Use this method to define your button->command mappings. Buttons can be
-   * created by
+   * Use this method to define your button->command mappings. Buttons can be created by
    * instantiating a {@link GenericHID} or one of its subclasses ({@link
-   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing
-   * it to a {@link
+   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing it to a {@link
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   void configureButtonBindings() {
@@ -227,9 +223,10 @@ public class RobotContainer {
         .b()
         .onTrue(
             Commands.runOnce(
-                () -> drive.setPose(
-                    new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
-                drive)
+                    () ->
+                        drive.setPose(
+                            new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
+                    drive)
                 .ignoringDisable(true));
 
     controller
@@ -246,18 +243,19 @@ public class RobotContainer {
         .povLeft()
         .onTrue(
             Commands.runOnce(
-                () -> endEffector.setAngle(endEffector.getAngle().plus(Units.Radians.of(0.1))), endEffector));
+                () -> endEffector.setAngle(endEffector.getAngle().plus(Units.Radians.of(0.1))),
+                endEffector));
     controller
         .povRight()
         .onTrue(
             Commands.runOnce(
-                () -> endEffector.setAngle(endEffector.getAngle().minus(Units.Radians.of(0.1))), endEffector));
+                () -> endEffector.setAngle(endEffector.getAngle().minus(Units.Radians.of(0.1))),
+                endEffector));
 
     controller.leftBumper().whileTrue(algaeIntake.intakeCommand());
     controller.rightBumper().whileTrue(algaeIntake.ejectCommand());
     controller.leftTrigger().whileTrue(coralIntake.intakeCommand());
     controller.rightTrigger().whileTrue(coralIntake.ejectCommand());
-
   }
 
   /**
@@ -270,8 +268,7 @@ public class RobotContainer {
   }
 
   public void updateSimulation() {
-    if (Constants.currentMode != Constants.Mode.SIM)
-      return;
+    if (Constants.currentMode != Constants.Mode.SIM) return;
 
     SimulatedArena.getInstance().simulationPeriodic();
     Logger.recordOutput(

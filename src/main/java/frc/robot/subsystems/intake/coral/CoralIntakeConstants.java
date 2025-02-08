@@ -18,8 +18,8 @@ public class CoralIntakeConstants {
   public static final int coralIntakeLeftMotorCanId = 51;
 
   public enum Position {
-    Right(true, coralIntakeRightMotorCanId),
-    Left(false, coralIntakeLeftMotorCanId);
+    Right(false, coralIntakeRightMotorCanId),
+    Left(true, coralIntakeLeftMotorCanId);
 
     private final boolean inverted;
     private final int canid;
