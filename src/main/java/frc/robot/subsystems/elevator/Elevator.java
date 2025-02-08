@@ -4,9 +4,6 @@ import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation3d;
-import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -55,9 +52,6 @@ public class Elevator extends SubsystemDM {
   public void periodic() {
     elevatorIO.updateInputs(elevatorInputs);
     Logger.processInputs("Elevator", elevatorInputs);
-    Logger.recordOutput(
-        "Elevator/Pose",
-        new Pose3d(new Translation3d(0.0, 0.0, elevatorInputs.positionMeters), Rotation3d.kZero));
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
@@ -106,7 +100,6 @@ public class Elevator extends SubsystemDM {
     }
   }
 
-  // TODO: Implement bound checking
   public void setHeightMeters(double meters) {
     meters = MathUtil.clamp(meters, ElevatorConstants.bottomLimit, ElevatorConstants.topLimit);
 

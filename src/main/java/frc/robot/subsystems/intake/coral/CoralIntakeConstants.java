@@ -8,18 +8,18 @@ public class CoralIntakeConstants {
   public static final double countsPerRev = 4.0 * 44.4;
 
   public static final double maxCurrent = 30.0;
-  public static final double maxCurrentTime = 1.0;
+  public static final double maxCurrentTime = 0.5;
   public static final int maxStatorCurrent = 60;
 
   public static final double fullyInCurrent = 5.0;
   public static final int fullyInCurrentLimitMaxCycles = 3;
 
-  public static final int coralIntakeTopMotorCanId = 50;
-  public static final int coralIntakeBottomMotorCanId = 51;
+  public static final int coralIntakeRightMotorCanId = 50;
+  public static final int coralIntakeLeftMotorCanId = 51;
 
   public enum Position {
-    Top(true, coralIntakeTopMotorCanId),
-    Bottom(false, coralIntakeBottomMotorCanId);
+    Right(true, coralIntakeRightMotorCanId),
+    Left(false, coralIntakeLeftMotorCanId);
 
     private final boolean inverted;
     private final int canid;
