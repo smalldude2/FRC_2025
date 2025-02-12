@@ -1,5 +1,7 @@
 package frc.robot.subsystems.intake.coral;
 
+import edu.wpi.first.units.measure.Voltage;
+
 public class CoralIntakeIOSim implements CoralIntakeIO {
   @Override
   public void updateInputs(CoralIntakeIOInputs inputs) {
@@ -8,7 +10,7 @@ public class CoralIntakeIOSim implements CoralIntakeIO {
   }
 
   @Override
-  public void setOpenLoop(double output) {
+  public void setOpenLoop(Voltage output) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'setOpenLoop'");
   }

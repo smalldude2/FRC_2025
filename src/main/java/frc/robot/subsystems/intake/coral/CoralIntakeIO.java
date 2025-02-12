@@ -1,8 +1,10 @@
 package frc.robot.subsystems.intake.coral;
 
+import edu.wpi.first.units.measure.Voltage;
+import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
-public interface CoralIntakeIO {
+public interface CoralIntakeIO extends OpenLoopIO {
   @AutoLog
   public static class CoralIntakeIOInputs {
     public boolean connected = false;
@@ -15,14 +17,11 @@ public interface CoralIntakeIO {
 
   public void updateInputs(CoralIntakeIOInputs inputs);
 
-  /** Run the elevator motor at the specified open loop value. */
-  public void setOpenLoop(double output);
-
   public class CoralIntakeIONoop implements CoralIntakeIO {
     @Override
     public void updateInputs(CoralIntakeIOInputs inputs) {}
 
     @Override
-    public void setOpenLoop(double output) {}
+    public void setOpenLoop(Voltage output) {}
   }
 }

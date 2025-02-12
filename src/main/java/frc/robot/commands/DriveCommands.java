@@ -22,7 +22,7 @@ import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
-import edu.wpi.first.math.util.Units;
+import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Timer;
@@ -178,7 +178,7 @@ public class DriveCommands {
         // Allow modules to orient
         Commands.run(
                 () -> {
-                  drive.runCharacterization(0.0);
+                  drive.runCharacterization(Units.Volts.zero());
                 },
                 drive)
             .withTimeout(FF_START_DELAY),
@@ -190,7 +190,7 @@ public class DriveCommands {
         Commands.run(
                 () -> {
                   double voltage = timer.get() * FF_RAMP_RATE;
-                  drive.runCharacterization(voltage);
+                  drive.runCharacterization(Units.Volts.of(voltage));
                   velocitySamples.add(drive.getFFCharacterizationVelocity());
                   voltageSamples.add(voltage);
                 },
@@ -285,7 +285,8 @@ public class DriveCommands {
                           "\tWheel Radius: "
                               + formatter.format(wheelRadius)
                               + " meters, "
-                              + formatter.format(Units.metersToInches(wheelRadius))
+                              + formatter.format(
+                                  edu.wpi.first.math.util.Units.metersToInches(wheelRadius))
                               + " inches");
                     })));
   }

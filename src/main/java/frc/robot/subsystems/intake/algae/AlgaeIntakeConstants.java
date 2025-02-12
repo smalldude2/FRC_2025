@@ -1,9 +1,12 @@
 package frc.robot.subsystems.intake.algae;
 
+import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Voltage;
+
 public class AlgaeIntakeConstants {
   // TODO: Need to know the actual values
-  public static final double forwardPower = 0.6 * 12.0;
-  public static final double reversePower = -0.6 * 12.0;
+  public static final Voltage forwardPower = Units.Volts.of(0.6 * 12.0);
+  public static final Voltage reversePower = Units.Volts.of(-0.6 * 12.0);
 
   public static final double maxCurrent = 30.0;
   public static final double maxCurrentTime = 1.0;

@@ -13,7 +13,6 @@
 
 package frc.robot.subsystems.drive;
 
-import static edu.wpi.first.units.Units.Volts;
 import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
 import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
 import static frc.robot.subsystems.drive.DriveConstants.moduleTranslations;
@@ -39,6 +38,7 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -95,6 +95,15 @@ public class Drive extends SubsystemDM {
     modules[2] = new Module(blModuleIO, 2);
     modules[3] = new Module(brModuleIO, 3);
 
+    registerTestableModule(
+        "Swerve Front Left", flModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+    registerTestableModule(
+        "Swerve Front Right", frModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+    registerTestableModule(
+        "Swerve Back Left", blModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+    registerTestableModule(
+        "Swerve Back Right", brModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+
     // Usage reporting for swerve template
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
 
@@ -131,8 +140,7 @@ public class Drive extends SubsystemDM {
                 null,
                 Units.Seconds.of(5),
                 (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism(
-                (voltage) -> runCharacterization(voltage.in(Volts)), null, this));
+            new SysIdRoutine.Mechanism((voltage) -> runCharacterization(voltage), null, this));
   }
 
   @Override
@@ -219,7 +227,7 @@ public class Drive extends SubsystemDM {
   }
 
   /** Runs the drive in a straight line with the specified drive output. */
-  public void runCharacterization(double output) {
+  public void runCharacterization(Voltage output) {
     for (int i = 0; i < 4; i++) {
       modules[i].runCharacterization(output);
     }
@@ -245,14 +253,16 @@ public class Drive extends SubsystemDM {
 
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return run(() -> runCharacterization(0.0))
+    return run(() -> runCharacterization(Units.Volts.zero()))
         .withTimeout(1.0)
         .andThen(sysId.quasistatic(direction));
   }
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return run(() -> runCharacterization(0.0)).withTimeout(1.0).andThen(sysId.dynamic(direction));
+    return run(() -> runCharacterization(Units.Volts.zero()))
+        .withTimeout(1.0)
+        .andThen(sysId.dynamic(direction));
   }
 
   /** Returns the module states (turn angles and drive velocities) for all of the modules. */

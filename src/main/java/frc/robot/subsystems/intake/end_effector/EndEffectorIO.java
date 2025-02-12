@@ -3,9 +3,11 @@ package frc.robot.subsystems.intake.end_effector;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Voltage;
+import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
-public interface EndEffectorIO {
+public interface EndEffectorIO extends OpenLoopIO {
   @AutoLog
   public static class EndEffectorIOInputs {
     public boolean connected = false;
@@ -21,9 +23,6 @@ public interface EndEffectorIO {
   /** Set the end effector motor height setpoint. */
   public void setAngle(Angle angle);
 
-  /** Run the end effector motor at the specified open loop value. */
-  public void setOpenLoop(double output);
-
   public class EndEffectorIONoop implements EndEffectorIO {
     @Override
     public void updateInputs(EndEffectorIOInputs inputs) {}
@@ -32,6 +31,6 @@ public interface EndEffectorIO {
     public void setAngle(Angle angle) {}
 
     @Override
-    public void setOpenLoop(double output) {}
+    public void setOpenLoop(Voltage output) {}
   }
 }

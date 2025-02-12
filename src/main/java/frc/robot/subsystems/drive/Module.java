@@ -18,6 +18,8 @@ import static frc.robot.subsystems.drive.DriveConstants.*;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
+import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import org.littletonrobotics.junction.Logger;
@@ -73,15 +75,15 @@ public class Module {
   }
 
   /** Runs the module with the specified output while controlling to zero degrees. */
-  public void runCharacterization(double output) {
+  public void runCharacterization(Voltage output) {
     io.setDriveOpenLoop(output);
     io.setTurnPosition(new Rotation2d());
   }
 
   /** Disables all outputs to motors. */
   public void stop() {
-    io.setDriveOpenLoop(0.0);
-    io.setTurnOpenLoop(0.0);
+    io.setDriveOpenLoop(Units.Volts.zero());
+    io.setTurnOpenLoop(Units.Volts.zero());
   }
 
   /** Returns the current turn angle of the module. */

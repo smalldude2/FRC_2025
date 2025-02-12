@@ -20,6 +20,7 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 
@@ -110,8 +111,8 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     endEffectorMotor.setControl(request.withPosition(angle.in(Units.Rotations)));
   }
 
-  public void setOpenLoop(double output) {
-    endEffectorMotor.setVoltage(output);
+  public void setOpenLoop(Voltage output) {
+    endEffectorMotor.setVoltage(output.in(Units.Volts));
   }
 
   public void enableOpenLoopSoftwareLimitSwitches() {

@@ -9,6 +9,8 @@ import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
+import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 
@@ -85,7 +87,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
     inputs.connected = !phoenix5StickyFault;
   }
 
-  public void setOpenLoop(double output) {
-    intakeMotor.set(ControlMode.PercentOutput, output / 12.0);
+  public void setOpenLoop(Voltage output) {
+    intakeMotor.set(ControlMode.PercentOutput, output.in(Units.Volts) / 12.0);
   }
 }

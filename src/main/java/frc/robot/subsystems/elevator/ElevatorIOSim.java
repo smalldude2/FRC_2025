@@ -1,5 +1,7 @@
 package frc.robot.subsystems.elevator;
 
+import edu.wpi.first.units.measure.Voltage;
+
 public class ElevatorIOSim implements ElevatorIO {
   @Override
   public void updateInputs(ElevatorIOInputs inputs) {
@@ -14,7 +16,7 @@ public class ElevatorIOSim implements ElevatorIO {
   }
 
   @Override
-  public void setOpenLoop(double output) {
+  public void setOpenLoop(Voltage output) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'setOpenLoop'");
   }

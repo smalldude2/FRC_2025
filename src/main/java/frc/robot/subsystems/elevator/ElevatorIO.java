@@ -1,8 +1,10 @@
 package frc.robot.subsystems.elevator;
 
+import edu.wpi.first.units.measure.Voltage;
+import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
-public interface ElevatorIO {
+public interface ElevatorIO extends OpenLoopIO {
   @AutoLog
   public static class ElevatorIOInputs {
     public boolean connected = false;
@@ -21,9 +23,6 @@ public interface ElevatorIO {
   /** Set the elevator motor height setpoint. */
   public void setHeightMeters(double meters);
 
-  /** Run the elevator motor at the specified open loop value. */
-  public void setOpenLoop(double output);
-
   /** Run the elevator motor's home position. */
   public void setHome();
 
@@ -35,7 +34,7 @@ public interface ElevatorIO {
     public void setHeightMeters(double meters) {}
 
     @Override
-    public void setOpenLoop(double output) {}
+    public void setOpenLoop(Voltage output) {}
 
     @Override
     public void setHome() {}

@@ -20,6 +20,8 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
 import com.ctre.phoenix6.signals.ReverseLimitValue;
+import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 
@@ -127,8 +129,8 @@ public class ElevatorIOFalcon implements ElevatorIO {
     }
   }
 
-  public void setOpenLoop(double output) {
-    elevatorMotor.setVoltage(output);
+  public void setOpenLoop(Voltage output) {
+    elevatorMotor.setVoltage(output.in(Units.Volts));
   }
 
   public void setHome() {

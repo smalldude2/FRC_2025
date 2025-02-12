@@ -1,5 +1,7 @@
 package frc.robot.subsystems.intake.algae;
 
+import edu.wpi.first.units.measure.Voltage;
+
 public class AlgaeIntakeIOSim implements AlgaeIntakeIO {
   @Override
   public void updateInputs(AlgaeIntakeIOInputs inputs) {
@@ -8,7 +10,7 @@ public class AlgaeIntakeIOSim implements AlgaeIntakeIO {
   }
 
   @Override
-  public void setOpenLoop(double output) {
+  public void setOpenLoop(Voltage output) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'setOpenLoop'");
   }

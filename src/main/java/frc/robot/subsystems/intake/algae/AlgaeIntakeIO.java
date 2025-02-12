@@ -1,8 +1,10 @@
 package frc.robot.subsystems.intake.algae;
 
+import edu.wpi.first.units.measure.Voltage;
+import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
-public interface AlgaeIntakeIO {
+public interface AlgaeIntakeIO extends OpenLoopIO {
   @AutoLog
   public static class AlgaeIntakeIOInputs {
     public boolean connected = false;
@@ -15,14 +17,11 @@ public interface AlgaeIntakeIO {
 
   public void updateInputs(AlgaeIntakeIOInputs inputs);
 
-  /** Run the elevator motor at the specified open loop value. */
-  public void setOpenLoop(double output);
-
   public class AlgaeIntakeIONoop implements AlgaeIntakeIO {
     @Override
     public void updateInputs(AlgaeIntakeIOInputs inputs) {}
 
     @Override
-    public void setOpenLoop(double output) {}
+    public void setOpenLoop(Voltage output) {}
   }
 }

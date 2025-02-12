@@ -1,9 +1,10 @@
 package frc.robot.subsystems.intake.coral;
 
 import static edu.wpi.first.units.Units.Seconds;
-import static edu.wpi.first.units.Units.Volts;
 
+import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Time;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -32,6 +33,9 @@ public class CoralIntake extends SubsystemDM {
     // I love java :(
     for (int i = 0; i < coralIntakeIOs.length; i++) {
       this.coralIntakeInputs[i] = new CoralIntakeIOInputsAutoLogged();
+
+      CoralIntakeIO module = coralIntakeIO[i];
+      registerTestableModule("Coral Motor " + i, module, Units.Volts.of(-4.0), Units.Volts.of(4.0));
     }
 
     // Configure SysId
@@ -42,7 +46,7 @@ public class CoralIntake extends SubsystemDM {
                 null,
                 Time.ofBaseUnits(3.0, Seconds),
                 (state) -> Logger.recordOutput("CoralIntake/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage.in(Volts)), null, this));
+            new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage), null, this));
   }
 
   @Override
@@ -87,7 +91,7 @@ public class CoralIntake extends SubsystemDM {
   }
 
   public void stop() {
-    openLoopAll(0.0);
+    openLoopAll(Units.Volts.zero());
   }
 
   public Command startIntakeCommand() {
@@ -110,14 +114,15 @@ public class CoralIntake extends SubsystemDM {
     return runOnce(this::stop);
   }
 
-  void openLoopAll(double voltage) {
+  void openLoopAll(Voltage voltage) {
     for (CoralIntakeIO io : coralIntakeIOs) {
       io.setOpenLoop(voltage);
     }
 
-    if (voltage > 0.0) {
+    double volts = voltage.in(Units.Volts);
+    if (volts > 0.0) {
       state = State.Forward;
-    } else if (voltage < 0.0) {
+    } else if (volts < 0.0) {
       state = State.Reverse;
     } else {
       state = State.Stopped;
@@ -126,12 +131,16 @@ public class CoralIntake extends SubsystemDM {
 
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return run(() -> openLoopAll(0.0)).withTimeout(1.0).andThen(sysId.quasistatic(direction));
+    return run(() -> openLoopAll(Units.Volts.zero()))
+        .withTimeout(1.0)
+        .andThen(sysId.quasistatic(direction));
   }
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return run(() -> openLoopAll(0.0)).withTimeout(1.0).andThen(sysId.dynamic(direction));
+    return run(() -> openLoopAll(Units.Volts.zero()))
+        .withTimeout(1.0)
+        .andThen(sysId.dynamic(direction));
   }
 
   // Set up SysId routines

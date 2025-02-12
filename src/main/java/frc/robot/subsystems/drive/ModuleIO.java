@@ -14,9 +14,11 @@
 package frc.robot.subsystems.drive;
 
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.units.measure.Voltage;
+import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
-public interface ModuleIO {
+public interface ModuleIO extends OpenLoopIO {
   @AutoLog
   public static class ModuleIOInputs {
     public boolean driveConnected = false;
@@ -40,10 +42,10 @@ public interface ModuleIO {
   public void updateInputs(ModuleIOInputs inputs);
 
   /** Run the drive motor at the specified open loop value. */
-  public void setDriveOpenLoop(double output);
+  public void setDriveOpenLoop(Voltage output);
 
   /** Run the turn motor at the specified open loop value. */
-  public void setTurnOpenLoop(double output);
+  public void setTurnOpenLoop(Voltage output);
 
   /** Run the drive motor at the specified velocity. */
   public void setDriveVelocity(double velocityRadPerSec);
@@ -51,15 +53,21 @@ public interface ModuleIO {
   /** Run the turn motor to the specified rotation. */
   public void setTurnPosition(Rotation2d rotation);
 
+  @Override
+  default void setOpenLoop(Voltage output) {
+    setTurnPosition(Rotation2d.kZero);
+    setDriveOpenLoop(output);
+  }
+
   public class ModuleIONoop implements ModuleIO {
     @Override
     public void updateInputs(ModuleIOInputs inputs) {}
 
     @Override
-    public void setDriveOpenLoop(double output) {}
+    public void setDriveOpenLoop(Voltage output) {}
 
     @Override
-    public void setTurnOpenLoop(double output) {}
+    public void setTurnOpenLoop(Voltage output) {}
 
     @Override
     public void setDriveVelocity(double velocityRadPerSec) {}

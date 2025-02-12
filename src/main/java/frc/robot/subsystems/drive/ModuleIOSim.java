@@ -18,6 +18,8 @@ import static frc.robot.subsystems.drive.DriveConstants.*;
 
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.SparkUtil;
 import java.util.Arrays;
 import org.ironmaple.simulation.drivesims.SwerveModuleSimulation;
@@ -99,15 +101,15 @@ public class ModuleIOSim implements ModuleIO {
   }
 
   @Override
-  public void setDriveOpenLoop(double output) {
+  public void setDriveOpenLoop(Voltage output) {
     driveClosedLoop = false;
-    driveAppliedVolts = output;
+    driveAppliedVolts = output.in(Units.Volts);
   }
 
   @Override
-  public void setTurnOpenLoop(double output) {
+  public void setTurnOpenLoop(Voltage output) {
     turnClosedLoop = false;
-    turnAppliedVolts = output;
+    turnAppliedVolts = output.in(Units.Volts);
   }
 
   @Override

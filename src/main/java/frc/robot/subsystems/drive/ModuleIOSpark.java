@@ -33,6 +33,7 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import java.util.Queue;
@@ -248,13 +249,13 @@ public class ModuleIOSpark implements ModuleIO {
   }
 
   @Override
-  public void setDriveOpenLoop(double output) {
-    driveSpark.setVoltage(output);
+  public void setDriveOpenLoop(Voltage output) {
+    driveSpark.setVoltage(output.in(Units.Volts));
   }
 
   @Override
-  public void setTurnOpenLoop(double output) {
-    turnSpark.setVoltage(output);
+  public void setTurnOpenLoop(Voltage output) {
+    turnSpark.setVoltage(output.in(Units.Volts));
   }
 
   @Override

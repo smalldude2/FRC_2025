@@ -1,7 +1,6 @@
 package frc.robot.subsystems.intake.end_effector;
 
 import static edu.wpi.first.units.Units.Seconds;
-import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.Units;
@@ -26,6 +25,9 @@ public class EndEffector extends SubsystemDM {
   public EndEffector(EndEffectorIO endEffectorIO) {
     this.endEffectorIO = endEffectorIO;
 
+    registerTestableModule(
+        "End Effector", endEffectorIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+
     // Configure SysId
     sysId =
         new SysIdRoutine(
@@ -35,7 +37,7 @@ public class EndEffector extends SubsystemDM {
                 Time.ofBaseUnits(1.0, Seconds),
                 (state) -> Logger.recordOutput("EndEffector/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism(
-                (voltage) -> endEffectorIO.setOpenLoop(voltage.in(Volts)), null, this));
+                (voltage) -> endEffectorIO.setOpenLoop(voltage), null, this));
   }
 
   @Override
@@ -88,7 +90,7 @@ public class EndEffector extends SubsystemDM {
   }
 
   public void stop() {
-    endEffectorIO.setOpenLoop(0.0);
+    endEffectorIO.setOpenLoop(Units.Volts.zero());
   }
 
   public Command stopCommand() {
@@ -98,7 +100,7 @@ public class EndEffector extends SubsystemDM {
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          endEffectorIO.setOpenLoop(0.0);
+          endEffectorIO.setOpenLoop(Units.Volts.zero());
         })
         .withTimeout(0.5)
         .andThen(sysId.quasistatic(direction))
@@ -119,7 +121,7 @@ public class EndEffector extends SubsystemDM {
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          endEffectorIO.setOpenLoop(0.0);
+          endEffectorIO.setOpenLoop(Units.Volts.zero());
         })
         .withTimeout(0.5)
         .andThen(sysId.dynamic(direction))

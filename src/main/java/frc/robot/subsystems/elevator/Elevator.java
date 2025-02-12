@@ -1,9 +1,9 @@
 package frc.robot.subsystems.elevator;
 
 import static edu.wpi.first.units.Units.Seconds;
-import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -36,6 +36,8 @@ public class Elevator extends SubsystemDM {
   public Elevator(ElevatorIO elevatorIO) {
     this.elevatorIO = elevatorIO;
 
+    registerTestableModule("Elevator Motor", elevatorIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+
     // Configure SysId
     sysId =
         new SysIdRoutine(
@@ -44,8 +46,7 @@ public class Elevator extends SubsystemDM {
                 null,
                 Time.ofBaseUnits(3.0, Seconds),
                 (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism(
-                (voltage) -> elevatorIO.setOpenLoop(voltage.in(Volts)), null, this));
+            new SysIdRoutine.Mechanism((voltage) -> elevatorIO.setOpenLoop(voltage), null, this));
   }
 
   @Override
@@ -112,7 +113,7 @@ public class Elevator extends SubsystemDM {
   }
 
   public void stop() {
-    elevatorIO.setOpenLoop(0.0);
+    elevatorIO.setOpenLoop(Units.Volts.zero());
   }
 
   public void home() {
@@ -134,7 +135,7 @@ public class Elevator extends SubsystemDM {
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          elevatorIO.setOpenLoop(0.0);
+          elevatorIO.setOpenLoop(Units.Volts.zero());
           state = State.Ready;
         })
         .withTimeout(0.5)
@@ -156,7 +157,7 @@ public class Elevator extends SubsystemDM {
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          elevatorIO.setOpenLoop(0.0);
+          elevatorIO.setOpenLoop(Units.Volts.zero());
           state = State.Ready;
         })
         .withTimeout(0.5)
