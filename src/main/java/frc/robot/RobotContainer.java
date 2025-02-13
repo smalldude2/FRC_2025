@@ -38,6 +38,7 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOSpark;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
+import frc.robot.subsystems.elevator.ElevatorIOFalcon;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
@@ -48,6 +49,7 @@ import frc.robot.subsystems.intake.coral.CoralIntakeIO.CoralIntakeIONoop;
 import frc.robot.subsystems.intake.coral.CoralIntakeIOFalcon;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
+import frc.robot.subsystems.intake.end_effector.EndEffectorIOFalcon;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
 import frc.robot.subsystems.vision.VisionIOLimelight;
@@ -119,8 +121,8 @@ public class RobotContainer {
             drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
             // new VisionIOLimelight(camera1Name, drive::getRotation)
             );
-    // elevator = new Elevator(new ElevatorIOFalcon());
-    elevator = new Elevator(new ElevatorIONoop());
+    elevator = new Elevator(new ElevatorIOFalcon());
+    // elevator = new Elevator(new ElevatorIONoop());
     algaeIntake =
         new AlgaeIntake(
             new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
@@ -129,8 +131,8 @@ public class RobotContainer {
         new CoralIntake(
             new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
             new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
-    // endEffector = new EndEffector(new EndEffectorIOFalcon());
-    endEffector = new EndEffector(new EndEffectorIONoop());
+    endEffector = new EndEffector(new EndEffectorIOFalcon());
+    // endEffector = new EndEffector(new EndEffectorIONoop());
   }
 
   void setupSimulatedRobot() {
