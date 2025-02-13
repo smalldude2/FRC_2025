@@ -46,7 +46,7 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
         new FeedbackConfigs()
             .withSensorToMechanismRatio(1.0)
             .withRotorToSensorRatio(EndEffectorConstants.gearRatio)
-            .withFusedCANcoder(canCoder);
+            .withRemoteCANcoder(canCoder);
 
     var motionMagicConfig = new MotionMagicConfigs();
     motionMagicConfig.MotionMagicAcceleration = 0.0;
