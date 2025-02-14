@@ -61,269 +61,265 @@ import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
- * This class is where the bulk of the robot should be declared. Since
- * Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in
- * the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of
- * the robot (including
+ * This class is where the bulk of the robot should be declared. Since Command-based is a
+ * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
+ * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
-    // Subsystems
-    private Drive drive;
-    private Vision vision;
-    private Elevator elevator;
-    private AlgaeIntake algaeIntake;
-    private CoralIntake coralIntake;
-    private EndEffector endEffector;
+  // Subsystems
+  private Drive drive;
+  private Vision vision;
+  private Elevator elevator;
+  private AlgaeIntake algaeIntake;
+  private CoralIntake coralIntake;
+  private EndEffector endEffector;
 
-    private SwerveDriveSimulation driveSimulation = null;
+  private SwerveDriveSimulation driveSimulation = null;
 
-    // Controller
-    private final CommandXboxController controller = new CommandXboxController(0);
+  // Controller
+  private final CommandXboxController controller = new CommandXboxController(0);
 
-    // Dashboard inputs
-    private final LoggedDashboardChooser<Command> autoChooser;
+  // Dashboard inputs
+  private final LoggedDashboardChooser<Command> autoChooser;
 
-    /**
-     * The container for the robot. Contains subsystems, OI devices, and commands.
-     */
-    RobotContainer() {
-        // Initialize the subsystems depending on our current mode
-        switch (Constants.currentMode) {
-            case REAL -> setupRealRobot();
-            case SIM -> setupSimulatedRobot();
-            case REPLAY -> setupReplayRobot();
-        }
-
-        // Set up auto routines
-        autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
-
-        // Set up development auto routines (mainly sysid)
-        if (Constants.isDevelopmentBuild) {
-            for (SubsystemDM system : SubsystemDM.ALL_SUBSYSTEMS) {
-                system.exportDevelopmentAutonomous(autoChooser);
-            }
-        }
-
-        // Configure the button bindings
-        configureButtonBindings();
+  /** The container for the robot. Contains subsystems, OI devices, and commands. */
+  RobotContainer() {
+    // Initialize the subsystems depending on our current mode
+    switch (Constants.currentMode) {
+      case REAL -> setupRealRobot();
+      case SIM -> setupSimulatedRobot();
+      case REPLAY -> setupReplayRobot();
     }
 
-    /**
-     * This constructs the subsystems for a real robot Creates the subsystems with
-     * the real hardware
-     * IO implementations
-     */
-    void setupRealRobot() {
-        // Drivetrain Subsystem
-        drive = new Drive(
-                new GyroIOPigeon2(),
-                // new GyroIONavX(),
-                new ModuleIOSpark(0),
-                new ModuleIOSpark(1),
-                new ModuleIOSpark(2),
-                new ModuleIOSpark(3),
-                (pose) -> {
-                });
+    // Set up auto routines
+    autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
-        // Vision Subsystem
-        vision = new Vision(
-                drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
-        // new VisionIOLimelight(camera1Name, drive::getRotation)
-        );
-
-        // Elevator Subsystem
-        elevator = new Elevator(new ElevatorIOFalcon());
-
-        // Algae Subsystem
-        algaeIntake = new AlgaeIntake(
-                new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
-                new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
-
-        // Coral Subsystem
-        coralIntake = new CoralIntake(
-                new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
-                new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
-
-        // End Effector Subsystem
-        endEffector = new EndEffector(new EndEffectorIOFalcon());
+    // Set up development auto routines (mainly sysid)
+    if (Constants.isDevelopmentBuild) {
+      for (SubsystemDM system : SubsystemDM.ALL_SUBSYSTEMS) {
+        system.exportDevelopmentAutonomous(autoChooser);
+      }
     }
 
-    /**
-     * This constructs the subsystems for a simulated robot Creates the subsystems
-     * with the physics
-     * sim IO implementations
-     */
-    void setupSimulatedRobot() {
-        // Setup maple-sim swerve simulation
-        driveSimulation = new SwerveDriveSimulation(
-                DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
-        SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
+    // Configure the button bindings
+    configureButtonBindings();
+  }
 
-        // Drivetrain Subsystem using maple-sim
-        drive = new Drive(
-                new GyroIOSim(driveSimulation.getGyroSimulation()),
-                new ModuleIOSim(driveSimulation.getModules()[0]),
-                new ModuleIOSim(driveSimulation.getModules()[1]),
-                new ModuleIOSim(driveSimulation.getModules()[2]),
-                new ModuleIOSim(driveSimulation.getModules()[3]),
-                driveSimulation::setSimulationWorldPose);
+  /**
+   * This constructs the subsystems for a real robot Creates the subsystems with the real hardware
+   * IO implementations
+   */
+  void setupRealRobot() {
+    // Drivetrain Subsystem
+    drive =
+        new Drive(
+            new GyroIOPigeon2(),
+            // new GyroIONavX(),
+            new ModuleIOSpark(0),
+            new ModuleIOSpark(1),
+            new ModuleIOSpark(2),
+            new ModuleIOSpark(3),
+            (pose) -> {});
 
-        // Vision Subsystem, maple-sim hooks into the photon vision sim infrastructure
-        vision = new Vision(
-                drive::addVisionMeasurement,
-                new VisionIOPhotonVisionSim(
-                        camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
-                new VisionIOPhotonVisionSim(
-                        camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
+    // Vision Subsystem
+    vision =
+        new Vision(
+            drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
+            // new VisionIOLimelight(camera1Name, drive::getRotation)
+            );
 
-        // Elevator Subsystem Simulation (not implemented yet)
-        elevator = new Elevator(new ElevatorIONoop());
-        // elevator = new Elevator(new ElevatorIOSim());
+    // Elevator Subsystem
+    elevator = new Elevator(new ElevatorIOFalcon());
 
-        // Algae Subsystem Simulation (not implemented yet)
-        algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
-        // algaeIntake = new AlgaeIntake(new AlgaeIntakeIOSim(), new
-        // AlgaeIntakeIOSim());
+    // Algae Subsystem
+    algaeIntake =
+        new AlgaeIntake(
+            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
+            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
 
-        // Coral Subsystem Simulation (not implemented yet)
-        coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
-        // coralIntake = new CoralIntake(new CoralIntakeIOSim(), new
-        // CoralIntakeIOSim());
+    // Coral Subsystem
+    coralIntake =
+        new CoralIntake(
+            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
+            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
 
-        // End Effector Subsystem Simulation (not implemented yet)
-        endEffector = new EndEffector(new EndEffectorIONoop());
-        // endEffector = new EndEffector(new EndEffectorIOSim());
-    }
+    // End Effector Subsystem
+    endEffector = new EndEffector(new EndEffectorIOFalcon());
+  }
 
-    /**
-     * This constructs the subsystems for a log replay robot Creates the subsystems
-     * with the noop IO
-     * implementations
-     */
-    void setupReplayRobot() {
-        // Drivetrain Subsystem
-        drive = new Drive(
-                new GyroIONoop(),
-                new ModuleIONoop(),
-                new ModuleIONoop(),
-                new ModuleIONoop(),
-                new ModuleIONoop(),
-                (pose) -> {
-                });
+  /**
+   * This constructs the subsystems for a simulated robot Creates the subsystems with the physics
+   * sim IO implementations
+   */
+  void setupSimulatedRobot() {
+    // Setup maple-sim swerve simulation
+    driveSimulation =
+        new SwerveDriveSimulation(
+            DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
+    SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
 
-        // Vision Subsystem
-        vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
+    // Drivetrain Subsystem using maple-sim
+    drive =
+        new Drive(
+            new GyroIOSim(driveSimulation.getGyroSimulation()),
+            new ModuleIOSim(driveSimulation.getModules()[0]),
+            new ModuleIOSim(driveSimulation.getModules()[1]),
+            new ModuleIOSim(driveSimulation.getModules()[2]),
+            new ModuleIOSim(driveSimulation.getModules()[3]),
+            driveSimulation::setSimulationWorldPose);
 
-        // Elevator Subsystem
-        elevator = new Elevator(new ElevatorIONoop());
+    // Vision Subsystem, maple-sim hooks into the photon vision sim infrastructure
+    vision =
+        new Vision(
+            drive::addVisionMeasurement,
+            new VisionIOPhotonVisionSim(
+                camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
+            new VisionIOPhotonVisionSim(
+                camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
 
-        // Algae Subsystem
-        algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
+    // Elevator Subsystem Simulation (not implemented yet)
+    elevator = new Elevator(new ElevatorIONoop());
+    // elevator = new Elevator(new ElevatorIOSim());
 
-        // Coral Subsystem
-        coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
+    // Algae Subsystem Simulation (not implemented yet)
+    algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
+    // algaeIntake = new AlgaeIntake(new AlgaeIntakeIOSim(), new
+    // AlgaeIntakeIOSim());
 
-        // End Effector Subsystem
-        endEffector = new EndEffector(new EndEffectorIONoop());
-    }
+    // Coral Subsystem Simulation (not implemented yet)
+    coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
+    // coralIntake = new CoralIntake(new CoralIntakeIOSim(), new
+    // CoralIntakeIOSim());
 
-    /**
-     * Use this method to define your button->command mappings. Buttons can be
-     * created by
-     * instantiating a {@link GenericHID} or one of its subclasses ({@link
-     * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing
-     * it to a {@link
-     * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
-     */
-    void configureButtonBindings() {
-        // Default command, normal field-relative drive
-        drive.setDefaultCommand(
-                DriveCommands.joystickDrive(
-                        drive,
-                        () -> -controller.getLeftY(),
-                        () -> -controller.getLeftX(),
-                        () -> -controller.getRightX()));
+    // End Effector Subsystem Simulation (not implemented yet)
+    endEffector = new EndEffector(new EndEffectorIONoop());
+    // endEffector = new EndEffector(new EndEffectorIOSim());
+  }
 
-        // Lock to 0° when A button is held
-        controller
-                .a()
-                .whileTrue(
-                        DriveCommands.joystickDriveAtAngle(
-                                drive,
-                                () -> -controller.getLeftY(),
-                                () -> -controller.getLeftX(),
-                                () -> new Rotation2d()));
+  /**
+   * This constructs the subsystems for a log replay robot Creates the subsystems with the noop IO
+   * implementations
+   */
+  void setupReplayRobot() {
+    // Drivetrain Subsystem
+    drive =
+        new Drive(
+            new GyroIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            (pose) -> {});
 
-        controller
-                .y()
-                .whileTrue(
-                        DriveCommands.joystickDrive(drive, () -> -controller.getLeftY(), () -> 0.0, () -> 0.0));
+    // Vision Subsystem
+    vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
 
-        // Switch to X pattern when X button is pressed
-        controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
+    // Elevator Subsystem
+    elevator = new Elevator(new ElevatorIONoop());
 
-        // Reset gyro to 0° when B button is pressed
-        controller
-                .b()
-                .onTrue(
-                        Commands.runOnce(
-                                () -> drive.setPose(
-                                        new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
-                                drive)
-                                .ignoringDisable(true));
+    // Algae Subsystem
+    algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
 
-        controller
-                .povUp()
-                .onTrue(
-                        Commands.runOnce(
-                                () -> elevator.setHeightMeters(elevator.getHeightMeters() + 0.1), elevator));
-        controller
-                .povDown()
-                .onTrue(
-                        Commands.runOnce(
-                                () -> elevator.setHeightMeters(elevator.getHeightMeters() - 0.1), elevator));
-        controller
-                .povLeft()
-                .onTrue(
-                        Commands.runOnce(
-                                () -> endEffector.setAngle(endEffector.getAngle().plus(Units.Radians.of(0.1))),
-                                endEffector));
-        controller
-                .povRight()
-                .onTrue(
-                        Commands.runOnce(
-                                () -> endEffector.setAngle(endEffector.getAngle().minus(Units.Radians.of(0.1))),
-                                endEffector));
+    // Coral Subsystem
+    coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
 
-        controller.leftBumper().whileTrue(algaeIntake.intakeCommand());
-        controller.rightBumper().whileTrue(algaeIntake.ejectCommand());
-        controller.leftTrigger().whileTrue(coralIntake.intakeCommand());
-        controller.rightTrigger().whileTrue(coralIntake.ejectCommand());
-    }
+    // End Effector Subsystem
+    endEffector = new EndEffector(new EndEffectorIONoop());
+  }
 
-    /**
-     * Use this to pass the autonomous command to the main {@link Robot} class.
-     *
-     * @return the command to run in autonomous
-     */
-    Command getAutonomousCommand() {
-        return autoChooser.get();
-    }
+  /**
+   * Use this method to define your button->command mappings. Buttons can be created by
+   * instantiating a {@link GenericHID} or one of its subclasses ({@link
+   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing it to a {@link
+   * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
+   */
+  void configureButtonBindings() {
+    // Default command, normal field-relative drive
+    drive.setDefaultCommand(
+        DriveCommands.joystickDrive(
+            drive,
+            () -> -controller.getLeftY(),
+            () -> -controller.getLeftX(),
+            () -> -controller.getRightX()));
 
-    /** Exports state from maple-sim to the telemetry */
-    void updateSimulation() {
-        if (Constants.currentMode != Constants.Mode.SIM)
-            return;
+    // Lock to 0° when A button is held
+    controller
+        .a()
+        .whileTrue(
+            DriveCommands.joystickDriveAtAngle(
+                drive,
+                () -> -controller.getLeftY(),
+                () -> -controller.getLeftX(),
+                () -> new Rotation2d()));
 
-        SimulatedArena.getInstance().simulationPeriodic();
-        Logger.recordOutput(
-                "FieldSimulation/RobotPosition", driveSimulation.getSimulatedDriveTrainPose());
-        Logger.recordOutput(
-                "FieldSimulation/Coral", SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
-        Logger.recordOutput(
-                "FieldSimulation/Algae", SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
-    }
+    controller
+        .y()
+        .whileTrue(
+            DriveCommands.joystickDrive(drive, () -> -controller.getLeftY(), () -> 0.0, () -> 0.0));
+
+    // Switch to X pattern when X button is pressed
+    controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
+
+    // Reset gyro to 0° when B button is pressed
+    controller
+        .b()
+        .onTrue(
+            Commands.runOnce(
+                    () ->
+                        drive.setPose(
+                            new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
+                    drive)
+                .ignoringDisable(true));
+
+    controller
+        .povUp()
+        .onTrue(
+            Commands.runOnce(
+                () -> elevator.setHeightMeters(elevator.getHeightMeters() + 0.1), elevator));
+    controller
+        .povDown()
+        .onTrue(
+            Commands.runOnce(
+                () -> elevator.setHeightMeters(elevator.getHeightMeters() - 0.1), elevator));
+    controller
+        .povLeft()
+        .onTrue(
+            Commands.runOnce(
+                () -> endEffector.setAngle(endEffector.getAngle().plus(Units.Radians.of(0.1))),
+                endEffector));
+    controller
+        .povRight()
+        .onTrue(
+            Commands.runOnce(
+                () -> endEffector.setAngle(endEffector.getAngle().minus(Units.Radians.of(0.1))),
+                endEffector));
+
+    controller.leftBumper().whileTrue(algaeIntake.intakeCommand());
+    controller.rightBumper().whileTrue(algaeIntake.ejectCommand());
+    controller.leftTrigger().whileTrue(coralIntake.intakeCommand());
+    controller.rightTrigger().whileTrue(coralIntake.ejectCommand());
+  }
+
+  /**
+   * Use this to pass the autonomous command to the main {@link Robot} class.
+   *
+   * @return the command to run in autonomous
+   */
+  Command getAutonomousCommand() {
+    return autoChooser.get();
+  }
+
+  /** Exports state from maple-sim to the telemetry */
+  void updateSimulation() {
+    if (Constants.currentMode != Constants.Mode.SIM) return;
+
+    SimulatedArena.getInstance().simulationPeriodic();
+    Logger.recordOutput(
+        "FieldSimulation/RobotPosition", driveSimulation.getSimulatedDriveTrainPose());
+    Logger.recordOutput(
+        "FieldSimulation/Coral", SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
+    Logger.recordOutput(
+        "FieldSimulation/Algae", SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
+  }
 }
