@@ -4,6 +4,7 @@ import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
+/** This interface repersents an arbitrary coral intake hardware implementation */
 public interface CoralIntakeIO extends OpenLoopIO {
   @AutoLog
   public static class CoralIntakeIOInputs {

@@ -23,12 +23,20 @@ import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
+import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.vision.VisionIO.PoseObservationType;
 import frc.robot.util.SubsystemDM;
 import java.util.LinkedList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
 
+/**
+ * This subsystem is responsible for consuming pose estimations from our april tag cameras and
+ * filtering pose estimates that are deemed to be inaccurate
+ *
+ * <p>It provides the pose estimates to a {@link VisionConsumer}, which is typically {@link
+ * Drive#addVisionMeasurement(Pose2d, double, Matrix)}
+ */
 public class Vision extends SubsystemDM {
   private final VisionConsumer consumer;
   private final VisionIO[] io;
@@ -56,6 +64,7 @@ public class Vision extends SubsystemDM {
 
   @Override
   public void periodic() {
+    // Read inputs from each camera
     for (int i = 0; i < io.length; i++) {
       io[i].updateInputs(inputs[i]);
       Logger.processInputs("Vision/Camera" + Integer.toString(i), inputs[i]);
@@ -168,6 +177,7 @@ public class Vision extends SubsystemDM {
         allRobotPosesRejected.toArray(new Pose3d[allRobotPosesRejected.size()]));
   }
 
+  /** Represents an object capable of consuming vision estimates */
   @FunctionalInterface
   public static interface VisionConsumer {
     public void accept(

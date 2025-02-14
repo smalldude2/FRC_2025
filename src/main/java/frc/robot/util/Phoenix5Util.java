@@ -20,11 +20,19 @@ import java.util.function.DoubleConsumer;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
+/** Helper class for handling errors from Phoenix 5 motor controllers */
 public class Phoenix5Util {
   /** Stores whether any error was has been detected by other utility methods. */
   public static boolean phoenix5StickyFault = false;
 
-  /** Processes a value from a Talon only if the value is valid. */
+  /**
+   * Processes a value from a pheonix 5 motor controller only if the value is valid.
+   *
+   * @param motor A reference to the motor controller the `supplier` acts on
+   * @param supplier The code that performs the action on the motor controller and produces a value
+   * @param consumer The code that acts on the produced value provided that the device did not raise
+   *     an error
+   */
   public static <T> void ifOk(
       BaseMotorController motor, Supplier<T> supplier, Consumer<T> consumer) {
     T value = supplier.get();
@@ -36,7 +44,14 @@ public class Phoenix5Util {
     }
   }
 
-  /** Processes a value from a Talon only if the value is valid. */
+  /**
+   * Processes a value from a pheonix 5 motor controller only if the value is valid.
+   *
+   * @param motor A reference to the motor controller the `supplier` acts on
+   * @param supplier The code that performs the action on the device and produces a value
+   * @param consumer The code that acts on the produced value provided that the device did not raise
+   *     an error
+   */
   public static <T> void ifOk(
       BaseMotorController motor, DoubleSupplier supplier, DoubleConsumer consumer) {
     double value = supplier.getAsDouble();
@@ -48,7 +63,12 @@ public class Phoenix5Util {
     }
   }
 
-  /** Attempts to run the command until no error is produced. */
+  /**
+   * Attempts to run the command until no error is produced.
+   *
+   * @param maxAttempts The maximum number of time to attempt the provided action
+   * @param command The action to perform
+   */
   public static void tryUntilOk(int maxAttempts, Supplier<ErrorCode> command) {
     for (int i = 0; i < maxAttempts; i++) {
       var error = command.get();
@@ -60,7 +80,13 @@ public class Phoenix5Util {
     }
   }
 
-  /** Attempts to run the command until no error is produced. */
+  /**
+   * Attempts to run the command until no error is produced.
+   *
+   * @param motor A reference to the motor controller the `supplier` acts on
+   * @param maxAttempts The maximum number of time to attempt the provided action
+   * @param command The action to perform
+   */
   public static void tryUntilOk(BaseMotorController motor, int maxAttempts, Runnable command) {
     for (int i = 0; i < maxAttempts; i++) {
       command.run();

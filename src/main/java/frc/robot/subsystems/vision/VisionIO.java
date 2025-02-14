@@ -17,6 +17,7 @@ import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import org.littletonrobotics.junction.AutoLog;
 
+/** This interface repersents an arbitrary vision hardware implementation */
 public interface VisionIO {
   @AutoLog
   public static class VisionIOInputs {
@@ -39,6 +40,7 @@ public interface VisionIO {
       double averageTagDistance,
       PoseObservationType type) {}
 
+  /** Repersents the type of pose estimation emitted */
   public static enum PoseObservationType {
     MEGATAG_1,
     MEGATAG_2,

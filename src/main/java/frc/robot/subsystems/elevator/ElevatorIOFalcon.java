@@ -98,6 +98,7 @@ public class ElevatorIOFalcon implements ElevatorIO {
     }
   }
 
+  @Override
   public void updateInputs(ElevatorIOInputs inputs) {
     phoenix6StickyFault = false;
 
@@ -119,6 +120,7 @@ public class ElevatorIOFalcon implements ElevatorIO {
     inputs.connected = !phoenix6StickyFault;
   }
 
+  @Override
   public void setHeightMeters(double meters) {
     if (isHomed) {
       // Create a Motion Magic request, voltage output
@@ -129,10 +131,12 @@ public class ElevatorIOFalcon implements ElevatorIO {
     }
   }
 
+  @Override
   public void setOpenLoop(Voltage output) {
     elevatorMotor.setVoltage(output.in(Units.Volts));
   }
 
+  @Override
   public void setHome() {
     elevatorMotor.setPosition(0);
     isHomed = true;

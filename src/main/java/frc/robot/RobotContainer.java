@@ -31,13 +31,14 @@ import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.GyroIO.GyroIONoop;
-import frc.robot.subsystems.drive.GyroIONavX;
+import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.drive.GyroIOSim;
 import frc.robot.subsystems.drive.ModuleIO.ModuleIONoop;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOSpark;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
+import frc.robot.subsystems.elevator.ElevatorIOFalcon;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
@@ -48,6 +49,7 @@ import frc.robot.subsystems.intake.coral.CoralIntakeIO.CoralIntakeIONoop;
 import frc.robot.subsystems.intake.coral.CoralIntakeIOFalcon;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
+import frc.robot.subsystems.intake.end_effector.EndEffectorIOFalcon;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
 import frc.robot.subsystems.vision.VisionIOLimelight;
@@ -82,7 +84,8 @@ public class RobotContainer {
   private final LoggedDashboardChooser<Command> autoChooser;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
-  public RobotContainer() {
+  RobotContainer() {
+    // Initialize the subsystems depending on our current mode
     switch (Constants.currentMode) {
       case REAL -> setupRealRobot();
       case SIM -> setupSimulatedRobot();
@@ -92,9 +95,9 @@ public class RobotContainer {
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
-    // Set up development auto routines
+    // Set up development auto routines (mainly sysid)
     if (Constants.isDevelopmentBuild) {
-      for (SubsystemDM system : SubsystemDM.SUBSYSTEMS) {
+      for (SubsystemDM system : SubsystemDM.ALL_SUBSYSTEMS) {
         system.exportDevelopmentAutonomous(autoChooser);
       }
     }
@@ -103,45 +106,60 @@ public class RobotContainer {
     configureButtonBindings();
   }
 
+  /**
+   * This constructs the subsystems for a real robot Creates the subsystems with the real hardware
+   * IO implementations
+   */
   void setupRealRobot() {
-    // Real robot, instantiate hardware IO implementations
+    // Drivetrain Subsystem
     drive =
         new Drive(
-            // new GyroIOPigeon2(),
-            new GyroIONavX(),
+            new GyroIOPigeon2(),
+            // new GyroIONavX(),
             new ModuleIOSpark(0),
             new ModuleIOSpark(1),
             new ModuleIOSpark(2),
             new ModuleIOSpark(3),
             (pose) -> {});
+
+    // Vision Subsystem
     vision =
         new Vision(
             drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
             // new VisionIOLimelight(camera1Name, drive::getRotation)
             );
-    // elevator = new Elevator(new ElevatorIOFalcon());
-    elevator = new Elevator(new ElevatorIONoop());
+
+    // Elevator Subsystem
+    elevator = new Elevator(new ElevatorIOFalcon());
+
+    // Algae Subsystem
     algaeIntake =
         new AlgaeIntake(
             new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
             new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
+
+    // Coral Subsystem
     coralIntake =
         new CoralIntake(
             new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
             new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
-    // endEffector = new EndEffector(new EndEffectorIOFalcon());
-    endEffector = new EndEffector(new EndEffectorIONoop());
+
+    // End Effector Subsystem
+    endEffector = new EndEffector(new EndEffectorIOFalcon());
   }
 
+  /**
+   * This constructs the subsystems for a simulated robot Creates the subsystems with the physics
+   * sim IO implementations
+   */
   void setupSimulatedRobot() {
-    // create a maple-sim swerve drive simulation instance
+    // Setup maple-sim swerve simulation
     driveSimulation =
         new SwerveDriveSimulation(
             DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
-    // add the simulated drivetrain to the simulation field
     SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
 
-    // Sim robot, instantiate physics sim IO implementations
+    // Drivetrain Subsystem using maple-sim
     drive =
         new Drive(
             new GyroIOSim(driveSimulation.getGyroSimulation()),
@@ -151,6 +169,7 @@ public class RobotContainer {
             new ModuleIOSim(driveSimulation.getModules()[3]),
             driveSimulation::setSimulationWorldPose);
 
+    // Vision Subsystem, maple-sim hooks into the photon vision sim infrastructure
     vision =
         new Vision(
             drive::addVisionMeasurement,
@@ -159,17 +178,31 @@ public class RobotContainer {
             new VisionIOPhotonVisionSim(
                 camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
 
-    // elevator = new Elevator(new ElevatorIOSim());
+    // Elevator Subsystem Simulation (not implemented yet)
     elevator = new Elevator(new ElevatorIONoop());
+    // elevator = new Elevator(new ElevatorIOSim());
+
+    // Algae Subsystem Simulation (not implemented yet)
+    algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
     // algaeIntake = new AlgaeIntake(new AlgaeIntakeIOSim(), new
     // AlgaeIntakeIOSim());
-    algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
+
+    // Coral Subsystem Simulation (not implemented yet)
     coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
+    // coralIntake = new CoralIntake(new CoralIntakeIOSim(), new
+    // CoralIntakeIOSim());
+
+    // End Effector Subsystem Simulation (not implemented yet)
     endEffector = new EndEffector(new EndEffectorIONoop());
+    // endEffector = new EndEffector(new EndEffectorIOSim());
   }
 
+  /**
+   * This constructs the subsystems for a log replay robot Creates the subsystems with the noop IO
+   * implementations
+   */
   void setupReplayRobot() {
-    // Replayed robot, disable IO implementations
+    // Drivetrain Subsystem
     drive =
         new Drive(
             new GyroIONoop(),
@@ -178,10 +211,20 @@ public class RobotContainer {
             new ModuleIONoop(),
             new ModuleIONoop(),
             (pose) -> {});
+
+    // Vision Subsystem
     vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
+
+    // Elevator Subsystem
     elevator = new Elevator(new ElevatorIONoop());
+
+    // Algae Subsystem
     algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
+
+    // Coral Subsystem
     coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
+
+    // End Effector Subsystem
     endEffector = new EndEffector(new EndEffectorIONoop());
   }
 
@@ -267,7 +310,8 @@ public class RobotContainer {
     return autoChooser.get();
   }
 
-  public void updateSimulation() {
+  /** Exports state from maple-sim to the telemetry */
+  void updateSimulation() {
     if (Constants.currentMode != Constants.Mode.SIM) return;
 
     SimulatedArena.getInstance().simulationPeriodic();

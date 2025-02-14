@@ -12,6 +12,11 @@ import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
+/**
+ * This subsystem handles the coral intake
+ *
+ * <p>In the case of real hardware, it involves two SRX DC motor controllers
+ */
 public class CoralIntake extends SubsystemDM {
   private final CoralIntakeIO[] coralIntakeIOs;
   private final CoralIntakeIOInputsAutoLogged[] coralIntakeInputs;
@@ -20,6 +25,7 @@ public class CoralIntake extends SubsystemDM {
   private State state = State.Stopped;
   private int currentLimitCycles = 0;
 
+  /** Models the last direction */
   private enum State {
     Forward,
     Reverse,
@@ -30,10 +36,11 @@ public class CoralIntake extends SubsystemDM {
     this.coralIntakeIOs = coralIntakeIO;
     this.coralIntakeInputs = new CoralIntakeIOInputsAutoLogged[coralIntakeIO.length];
 
-    // I love java :(
     for (int i = 0; i < coralIntakeIOs.length; i++) {
+      // Initialize the array of inputs
       this.coralIntakeInputs[i] = new CoralIntakeIOInputsAutoLogged();
 
+      // Register each motor in the open loop testing mode
       CoralIntakeIO module = coralIntakeIO[i];
       registerTestableModule("Coral Motor " + i, module, Units.Volts.of(-4.0), Units.Volts.of(4.0));
     }
@@ -51,6 +58,7 @@ public class CoralIntake extends SubsystemDM {
 
   @Override
   public void periodic() {
+    // Read inputs from each motor
     for (int i = 0; i < coralIntakeIOs.length; i++) {
       coralIntakeIOs[i].updateInputs(coralIntakeInputs[i]);
       Logger.processInputs("CoralIntake/Motor" + i, coralIntakeInputs[i]);
@@ -64,57 +72,113 @@ public class CoralIntake extends SubsystemDM {
       return;
     }
 
-    boolean atCurrentLimit = false;
-    for (var input : coralIntakeInputs) {
-      if (input.connected) {
-        atCurrentLimit |= input.currentSupplyAmps > CoralIntakeConstants.fullyInCurrent;
-      }
-    }
-
-    if (atCurrentLimit /* && state == State.Reverse */) {
-      currentLimitCycles += 1;
-    } else {
-      currentLimitCycles = 0;
-    }
-
-    if (currentLimitCycles > CoralIntakeConstants.fullyInCurrentLimitMaxCycles) {
-      stop();
-    }
+    // Handle current limiting
+    // {
+    // boolean atCurrentLimit = false;
+    // for (var input : coralIntakeInputs) {
+    // if (input.connected) {
+    // atCurrentLimit |= input.currentSupplyAmps >
+    // CoralIntakeConstants.fullyInCurrent;
+    // }
+    // }
+    //
+    // if (atCurrentLimit /* && state == State.Reverse */) {
+    // currentLimitCycles += 1;
+    // } else {
+    // currentLimitCycles = 0;
+    // }
+    //
+    // boolean currentLimitHit = currentLimitCycles >
+    // CoralIntakeConstants.fullyInCurrentLimitMaxCycles;
+    // if (currentLimitHit) {
+    // // TODO: Is stopping the desired behaivor?
+    // stop();
+    // Log.log("Coral intake hit high current, stopping");
+    // }
+    // Logger.recordOutput("CorakIntake/CurrentLimitHit", currentLimitHit);
+    // }
   }
 
+  /** Starts spinning the coral intake wheels in */
   public void intake() {
     openLoopAll(CoralIntakeConstants.reversePower);
   }
 
+  /** Starts spinning the coral intake wheels out */
   public void eject() {
     openLoopAll(CoralIntakeConstants.forwardPower);
   }
 
+  /** Stops the coral intake wheels */
   public void stop() {
     openLoopAll(Units.Volts.zero());
   }
 
+  /**
+   * Creates a command that starts spinning the coral intake in and does not stop the intake
+   *
+   * <p>The command simply calls {@link #intake()} and ends immediately In general, {@link
+   * #intakeCommand()} should be prefered
+   *
+   * @return A command that calls {@link #intake()}
+   */
   public Command startIntakeCommand() {
     return runOnce(this::intake);
   }
 
+  /**
+   * Creates a command that starts spinning the coral intake out and does not stop the intake
+   *
+   * <p>The command simply calls {@link #eject()} and ends immediately In genera, {@link
+   * #ejectCommand()} should be prefered
+   *
+   * @return A command that calls {@link #eject()}
+   */
   public Command startEjectCommand() {
     return runOnce(this::eject);
   }
 
+  /**
+   * Creates a command that spins the coral intake in and stops when interrupted
+   *
+   * <p>The command calls {@link #intake()}, runs indefinitely (until interrupted), and then calls
+   * {@link #stop()} when the command ends
+   *
+   * @return A command for intaking
+   */
   public Command intakeCommand() {
     return startEnd(this::intake, this::stop);
   }
 
+  /**
+   * Creates a command that spins the coral intake out and stops when interrupted
+   *
+   * <p>The command calls {@link #eject()}, runs indefinitely (until interrupted), and then calls
+   * {@link #stop()} when the command ends
+   *
+   * @return A command for ejecting
+   */
   public Command ejectCommand() {
     return startEnd(this::eject, this::stop);
   }
 
+  /**
+   * Creates a command that stops the coral intake
+   *
+   * <p>The command simply calls {@link #stop()} and ends immediately
+   *
+   * @return A command that calls {@link #stop()}
+   */
   public Command stopCommand() {
     return runOnce(this::stop);
   }
 
-  void openLoopAll(Voltage voltage) {
+  /**
+   * Run all the coral intake motors in open loop mode
+   *
+   * @param voltage The open loop voltage
+   */
+  public void openLoopAll(Voltage voltage) {
     for (CoralIntakeIO io : coralIntakeIOs) {
       io.setOpenLoop(voltage);
     }

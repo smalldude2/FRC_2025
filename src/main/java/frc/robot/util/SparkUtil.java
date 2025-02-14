@@ -23,11 +23,19 @@ import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 import org.ironmaple.simulation.SimulatedArena;
 
+/** Helper class for handling errors from spark motor controllers */
 public class SparkUtil {
   /** Stores whether any error was has been detected by other utility methods. */
   public static boolean sparkStickyFault = false;
 
-  /** Processes a value from a Spark only if the value is valid. */
+  /**
+   * Processes a value from a Spark only if the value is valid.
+   *
+   * @param spark A reference to the motor controller the `supplier` acts on
+   * @param supplier The code that performs the action on the motor controller and produces a value
+   * @param consumer The code that acts on the produced value provided that the motor controller did
+   *     not raise an error
+   */
   public static void ifOk(SparkBase spark, DoubleSupplier supplier, DoubleConsumer consumer) {
     double value = supplier.getAsDouble();
     if (spark.getLastError() == REVLibError.kOk) {
@@ -37,7 +45,15 @@ public class SparkUtil {
     }
   }
 
-  /** Processes a value from a Spark only if the value is valid. */
+  /**
+   * Processes a value from a Spark only if the value is valid.
+   *
+   * @param spark A reference to the motor controller the `suppliers` acts on
+   * @param suppliers An array od actions to preform on the motor controller, each of which produce
+   *     a value
+   * @param consumer The code that acts on the array of values produced, provided that every action
+   *     completed successfully
+   */
   public static void ifOk(
       SparkBase spark, DoubleSupplier[] suppliers, Consumer<double[]> consumer) {
     double[] values = new double[suppliers.length];
@@ -51,8 +67,13 @@ public class SparkUtil {
     consumer.accept(values);
   }
 
-  /** Attempts to run the command until no error is produced. */
-  public static void tryUntilOk(SparkBase spark, int maxAttempts, Supplier<REVLibError> command) {
+  /**
+   * Attempts to run the command until no error is produced.
+   *
+   * @param maxAttempts The maximum number of time to attempt the provided action
+   * @param command The action to perform
+   */
+  public static void tryUntilOk(int maxAttempts, Supplier<REVLibError> command) {
     for (int i = 0; i < maxAttempts; i++) {
       var error = command.get();
       if (error == REVLibError.kOk) {
@@ -63,6 +84,11 @@ public class SparkUtil {
     }
   }
 
+  /**
+   * Generates the time stamps for high frequency odometry in simulation
+   *
+   * @return An array of time stamps
+   */
   public static double[] getSimulationOdometryTimeStamps() {
     final double[] odometryTimeStamps = new double[SimulatedArena.getSimulationSubTicksIn1Period()];
     for (int i = 0; i < odometryTimeStamps.length; i++) {

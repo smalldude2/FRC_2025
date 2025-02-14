@@ -5,6 +5,12 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
+/**
+ * Implements a test mode allowing each of the robot's motors to be driven open loop by the triggers
+ * on the controller
+ *
+ * <p>Exports a dropdown to shuffleboard to select the motor to test
+ */
 public class MotorTest {
   private final CommandXboxController controller = new CommandXboxController(0);
   private final LoggedDashboardChooser<SubsystemDM.Motor> motorChooser;
@@ -16,7 +22,7 @@ public class MotorTest {
     motorChooser.addDefaultOption("None", null);
 
     // Set up development auto routines
-    for (SubsystemDM.Motor motor : SubsystemDM.MOTORS) {
+    for (SubsystemDM.Motor motor : SubsystemDM.ALL_MOTORS) {
       motorChooser.addOption(motor.name(), motor);
     }
   }
@@ -40,7 +46,7 @@ public class MotorTest {
       motor.motor().setOpenLoop(Units.Volts.of(output));
     }
 
-    for (SubsystemDM.Motor motor2 : SubsystemDM.MOTORS) {
+    for (SubsystemDM.Motor motor2 : SubsystemDM.ALL_MOTORS) {
       if (motor2 != motor) {
         motor2.motor().setOpenLoop(Units.Volts.zero());
       }

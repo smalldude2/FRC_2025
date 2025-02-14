@@ -24,15 +24,18 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 
+/** IO implementation for real Falcon motor + can coder */
 public class EndEffectorIOFalcon implements EndEffectorIO {
   private final TalonFX endEffectorMotor = new TalonFX(EndEffectorConstants.endEffectorMotorCanId);
   private final CANcoder canCoder = new CANcoder(EndEffectorConstants.endEffectorCanCoderCanId);
 
   @SuppressWarnings("resource")
   public EndEffectorIOFalcon() {
+    // Config Direction
     var motorOutputConfig =
         new MotorOutputConfigs().withInverted(InvertedValue.CounterClockwise_Positive);
 
+    // Config Current Limits
     var currentLimitConfig =
         new CurrentLimitsConfigs()
             .withSupplyCurrentLimit(EndEffectorConstants.maxCurrent)
@@ -42,28 +45,34 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
             .withStatorCurrentLimit(EndEffectorConstants.maxStatorCurrent)
             .withStatorCurrentLimitEnable(true);
 
+    // Config Internal Encoder and Cancoder
     var feedbackConfig =
         new FeedbackConfigs()
             .withSensorToMechanismRatio(1.0)
             .withRotorToSensorRatio(EndEffectorConstants.gearRatio)
             .withFusedCANcoder(canCoder);
 
+    // Config Motion Profile
+    // This limits the max velocity, acceleration and jerk when moving
+    // the end effector
     var motionMagicConfig = new MotionMagicConfigs();
-    motionMagicConfig.MotionMagicAcceleration = 0.0;
     motionMagicConfig.MotionMagicCruiseVelocity = 0.0;
+    motionMagicConfig.MotionMagicAcceleration = 0.0;
     motionMagicConfig.MotionMagicJerk = 0.0;
 
+    // Config PID Controller and Feedforwards
     var pidSlotConfig = new Slot0Configs().withGravityType(GravityTypeValue.Arm_Cosine);
-    pidSlotConfig.kP = 0.0;
-    pidSlotConfig.kI = 0.0;
-    pidSlotConfig.kD = 0.0;
-    pidSlotConfig.kS = 0.0;
-    pidSlotConfig.kV = 0.0;
-    pidSlotConfig.kA = 0.0;
-    pidSlotConfig.kG = 0.0;
+    pidSlotConfig.kP = 0.0; // Correction proportional to error
+    pidSlotConfig.kI = 0.0; // Correction proportional to the sum of all error
+    pidSlotConfig.kD = 0.0; // Correction proportional to change in error
+    pidSlotConfig.kS = 0.0; // Feedforward proportional to static friction
+    pidSlotConfig.kV = 0.0; // Feedforward proportional to velocity
+    pidSlotConfig.kA = 0.0; // Feedforward proportional to acceleration
+    pidSlotConfig.kG = 0.0; // Feedforward proportional to gravity
 
     phoenix6StickyFault = false;
 
+    // Upload the configuration to the motor controller
     tryUntilOk(
         5,
         () ->
@@ -77,8 +86,10 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
                         .withMotionMagic(motionMagicConfig)
                         .withSlot0(pidSlotConfig)));
 
+    // Enable break mode
     tryUntilOk(5, () -> endEffectorMotor.setNeutralMode(NeutralModeValue.Brake));
 
+    // Display an alert on the dash board if the motor controller returned an error
     if (phoenix6StickyFault) {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
@@ -91,9 +102,11 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     }
   }
 
+  @Override
   public void updateInputs(EndEffectorIOInputs inputs) {
     phoenix6StickyFault = false;
 
+    // Read the new data from the motor controller
     ifOk(endEffectorMotor::getPosition, (Angle value) -> inputs.position = value);
     ifOk(endEffectorMotor::getVelocity, (AngularVelocity value) -> inputs.velocity = value);
     ifOk(endEffectorMotor::getMotorVoltage, (double value) -> inputs.appliedVolts = value);
@@ -103,6 +116,12 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     inputs.connected = !phoenix6StickyFault;
   }
 
+  /**
+   * Uses a "motion magic" (smooth) motion profile to move the end effector towards the target angle
+   *
+   * @param angle The new target angle
+   */
+  @Override
   public void setAngle(Angle angle) {
     // Create a Motion Magic request, voltage output
     final MotionMagicVoltage request = new MotionMagicVoltage(0);
@@ -111,10 +130,27 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     endEffectorMotor.setControl(request.withPosition(angle.in(Units.Rotations)));
   }
 
+  /**
+   * Runs the motor in open loop mode at the specified voltage
+   *
+   * <p>Recommenced to be used with software limits (except when homing)
+   *
+   * @param output The voltage to run the motor at
+   * @see #enableOpenLoopSoftwareLimitSwitches()
+   * @see #disableOpenLoopSoftwareLimitSwitches()
+   */
+  @Override
   public void setOpenLoop(Voltage output) {
     endEffectorMotor.setVoltage(output.in(Units.Volts));
   }
 
+  /**
+   * Enables software limits to stop the motor significantly before hitting the physical stop
+   *
+   * <p>This is intended to be used only in open loop mode
+   *
+   * @see #setOpenLoop(Voltage)
+   */
   public void enableOpenLoopSoftwareLimitSwitches() {
     endEffectorMotor
         .getConfigurator()
@@ -128,6 +164,13 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
                     EndEffectorConstants.bottomLimit.in(Units.Rotations) + 0.05));
   }
 
+  /**
+   * Disables software limits to stop the motor significantly before hitting the physical stop
+   *
+   * <p>This is intended to be used only in open loop mode
+   *
+   * @see #setOpenLoop(Voltage)
+   */
   public void disableOpenLoopSoftwareLimitSwitches() {
     endEffectorMotor
         .getConfigurator()
