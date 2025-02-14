@@ -10,6 +10,7 @@ import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -18,6 +19,8 @@ import edu.wpi.first.wpilibj.Alert.AlertType;
 public class CoralIntakeIOFalcon implements CoralIntakeIO {
   private final TalonSRX intakeMotor;
   private final CoralIntakeConstants.Position position;
+
+  private double lastClosedLoopSetpoint = 0.0;
 
   @SuppressWarnings("resource")
   public CoralIntakeIOFalcon(CoralIntakeConstants.Position position) {
@@ -32,6 +35,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
         5,
         () -> {
           // TODO: Consider using configAllSettings() to avoid making multiple calls
+          // TODO: Motion magic and sysid for coral intake
 
           intakeMotor.configFactoryDefault();
           intakeMotor.configContinuousCurrentLimit(CoralIntakeConstants.maxStatorCurrent);
@@ -88,6 +92,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
         intakeMotor,
         intakeMotor::getStatorCurrent,
         (double value) -> inputs.currentStatorAmps = value);
+    inputs.lastPositionSetpoint = lastClosedLoopSetpoint;
 
     inputs.connected = !phoenix5StickyFault;
   }
@@ -99,6 +104,20 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
    */
   @Override
   public void setOpenLoop(Voltage output) {
-    intakeMotor.set(ControlMode.PercentOutput, output.in(Units.Volts) / 12.0);
+    intakeMotor.set(
+        ControlMode.PercentOutput, output.in(Units.Volts) / intakeMotor.getBusVoltage());
+  }
+
+  @Override
+  public void advanceBy(Distance len) {
+    double encoderPosition = intakeMotor.getSelectedSensorPosition();
+
+    double encoderDelta =
+        len.div(CoralIntakeConstants.compressedWheelCircumference)
+            .times(CoralIntakeConstants.countsPerRev)
+            .in(Units.Value);
+
+    lastClosedLoopSetpoint = encoderPosition + encoderDelta;
+    intakeMotor.set(ControlMode.MotionMagic, lastClosedLoopSetpoint);
   }
 }

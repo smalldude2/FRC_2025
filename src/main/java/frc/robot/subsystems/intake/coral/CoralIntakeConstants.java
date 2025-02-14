@@ -1,6 +1,9 @@
 package frc.robot.subsystems.intake.coral;
 
+import static edu.wpi.first.units.Units.*;
+
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 
 public class CoralIntakeConstants {
@@ -10,6 +13,8 @@ public class CoralIntakeConstants {
 
   // The number of encoder counts per output shaft rotation
   public static final double countsPerRev = 4.0 * 44.4;
+  // TODO: Measure real diameter
+  public static final Distance compressedWheelCircumference = Inches.of(2.0).times(Math.PI);
 
   // Current limits
   public static final double maxCurrent = 30.0;
@@ -19,6 +24,8 @@ public class CoralIntakeConstants {
   // CAN IDs
   public static final int coralIntakeRightMotorCanId = 50;
   public static final int coralIntakeLeftMotorCanId = 51;
+
+  public static final double positionTolerance = 0.1 * countsPerRev;
 
   /** Repersents a motor position for the Coral Intake */
   public enum Position {

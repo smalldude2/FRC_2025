@@ -3,10 +3,12 @@ package frc.robot.subsystems.intake.coral;
 import static edu.wpi.first.units.Units.Seconds;
 
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.Logger;
@@ -29,7 +31,8 @@ public class CoralIntake extends SubsystemDM {
   private enum State {
     Forward,
     Reverse,
-    Stopped
+    Stopped,
+    ClosedLoop
   }
 
   public CoralIntake(CoralIntakeIO... coralIntakeIO) {
@@ -58,10 +61,21 @@ public class CoralIntake extends SubsystemDM {
 
   @Override
   public void periodic() {
+    boolean atClosedLoopSetpoint = state == State.ClosedLoop;
+
     // Read inputs from each motor
     for (int i = 0; i < coralIntakeIOs.length; i++) {
-      coralIntakeIOs[i].updateInputs(coralIntakeInputs[i]);
-      Logger.processInputs("CoralIntake/Motor" + i, coralIntakeInputs[i]);
+      var input = coralIntakeInputs[i];
+      coralIntakeIOs[i].updateInputs(input);
+      Logger.processInputs("CoralIntake/Motor" + i, input);
+
+      atClosedLoopSetpoint &=
+          Math.abs(input.position - input.lastPositionSetpoint)
+              < CoralIntakeConstants.positionTolerance;
+    }
+
+    if (atClosedLoopSetpoint) {
+      state = State.Stopped;
     }
 
     // Stop moving when disabled
@@ -117,8 +131,9 @@ public class CoralIntake extends SubsystemDM {
   /**
    * Creates a command that starts spinning the coral intake in and does not stop the intake
    *
-   * <p>The command simply calls {@link #intake()} and ends immediately In general, {@link
-   * #intakeCommand()} should be prefered
+   * <p>The command simply calls {@link #intake()} and ends immediately
+   *
+   * <p>In general, {@link #intakeCommand()} should be prefered
    *
    * @return A command that calls {@link #intake()}
    */
@@ -129,13 +144,27 @@ public class CoralIntake extends SubsystemDM {
   /**
    * Creates a command that starts spinning the coral intake out and does not stop the intake
    *
-   * <p>The command simply calls {@link #eject()} and ends immediately In genera, {@link
-   * #ejectCommand()} should be prefered
+   * <p>The command simply calls {@link #eject()} and ends immediately
+   *
+   * <p>In general, {@link #ejectCommand()} should be prefered
    *
    * @return A command that calls {@link #eject()}
    */
   public Command startEjectCommand() {
     return runOnce(this::eject);
+  }
+
+  /**
+   * Creates a command that advances the intake by the specified distance
+   *
+   * <p>The command simply calls {@link #advanceBy(Distance)} and ends immediately
+   *
+   * <p>In general, {@link #advanceByCommand()} should be prefered
+   *
+   * @return A command that calls {@link #eject()}
+   */
+  public Command startAdvanceByCommand(Distance len) {
+    return runOnce(() -> advanceBy(len));
   }
 
   /**
@@ -160,6 +189,19 @@ public class CoralIntake extends SubsystemDM {
    */
   public Command ejectCommand() {
     return startEnd(this::eject, this::stop);
+  }
+
+  /**
+   * Creates a command that advances the intake by the specified distance and waits until completion
+   *
+   * <p>The command calls {@link #advanceBy(Distance)} and then waits for the intake to stop moving
+   *
+   * <p>Consider using this with a timeout {@link Command#withTimeout(Time)}
+   *
+   * @return A command that calls {@link #advanceBy(Distance)}
+   */
+  public Command advanceByCommand(Distance len) {
+    return runOnce(() -> advanceBy(len)).andThen(Commands.waitUntil(() -> state == State.Stopped));
   }
 
   /**
@@ -191,6 +233,14 @@ public class CoralIntake extends SubsystemDM {
     } else {
       state = State.Stopped;
     }
+  }
+
+  public void advanceBy(Distance len) {
+    for (CoralIntakeIO io : coralIntakeIOs) {
+      io.advanceBy(len);
+    }
+
+    state = State.ClosedLoop;
   }
 
   /** Returns a command to run a quasistatic test in the specified direction. */

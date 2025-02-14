@@ -1,5 +1,6 @@
 package frc.robot.subsystems.intake.coral;
 
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
@@ -10,6 +11,8 @@ public interface CoralIntakeIO extends OpenLoopIO {
   public static class CoralIntakeIOInputs {
     public boolean connected = false;
     public double position = 0.0;
+    // TODO: Is this the best place to report this?
+    public double lastPositionSetpoint = 0.0;
     public double velocity = 0.0;
     public double appliedVolts = 0.0;
     public double currentSupplyAmps = 0.0;
@@ -18,11 +21,16 @@ public interface CoralIntakeIO extends OpenLoopIO {
 
   public void updateInputs(CoralIntakeIOInputs inputs);
 
+  public void advanceBy(Distance len);
+
   public class CoralIntakeIONoop implements CoralIntakeIO {
     @Override
     public void updateInputs(CoralIntakeIOInputs inputs) {}
 
     @Override
     public void setOpenLoop(Voltage output) {}
+
+    @Override
+    public void advanceBy(Distance len) {}
   }
 }
