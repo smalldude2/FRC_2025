@@ -6,10 +6,16 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
+/**
+ * This subsystem handles the algae intake
+ *
+ * <p>In the case of real hardware, it involves two SRX DC motor controllers
+ */
 public class AlgaeIntake extends SubsystemDM {
   private final AlgaeIntakeIO[] algaeIntakeIOs;
   private final AlgaeIntakeIOInputsAutoLogged[] algaeIntakeInputs;
@@ -18,6 +24,7 @@ public class AlgaeIntake extends SubsystemDM {
   private State state = State.Stopped;
   private int reverseCurrentLimitCycles = 0;
 
+  /** Models the last direction */
   private enum State {
     Forward,
     Reverse,
@@ -28,10 +35,11 @@ public class AlgaeIntake extends SubsystemDM {
     this.algaeIntakeIOs = algaeIntakeIO;
     this.algaeIntakeInputs = new AlgaeIntakeIOInputsAutoLogged[algaeIntakeIO.length];
 
-    // I love java :(
     for (int i = 0; i < algaeIntakeIOs.length; i++) {
+      // Initialize the array of inputs
       this.algaeIntakeInputs[i] = new AlgaeIntakeIOInputsAutoLogged();
 
+      // Register each motor in the open loop testing mode
       AlgaeIntakeIO module = algaeIntakeIOs[i];
       registerTestableModule("Algae Motor " + i, module, Units.Volts.of(-4.0), Units.Volts.of(4.0));
     }
@@ -49,6 +57,7 @@ public class AlgaeIntake extends SubsystemDM {
 
   @Override
   public void periodic() {
+    // Read inputs from each motor
     for (int i = 0; i < algaeIntakeIOs.length; i++) {
       algaeIntakeIOs[i].updateInputs(algaeIntakeInputs[i]);
       Logger.processInputs("AlgaeIntake/Motor" + i, algaeIntakeInputs[i]);
@@ -69,6 +78,7 @@ public class AlgaeIntake extends SubsystemDM {
       }
     }
 
+    // Handle current limiting
     if (atCurrentLimit && state == State.Reverse) {
       reverseCurrentLimitCycles += 1;
     } else {
@@ -77,42 +87,97 @@ public class AlgaeIntake extends SubsystemDM {
 
     if (reverseCurrentLimitCycles > AlgaeIntakeConstants.fullyInCurrentLimitMaxCycles) {
       stop();
+      Log.log("Algae intake hit high current, stopping");
     }
   }
 
+  /** Starts spinning the algae intake wheels in */
   public void intake() {
     openLoopAll(AlgaeIntakeConstants.reversePower);
   }
 
+  /** Starts spinning the algae intake wheels out */
   public void eject() {
     openLoopAll(AlgaeIntakeConstants.forwardPower);
   }
 
+  /**
+   * Creates a command that starts spinning the algae intake in and does not stop the intake
+   *
+   * <p>The command simply calls {@link #intake()} and ends immediately In general, {@link
+   * #intakeCommand()} should be prefered
+   *
+   * @return A command that calls {@link #intake()}
+   */
   public void stop() {
     openLoopAll(Units.Volts.zero());
   }
 
+  /**
+   * Creates a command that starts spinning the algae intake in and does not stop the intake
+   *
+   * <p>The command simply calls {@link #intake()} and ends immediately In general, {@link
+   * #intakeCommand()} should be prefered
+   *
+   * @return A command that calls {@link #intake()}
+   */
   public Command startIntakeCommand() {
     return runOnce(this::intake);
   }
 
+  /**
+   * Creates a command that starts spinning the algae intake out and does not stop the intake
+   *
+   * <p>The command simply calls {@link #eject()} and ends immediately In genera, {@link
+   * #ejectCommand()} should be prefered
+   *
+   * @return A command that calls {@link #eject()}
+   */
   public Command startEjectCommand() {
     return runOnce(this::eject);
   }
 
+  /**
+   * Creates a command that spins the algae intake in and stops when interrupted
+   *
+   * <p>The command calls {@link #intake()}, runs indefinitely (until interrupted), and then calls
+   * {@link #stop()} when the command ends
+   *
+   * @return A command for intaking
+   */
   public Command intakeCommand() {
     return startEnd(this::intake, this::stop);
   }
 
+  /**
+   * Creates a command that spins the algae intake out and stops when interrupted
+   *
+   * <p>The command calls {@link #eject()}, runs indefinitely (until interrupted), and then calls
+   * {@link #stop()} when the command ends
+   *
+   * @return A command for ejecting
+   */
   public Command ejectCommand() {
     return startEnd(this::eject, this::stop);
   }
 
+  /**
+   * Creates a command that stops the algae intake
+   *
+   * <p>The command simply calls {@link #stop()} and ends immediately
+   *
+   * @return A command that calls {@link #stop()}
+   */
   public Command stopCommand() {
     return runOnce(this::stop);
   }
 
-  void openLoopAll(Voltage voltage) {
+  /**
+   * Run all the algae intake motors in open loop mode
+   *
+   * @param voltage The open loop voltage
+   */
+  public void openLoopAll(Voltage voltage) {
     for (AlgaeIntakeIO io : algaeIntakeIOs) {
       io.setOpenLoop(voltage);
     }

@@ -18,6 +18,7 @@ import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
+/** This interface repersents an arbitrary swerve module hardware implementation */
 public interface ModuleIO extends OpenLoopIO {
   @AutoLog
   public static class ModuleIOInputs {

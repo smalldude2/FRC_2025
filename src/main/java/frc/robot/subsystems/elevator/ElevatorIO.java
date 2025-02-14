@@ -4,6 +4,7 @@ import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
+/** This interface repersents an arbitrary elevator hardware implementation */
 public interface ElevatorIO extends OpenLoopIO {
   @AutoLog
   public static class ElevatorIOInputs {

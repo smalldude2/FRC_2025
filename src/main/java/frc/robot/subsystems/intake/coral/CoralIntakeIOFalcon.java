@@ -14,6 +14,7 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 
+/** IO implementation for real SRX motor controller */
 public class CoralIntakeIOFalcon implements CoralIntakeIO {
   private final TalonSRX intakeMotor;
   private final CoralIntakeConstants.Position position;
@@ -25,6 +26,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
 
     phoenix5StickyFault = false;
 
+    // Upload the configuration to the motor controller
     tryUntilOk(
         intakeMotor,
         5,
@@ -50,6 +52,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
           // intakeMotor.configAllSettings(TalonSRXConfiguration)
         });
 
+    // Display an alert on the dash board if the motor controller returned an error
     if (phoenix5StickyFault) {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
@@ -60,9 +63,11 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
     }
   }
 
+  @Override
   public void updateInputs(CoralIntakeIOInputs inputs) {
     phoenix5StickyFault = false;
 
+    // Read the new data from the motor controller
     ifOk(
         intakeMotor,
         intakeMotor::getSelectedSensorPosition,
@@ -87,6 +92,12 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
     inputs.connected = !phoenix5StickyFault;
   }
 
+  /**
+   * Runs the motor in open loop mode at the specified voltage
+   *
+   * @param output The voltage to run the motor at
+   */
+  @Override
   public void setOpenLoop(Voltage output) {
     intakeMotor.set(ControlMode.PercentOutput, output.in(Units.Volts) / 12.0);
   }

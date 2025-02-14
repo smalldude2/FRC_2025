@@ -16,6 +16,11 @@ import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
+/**
+ * This subsystem handles the elevator movement
+ *
+ * <p>In the case of real hardware, it involved the sholder motor and a can coder
+ */
 public class Elevator extends SubsystemDM {
   private final ElevatorIO elevatorIO;
   private final ElevatorIOInputsAutoLogged elevatorInputs = new ElevatorIOInputsAutoLogged();
@@ -28,6 +33,7 @@ public class Elevator extends SubsystemDM {
   private State state = State.Homing;
   private int currentLimitCycles = 0;
 
+  /** Modeles the state of the elevator */
   private enum State {
     Homing,
     Ready
@@ -36,6 +42,7 @@ public class Elevator extends SubsystemDM {
   public Elevator(ElevatorIO elevatorIO) {
     this.elevatorIO = elevatorIO;
 
+    // Registers the sholder motor for open loop testing
     registerTestableModule("Elevator Motor", elevatorIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
 
     // Configure SysId
@@ -51,6 +58,7 @@ public class Elevator extends SubsystemDM {
 
   @Override
   public void periodic() {
+    // Read inputs from motor
     elevatorIO.updateInputs(elevatorInputs);
     Logger.processInputs("Elevator", elevatorInputs);
 
@@ -64,6 +72,7 @@ public class Elevator extends SubsystemDM {
       return;
     }
 
+    // Handle current limiting
     if (elevatorInputs.connected) {
       double currentLimit =
           state == State.Homing
@@ -101,6 +110,11 @@ public class Elevator extends SubsystemDM {
     }
   }
 
+  /**
+   * Sets the height setpoint for the elevator
+   *
+   * @param meters The new setpoint
+   */
   public void setHeightMeters(double meters) {
     meters = MathUtil.clamp(meters, ElevatorConstants.bottomLimit, ElevatorConstants.topLimit);
 
@@ -108,26 +122,54 @@ public class Elevator extends SubsystemDM {
     elevatorIO.setHeightMeters(meters);
   }
 
+  /**
+   * Sets the height setpoint for the elevator
+   *
+   * @return The current height of the elevator
+   */
   public double getHeightMeters() {
     return elevatorInputs.positionMeters;
   }
 
+  /** Stop the motor from moving */
   public void stop() {
     elevatorIO.setOpenLoop(Units.Volts.zero());
   }
 
+  /** Start homing the elevator */
   public void home() {
     state = State.Homing;
   }
 
+  /**
+   * Creates a command that stops the motor from moving
+   *
+   * <p>The command simply calls {@link #stop()} and ends immediately
+   *
+   * @return A command that calls {@link #stop()}
+   */
   public Command stopCommand() {
     return runOnce(this::stop);
   }
 
+  /**
+   * Creates a command that homes the elevator
+   *
+   * <p>The command simply calls {@link #home()} and ends immediately
+   *
+   * @return A command that calls {@link #home()}
+   */
   public Command homeCommand() {
     return runOnce(this::home);
   }
 
+  /**
+   * Creates a command that homes the elevator and waits until it stops
+   *
+   * <p>The command calls {@link #home()} and waits until the elevator hits home
+   *
+   * @return A command that calls {@link #home()}
+   */
   public Command homeBlockingCommand() {
     return runOnce(this::home).andThen(Commands.waitUntil(() -> state == State.Ready));
   }

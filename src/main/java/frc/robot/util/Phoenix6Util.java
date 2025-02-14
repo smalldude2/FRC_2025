@@ -19,11 +19,18 @@ import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.Supplier;
 
+/** Helper class for handling errors from Phoenix 6 devices */
 public class Phoenix6Util {
   /** Stores whether any error was has been detected by other utility methods. */
   public static boolean phoenix6StickyFault = false;
 
-  /** Processes a value from a Talon only if the value is valid. */
+  /**
+   * Processes a value from a pheonix 6 device only if the value is valid.
+   *
+   * @param supplier The code that performs the action on the device and produces a value
+   * @param consumer The code that acts on the produced value provided that the device did not raise
+   *     an error
+   */
   public static <T> void ifOk(Supplier<StatusSignal<T>> supplier, Consumer<T> consumer) {
     StatusSignal<T> value = supplier.get();
     if (value.getStatus() == StatusCode.OK
@@ -34,7 +41,13 @@ public class Phoenix6Util {
     }
   }
 
-  /** Processes a value from a Talon only if the value is valid. */
+  /**
+   * Processes a value from a pheonix 6 device only if the value is valid.
+   *
+   * @param supplier The code that performs the action on the device and produces a value
+   * @param consumer The code that acts on the produced value provided that the device did not raise
+   *     an error
+   */
   public static <T> void ifOk(Supplier<StatusSignal<T>> supplier, DoubleConsumer consumer) {
     StatusSignal<T> value = supplier.get();
     if (value.getStatus() == StatusCode.OK
@@ -45,7 +58,12 @@ public class Phoenix6Util {
     }
   }
 
-  /** Attempts to run the command until no error is produced. */
+  /**
+   * Attempts to run the command until no error is produced.
+   *
+   * @param maxAttempts The maximum number of time to attempt the provided action
+   * @param command The action to perform
+   */
   public static void tryUntilOk(int maxAttempts, Supplier<StatusCode> command) {
     for (int i = 0; i < maxAttempts; i++) {
       var error = command.get();

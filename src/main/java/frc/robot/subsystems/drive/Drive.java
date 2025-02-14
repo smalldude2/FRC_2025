@@ -57,6 +57,7 @@ import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
+/** This subsystem implements the drive train */
 public class Drive extends SubsystemDM {
   static final Lock odometryLock = new ReentrantLock();
   private final GyroIO gyroIO;
@@ -90,11 +91,13 @@ public class Drive extends SubsystemDM {
     this.gyroIO = gyroIO;
     this.resetSimulationPoseCallback = resetSimulationPoseCallBack;
 
+    // Create each module
     modules[0] = new Module(flModuleIO, 0);
     modules[1] = new Module(frModuleIO, 1);
     modules[2] = new Module(blModuleIO, 2);
     modules[3] = new Module(brModuleIO, 3);
 
+    // Registers the sholder motor for open loop testing
     registerTestableModule(
         "Swerve Front Left", flModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
     registerTestableModule(
@@ -145,6 +148,7 @@ public class Drive extends SubsystemDM {
 
   @Override
   public void periodic() {
+    // Read inputs from each motor
     odometryLock.lock(); // Prevents odometry updates while reading data
     gyroIO.updateInputs(gyroInputs);
     Logger.processInputs("Drive/Gyro", gyroInputs);
@@ -239,6 +243,17 @@ public class Drive extends SubsystemDM {
   }
 
   /**
+   * Creates a command that stops the drive train from moving
+   *
+   * <p>The command simply calls {@link #stop()} and ends immediately
+   *
+   * @return A command that calls {@link #stop()}
+   */
+  public Command stopCommand() {
+    return runOnce(this::stop);
+  }
+
+  /**
    * Stops the drive and turns the modules to an X arrangement to resist movement. The modules will
    * return to their normal orientations the next time a nonzero velocity is requested.
    */
@@ -249,6 +264,18 @@ public class Drive extends SubsystemDM {
     }
     kinematics.resetHeadings(headings);
     stop();
+  }
+
+  /**
+   * Creates a command that stops the drive train from moving with the wheels positioned in an X
+   * shape
+   *
+   * <p>The command simply calls {@link #stopWithX()} and ends immediately
+   *
+   * @return A command that calls {@link #stopWithX()}
+   */
+  public Command stopWithXCommand() {
+    return runOnce(this::stop);
   }
 
   /** Returns a command to run a quasistatic test in the specified direction. */

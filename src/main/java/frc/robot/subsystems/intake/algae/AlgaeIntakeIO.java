@@ -4,6 +4,7 @@ import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
+/** This interface repersents an arbitrary algae intake hardware implementation */
 public interface AlgaeIntakeIO extends OpenLoopIO {
   @AutoLog
   public static class AlgaeIntakeIOInputs {
