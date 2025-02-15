@@ -1,33 +1,48 @@
 package frc.robot.commands;
 
+import static edu.wpi.first.units.Units.Centimeters;
 import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Inches;
+import static edu.wpi.first.units.Units.Meters;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.path.GoalEndState;
+import com.pathplanner.lib.path.IdealStartingState;
 import com.pathplanner.lib.path.PathConstraints;
+import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FlippingUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.vision.VisionConstants;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
-import org.littletonrobotics.junction.Logger;
 
 public class PathfindingCommands {
-  private static final List<Pose2d> BLUE_ALGAE_POSES = buildReafPositions(0.0);
-  private static final List<Pose2d> BLUE_CORAL_POSES_RIGHT = buildReafPositions(0.33 / 2.0);
-  private static final List<Pose2d> BLUE_CORAL_POSES_LEFT = buildReafPositions(-0.33 / 2.0);
-  private static final List<Pose2d> BLUE_HUMAN_PLAYER_POSES = new ArrayList<>();
-  private static final List<Pose2d> BLUE_PROCESSOR_POSES = new ArrayList<>();
-
   // TODO: Determine appropriate pathing constraints
-  private static final PathConstraints CONSTRAINTS = new PathConstraints(3.0, 5.0, 6.0, 10.0);
+  private static final PathConstraints CONSTRAINTS =
+      new PathConstraints(3.0, 3.0, 2 * Math.PI, 4 * Math.PI);
+  private static final Distance LINEUP_DISTANCE = Centimeters.of(40);
+  private static final Distance CHUTE_SPACING = Inches.of(8);
+
+  private static final List<PathPlannerPath> BLUE_ALGAE_POSES = buildReafPositions(Meters.of(0.0));
+  private static final List<PathPlannerPath> BLUE_CORAL_POSES_RIGHT =
+      buildReafPositions(Inches.of(13.0 / 2.0));
+  private static final List<PathPlannerPath> BLUE_CORAL_POSES_LEFT =
+      buildReafPositions(Inches.of(-13.0 / 2.0));
+  private static final List<PathPlannerPath> BLUE_HUMAN_PLAYER_POSES =
+      buildCoralChutePositions(Meters.of(0.0), 12, 13);
+  private static final List<PathPlannerPath> BLUE_PROCESSOR_POSES =
+      buildProcessorPositions(Meters.of(0.0), 16);
 
   public static Command driveToNearestCoralRight(Drive drive) {
     return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT);
@@ -49,7 +64,7 @@ public class PathfindingCommands {
     return driveToNearest(drive, BLUE_PROCESSOR_POSES);
   }
 
-  private static Command driveToNearest(Drive drive, List<Pose2d> canidatePoses) {
+  private static Command driveToNearest(Drive drive, List<PathPlannerPath> canidatePaths) {
     return Commands.defer(
         () -> {
           Pose2d currentPose = drive.getPose();
@@ -59,38 +74,126 @@ public class PathfindingCommands {
             currentPose = FlippingUtil.flipFieldPose(currentPose);
           }
 
-          Logger.recordOutput("Pathfinder/Canidates", canidatePoses.toArray(new Pose2d[0]));
-          Pose2d targetBlue = currentPose.nearest(canidatePoses);
+          PathPlannerPath targetBlue = nearest(currentPose, canidatePaths);
 
-          // Use the flipped version that mirrors the target to the correct alliance
-          // TODO: Using pathfindThenFollowPath may be more accurate
-          return AutoBuilder.pathfindToPoseFlipped(targetBlue, CONSTRAINTS);
+          // Works arround a bug in path planner that causes a crash if the robot is
+          // within 5cm of the path's starting point
+          if (currentPose
+                  .getTranslation()
+                  .getDistance(targetBlue.getStartingDifferentialPose().getTranslation())
+              > 0.05) {
+            return AutoBuilder.pathfindThenFollowPath(targetBlue, CONSTRAINTS);
+          } else {
+            return AutoBuilder.followPath(targetBlue);
+          }
         },
         Set.of(drive));
   }
 
   // This impl is a disaster but it works
-  private static List<Pose2d> buildReafPositions(double offset) {
+  private static List<PathPlannerPath> buildReafPositions(Distance offset) {
     Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(18).get().toPose2d();
     Pose2d aprilTag2 = VisionConstants.aprilTagLayout.getTagPose(21).get().toPose2d();
 
     Pose2d initialPoint =
-        aprilTag.plus(new Transform2d(DriveConstants.wheelBase / 2.0, offset, Rotation2d.kZero));
+        aprilTag.transformBy(
+            new Transform2d(DriveConstants.wheelBase / 2.0, offset.in(Meters), Rotation2d.kZero));
     Pose2d center =
         new Pose2d(
             aprilTag.getTranslation().plus(aprilTag2.getTranslation()).div(2.0), Rotation2d.kZero);
 
     Transform2d delta = initialPoint.minus(center);
 
-    List<Pose2d> list = new ArrayList<>();
+    List<PathPlannerPath> list = new ArrayList<>();
     int positions = 6;
     for (int i = 0; i < positions; i++) {
       Rotation2d rot = new Rotation2d(Degrees.of(360.0 / positions * i));
       Pose2d point = center.plus(new Transform2d(Translation2d.kZero, rot).plus(delta));
 
-      list.add(point);
+      list.add(lineUpPath(point));
     }
 
     return list;
+  }
+
+  private static List<PathPlannerPath> buildCoralChutePositions(Distance offset, int... aprilTags) {
+    List<PathPlannerPath> list = new ArrayList<>();
+
+    for (int i = 0; i < aprilTags.length; i++) {
+      Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(aprilTags[i]).get().toPose2d();
+      Pose2d centerChute =
+          aprilTag.transformBy(
+              new Transform2d(DriveConstants.wheelBase / 2.0, offset.in(Meters), Rotation2d.kZero));
+
+      for (int chute = -4; chute <= 4; chute++) {
+        Pose2d chutePoint =
+            centerChute.transformBy(
+                new Transform2d(0.0, CHUTE_SPACING.in(Meters) * chute, Rotation2d.kZero));
+
+        list.add(lineUpPath(chutePoint));
+      }
+    }
+
+    return list;
+  }
+
+  private static List<PathPlannerPath> buildProcessorPositions(Distance offset, int... aprilTags) {
+    List<PathPlannerPath> list = new ArrayList<>();
+
+    for (int i = 0; i < aprilTags.length; i++) {
+      Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(aprilTags[i]).get().toPose2d();
+      Pose2d processor =
+          aprilTag.transformBy(
+              new Transform2d(DriveConstants.wheelBase / 2.0, offset.in(Meters), Rotation2d.kZero));
+
+      list.add(lineUpPath(processor));
+    }
+
+    return list;
+  }
+
+  private static PathPlannerPath lineUpPath(Pose2d endPoint) {
+    Pose2d startPoint =
+        endPoint.transformBy(new Transform2d(LINEUP_DISTANCE.in(Meters), 0.0, Rotation2d.kZero));
+
+    PathPlannerPath path =
+        new PathPlannerPath(
+            PathPlannerPath.waypointsFromPoses(startPoint, endPoint),
+            List.of(),
+            List.of(),
+            List.of(),
+            List.of(),
+            CONSTRAINTS,
+            new IdealStartingState(2.0, endPoint.getRotation()),
+            new GoalEndState(0.1, endPoint.getRotation()),
+            false);
+
+    return path;
+  }
+
+  /**
+   * Returns the nearest PathPlannerPath from a list of PathPlannerPaths. If two or more poses in
+   * the list have the same distance from this pose, return the one with the closest rotation
+   * component.
+   *
+   * @param poses The list of poses to find the nearest.
+   * @return The nearest Pose2d from the list.
+   */
+  // Adapted from the implementation is `Pose2d`
+  private static PathPlannerPath nearest(Pose2d reference, List<PathPlannerPath> paths) {
+    return Collections.min(
+        paths,
+        Comparator.comparing(
+                (PathPlannerPath other) ->
+                    reference
+                        .getTranslation()
+                        .getDistance(other.getStartingDifferentialPose().getTranslation()))
+            .thenComparing(
+                (PathPlannerPath other) ->
+                    Math.abs(
+                        reference
+                            .getRotation()
+                            .minus(other.getStartingDifferentialPose().getRotation())
+                            .getRadians())));
   }
 }
