@@ -165,6 +165,7 @@ public class RobotContainer {
         new SwerveDriveSimulation(
             DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
     SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
+    SimulatedArena.getInstance().resetFieldForAuto();
 
     // Drivetrain Subsystem using maple-sim
     drive =
