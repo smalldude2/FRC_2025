@@ -42,7 +42,10 @@ public class UserInput {
         .y()
         .whileTrue(
             DriveCommands.joystickDrive(
-                rc.drive, () -> -driveController.getLeftY(), () -> 0.0, () -> 0.0));
+                rc.drive,
+                () -> -driveController.getLeftY(),
+                () -> 0.0,
+                () -> -driveController.getRightX()));
 
     // Switch to X pattern when X button is pressed
     driveController.x().onTrue(Commands.runOnce(rc.drive::stopWithX, rc.drive));
