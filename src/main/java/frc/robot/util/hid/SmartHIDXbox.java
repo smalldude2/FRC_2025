@@ -3,16 +3,17 @@ package frc.robot.util.hid;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.event.EventLoop;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import java.util.Set;
 
 /**
  * This wraps {@link SmartHID} providing named methods for common buttons on xbox style controllers
  */
 public class SmartHIDXbox extends SmartHID {
-  public SmartHIDXbox(String purpose, String preferedName, EventLoop loop) {
+  public SmartHIDXbox(String purpose, Set<String> preferedName, EventLoop loop) {
     super(purpose, preferedName, loop);
   }
 
-  public SmartHIDXbox(String purpose, String preferedName) {
+  public SmartHIDXbox(String purpose, Set<String> preferedName) {
     super(purpose, preferedName);
   }
 

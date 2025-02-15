@@ -57,6 +57,7 @@ import frc.robot.util.MotorTest;
 import frc.robot.util.SubsystemDM;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
+import java.util.Set;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.littletonrobotics.junction.Logger;
@@ -79,8 +80,11 @@ public class RobotContainer {
   private MotorTest motorTest;
 
   // Controllers
-  private final SmartHIDXbox driveController = new SmartHIDXbox("Drive Controller", "Logitech Gamepad F310");
-  private final SmartHID operatorController = new SmartHID("Operator Controller", "TODO");
+  private final SmartHIDXbox driveController =
+      new SmartHIDXbox(
+          "Drive Controller",
+          Set.of("Logitech Gamepad F310", "Microsoft Xbox Series S|X Controller"));
+  private final SmartHID operatorController = new SmartHID("Operator Controller", Set.of("TODO"));
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;

@@ -78,13 +78,15 @@ class JoystickProber implements Subsystem {
         continue;
       }
 
-      // If the `SmartHID`s already has an exact match, remove that controller from
-      // the set of available controllers, otherwise add the `SmartHID` to to probe
-      if (hid.shouldProbe()) {
-        toProbe.add(hid);
-      } else {
-        controllers.removeIf((controller) -> controller.getPort() == hid.getPort());
-      }
+      // // If the `SmartHID`s already has an exact match, remove that controller from
+      // // the set of available controllers, otherwise add the `SmartHID` to to probe
+      // if (hid.shouldProbe()) {
+      // toProbe.add(hid);
+      // } else {
+      // controllers.removeIf((controller) -> controller.getPort() == hid.getPort());
+      // }
+
+      toProbe.add(hid);
     }
 
     // Assign the remaining controllers to each `SmartHID`

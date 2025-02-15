@@ -9,16 +9,17 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.util.Log;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class SmartHID {
   private final String purpose;
-  private final String preferedController;
+  private final Set<String> preferedController;
   private final EventLoop loop;
 
   private GenericHID backend;
   private String cachedControllerName = "";
 
-  public SmartHID(String purpose, String preferedController, EventLoop loop) {
+  public SmartHID(String purpose, Set<String> preferedController, EventLoop loop) {
     this.purpose = purpose;
     this.preferedController = preferedController;
 
@@ -27,7 +28,7 @@ public class SmartHID {
     JoystickProber.INSTANCE.registerHID(this);
   }
 
-  public SmartHID(String purpose, String preferedController) {
+  public SmartHID(String purpose, Set<String> preferedController) {
     this(purpose, preferedController, CommandScheduler.getInstance().getDefaultButtonLoop());
   }
 
@@ -44,7 +45,7 @@ public class SmartHID {
   }
 
   boolean matches(GenericHID hid) {
-    return hid != null && hid.isConnected() && preferedController.equals(hid.getName());
+    return hid != null && hid.isConnected() && preferedController.contains(hid.getName());
   }
 
   void setBackend(GenericHID hid) {
