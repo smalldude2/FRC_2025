@@ -20,8 +20,9 @@ public class AlgaeIntakeIOFalcon implements AlgaeIntakeIO {
 
   @SuppressWarnings("resource")
   public AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position position) {
-    intakeMotor = new TalonSRX(position.canid());
     this.position = position;
+
+    intakeMotor = new TalonSRX(this.position.canid());
 
     phoenix5StickyFault = false;
 

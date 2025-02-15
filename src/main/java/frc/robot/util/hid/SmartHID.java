@@ -31,6 +31,10 @@ public class SmartHID {
     this(purpose, preferedController, CommandScheduler.getInstance().getDefaultButtonLoop());
   }
 
+  public String getPurpose() {
+    return purpose;
+  }
+
   //
   // Package-Private interface for `JoystickProber`
   //

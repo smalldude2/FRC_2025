@@ -13,20 +13,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * This class implements auto detecting the avaible joysticks
+ * This class implements auto detecting the available joysticks
  *
  * <p>Algorithm: For each `SmartHID`s that do not match their desired joysticks - Look for exact
- * matches that arent already taken - If there is no exact match, assign avaible joysticks in
+ * matches that arent already taken - If there is no exact match, assign available joysticks in
  * registration order - If that fails, assign designated fall back
  */
+// This is only a subsystem so we have a periodic method
 class JoystickProber implements Subsystem {
   static JoystickProber INSTANCE = new JoystickProber();
 
   private final List<WeakReference<SmartHID>> hidList = new ArrayList<>();
   private static final Time PROBE_INTERVAL = Seconds.of(1.0);
+  private static final Time WARN_DISCONNECTED_INTERVAL = Seconds.of(3.0);
   private double lastProbeTimestamp = 0.0;
+  private double lastWarnDisconnectedTimestamp = 0.0;
 
-  JoystickProber() {
+  private JoystickProber() {
     CommandScheduler.getInstance().registerSubsystem(this);
   }
 
@@ -39,6 +42,12 @@ class JoystickProber implements Subsystem {
     // Remove any `SmartHID`s that got garbage collected
     hidList.removeIf((reference) -> reference.get() == null);
 
+    probeControllers();
+    warnDisconnected();
+  }
+
+  /** Pairs available joysticks with `SmartHID` objects */
+  private void probeControllers() {
     // Only probe if the `PROBE_INTERVAL` has elapsed
     double timestampNow = Timer.getTimestamp();
     if (timestampNow - lastProbeTimestamp < PROBE_INTERVAL.in(Seconds)) {
@@ -69,8 +78,8 @@ class JoystickProber implements Subsystem {
         continue;
       }
 
-      // If the `SmartHID`s already has an exact match, add it to taken
-      // Other wise add it to to probe
+      // If the `SmartHID`s already has an exact match, remove that controller from
+      // the set of available controllers, otherwise add the `SmartHID` to to probe
       if (hid.shouldProbe()) {
         toProbe.add(hid);
       } else {
@@ -101,6 +110,29 @@ class JoystickProber implements Subsystem {
         controllers.remove(matched);
       }
       hid.setBackend(matched);
+    }
+  }
+
+  private void warnDisconnected() {
+    double timestampNow = Timer.getTimestamp();
+    if (timestampNow - lastWarnDisconnectedTimestamp < WARN_DISCONNECTED_INTERVAL.in(Seconds)) {
+      return;
+    }
+    lastWarnDisconnectedTimestamp = timestampNow;
+
+    // Iterate over each `SmartHID` and check if its connected
+    for (var hidRef : hidList) {
+      SmartHID hid = hidRef.get();
+
+      // It shouldnt be null but lets check anyways
+      // Garbage collection might happen asynchronously
+      if (hid == null) {
+        continue;
+      }
+
+      if (!hid.isConnected()) {
+        DriverStation.reportWarning(hid.getPurpose() + " is not available", false);
+      }
     }
   }
 }

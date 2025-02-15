@@ -24,8 +24,9 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
 
   @SuppressWarnings("resource")
   public CoralIntakeIOFalcon(CoralIntakeConstants.Position position) {
-    intakeMotor = new TalonSRX(position.canid());
     this.position = position;
+
+    intakeMotor = new TalonSRX(this.position.canid());
 
     phoenix5StickyFault = false;
 

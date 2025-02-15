@@ -1,8 +1,7 @@
-package frc.robot;
+package frc.robot.util;
 
 import edu.wpi.first.units.Units;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.util.SubsystemDM;
+import frc.robot.util.hid.SmartHIDXbox;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -12,22 +11,19 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  * <p>Exports a dropdown to shuffleboard to select the motor to test
  */
 public class MotorTest {
-  private final CommandXboxController controller = new CommandXboxController(0);
   private final LoggedDashboardChooser<SubsystemDM.Motor> motorChooser;
 
   public MotorTest() {
-    // Set up auto routines
     motorChooser = new LoggedDashboardChooser<>("Motor Testing");
 
     motorChooser.addDefaultOption("None", null);
 
-    // Set up development auto routines
     for (SubsystemDM.Motor motor : SubsystemDM.ALL_MOTORS) {
       motorChooser.addOption(motor.name(), motor);
     }
   }
 
-  public void testPeriodic() {
+  public void testPeriodic(SmartHIDXbox controller) {
     SubsystemDM.Motor motor = motorChooser.get();
 
     if (motor != null) {

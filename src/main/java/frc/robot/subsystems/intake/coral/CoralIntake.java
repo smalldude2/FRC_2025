@@ -25,7 +25,8 @@ public class CoralIntake extends SubsystemDM {
   private final SysIdRoutine sysId;
 
   private State state = State.Stopped;
-  private int currentLimitCycles = 0;
+
+  // private int currentLimitCycles = 0;
 
   /** Models the last direction */
   private enum State {

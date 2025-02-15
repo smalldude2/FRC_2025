@@ -26,7 +26,6 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
@@ -54,7 +53,9 @@ import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
 import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
+import frc.robot.util.MotorTest;
 import frc.robot.util.SubsystemDM;
+import frc.robot.util.hid.SmartHIDXbox;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.littletonrobotics.junction.Logger;
@@ -75,10 +76,15 @@ public class RobotContainer {
   private CoralIntake coralIntake;
   private EndEffector endEffector;
 
+  // Simulation
   private SwerveDriveSimulation driveSimulation = null;
 
+  // Test mode
+  private MotorTest motorTest;
+
   // Controller
-  private final CommandXboxController controller = new CommandXboxController(0);
+  private final SmartHIDXbox driveController =
+      new SmartHIDXbox("Drive Controller", "Logitech Gamepad F310");
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -104,6 +110,9 @@ public class RobotContainer {
 
     // Configure the button bindings
     configureButtonBindings();
+
+    // Helper for debugging motors in test mode
+    motorTest = new MotorTest();
   }
 
   /**
@@ -239,30 +248,31 @@ public class RobotContainer {
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
             drive,
-            () -> -controller.getLeftY(),
-            () -> -controller.getLeftX(),
-            () -> -controller.getRightX()));
+            () -> -driveController.getLeftY(),
+            () -> -driveController.getLeftX(),
+            () -> -driveController.getRightX()));
 
     // Lock to 0° when A button is held
-    controller
+    driveController
         .a()
         .whileTrue(
             DriveCommands.joystickDriveAtAngle(
                 drive,
-                () -> -controller.getLeftY(),
-                () -> -controller.getLeftX(),
+                () -> -driveController.getLeftY(),
+                () -> -driveController.getLeftX(),
                 () -> new Rotation2d()));
 
-    controller
+    driveController
         .y()
         .whileTrue(
-            DriveCommands.joystickDrive(drive, () -> -controller.getLeftY(), () -> 0.0, () -> 0.0));
+            DriveCommands.joystickDrive(
+                drive, () -> -driveController.getLeftY(), () -> 0.0, () -> 0.0));
 
     // Switch to X pattern when X button is pressed
-    controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
+    driveController.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
     // Reset gyro to 0° when B button is pressed
-    controller
+    driveController
         .b()
         .onTrue(
             Commands.runOnce(
@@ -272,33 +282,33 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    controller
+    driveController
         .povUp()
         .onTrue(
             Commands.runOnce(
                 () -> elevator.setHeightMeters(elevator.getHeightMeters() + 0.1), elevator));
-    controller
+    driveController
         .povDown()
         .onTrue(
             Commands.runOnce(
                 () -> elevator.setHeightMeters(elevator.getHeightMeters() - 0.1), elevator));
-    controller
+    driveController
         .povLeft()
         .onTrue(
             Commands.runOnce(
                 () -> endEffector.setAngle(endEffector.getAngle().plus(Units.Radians.of(0.1))),
                 endEffector));
-    controller
+    driveController
         .povRight()
         .onTrue(
             Commands.runOnce(
                 () -> endEffector.setAngle(endEffector.getAngle().minus(Units.Radians.of(0.1))),
                 endEffector));
 
-    controller.leftBumper().whileTrue(algaeIntake.intakeCommand());
-    controller.rightBumper().whileTrue(algaeIntake.ejectCommand());
-    controller.leftTrigger().whileTrue(coralIntake.intakeCommand());
-    controller.rightTrigger().whileTrue(coralIntake.ejectCommand());
+    driveController.leftBumper().whileTrue(algaeIntake.intakeCommand());
+    driveController.rightBumper().whileTrue(algaeIntake.ejectCommand());
+    driveController.leftTrigger().whileTrue(coralIntake.intakeCommand());
+    driveController.rightTrigger().whileTrue(coralIntake.ejectCommand());
   }
 
   /**
@@ -321,5 +331,10 @@ public class RobotContainer {
         "FieldSimulation/Coral", SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
     Logger.recordOutput(
         "FieldSimulation/Algae", SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
+  }
+
+  /** Test mode implementation */
+  void updateTest() {
+    motorTest.testPeriodic(driveController);
   }
 }
