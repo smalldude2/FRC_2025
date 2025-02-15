@@ -13,6 +13,7 @@
 
 package frc.robot.subsystems.drive;
 
+import static frc.robot.subsystems.drive.DriveConstants.angularSpeedLimitFraction;
 import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
 import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
 import static frc.robot.subsystems.drive.DriveConstants.moduleTranslations;
@@ -282,14 +283,14 @@ public class Drive extends SubsystemDM {
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
     return run(() -> runCharacterization(Units.Volts.zero()))
         .withTimeout(1.0)
-        .andThen(sysId.quasistatic(direction));
+        .andThen(sysId.quasistatic(direction).withTimeout(Units.Seconds.of(5)));
   }
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(() -> runCharacterization(Units.Volts.zero()))
         .withTimeout(1.0)
-        .andThen(sysId.dynamic(direction));
+        .andThen(sysId.dynamic(direction).withTimeout(Units.Seconds.of(3)));
   }
 
   /** Returns the module states (turn angles and drive velocities) for all of the modules. */
@@ -368,7 +369,7 @@ public class Drive extends SubsystemDM {
 
   /** Returns the maximum angular speed in radians per sec. */
   public double getMaxAngularSpeedRadPerSec() {
-    return maxSpeedMetersPerSec / driveBaseRadius;
+    return maxSpeedMetersPerSec / driveBaseRadius * angularSpeedLimitFraction;
   }
 
   // Set up SysId routines

@@ -39,10 +39,10 @@ public class ClimberIOFalcon implements ClimberIO {
           climberMotor.configFactoryDefault();
           climberMotor.configContinuousCurrentLimit((int) ClimberConstants.maxStatorCurrent);
           climberMotor.enableCurrentLimit(true);
-          climberMotor.configForwardLimitSwitchSource(LimitSwitchSource.FeedbackConnector,
-              LimitSwitchNormal.NormallyOpen);
-          climberMotor.configReverseLimitSwitchSource(LimitSwitchSource.FeedbackConnector,
-              LimitSwitchNormal.NormallyOpen);
+          climberMotor.configForwardLimitSwitchSource(
+              LimitSwitchSource.FeedbackConnector, LimitSwitchNormal.NormallyOpen);
+          climberMotor.configReverseLimitSwitchSource(
+              LimitSwitchSource.FeedbackConnector, LimitSwitchNormal.NormallyOpen);
           climberMotor.configSupplyCurrentLimit(
               new SupplyCurrentLimitConfiguration(
                   true,
@@ -60,8 +60,8 @@ public class ClimberIOFalcon implements ClimberIO {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
       new Alert(
-          "Algae intake motor (canid: " + position.canid() + ") did not initialize correctly",
-          AlertType.kError)
+              "Algae intake motor (canid: " + position.canid() + ") did not initialize correctly",
+              AlertType.kError)
           .set(true);
     }
   }

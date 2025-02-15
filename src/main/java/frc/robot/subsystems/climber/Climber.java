@@ -3,15 +3,12 @@ package frc.robot.subsystems.climber;
 import static edu.wpi.first.units.Units.Seconds;
 
 import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.SubsystemDM;
-
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
@@ -19,8 +16,7 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 /**
  * This subsystem handles the climber
  *
- * <p>
- * In the case of real hardware, it involves two SRX DC motor controllers
+ * <p>In the case of real hardware, it involves two SRX DC motor controllers
  */
 public class Climber extends SubsystemDM {
   private final ClimberIO[] climberIOs;
@@ -50,17 +46,19 @@ public class Climber extends SubsystemDM {
 
       // Register each motor in the open loop testing mode
       ClimberIO module = climberIO[i];
-      registerTestableModule("Coral Motor " + i, module, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+      registerTestableModule(
+          "Climber Motor " + i, module, Units.Volts.of(-4.0), Units.Volts.of(4.0));
     }
 
     // Configure SysId
-    sysId = new SysIdRoutine(
-        new SysIdRoutine.Config(
-            null,
-            null,
-            Time.ofBaseUnits(3.0, Seconds),
-            (state) -> Logger.recordOutput("Climber/SysIdState", state.toString())),
-        new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage), null, this));
+    sysId =
+        new SysIdRoutine(
+            new SysIdRoutine.Config(
+                null,
+                null,
+                Time.ofBaseUnits(3.0, Seconds),
+                (state) -> Logger.recordOutput("Climber/SysIdState", state.toString())),
+            new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage), null, this));
   }
 
   @Override
@@ -133,14 +131,11 @@ public class Climber extends SubsystemDM {
   }
 
   /**
-   * Creates a command that starts spinning the coral intake in and does not stop
-   * the intake
+   * Creates a command that starts spinning the coral intake in and does not stop the intake
    *
-   * <p>
-   * The command simply calls {@link #intake()} and ends immediately
+   * <p>The command simply calls {@link #intake()} and ends immediately
    *
-   * <p>
-   * In general, {@link #intakeCommand()} should be prefered
+   * <p>In general, {@link #intakeCommand()} should be prefered
    *
    * @return A command that calls {@link #intake()}
    */
@@ -149,14 +144,11 @@ public class Climber extends SubsystemDM {
   }
 
   /**
-   * Creates a command that starts spinning the coral intake out and does not stop
-   * the intake
+   * Creates a command that starts spinning the coral intake out and does not stop the intake
    *
-   * <p>
-   * The command simply calls {@link #extend()} and ends immediately
+   * <p>The command simply calls {@link #extend()} and ends immediately
    *
-   * <p>
-   * In general, {@link #ejectCommand()} should be prefered
+   * <p>In general, {@link #ejectCommand()} should be prefered
    *
    * @return A command that calls {@link #extend()}
    */
@@ -167,11 +159,9 @@ public class Climber extends SubsystemDM {
   /**
    * Creates a command that advances the intake by the specified distance
    *
-   * <p>
-   * The command simply calls {@link #advanceBy(Distance)} and ends immediately
+   * <p>The command simply calls {@link #advanceBy(Distance)} and ends immediately
    *
-   * <p>
-   * In general, {@link #advanceByCommand()} should be prefered
+   * <p>In general, {@link #advanceByCommand()} should be prefered
    *
    * @return A command that calls {@link #extend()}
    */
@@ -182,9 +172,7 @@ public class Climber extends SubsystemDM {
   /**
    * Creates a command that spins the coral intake in and stops when interrupted
    *
-   * <p>
-   * The command calls {@link #intake()}, runs indefinitely (until interrupted),
-   * and then calls
+   * <p>The command calls {@link #intake()}, runs indefinitely (until interrupted), and then calls
    * {@link #stop()} when the command ends
    *
    * @return A command for intaking
@@ -196,9 +184,7 @@ public class Climber extends SubsystemDM {
   /**
    * Creates a command that spins the coral intake out and stops when interrupted
    *
-   * <p>
-   * The command calls {@link #extend()}, runs indefinitely (until interrupted),
-   * and then calls
+   * <p>The command calls {@link #extend()}, runs indefinitely (until interrupted), and then calls
    * {@link #stop()} when the command ends
    *
    * @return A command for ejecting
@@ -208,15 +194,11 @@ public class Climber extends SubsystemDM {
   }
 
   /**
-   * Creates a command that advances the intake by the specified distance and
-   * waits until completion
+   * Creates a command that advances the intake by the specified distance and waits until completion
    *
-   * <p>
-   * The command calls {@link #advanceBy(Distance)} and then waits for the intake
-   * to stop moving
+   * <p>The command calls {@link #advanceBy(Distance)} and then waits for the intake to stop moving
    *
-   * <p>
-   * Consider using this with a timeout {@link Command#withTimeout(Time)}
+   * <p>Consider using this with a timeout {@link Command#withTimeout(Time)}
    *
    * @return A command that calls {@link #advanceBy(Distance)}
    */
@@ -228,8 +210,7 @@ public class Climber extends SubsystemDM {
   /**
    * Creates a command that stops the coral intake
    *
-   * <p>
-   * The command simply calls {@link #stop()} and ends immediately
+   * <p>The command simply calls {@link #stop()} and ends immediately
    *
    * @return A command that calls {@link #stop()}
    */

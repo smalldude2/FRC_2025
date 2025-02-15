@@ -24,7 +24,6 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberConstants;
-import frc.robot.subsystems.climber.ClimberIO;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
 import frc.robot.subsystems.climber.ClimberIOFalcon;
 import frc.robot.subsystems.drive.Drive;
@@ -64,12 +63,9 @@ import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
- * This class is where the bulk of the robot should be declared. Since
- * Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in
- * the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of
- * the robot (including
+ * This class is where the bulk of the robot should be declared. Since Command-based is a
+ * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
+ * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
@@ -99,9 +95,7 @@ public class RobotContainer {
   public EndEffector endEffector;
   public Climber climber;
 
-  /**
-   * The container for the robot. Contains subsystems, OI devices, and commands.
-   */
+  /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Initialize the subsystems depending on our current mode
     switch (Constants.currentMode) {
@@ -129,78 +123,82 @@ public class RobotContainer {
   }
 
   /**
-   * This constructs the subsystems for a real robot Creates the subsystems with
-   * the real hardware
+   * This constructs the subsystems for a real robot Creates the subsystems with the real hardware
    * IO implementations
    */
   public void setupRealRobot() {
     // Drivetrain Subsystem
-    drive = new Drive(
-        new GyroIOPigeon2(),
-        // new GyroIONavX(),
-        new ModuleIOSpark(0),
-        new ModuleIOSpark(1),
-        new ModuleIOSpark(2),
-        new ModuleIOSpark(3),
-        (pose) -> {
-        });
+    drive =
+        new Drive(
+            new GyroIOPigeon2(),
+            // new GyroIONavX(),
+            new ModuleIOSpark(0),
+            new ModuleIOSpark(1),
+            new ModuleIOSpark(2),
+            new ModuleIOSpark(3),
+            (pose) -> {});
 
     // Vision Subsystem
-    vision = new Vision(
-        drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
-    // new VisionIOLimelight(camera1Name, drive::getRotation)
-    );
+    vision =
+        new Vision(
+            drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
+            // new VisionIOLimelight(camera1Name, drive::getRotation)
+            );
 
     // Elevator Subsystem
     elevator = new Elevator(new ElevatorIOFalcon());
 
     // Algae Subsystem
-    algaeIntake = new AlgaeIntake(
-        new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
-        new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
+    algaeIntake =
+        new AlgaeIntake(
+            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
+            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
 
     // Coral Subsystem
-    coralIntake = new CoralIntake(
-        new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
-        new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
+    coralIntake =
+        new CoralIntake(
+            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
+            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
 
     // End Effector Subsystem
     endEffector = new EndEffector(new EndEffectorIOFalcon());
     // climber subsystem
-    climber = new Climber(
-        new ClimberIOFalcon(ClimberConstants.Position.Arm),
-        new ClimberIOFalcon(ClimberConstants.Position.Spear));
-
+    climber =
+        new Climber(
+            new ClimberIOFalcon(ClimberConstants.Position.Arm),
+            new ClimberIOFalcon(ClimberConstants.Position.Spear));
   }
 
   /**
-   * This constructs the subsystems for a simulated robot Creates the subsystems
-   * with the physics
+   * This constructs the subsystems for a simulated robot Creates the subsystems with the physics
    * sim IO implementations
    */
   public void setupSimulatedRobot() {
     // Setup maple-sim swerve simulation
-    driveSimulation = new SwerveDriveSimulation(
-        DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
+    driveSimulation =
+        new SwerveDriveSimulation(
+            DriveConstants.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
     SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
     SimulatedArena.getInstance().resetFieldForAuto();
 
     // Drivetrain Subsystem using maple-sim
-    drive = new Drive(
-        new GyroIOSim(driveSimulation.getGyroSimulation()),
-        new ModuleIOSim(driveSimulation.getModules()[0]),
-        new ModuleIOSim(driveSimulation.getModules()[1]),
-        new ModuleIOSim(driveSimulation.getModules()[2]),
-        new ModuleIOSim(driveSimulation.getModules()[3]),
-        driveSimulation::setSimulationWorldPose);
+    drive =
+        new Drive(
+            new GyroIOSim(driveSimulation.getGyroSimulation()),
+            new ModuleIOSim(driveSimulation.getModules()[0]),
+            new ModuleIOSim(driveSimulation.getModules()[1]),
+            new ModuleIOSim(driveSimulation.getModules()[2]),
+            new ModuleIOSim(driveSimulation.getModules()[3]),
+            driveSimulation::setSimulationWorldPose);
 
     // Vision Subsystem, maple-sim hooks into the photon vision sim infrastructure
-    vision = new Vision(
-        drive::addVisionMeasurement,
-        new VisionIOPhotonVisionSim(
-            camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
-        new VisionIOPhotonVisionSim(
-            camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
+    vision =
+        new Vision(
+            drive::addVisionMeasurement,
+            new VisionIOPhotonVisionSim(
+                camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
+            new VisionIOPhotonVisionSim(
+                camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
 
     // Elevator Subsystem Simulation (not implemented yet)
     elevator = new Elevator(new ElevatorIONoop());
@@ -223,20 +221,19 @@ public class RobotContainer {
   }
 
   /**
-   * This constructs the subsystems for a log replay robot Creates the subsystems
-   * with the noop IO
+   * This constructs the subsystems for a log replay robot Creates the subsystems with the noop IO
    * implementations
    */
   public void setupReplayRobot() {
     // Drivetrain Subsystem
-    drive = new Drive(
-        new GyroIONoop(),
-        new ModuleIONoop(),
-        new ModuleIONoop(),
-        new ModuleIONoop(),
-        new ModuleIONoop(),
-        (pose) -> {
-        });
+    drive =
+        new Drive(
+            new GyroIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            new ModuleIONoop(),
+            (pose) -> {});
 
     // Vision Subsystem
     vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
@@ -266,8 +263,7 @@ public class RobotContainer {
 
   /** Exports state from maple-sim to the telemetry */
   public void updateSimulation() {
-    if (Constants.currentMode != Constants.Mode.SIM)
-      return;
+    if (Constants.currentMode != Constants.Mode.SIM) return;
 
     SimulatedArena.getInstance().simulationPeriodic();
     Logger.recordOutput(
