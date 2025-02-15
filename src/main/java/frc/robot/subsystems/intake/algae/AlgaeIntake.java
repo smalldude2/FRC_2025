@@ -8,19 +8,23 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
+
+import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
  * This subsystem handles the algae intake
  *
- * <p>In the case of real hardware, it involves two SRX DC motor controllers
+ * <p>
+ * In the case of real hardware, it involves two SRX DC motor controllers
  */
 public class AlgaeIntake extends SubsystemDM {
   private final AlgaeIntakeIO[] algaeIntakeIOs;
   private final AlgaeIntakeIOInputsAutoLogged[] algaeIntakeInputs;
   private final SysIdRoutine sysId;
 
+  @AutoLogOutput(key = "AlgaeIntake/State")
   private State state = State.Stopped;
   private int reverseCurrentLimitCycles = 0;
 
@@ -45,14 +49,13 @@ public class AlgaeIntake extends SubsystemDM {
     }
 
     // Configure SysId
-    sysId =
-        new SysIdRoutine(
-            new SysIdRoutine.Config(
-                null,
-                null,
-                Time.ofBaseUnits(3.0, Units.Seconds),
-                (state) -> Logger.recordOutput("AlgaeIntake/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage), null, this));
+    sysId = new SysIdRoutine(
+        new SysIdRoutine.Config(
+            null,
+            null,
+            Time.ofBaseUnits(3.0, Units.Seconds),
+            (state) -> Logger.recordOutput("AlgaeIntake/SysIdState", state.toString())),
+        new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage), null, this));
   }
 
   @Override
@@ -102,9 +105,12 @@ public class AlgaeIntake extends SubsystemDM {
   }
 
   /**
-   * Creates a command that starts spinning the algae intake in and does not stop the intake
+   * Creates a command that starts spinning the algae intake in and does not stop
+   * the intake
    *
-   * <p>The command simply calls {@link #intake()} and ends immediately In general, {@link
+   * <p>
+   * The command simply calls {@link #intake()} and ends immediately In general,
+   * {@link
    * #intakeCommand()} should be prefered
    *
    * @return A command that calls {@link #intake()}
@@ -114,9 +120,12 @@ public class AlgaeIntake extends SubsystemDM {
   }
 
   /**
-   * Creates a command that starts spinning the algae intake in and does not stop the intake
+   * Creates a command that starts spinning the algae intake in and does not stop
+   * the intake
    *
-   * <p>The command simply calls {@link #intake()} and ends immediately In general, {@link
+   * <p>
+   * The command simply calls {@link #intake()} and ends immediately In general,
+   * {@link
    * #intakeCommand()} should be prefered
    *
    * @return A command that calls {@link #intake()}
@@ -126,9 +135,12 @@ public class AlgaeIntake extends SubsystemDM {
   }
 
   /**
-   * Creates a command that starts spinning the algae intake out and does not stop the intake
+   * Creates a command that starts spinning the algae intake out and does not stop
+   * the intake
    *
-   * <p>The command simply calls {@link #eject()} and ends immediately In genera, {@link
+   * <p>
+   * The command simply calls {@link #eject()} and ends immediately In genera,
+   * {@link
    * #ejectCommand()} should be prefered
    *
    * @return A command that calls {@link #eject()}
@@ -140,7 +152,9 @@ public class AlgaeIntake extends SubsystemDM {
   /**
    * Creates a command that spins the algae intake in and stops when interrupted
    *
-   * <p>The command calls {@link #intake()}, runs indefinitely (until interrupted), and then calls
+   * <p>
+   * The command calls {@link #intake()}, runs indefinitely (until interrupted),
+   * and then calls
    * {@link #stop()} when the command ends
    *
    * @return A command for intaking
@@ -152,7 +166,9 @@ public class AlgaeIntake extends SubsystemDM {
   /**
    * Creates a command that spins the algae intake out and stops when interrupted
    *
-   * <p>The command calls {@link #eject()}, runs indefinitely (until interrupted), and then calls
+   * <p>
+   * The command calls {@link #eject()}, runs indefinitely (until interrupted),
+   * and then calls
    * {@link #stop()} when the command ends
    *
    * @return A command for ejecting
@@ -164,7 +180,8 @@ public class AlgaeIntake extends SubsystemDM {
   /**
    * Creates a command that stops the algae intake
    *
-   * <p>The command simply calls {@link #stop()} and ends immediately
+   * <p>
+   * The command simply calls {@link #stop()} and ends immediately
    *
    * @return A command that calls {@link #stop()}
    */

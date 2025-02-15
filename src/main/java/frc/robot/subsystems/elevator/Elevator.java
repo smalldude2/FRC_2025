@@ -13,23 +13,26 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
+
+import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
  * This subsystem handles the elevator movement
  *
- * <p>In the case of real hardware, it involved the sholder motor and a can coder
+ * <p>
+ * In the case of real hardware, it involved the sholder motor and a can coder
  */
 public class Elevator extends SubsystemDM {
   private final ElevatorIO elevatorIO;
   private final ElevatorIOInputsAutoLogged elevatorInputs = new ElevatorIOInputsAutoLogged();
   private final SysIdRoutine sysId;
-  private final Alert badHomeAlert =
-      new Alert(
-          "Hit current limit while homing elevator. Home may be set incorrectly.",
-          AlertType.kWarning);
+  private final Alert badHomeAlert = new Alert(
+      "Hit current limit while homing elevator. Home may be set incorrectly.",
+      AlertType.kWarning);
 
+  @AutoLogOutput(key = "Elevator/State")
   private State state = State.Homing;
   private int currentLimitCycles = 0;
 
@@ -46,14 +49,13 @@ public class Elevator extends SubsystemDM {
     registerTestableModule("Elevator Motor", elevatorIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
 
     // Configure SysId
-    sysId =
-        new SysIdRoutine(
-            new SysIdRoutine.Config(
-                null,
-                null,
-                Time.ofBaseUnits(3.0, Seconds),
-                (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism((voltage) -> elevatorIO.setOpenLoop(voltage), null, this));
+    sysId = new SysIdRoutine(
+        new SysIdRoutine.Config(
+            null,
+            null,
+            Time.ofBaseUnits(3.0, Seconds),
+            (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
+        new SysIdRoutine.Mechanism((voltage) -> elevatorIO.setOpenLoop(voltage), null, this));
   }
 
   @Override
@@ -74,10 +76,9 @@ public class Elevator extends SubsystemDM {
 
     // Handle current limiting
     if (elevatorInputs.connected) {
-      double currentLimit =
-          state == State.Homing
-              ? ElevatorConstants.maxHomingCurrent
-              : ElevatorConstants.maxCurrentSoft;
+      double currentLimit = state == State.Homing
+          ? ElevatorConstants.maxHomingCurrent
+          : ElevatorConstants.maxCurrentSoft;
       if (elevatorInputs.currentSupplyAmps > currentLimit) {
         currentLimitCycles += 1;
       } else {
@@ -144,7 +145,8 @@ public class Elevator extends SubsystemDM {
   /**
    * Creates a command that stops the motor from moving
    *
-   * <p>The command simply calls {@link #stop()} and ends immediately
+   * <p>
+   * The command simply calls {@link #stop()} and ends immediately
    *
    * @return A command that calls {@link #stop()}
    */
@@ -155,7 +157,8 @@ public class Elevator extends SubsystemDM {
   /**
    * Creates a command that homes the elevator
    *
-   * <p>The command simply calls {@link #home()} and ends immediately
+   * <p>
+   * The command simply calls {@link #home()} and ends immediately
    *
    * @return A command that calls {@link #home()}
    */
@@ -166,7 +169,8 @@ public class Elevator extends SubsystemDM {
   /**
    * Creates a command that homes the elevator and waits until it stops
    *
-   * <p>The command calls {@link #home()} and waits until the elevator hits home
+   * <p>
+   * The command calls {@link #home()} and waits until the elevator hits home
    *
    * @return A command that calls {@link #home()}
    */
@@ -177,9 +181,9 @@ public class Elevator extends SubsystemDM {
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          elevatorIO.setOpenLoop(Units.Volts.zero());
-          state = State.Ready;
-        })
+      elevatorIO.setOpenLoop(Units.Volts.zero());
+      state = State.Ready;
+    })
         .withTimeout(0.5)
         .andThen(sysId.quasistatic(direction))
         .beforeStarting(
@@ -199,9 +203,9 @@ public class Elevator extends SubsystemDM {
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          elevatorIO.setOpenLoop(Units.Volts.zero());
-          state = State.Ready;
-        })
+      elevatorIO.setOpenLoop(Units.Volts.zero());
+      state = State.Ready;
+    })
         .withTimeout(0.5)
         .andThen(sysId.dynamic(direction))
         .beforeStarting(
