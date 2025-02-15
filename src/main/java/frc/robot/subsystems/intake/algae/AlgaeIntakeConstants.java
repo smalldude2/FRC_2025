@@ -29,7 +29,7 @@ public class AlgaeIntakeConstants {
     private final boolean inverted;
     private final int canid;
 
-    Position(Boolean inverted, int canid) {
+    Position(boolean inverted, int canid) {
       this.inverted = inverted;
       this.canid = canid;
     }
