@@ -56,7 +56,7 @@ class JoystickProber implements Subsystem {
     lastProbeTimestamp = timestampNow;
 
     // List of `SmartHID`s that need to be assigned a backend
-    List<SmartHID> toProbe = new ArrayList<>();
+    List<SmartHID> hids = new ArrayList<>();
     // List of available controllers
     List<GenericHID> controllers = new ArrayList<>();
 
@@ -78,40 +78,34 @@ class JoystickProber implements Subsystem {
         continue;
       }
 
-      // // If the `SmartHID`s already has an exact match, remove that controller from
-      // // the set of available controllers, otherwise add the `SmartHID` to to probe
-      // if (hid.shouldProbe()) {
-      // toProbe.add(hid);
-      // } else {
-      // controllers.removeIf((controller) -> controller.getPort() == hid.getPort());
-      // }
-
-      toProbe.add(hid);
+      hids.add(hid);
     }
 
-    // Assign the remaining controllers to each `SmartHID`
-    for (SmartHID hid : toProbe) {
-      GenericHID matched = null;
-
-      // Check for any exact matches
+    // Check for any exact matches
+    for (SmartHID hid : hids) {
       for (GenericHID controller : controllers) {
         if (hid.matches(controller)) {
-          // Exact match found
-          matched = controller;
+          controllers.remove(controller);
+          hid.setBackend(controller);
           break;
         }
       }
+    }
 
-      // Best effort matching
-      if (matched == null && !controllers.isEmpty()) {
-        matched = controllers.get(0);
+    // Best effort matching
+    for (SmartHID hid : hids) {
+      if (!controllers.isEmpty()) {
+        GenericHID controller = controllers.get(0);
+        controllers.remove(controller);
+        hid.setBackend(controller);
       }
+    }
 
-      // Update backend
-      if (matched != null) {
-        controllers.remove(matched);
+    // Clear backend for any remaining controllers
+    for (SmartHID hid : hids) {
+      if (!controllers.isEmpty()) {
+        hid.setBackend(null);
       }
-      hid.setBackend(matched);
     }
   }
 

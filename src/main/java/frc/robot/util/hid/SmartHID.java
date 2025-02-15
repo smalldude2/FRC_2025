@@ -9,7 +9,9 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.util.Log;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.PrimitiveIterator;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class SmartHID {
   private final String purpose;
@@ -21,7 +23,8 @@ public class SmartHID {
 
   public SmartHID(String purpose, Set<String> preferedController, EventLoop loop) {
     this.purpose = purpose;
-    this.preferedController = preferedController;
+    this.preferedController =
+        preferedController.stream().map(SmartHID::stripName).collect(Collectors.toSet());
 
     this.loop = loop;
 
@@ -45,26 +48,49 @@ public class SmartHID {
   }
 
   boolean matches(GenericHID hid) {
-    return hid != null && hid.isConnected() && preferedController.contains(hid.getName());
+    return hid != null
+        && hid.isConnected()
+        && preferedController.contains(stripName(hid.getName()));
   }
 
   void setBackend(GenericHID hid) {
     if (hid != null && (backend == null || hid.getPort() != backend.getPort())) {
+      String name = stripName(hid.getName());
       Log.logf(
-          "Connected %s to %s (%s) on port %d with %d axis, %d POVs, and %d buttons",
+          "Connected '%s' to '%s' (%s) on port %d with %d axis, %d POVs, and %d buttons",
           purpose,
-          hid.getName(),
+          name,
           hid.getType().toString(),
           hid.getPort(),
           hid.getAxisCount(),
           hid.getPOVCount(),
           hid.getButtonCount());
-      cachedControllerName = hid.getName();
+      cachedControllerName = name;
     } else if (hid == null && backend != null) {
-      Log.logf("Disconnected %s from %s", cachedControllerName, purpose);
+      Log.logf("Disconnected '%s' from '%s'", cachedControllerName, purpose);
     }
 
     this.backend = hid;
+  }
+
+  private static String stripName(String name) {
+    name = name.strip();
+    StringBuilder sb = new StringBuilder(name.length());
+    PrimitiveIterator.OfInt iter = name.chars().iterator();
+
+    char last = 0;
+    for (; iter.hasNext(); ) {
+      char c = (char) iter.nextInt();
+      if ((c >= 'A' && c <= 'Z')
+          || (c >= 'a' && c <= 'z')
+          || (c >= '0' && c <= '9')
+          || (c == ' ' && last != ' ')) {
+        last = c;
+        sb.append(c);
+      }
+    }
+
+    return sb.toString();
   }
 
   //
