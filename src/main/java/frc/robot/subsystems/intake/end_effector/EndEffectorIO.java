@@ -1,6 +1,7 @@
 package frc.robot.subsystems.intake.end_effector;
 
-import edu.wpi.first.units.Units;
+import static edu.wpi.first.units.Units.*;
+
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
@@ -12,8 +13,8 @@ public interface EndEffectorIO extends OpenLoopIO {
   @AutoLog
   public static class EndEffectorIOInputs {
     public boolean connected = false;
-    public Angle position = Units.Radians.zero();
-    public AngularVelocity velocity = Units.RadiansPerSecond.zero();
+    public Angle position = Radians.zero();
+    public AngularVelocity velocity = RadiansPerSecond.zero();
     public double appliedVolts = 0.0;
     public double currentSupplyAmps = 0.0;
     public double currentStatorAmps = 0.0;

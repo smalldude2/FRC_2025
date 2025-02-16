@@ -2,14 +2,13 @@ package frc.robot.subsystems.intake.coral;
 
 import static edu.wpi.first.units.Units.*;
 
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 
 public class CoralIntakeConstants {
   // The default open loop voltage settings
-  public static final Voltage forwardPower = Units.Volts.of(0.6 * 12.0);
-  public static final Voltage reversePower = Units.Volts.of(-0.6 * 12.0);
+  public static final Voltage forwardPower = Volts.of(0.6 * 12.0);
+  public static final Voltage reversePower = Volts.of(-0.6 * 12.0);
 
   // The number of encoder counts per output shaft rotation
   public static final double countsPerRev = 4.0 * 44.4;

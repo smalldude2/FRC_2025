@@ -1,13 +1,14 @@
 package frc.robot.subsystems.intake.end_effector;
 
-import edu.wpi.first.units.Units;
+import static edu.wpi.first.units.Units.*;
+
 import edu.wpi.first.units.measure.Angle;
 
 /** This file exports all the constants related to the end effector subsystem */
 public class EndEffectorConstants {
   // Rotation range limits
-  public static final Angle topLimit = Units.Degrees.of(90.0);
-  public static final Angle bottomLimit = Units.Degrees.of(0.0);
+  public static final Angle topLimit = Degrees.of(90.0);
+  public static final Angle bottomLimit = Degrees.of(0.0);
 
   // Rotation reduction constants
   public static final double gearRatio = 100;

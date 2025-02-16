@@ -13,6 +13,7 @@
 
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.drive.DriveConstants.angularSpeedLimitFraction;
 import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
 import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
@@ -38,7 +39,8 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
-import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -99,14 +101,10 @@ public class Drive extends SubsystemDM {
     modules[3] = new Module(brModuleIO, 3);
 
     // Registers the sholder motor for open loop testing
-    registerTestableModule(
-        "Swerve Front Left", flModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
-    registerTestableModule(
-        "Swerve Front Right", frModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
-    registerTestableModule(
-        "Swerve Back Left", blModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
-    registerTestableModule(
-        "Swerve Back Right", brModuleIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+    registerTestableModule("Swerve Front Left", flModuleIO, Volts.of(-4.0), Volts.of(4.0));
+    registerTestableModule("Swerve Front Right", frModuleIO, Volts.of(-4.0), Volts.of(4.0));
+    registerTestableModule("Swerve Back Left", blModuleIO, Volts.of(-4.0), Volts.of(4.0));
+    registerTestableModule("Swerve Back Right", brModuleIO, Volts.of(-4.0), Volts.of(4.0));
 
     // Usage reporting for swerve template
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
@@ -142,7 +140,7 @@ public class Drive extends SubsystemDM {
             new SysIdRoutine.Config(
                 null,
                 null,
-                Units.Seconds.of(5),
+                Seconds.of(5),
                 (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> runCharacterization(voltage), null, this));
   }
@@ -281,16 +279,16 @@ public class Drive extends SubsystemDM {
 
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return run(() -> runCharacterization(Units.Volts.zero()))
+    return run(() -> runCharacterization(Volts.zero()))
         .withTimeout(1.0)
-        .andThen(sysId.quasistatic(direction).withTimeout(Units.Seconds.of(5)));
+        .andThen(sysId.quasistatic(direction).withTimeout(Seconds.of(5)));
   }
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return run(() -> runCharacterization(Units.Volts.zero()))
+    return run(() -> runCharacterization(Volts.zero()))
         .withTimeout(1.0)
-        .andThen(sysId.dynamic(direction).withTimeout(Units.Seconds.of(3)));
+        .andThen(sysId.dynamic(direction).withTimeout(Seconds.of(3)));
   }
 
   /** Returns the module states (turn angles and drive velocities) for all of the modules. */
@@ -363,13 +361,17 @@ public class Drive extends SubsystemDM {
   }
 
   /** Returns the maximum linear speed in meters per sec. */
-  public double getMaxLinearSpeedMetersPerSec() {
+  public LinearVelocity getMaxLinearSpeedMetersPerSec() {
     return maxSpeedMetersPerSec;
   }
 
   /** Returns the maximum angular speed in radians per sec. */
-  public double getMaxAngularSpeedRadPerSec() {
-    return maxSpeedMetersPerSec / driveBaseRadius * angularSpeedLimitFraction;
+  public AngularVelocity getMaxAngularSpeedRadPerSec() {
+    // TODO: Properly reconcile these types
+    return RadiansPerSecond.of(
+        maxSpeedMetersPerSec.in(MetersPerSecond)
+            / driveBaseRadius.in(Meters)
+            * angularSpeedLimitFraction);
   }
 
   // Set up SysId routines

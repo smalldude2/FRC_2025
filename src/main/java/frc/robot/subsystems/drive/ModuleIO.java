@@ -13,7 +13,12 @@
 
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.*;
+
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
@@ -23,16 +28,16 @@ public interface ModuleIO extends OpenLoopIO {
   @AutoLog
   public static class ModuleIOInputs {
     public boolean driveConnected = false;
-    public double drivePositionRad = 0.0;
-    public double driveVelocityRadPerSec = 0.0;
-    public double driveAppliedVolts = 0.0;
-    public double driveCurrentAmps = 0.0;
+    public Angle drivePositionRad = Radian.zero();
+    public AngularVelocity driveVelocityRadPerSec = RadiansPerSecond.zero();
+    public Voltage driveAppliedVolts = Volt.zero();
+    public Current driveCurrentAmps = Amp.zero();
 
     public boolean turnConnected = false;
     public Rotation2d turnPosition = new Rotation2d();
-    public double turnVelocityRadPerSec = 0.0;
-    public double turnAppliedVolts = 0.0;
-    public double turnCurrentAmps = 0.0;
+    public AngularVelocity turnVelocityRadPerSec = RadiansPerSecond.zero();
+    public Voltage turnAppliedVolts = Volt.zero();
+    public Current turnCurrentAmps = Amp.zero();
 
     public double[] odometryTimestamps = new double[] {};
     public double[] odometryDrivePositionsRad = new double[] {};

@@ -13,6 +13,7 @@
 
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.drive.DriveConstants.*;
 import static frc.robot.util.SparkUtil.*;
 
@@ -32,7 +33,6 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -114,7 +114,8 @@ public class ModuleIOSpark implements ModuleIO {
     var driveConfig = new SparkMaxConfig();
     driveConfig
         .idleMode(IdleMode.kBrake)
-        .smartCurrentLimit(driveMotorCurrentLimit)
+        // TODO: Do we want to cast like this?
+        .smartCurrentLimit((int) driveMotorCurrentLimit.in(Amps))
         .voltageCompensation(12.0);
     driveConfig
         .encoder
@@ -131,7 +132,7 @@ public class ModuleIOSpark implements ModuleIO {
     driveConfig
         .signals
         .primaryEncoderPositionAlwaysOn(true)
-        .primaryEncoderPositionPeriodMs((int) (1000.0 / odometryFrequency))
+        .primaryEncoderPositionPeriodMs((int) (odometryFrequency.asPeriod().in(Milliseconds)))
         .primaryEncoderVelocityAlwaysOn(true)
         .primaryEncoderVelocityPeriodMs(20)
         .appliedOutputPeriodMs(20)
@@ -149,7 +150,8 @@ public class ModuleIOSpark implements ModuleIO {
     turnConfig
         .inverted(turnInverted)
         .idleMode(IdleMode.kBrake)
-        .smartCurrentLimit(turnMotorCurrentLimit)
+        // TODO: Should we cast like this?
+        .smartCurrentLimit((int) turnMotorCurrentLimit.in(Amps))
         .voltageCompensation(12.0);
     turnConfig
         .encoder
@@ -172,7 +174,7 @@ public class ModuleIOSpark implements ModuleIO {
         // .absoluteEncoderVelocityAlwaysOn(true)
         // .absoluteEncoderVelocityPeriodMs(20)
         .primaryEncoderPositionAlwaysOn(true)
-        .primaryEncoderPositionPeriodMs((int) (1000.0 / odometryFrequency))
+        .primaryEncoderPositionPeriodMs((int) (1000.0 / odometryFrequency.in(Hertz)))
         .primaryEncoderVelocityAlwaysOn(true)
         .primaryEncoderVelocityPeriodMs(20)
         .appliedOutputPeriodMs(20)
@@ -185,9 +187,7 @@ public class ModuleIOSpark implements ModuleIO {
                 turnConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters));
     tryUntilOk(
         5,
-        () ->
-            turnEncoder.setPosition(
-                customEncoder.getAbsolutePosition().getValue().in(Units.Radians)));
+        () -> turnEncoder.setPosition(customEncoder.getAbsolutePosition().getValue().in(Radians)));
 
     if (sparkStickyFault) {
       // Its okay to leak this resource because this code will only run once and we
@@ -208,13 +208,22 @@ public class ModuleIOSpark implements ModuleIO {
   public void updateInputs(ModuleIOInputs inputs) {
     // Update drive inputs
     sparkStickyFault = false;
-    ifOk(driveSpark, driveEncoder::getPosition, (value) -> inputs.drivePositionRad = value);
-    ifOk(driveSpark, driveEncoder::getVelocity, (value) -> inputs.driveVelocityRadPerSec = value);
+    ifOk(
+        driveSpark,
+        driveEncoder::getPosition,
+        (value) -> inputs.drivePositionRad = Radians.of(value));
+    ifOk(
+        driveSpark,
+        driveEncoder::getVelocity,
+        (value) -> inputs.driveVelocityRadPerSec = RadiansPerSecond.of(value));
     ifOk(
         driveSpark,
         new DoubleSupplier[] {driveSpark::getAppliedOutput, driveSpark::getBusVoltage},
-        (values) -> inputs.driveAppliedVolts = values[0] * values[1]);
-    ifOk(driveSpark, driveSpark::getOutputCurrent, (value) -> inputs.driveCurrentAmps = value);
+        (values) -> inputs.driveAppliedVolts = Volt.of(values[0] * values[1]));
+    ifOk(
+        driveSpark,
+        driveSpark::getOutputCurrent,
+        (value) -> inputs.driveCurrentAmps = Amp.of(value));
     inputs.driveConnected = !sparkStickyFault;
 
     // Update turn inputs
@@ -223,12 +232,16 @@ public class ModuleIOSpark implements ModuleIO {
         turnSpark,
         turnEncoder::getPosition,
         (value) -> inputs.turnPosition = new Rotation2d(value).minus(zeroRotation));
-    ifOk(turnSpark, turnEncoder::getVelocity, (value) -> inputs.turnVelocityRadPerSec = value);
+    ifOk(
+        turnSpark,
+        turnEncoder::getVelocity,
+        (value) -> inputs.turnVelocityRadPerSec = RadiansPerSecond.of(value));
     ifOk(
         turnSpark,
         new DoubleSupplier[] {turnSpark::getAppliedOutput, turnSpark::getBusVoltage},
-        (values) -> inputs.turnAppliedVolts = values[0] * values[1]);
-    ifOk(turnSpark, turnSpark::getOutputCurrent, (value) -> inputs.turnCurrentAmps = value);
+        (values) -> inputs.turnAppliedVolts = Volts.of(values[0] * values[1]));
+    ifOk(
+        turnSpark, turnSpark::getOutputCurrent, (value) -> inputs.turnCurrentAmps = Amps.of(value));
     inputs.turnConnected = !sparkStickyFault;
 
     // Update odometry inputs
@@ -247,12 +260,12 @@ public class ModuleIOSpark implements ModuleIO {
 
   @Override
   public void setDriveOpenLoop(Voltage output) {
-    driveSpark.setVoltage(output.in(Units.Volts));
+    driveSpark.setVoltage(output.in(Volts));
   }
 
   @Override
   public void setTurnOpenLoop(Voltage output) {
-    turnSpark.setVoltage(output.in(Units.Volts));
+    turnSpark.setVoltage(output.in(Volts));
   }
 
   @Override

@@ -1,9 +1,8 @@
 package frc.robot.subsystems.elevator;
 
-import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -46,7 +45,7 @@ public class Elevator extends SubsystemDM {
     this.elevatorIO = elevatorIO;
 
     // Registers the sholder motor for open loop testing
-    registerTestableModule("Elevator Motor", elevatorIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+    registerTestableModule("Elevator Motor", elevatorIO, Volts.of(-4.0), Volts.of(4.0));
 
     // Configure SysId
     sysId =
@@ -136,7 +135,7 @@ public class Elevator extends SubsystemDM {
 
   /** Stop the motor from moving */
   public void stop() {
-    elevatorIO.setOpenLoop(Units.Volts.zero());
+    elevatorIO.setOpenLoop(Volts.zero());
   }
 
   /** Start homing the elevator */
@@ -180,7 +179,7 @@ public class Elevator extends SubsystemDM {
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          elevatorIO.setOpenLoop(Units.Volts.zero());
+          elevatorIO.setOpenLoop(Volts.zero());
           state = State.Ready;
         })
         .withTimeout(0.5)
@@ -202,7 +201,7 @@ public class Elevator extends SubsystemDM {
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          elevatorIO.setOpenLoop(Units.Volts.zero());
+          elevatorIO.setOpenLoop(Volts.zero());
           state = State.Ready;
         })
         .withTimeout(0.5)

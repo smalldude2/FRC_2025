@@ -1,8 +1,9 @@
 package frc.robot.subsystems.elevator;
 
+import static edu.wpi.first.units.Units.*;
+
 import com.ctre.phoenix6.signals.ForwardLimitTypeValue;
 import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Voltage;
 
 // TODO: Need to know the actual values
@@ -22,7 +23,7 @@ public class ElevatorConstants {
   public static final double maxCurrent = 30.0;
   public static final double maxCurrentTime = 0.5;
   public static final double maxStatorCurrent = 60.0;
-  public static final Voltage homeOpenLoopPower = Units.Volts.of(-0.2 * 12.0);
+  public static final Voltage homeOpenLoopPower = Volts.of(-0.2 * 12.0);
   public static final int currentLimitMaxCycles = 3;
 
   // CAN Ids

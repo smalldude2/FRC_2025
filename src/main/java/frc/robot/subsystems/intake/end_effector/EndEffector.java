@@ -1,9 +1,8 @@
 package frc.robot.subsystems.intake.end_effector;
 
-import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -31,8 +30,7 @@ public class EndEffector extends SubsystemDM {
     this.endEffectorIO = endEffectorIO;
 
     // Registers the sholder motor for open loop testing
-    registerTestableModule(
-        "End Effector", endEffectorIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+    registerTestableModule("End Effector", endEffectorIO, Volts.of(-4.0), Volts.of(4.0));
 
     // Configure SysId
     sysId =
@@ -87,21 +85,21 @@ public class EndEffector extends SubsystemDM {
    */
   public void setAngle(Angle angle) {
     // Get the angle in radians and normalize it
-    double rad = MathUtil.angleModulus(angle.in(Units.Radians));
+    double rad = MathUtil.angleModulus(angle.in(Radians));
 
     // Clamp the angle to be within the legal range
     rad =
         MathUtil.clamp(
             rad,
-            EndEffectorConstants.bottomLimit.in(Units.Radians),
-            EndEffectorConstants.topLimit.in(Units.Radians));
+            EndEffectorConstants.bottomLimit.in(Radians),
+            EndEffectorConstants.topLimit.in(Radians));
 
     // Record the setpoint in the telemetry
     Logger.recordOutput(
-        "EndEffector/LastSetpoint", Angle.ofRelativeUnits(rad, Units.Radians).in(Units.Degrees));
+        "EndEffector/LastSetpoint", Angle.ofRelativeUnits(rad, Radians).in(Degrees));
 
     // Send the new setpoint to the motor
-    endEffectorIO.setAngle(Units.Radians.of(rad));
+    endEffectorIO.setAngle(Radians.of(rad));
   }
 
   /**
@@ -115,7 +113,7 @@ public class EndEffector extends SubsystemDM {
 
   /** Stop the motor from moving */
   public void stop() {
-    endEffectorIO.setOpenLoop(Units.Volts.zero());
+    endEffectorIO.setOpenLoop(Volts.zero());
   }
 
   /**
@@ -132,7 +130,7 @@ public class EndEffector extends SubsystemDM {
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          endEffectorIO.setOpenLoop(Units.Volts.zero());
+          endEffectorIO.setOpenLoop(Volts.zero());
         })
         .withTimeout(0.5)
         .andThen(sysId.quasistatic(direction))
@@ -153,7 +151,7 @@ public class EndEffector extends SubsystemDM {
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(() -> {
-          endEffectorIO.setOpenLoop(Units.Volts.zero());
+          endEffectorIO.setOpenLoop(Volts.zero());
         })
         .withTimeout(0.5)
         .andThen(sysId.dynamic(direction))

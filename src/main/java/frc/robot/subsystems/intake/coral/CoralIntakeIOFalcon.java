@@ -1,5 +1,6 @@
 package frc.robot.subsystems.intake.coral;
 
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.util.Phoenix5Util.ifOk;
 import static frc.robot.util.Phoenix5Util.phoenix5StickyFault;
 import static frc.robot.util.Phoenix5Util.tryUntilOk;
@@ -9,7 +10,6 @@ import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
@@ -49,7 +49,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
                   CoralIntakeConstants.maxCurrentTime));
 
           intakeMotor.setNeutralMode(NeutralMode.Brake);
-          intakeMotor.setInverted(position.inverted());
+          intakeMotor.setInverted(this.position.inverted());
 
           // intakeMotor.setSensorPhase(???);
           intakeMotor.configSelectedFeedbackSensor(FeedbackDevice.QuadEncoder);
@@ -62,7 +62,9 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
       new Alert(
-              "Coral intake motor (canid: " + position.canid() + ") did not initialize correctly",
+              "Coral intake motor (canid: "
+                  + this.position.canid()
+                  + ") did not initialize correctly",
               AlertType.kError)
           .set(true);
     }
@@ -76,23 +78,23 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
     ifOk(
         intakeMotor,
         intakeMotor::getSelectedSensorPosition,
-        (double value) -> inputs.position = value);
+        (double value) -> inputs.position = Radian.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getSelectedSensorVelocity,
-        (double value) -> inputs.velocity = value);
+        (double value) -> inputs.velocity = RadiansPerSecond.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getMotorOutputVoltage,
-        (double value) -> inputs.appliedVolts = value);
+        (double value) -> inputs.appliedVolts = Volt.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getSupplyCurrent,
-        (double value) -> inputs.currentSupplyAmps = value);
+        (double value) -> inputs.currentSupplyAmps = Amp.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getStatorCurrent,
-        (double value) -> inputs.currentStatorAmps = value);
+        (double value) -> inputs.currentStatorAmps = Amp.of(value));
     inputs.lastPositionSetpoint = lastClosedLoopSetpoint;
 
     inputs.connected = !phoenix5StickyFault;
@@ -105,8 +107,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
    */
   @Override
   public void setOpenLoop(Voltage output) {
-    intakeMotor.set(
-        ControlMode.PercentOutput, output.in(Units.Volts) / intakeMotor.getBusVoltage());
+    intakeMotor.set(ControlMode.PercentOutput, output.in(Volts) / intakeMotor.getBusVoltage());
   }
 
   @Override
@@ -116,7 +117,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
     double encoderDelta =
         len.div(CoralIntakeConstants.compressedWheelCircumference)
             .times(CoralIntakeConstants.countsPerRev)
-            .in(Units.Value);
+            .in(Value);
 
     lastClosedLoopSetpoint = encoderPosition + encoderDelta;
     intakeMotor.set(ControlMode.MotionMagic, lastClosedLoopSetpoint);

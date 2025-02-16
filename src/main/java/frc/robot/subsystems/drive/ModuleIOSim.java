@@ -18,7 +18,6 @@ import static frc.robot.subsystems.drive.DriveConstants.*;
 
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.SparkUtil;
 import java.util.Arrays;
@@ -35,20 +34,18 @@ public class ModuleIOSim implements ModuleIO {
   private boolean turnClosedLoop = false;
   private final PIDController driveController = new PIDController(driveSimP, 0, driveSimD);
   private final PIDController turnController = new PIDController(turnSimP, 0, turnSimD);
-  private double driveFFVolts = 0.0;
-  private double driveAppliedVolts = 0.0;
-  private double turnAppliedVolts = 0.0;
+  private Voltage driveFFVolts = Volt.zero();
+  private Voltage driveAppliedVolts = Volt.zero();
+  private Voltage turnAppliedVolts = Volt.zero();
 
   public ModuleIOSim(SwerveModuleSimulation moduleSimulation) {
     this.moduleSimulation = moduleSimulation;
     this.driveMotor =
         moduleSimulation
             .useGenericMotorControllerForDrive()
-            .withCurrentLimit(Amps.of(driveMotorCurrentLimit));
+            .withCurrentLimit(driveMotorCurrentLimit);
     this.turnMotor =
-        moduleSimulation
-            .useGenericControllerForSteer()
-            .withCurrentLimit(Amps.of(turnMotorCurrentLimit));
+        moduleSimulation.useGenericControllerForSteer().withCurrentLimit(turnMotorCurrentLimit);
 
     // Enable wrapping for turn PID
     turnController.enableContinuousInput(-Math.PI, Math.PI);
@@ -59,37 +56,37 @@ public class ModuleIOSim implements ModuleIO {
     // Run closed-loop control
     if (driveClosedLoop) {
       driveAppliedVolts =
-          driveFFVolts
-              + driveController.calculate(
-                  moduleSimulation.getDriveWheelFinalSpeed().in(RadiansPerSecond));
+          driveFFVolts.plus(
+              Volt.of(
+                  driveController.calculate(
+                      moduleSimulation.getDriveWheelFinalSpeed().in(RadiansPerSecond))));
     } else {
       driveController.reset();
     }
     if (turnClosedLoop) {
       turnAppliedVolts =
-          turnController.calculate(moduleSimulation.getSteerAbsoluteFacing().getRadians());
+          Volt.of(turnController.calculate(moduleSimulation.getSteerAbsoluteFacing().getRadians()));
     } else {
       turnController.reset();
     }
 
     // Update simulation state
-    driveMotor.requestVoltage(Volts.of(driveAppliedVolts));
-    turnMotor.requestVoltage(Volts.of(turnAppliedVolts));
+    driveMotor.requestVoltage(driveAppliedVolts);
+    turnMotor.requestVoltage(turnAppliedVolts);
 
     // Update drive inputs
     inputs.driveConnected = true;
-    inputs.drivePositionRad = moduleSimulation.getDriveWheelFinalPosition().in(Radians);
-    inputs.driveVelocityRadPerSec = moduleSimulation.getDriveWheelFinalSpeed().in(RadiansPerSecond);
+    inputs.drivePositionRad = moduleSimulation.getDriveWheelFinalPosition();
+    inputs.driveVelocityRadPerSec = moduleSimulation.getDriveWheelFinalSpeed();
     inputs.driveAppliedVolts = driveAppliedVolts;
-    inputs.driveCurrentAmps = Math.abs(moduleSimulation.getDriveMotorStatorCurrent().in(Amps));
+    inputs.driveCurrentAmps = moduleSimulation.getDriveMotorStatorCurrent();
 
     // Update turn inputs
     inputs.turnConnected = true;
     inputs.turnPosition = moduleSimulation.getSteerAbsoluteFacing();
-    inputs.turnVelocityRadPerSec =
-        moduleSimulation.getSteerAbsoluteEncoderSpeed().in(RadiansPerSecond);
+    inputs.turnVelocityRadPerSec = moduleSimulation.getSteerAbsoluteEncoderSpeed();
     inputs.turnAppliedVolts = turnAppliedVolts;
-    inputs.turnCurrentAmps = Math.abs(moduleSimulation.getSteerMotorStatorCurrent().in(Amps));
+    inputs.turnCurrentAmps = moduleSimulation.getSteerMotorStatorCurrent();
 
     // Update odometry inputs
     inputs.odometryTimestamps = SparkUtil.getSimulationOdometryTimeStamps();
@@ -103,19 +100,20 @@ public class ModuleIOSim implements ModuleIO {
   @Override
   public void setDriveOpenLoop(Voltage output) {
     driveClosedLoop = false;
-    driveAppliedVolts = output.in(Units.Volts);
+    driveAppliedVolts = output;
   }
 
   @Override
   public void setTurnOpenLoop(Voltage output) {
     turnClosedLoop = false;
-    turnAppliedVolts = output.in(Units.Volts);
+    turnAppliedVolts = output;
   }
 
   @Override
   public void setDriveVelocity(double velocityRadPerSec) {
     driveClosedLoop = true;
-    driveFFVolts = driveSimKs * Math.signum(velocityRadPerSec) + driveSimKv * velocityRadPerSec;
+    driveFFVolts =
+        Volt.of(driveSimKs * Math.signum(velocityRadPerSec) + driveSimKv * velocityRadPerSec);
     driveController.setSetpoint(velocityRadPerSec);
   }
 

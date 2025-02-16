@@ -1,5 +1,10 @@
 package frc.robot.subsystems.intake.algae;
 
+import static edu.wpi.first.units.Units.*;
+
+import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
@@ -9,11 +14,11 @@ public interface AlgaeIntakeIO extends OpenLoopIO {
   @AutoLog
   public static class AlgaeIntakeIOInputs {
     public boolean connected = false;
-    public double position = 0.0;
-    public double velocity = 0.0;
-    public double appliedVolts = 0.0;
-    public double currentSupplyAmps = 0.0;
-    public double currentStatorAmps = 0.0;
+    public Angle position = Radian.zero();
+    public AngularVelocity velocity = RadiansPerSecond.zero();
+    public Voltage appliedVolts = Volt.zero();
+    public Current currentSupplyAmps = Amp.zero();
+    public Current currentStatorAmps = Amp.zero();
   }
 
   public void updateInputs(AlgaeIntakeIOInputs inputs);

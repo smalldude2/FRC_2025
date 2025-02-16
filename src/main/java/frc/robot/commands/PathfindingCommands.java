@@ -97,7 +97,8 @@ public class PathfindingCommands {
 
     Pose2d initialPoint =
         aprilTag.transformBy(
-            new Transform2d(DriveConstants.wheelBase / 2.0, offset.in(Meters), Rotation2d.kZero));
+            new Transform2d(
+                DriveConstants.wheelBase.in(Meters) / 2.0, offset.in(Meters), Rotation2d.kZero));
     Pose2d center =
         new Pose2d(
             aprilTag.getTranslation().plus(aprilTag2.getTranslation()).div(2.0), Rotation2d.kZero);
@@ -123,7 +124,8 @@ public class PathfindingCommands {
       Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(aprilTags[i]).get().toPose2d();
       Pose2d centerChute =
           aprilTag.transformBy(
-              new Transform2d(DriveConstants.wheelBase / 2.0, offset.in(Meters), Rotation2d.kZero));
+              new Transform2d(
+                  DriveConstants.wheelBase.in(Meters) / 2.0, offset.in(Meters), Rotation2d.kZero));
 
       for (int chute = -4; chute <= 4; chute++) {
         Pose2d chutePoint =
@@ -144,7 +146,8 @@ public class PathfindingCommands {
       Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(aprilTags[i]).get().toPose2d();
       Pose2d processor =
           aprilTag.transformBy(
-              new Transform2d(DriveConstants.wheelBase / 2.0, offset.in(Meters), Rotation2d.kZero));
+              new Transform2d(
+                  DriveConstants.wheelBase.in(Meters) / 2.0, offset.in(Meters), Rotation2d.kZero));
 
       list.add(lineUpPath(processor));
     }

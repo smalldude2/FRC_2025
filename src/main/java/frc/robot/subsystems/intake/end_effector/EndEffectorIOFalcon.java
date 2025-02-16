@@ -1,5 +1,6 @@
 package frc.robot.subsystems.intake.end_effector;
 
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.util.Phoenix6Util.ifOk;
 import static frc.robot.util.Phoenix6Util.phoenix6StickyFault;
 import static frc.robot.util.Phoenix6Util.tryUntilOk;
@@ -17,7 +18,6 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
@@ -127,7 +127,7 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     final MotionMagicVoltage request = new MotionMagicVoltage(0);
 
     // Set target position
-    endEffectorMotor.setControl(request.withPosition(angle.in(Units.Rotations)));
+    endEffectorMotor.setControl(request.withPosition(angle.in(Rotations)));
   }
 
   /**
@@ -141,7 +141,7 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
    */
   @Override
   public void setOpenLoop(Voltage output) {
-    endEffectorMotor.setVoltage(output.in(Units.Volts));
+    endEffectorMotor.setVoltage(output.in(Volts));
   }
 
   /**
@@ -157,11 +157,10 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
         .apply(
             new SoftwareLimitSwitchConfigs()
                 .withForwardSoftLimitEnable(true)
-                .withForwardSoftLimitThreshold(
-                    EndEffectorConstants.topLimit.in(Units.Rotations) - 0.05)
+                .withForwardSoftLimitThreshold(EndEffectorConstants.topLimit.in(Rotations) - 0.05)
                 .withReverseSoftLimitEnable(true)
                 .withReverseSoftLimitThreshold(
-                    EndEffectorConstants.bottomLimit.in(Units.Rotations) + 0.05));
+                    EndEffectorConstants.bottomLimit.in(Rotations) + 0.05));
   }
 
   /**

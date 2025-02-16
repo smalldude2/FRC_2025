@@ -13,12 +13,13 @@
 
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.drive.DriveConstants.*;
 
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -54,7 +55,7 @@ public class Module {
     int sampleCount = inputs.odometryTimestamps.length; // All signals are sampled together
     odometryPositions = new SwerveModulePosition[sampleCount];
     for (int i = 0; i < sampleCount; i++) {
-      double positionMeters = inputs.odometryDrivePositionsRad[i] * wheelRadiusMeters;
+      Distance positionMeters = wheelRadiusMeters.times(inputs.odometryDrivePositionsRad[i]);
       Rotation2d angle = inputs.odometryTurnPositions[i];
       odometryPositions[i] = new SwerveModulePosition(positionMeters, angle);
     }
@@ -71,7 +72,8 @@ public class Module {
     state.cosineScale(inputs.turnPosition);
 
     // Apply setpoints
-    io.setDriveVelocity(state.speedMetersPerSecond / wheelRadiusMeters);
+    // TODO: Check/fix this type.
+    io.setDriveVelocity(state.speedMetersPerSecond / wheelRadiusMeters.in(Meters));
     io.setTurnPosition(state.angle);
   }
 
@@ -83,8 +85,8 @@ public class Module {
 
   /** Disables all outputs to motors. */
   public void stop() {
-    io.setDriveOpenLoop(Units.Volts.zero());
-    io.setTurnOpenLoop(Units.Volts.zero());
+    io.setDriveOpenLoop(Volts.zero());
+    io.setTurnOpenLoop(Volts.zero());
   }
 
   /** Returns the current turn angle of the module. */
@@ -93,13 +95,14 @@ public class Module {
   }
 
   /** Returns the current drive position of the module in meters. */
-  public double getPositionMeters() {
-    return inputs.drivePositionRad * wheelRadiusMeters;
+  public Distance getPositionMeters() {
+    // TODO: Check/fix this type.
+    return Meters.of(wheelRadiusMeters.in(Meters) * (inputs.drivePositionRad).in(Radians));
   }
 
   /** Returns the current drive velocity of the module in meters per second. */
   public double getVelocityMetersPerSec() {
-    return inputs.driveVelocityRadPerSec * wheelRadiusMeters;
+    return inputs.driveVelocityRadPerSec.in(RadiansPerSecond) * wheelRadiusMeters.in(Meters);
   }
 
   /** Returns the module position (turn angle and drive position). */
@@ -124,11 +127,11 @@ public class Module {
 
   /** Returns the module position in radians. */
   public double getWheelRadiusCharacterizationPosition() {
-    return inputs.drivePositionRad;
+    return inputs.drivePositionRad.in(Radians);
   }
 
   /** Returns the module velocity in rad/sec. */
   public double getFFCharacterizationVelocity() {
-    return inputs.driveVelocityRadPerSec;
+    return inputs.driveVelocityRadPerSec.in(RadiansPerSecond);
   }
 }

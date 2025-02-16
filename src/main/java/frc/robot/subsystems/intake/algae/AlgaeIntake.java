@@ -1,6 +1,7 @@
 package frc.robot.subsystems.intake.algae;
 
-import edu.wpi.first.units.Units;
+import static edu.wpi.first.units.Units.*;
+
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -44,7 +45,7 @@ public class AlgaeIntake extends SubsystemDM {
 
       // Register each motor in the open loop testing mode
       AlgaeIntakeIO module = algaeIntakeIOs[i];
-      registerTestableModule("Algae Motor " + i, module, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+      registerTestableModule("Algae Motor " + i, module, Volts.of(-4.0), Volts.of(4.0));
     }
 
     // Configure SysId
@@ -53,7 +54,7 @@ public class AlgaeIntake extends SubsystemDM {
             new SysIdRoutine.Config(
                 null,
                 null,
-                Time.ofBaseUnits(3.0, Units.Seconds),
+                Time.ofBaseUnits(3.0, Seconds),
                 (state) -> Logger.recordOutput("AlgaeIntake/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage), null, this));
   }
@@ -77,7 +78,8 @@ public class AlgaeIntake extends SubsystemDM {
     boolean atCurrentLimit = false;
     for (var input : algaeIntakeInputs) {
       if (input.connected) {
-        atCurrentLimit |= input.currentSupplyAmps > AlgaeIntakeConstants.fullyInCurrent;
+        atCurrentLimit |=
+            input.currentSupplyAmps.in(Amps) > AlgaeIntakeConstants.fullyInCurrent.in(Amps);
       }
     }
 
@@ -113,7 +115,7 @@ public class AlgaeIntake extends SubsystemDM {
    * @return A command that calls {@link #intake()}
    */
   public void stop() {
-    openLoopAll(Units.Volts.zero());
+    openLoopAll(Volts.zero());
   }
 
   /**
@@ -185,7 +187,7 @@ public class AlgaeIntake extends SubsystemDM {
       io.setOpenLoop(voltage);
     }
 
-    double volts = voltage.in(Units.Volts);
+    double volts = voltage.in(Volts);
     if (volts > 0.0) {
       state = State.Forward;
     } else if (volts < 0.0) {
@@ -197,16 +199,14 @@ public class AlgaeIntake extends SubsystemDM {
 
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return run(() -> openLoopAll(Units.Volts.zero()))
+    return run(() -> openLoopAll(Volts.zero()))
         .withTimeout(1.0)
         .andThen(sysId.quasistatic(direction));
   }
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return run(() -> openLoopAll(Units.Volts.zero()))
-        .withTimeout(1.0)
-        .andThen(sysId.dynamic(direction));
+    return run(() -> openLoopAll(Volts.zero())).withTimeout(1.0).andThen(sysId.dynamic(direction));
   }
 
   // Set up SysId routines

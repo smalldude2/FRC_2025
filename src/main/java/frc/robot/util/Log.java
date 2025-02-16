@@ -23,7 +23,7 @@ public class Log {
   /**
    * Logs a format string to the console
    *
-   * @param pattern   The format string
+   * @param pattern The format string
    * @param arguments The objects to substitute into the format string
    * @see PrintStream#printf(String, Object...)
    */

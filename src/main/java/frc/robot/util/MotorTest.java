@@ -1,6 +1,7 @@
 package frc.robot.util;
 
-import edu.wpi.first.units.Units;
+import static edu.wpi.first.units.Units.*;
+
 import frc.robot.util.hid.SmartHIDXbox;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -34,17 +35,17 @@ public class MotorTest {
 
       double output;
       if (alpha > 0.0) {
-        output = alpha * motor.maxOutput().in(Units.Volts);
+        output = alpha * motor.maxOutput().in(Volts);
       } else {
-        output = -alpha * motor.minOutput().in(Units.Volts);
+        output = -alpha * motor.minOutput().in(Volts);
       }
 
-      motor.motor().setOpenLoop(Units.Volts.of(output));
+      motor.motor().setOpenLoop(Volts.of(output));
     }
 
     for (SubsystemDM.Motor motor2 : SubsystemDM.ALL_MOTORS) {
       if (motor2 != motor) {
-        motor2.motor().setOpenLoop(Units.Volts.zero());
+        motor2.motor().setOpenLoop(Volts.zero());
       }
     }
   }

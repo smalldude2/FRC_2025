@@ -1,5 +1,6 @@
 package frc.robot.subsystems.intake.algae;
 
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.util.Phoenix5Util.ifOk;
 import static frc.robot.util.Phoenix5Util.phoenix5StickyFault;
 import static frc.robot.util.Phoenix5Util.tryUntilOk;
@@ -8,7 +9,6 @@ import com.ctre.phoenix.motorcontrol.ControlMode;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -34,14 +34,16 @@ public class AlgaeIntakeIOFalcon implements AlgaeIntakeIO {
           // TODO: Consider using configAllSettings() to avoid making multiple calls
 
           intakeMotor.configFactoryDefault();
-          intakeMotor.configContinuousCurrentLimit(AlgaeIntakeConstants.maxStatorCurrent);
+          // Do we want to cast like this?
+          intakeMotor.configContinuousCurrentLimit(
+              (int) AlgaeIntakeConstants.maxStatorCurrent.in(Amps));
           intakeMotor.enableCurrentLimit(true);
           intakeMotor.configSupplyCurrentLimit(
               new SupplyCurrentLimitConfiguration(
                   true,
-                  AlgaeIntakeConstants.maxCurrent / 4.0,
-                  AlgaeIntakeConstants.maxCurrent,
-                  AlgaeIntakeConstants.maxCurrentTime));
+                  AlgaeIntakeConstants.maxCurrent.div(4.0).in(Amps),
+                  AlgaeIntakeConstants.maxCurrent.in(Amps),
+                  AlgaeIntakeConstants.maxCurrentTime.in(Seconds)));
 
           intakeMotor.setNeutralMode(NeutralMode.Brake);
           intakeMotor.setInverted(position.inverted());
@@ -68,23 +70,23 @@ public class AlgaeIntakeIOFalcon implements AlgaeIntakeIO {
     ifOk(
         intakeMotor,
         intakeMotor::getSelectedSensorPosition,
-        (double value) -> inputs.position = value);
+        (double value) -> inputs.position = Radian.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getSelectedSensorVelocity,
-        (double value) -> inputs.velocity = value);
+        (double value) -> inputs.velocity = RadiansPerSecond.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getMotorOutputVoltage,
-        (double value) -> inputs.appliedVolts = value);
+        (double value) -> inputs.appliedVolts = Volt.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getSupplyCurrent,
-        (double value) -> inputs.currentSupplyAmps = value);
+        (double value) -> inputs.currentSupplyAmps = Amp.of(value));
     ifOk(
         intakeMotor,
         intakeMotor::getStatorCurrent,
-        (double value) -> inputs.currentStatorAmps = value);
+        (double value) -> inputs.currentStatorAmps = Amp.of(value));
 
     inputs.connected = !phoenix5StickyFault;
   }
@@ -96,6 +98,6 @@ public class AlgaeIntakeIOFalcon implements AlgaeIntakeIO {
    */
   @Override
   public void setOpenLoop(Voltage output) {
-    intakeMotor.set(ControlMode.PercentOutput, output.in(Units.Volts) / 12.0);
+    intakeMotor.set(ControlMode.PercentOutput, output.in(Volts) / 12.0);
   }
 }

@@ -13,6 +13,8 @@
 
 package frc.robot.commands;
 
+import static edu.wpi.first.units.Units.*;
+
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.math.filter.SlewRateLimiter;
@@ -22,7 +24,6 @@ import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
-import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Timer;
@@ -87,9 +88,9 @@ public class DriveCommands {
           // Convert to field relative speeds & send command
           ChassisSpeeds speeds =
               new ChassisSpeeds(
-                  linearVelocity.getX() * drive.getMaxLinearSpeedMetersPerSec(),
-                  linearVelocity.getY() * drive.getMaxLinearSpeedMetersPerSec(),
-                  omega * drive.getMaxAngularSpeedRadPerSec());
+                  linearVelocity.getX() * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
+                  linearVelocity.getY() * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
+                  omega * drive.getMaxAngularSpeedRadPerSec().in(RadiansPerSecond));
           boolean isFlipped =
               DriverStation.getAlliance().isPresent()
                   && DriverStation.getAlliance().get() == Alliance.Red;
@@ -138,8 +139,10 @@ public class DriveCommands {
               // Convert to field relative speeds & send command
               ChassisSpeeds speeds =
                   new ChassisSpeeds(
-                      linearVelocity.getX() * drive.getMaxLinearSpeedMetersPerSec(),
-                      linearVelocity.getY() * drive.getMaxLinearSpeedMetersPerSec(),
+                      linearVelocity.getX()
+                          * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
+                      linearVelocity.getY()
+                          * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
                       omega);
               boolean isFlipped =
                   DriverStation.getAlliance().isPresent()
@@ -178,7 +181,7 @@ public class DriveCommands {
         // Allow modules to orient
         Commands.run(
                 () -> {
-                  drive.runCharacterization(Units.Volts.zero());
+                  drive.runCharacterization(Volts.zero());
                 },
                 drive)
             .withTimeout(FF_START_DELAY),
@@ -190,7 +193,7 @@ public class DriveCommands {
         Commands.run(
                 () -> {
                   double voltage = timer.get() * FF_RAMP_RATE;
-                  drive.runCharacterization(Units.Volts.of(voltage));
+                  drive.runCharacterization(Volts.of(voltage));
                   velocitySamples.add(drive.getFFCharacterizationVelocity());
                   voltageSamples.add(voltage);
                 },
@@ -272,7 +275,10 @@ public class DriveCommands {
                         wheelDelta += Math.abs(positions[i] - state.positions[i]) / 4.0;
                       }
                       double wheelRadius =
-                          (state.gyroDelta * DriveConstants.driveBaseRadius) / wheelDelta;
+                          DriveConstants.driveBaseRadius
+                              .times(state.gyroDelta)
+                              .div(wheelDelta)
+                              .in(Meters);
 
                       NumberFormat formatter = new DecimalFormat("#0.000");
                       System.out.println(
