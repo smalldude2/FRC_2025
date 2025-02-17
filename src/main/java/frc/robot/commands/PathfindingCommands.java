@@ -90,26 +90,29 @@ public class PathfindingCommands {
         Set.of(drive));
   }
 
-  // This impl is a disaster but it works
+  /** Builds a list of paths to points affound the reef */
   private static List<PathPlannerPath> buildReafPositions(Distance offset) {
+    // Get two opposite reef april tags
     Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(18).get().toPose2d();
     Pose2d aprilTag2 = VisionConstants.aprilTagLayout.getTagPose(21).get().toPose2d();
 
+    // Offset one by the robot's radius and the provided horisontal offset
+    // This is used as the point rotated about the center
     Pose2d initialPoint =
         aprilTag.transformBy(
             new Transform2d(
                 DriveConstants.wheelBase.in(Meters) / 2.0, offset.in(Meters), Rotation2d.kZero));
-    Pose2d center =
-        new Pose2d(
-            aprilTag.getTranslation().plus(aprilTag2.getTranslation()).div(2.0), Rotation2d.kZero);
 
-    Transform2d delta = initialPoint.minus(center);
+    // The center is the average of the both april tag's positions
+    Translation2d center = aprilTag.getTranslation().plus(aprilTag2.getTranslation()).div(2.0);
 
-    List<PathPlannerPath> list = new ArrayList<>();
     int positions = 6;
+    List<PathPlannerPath> list = new ArrayList<>();
     for (int i = 0; i < positions; i++) {
+      // For each reef position, rotate the initial point about the center
+      // `i/positions` of a rotation
       Rotation2d rot = new Rotation2d(Degrees.of(360.0 / positions * i));
-      Pose2d point = center.plus(new Transform2d(Translation2d.kZero, rot).plus(delta));
+      Pose2d point = initialPoint.rotateAround(center, rot);
 
       list.add(lineUpPath(point));
     }
@@ -117,6 +120,7 @@ public class PathfindingCommands {
     return list;
   }
 
+  /** Builds a list of paths to points in front of each human player chute */
   private static List<PathPlannerPath> buildCoralChutePositions(Distance offset, int... aprilTags) {
     List<PathPlannerPath> list = new ArrayList<>();
 
@@ -139,6 +143,7 @@ public class PathfindingCommands {
     return list;
   }
 
+  /** Builds a list of paths to points in front of the processor */
   private static List<PathPlannerPath> buildProcessorPositions(Distance offset, int... aprilTags) {
     List<PathPlannerPath> list = new ArrayList<>();
 
@@ -155,6 +160,7 @@ public class PathfindingCommands {
     return list;
   }
 
+  /** Takes a provided point and generates a path leading up to it */
   private static PathPlannerPath lineUpPath(Pose2d endPoint) {
     Pose2d startPoint =
         endPoint.transformBy(new Transform2d(LINEUP_DISTANCE.in(Meters), 0.0, Rotation2d.kZero));
@@ -175,12 +181,12 @@ public class PathfindingCommands {
   }
 
   /**
-   * Returns the nearest PathPlannerPath from a list of PathPlannerPaths. If two or more poses in
+   * Returns the nearest PathPlannerPath from a list of PathPlannerPaths. If two or more paths in
    * the list have the same distance from this pose, return the one with the closest rotation
    * component.
    *
-   * @param poses The list of poses to find the nearest.
-   * @return The nearest Pose2d from the list.
+   * @param paths The list of paths to find the nearest.
+   * @return The nearest PathPlannerPath from the list.
    */
   // Adapted from the implementation is `Pose2d`
   private static PathPlannerPath nearest(Pose2d reference, List<PathPlannerPath> paths) {
