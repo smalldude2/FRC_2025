@@ -1,6 +1,8 @@
 package frc.robot.util.hid;
 
 import edu.wpi.first.math.Pair;
+import edu.wpi.first.wpilibj.Alert;
+import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.GenericHID.HIDType;
 import edu.wpi.first.wpilibj.event.EventLoop;
@@ -17,6 +19,7 @@ public class SmartHID {
   private final String purpose;
   private final Set<String> preferedController;
   private final EventLoop loop;
+  private final Alert noBackendAlert;
 
   private GenericHID backend;
   private String cachedControllerName = "";
@@ -25,8 +28,12 @@ public class SmartHID {
     this.purpose = purpose;
     this.preferedController =
         preferedController.stream().map(SmartHID::stripName).collect(Collectors.toSet());
-
     this.loop = loop;
+
+    // Create an alert to indicate when joysticks are not found
+    this.noBackendAlert =
+        new Alert("Joysticks for '" + purpose + "' not found", AlertType.kWarning);
+    this.noBackendAlert.set(true);
 
     JoystickProber.INSTANCE.registerHID(this);
   }
@@ -54,6 +61,7 @@ public class SmartHID {
   }
 
   void setBackend(GenericHID hid) {
+    // Log when the joysticks are connected and disconnected
     if (hid != null && (backend == null || hid.getPort() != backend.getPort())) {
       String name = stripName(hid.getName());
       Log.logf(
@@ -70,7 +78,10 @@ public class SmartHID {
       Log.logf("Disconnected '%s' from '%s'", cachedControllerName, purpose);
     }
 
-    this.backend = hid;
+    // Update the missing joysticks alart
+    noBackendAlert.set(hid == null);
+
+    backend = hid;
   }
 
   private static String stripName(String name) {
@@ -144,8 +155,7 @@ public class SmartHID {
    */
   public Trigger button(int button) {
     return m_buttonCache.computeIfAbsent(
-        button,
-        k -> new Trigger(this.loop, () -> readBool((controller) -> controller.getRawButton(k))));
+        button, k -> new Trigger(loop, () -> readBool((controller) -> controller.getRawButton(k))));
   }
 
   /**
@@ -175,9 +185,7 @@ public class SmartHID {
     // angle can be -1, so use 3600 instead of 360
     return m_povCache.computeIfAbsent(
         pov * 3600 + angle,
-        k ->
-            new Trigger(
-                this.loop, () -> readBool((controller) -> controller.getPOV(pov) == angle)));
+        k -> new Trigger(loop, () -> readBool((controller) -> controller.getPOV(pov) == angle)));
   }
 
   /**
@@ -283,8 +291,7 @@ public class SmartHID {
         Pair.of(axis, threshold),
         k ->
             new Trigger(
-                this.loop,
-                () -> readBool((controller) -> controller.getRawAxis(axis) < threshold)));
+                loop, () -> readBool((controller) -> controller.getRawAxis(axis) < threshold)));
   }
 
   /**
@@ -301,8 +308,7 @@ public class SmartHID {
         Pair.of(axis, threshold),
         k ->
             new Trigger(
-                this.loop,
-                () -> readBool((controller) -> controller.getRawAxis(axis) > threshold)));
+                loop, () -> readBool((controller) -> controller.getRawAxis(axis) > threshold)));
   }
 
   /**
@@ -320,7 +326,7 @@ public class SmartHID {
         Pair.of(axis, threshold),
         k ->
             new Trigger(
-                this.loop,
+                loop,
                 () -> readBool((controller) -> Math.abs(controller.getRawAxis(axis)) > threshold)));
   }
 
