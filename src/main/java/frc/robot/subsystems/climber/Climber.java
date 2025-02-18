@@ -40,7 +40,7 @@ public class Climber extends SubsystemDM {
     climberIOs = new ClimberIO[] {spear, arm};
 
     registerTestableModule("Climber Motor Spear", spear, Units.Volts.of(-4.0), Units.Volts.of(4.0));
-    registerTestableModule("Climber Motor Arm", spear, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+    registerTestableModule("Climber Motor Arm", arm, Units.Volts.of(-4.0), Units.Volts.of(4.0));
 
     this.climberInputs = new ClimberIOInputsAutoLogged[climberIOs.length];
     this.currentLimitCycles = new int[climberIOs.length];
@@ -57,34 +57,35 @@ public class Climber extends SubsystemDM {
   public void periodic() {
     // Read inputs from each motor
     boolean[] currentLimitHit = new boolean[climberIOs.length];
-    for (int i = 0; i < climberIOs.length; i++) {
-      var input = climberInputs[i];
-      climberIOs[i].updateInputs(input);
-      Logger.processInputs("Climber/Motor" + i, input);
+    for (int motorIdx = 0; motorIdx < climberIOs.length; motorIdx++) {
+      var input = climberInputs[motorIdx];
+      climberIOs[motorIdx].updateInputs(input);
+      Logger.processInputs("Climber/Motor" + motorIdx, input);
 
       // Handle current limiting
       {
         if (input.currentSupplyAmps.gt(ClimberConstants.softCurrentLimit)) {
-          currentLimitCycles[i] += 1;
+          currentLimitCycles[motorIdx] += 1;
         } else {
-          currentLimitCycles[i] = 0;
+          currentLimitCycles[motorIdx] = 0;
         }
 
-        currentLimitHit[i] = currentLimitCycles[i] > ClimberConstants.softCurrentLimitMaxCycles;
-        if (currentLimitHit[i]) {
+        currentLimitHit[motorIdx] =
+            currentLimitCycles[motorIdx] > ClimberConstants.softCurrentLimitMaxCycles;
+        if (currentLimitHit[motorIdx]) {
           // TODO: Is stopping the desired behaivor?
-          stop(i);
+          stop(motorIdx);
           Log.log("Climber hit high current, stopping");
         }
       }
 
       // Handle limit switches
       {
-        if (input.forwardLimitSwitch && state[i] == State.Forward) {
-          stop(i);
+        if (input.forwardLimitSwitch && state[motorIdx] == State.Forward) {
+          stop(motorIdx);
         }
-        if (input.reverseLimitSwitch && state[i] == State.Reverse) {
-          stop(i);
+        if (input.reverseLimitSwitch && state[motorIdx] == State.Reverse) {
+          stop(motorIdx);
         }
       }
     }
