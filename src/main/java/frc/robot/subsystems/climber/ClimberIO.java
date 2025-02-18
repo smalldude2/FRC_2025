@@ -1,5 +1,9 @@
 package frc.robot.subsystems.climber;
 
+import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Volts;
+
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
@@ -10,11 +14,9 @@ public interface ClimberIO extends OpenLoopIO {
   @AutoLog
   public static class ClimberIOInputs {
     public boolean connected = false;
-    public double position = 0.0;
-    public double velocity = 0.0;
-    public double appliedVolts = 0.0;
-    public double currentSupplyAmps = 0.0;
-    public double currentStatorAmps = 0.0;
+    public Voltage appliedVolts = Volts.zero();
+    public Current currentSupplyAmps = Amps.zero();
+    public Current currentStatorAmps = Amps.zero();
     public boolean forwardLimitSwitch = false;
     public boolean reverseLimitSwitch = false;
   }

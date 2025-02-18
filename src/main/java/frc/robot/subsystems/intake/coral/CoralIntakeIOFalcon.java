@@ -62,7 +62,9 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
       new Alert(
-              "Coral intake motor (canid: "
+              "Coral intake motor "
+                  + this.position
+                  + " (canid: "
                   + this.position.canid()
                   + ") did not initialize correctly",
               AlertType.kError)

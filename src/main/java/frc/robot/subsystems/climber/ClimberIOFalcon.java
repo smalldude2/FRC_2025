@@ -1,5 +1,8 @@
 package frc.robot.subsystems.climber;
 
+import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.Volts;
 import static frc.robot.util.Phoenix5Util.ifOk;
 import static frc.robot.util.Phoenix5Util.phoenix5StickyFault;
 import static frc.robot.util.Phoenix5Util.tryUntilOk;
@@ -37,7 +40,8 @@ public class ClimberIOFalcon implements ClimberIO {
           // TODO: Consider using configAllSettings() to avoid making multiple calls
 
           climberMotor.configFactoryDefault();
-          climberMotor.configContinuousCurrentLimit((int) ClimberConstants.maxStatorCurrent);
+          climberMotor.configContinuousCurrentLimit(
+              (int) ClimberConstants.maxStatorCurrent.in(Amps));
           climberMotor.enableCurrentLimit(true);
           climberMotor.configForwardLimitSwitchSource(
               LimitSwitchSource.FeedbackConnector, LimitSwitchNormal.NormallyOpen);
@@ -46,9 +50,9 @@ public class ClimberIOFalcon implements ClimberIO {
           climberMotor.configSupplyCurrentLimit(
               new SupplyCurrentLimitConfiguration(
                   true,
-                  ClimberConstants.maxCurrent / 4.0,
-                  ClimberConstants.maxCurrent,
-                  ClimberConstants.maxCurrentTime));
+                  ClimberConstants.maxCurrent.in(Amps) / 4.0,
+                  ClimberConstants.maxCurrent.in(Amps),
+                  ClimberConstants.maxCurrentTime.in(Seconds)));
 
           climberMotor.setNeutralMode(NeutralMode.Brake);
 
@@ -60,7 +64,11 @@ public class ClimberIOFalcon implements ClimberIO {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
       new Alert(
-              "Algae intake motor (canid: " + position.canid() + ") did not initialize correctly",
+              "Climber motor "
+                  + this.position
+                  + " (canid: "
+                  + this.position.canid()
+                  + ") did not initialize correctly",
               AlertType.kError)
           .set(true);
     }
@@ -73,24 +81,16 @@ public class ClimberIOFalcon implements ClimberIO {
     // Read the new data from the motor controller
     ifOk(
         climberMotor,
-        climberMotor::getSelectedSensorPosition,
-        (double value) -> inputs.position = value);
-    ifOk(
-        climberMotor,
-        climberMotor::getSelectedSensorVelocity,
-        (double value) -> inputs.velocity = value);
-    ifOk(
-        climberMotor,
         climberMotor::getMotorOutputVoltage,
-        (double value) -> inputs.appliedVolts = value);
+        (double value) -> inputs.appliedVolts = Volts.of(value));
     ifOk(
         climberMotor,
         climberMotor::getSupplyCurrent,
-        (double value) -> inputs.currentSupplyAmps = value);
+        (double value) -> inputs.currentSupplyAmps = Amps.of(value));
     ifOk(
         climberMotor,
         climberMotor::getStatorCurrent,
-        (double value) -> inputs.currentStatorAmps = value);
+        (double value) -> inputs.currentStatorAmps = Amps.of(value));
     ifOk(
         climberMotor,
         climberMotor::isFwdLimitSwitchClosed,

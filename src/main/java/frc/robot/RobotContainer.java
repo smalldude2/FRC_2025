@@ -166,8 +166,8 @@ public class RobotContainer {
     // climber subsystem
     climber =
         new Climber(
-            new ClimberIOFalcon(ClimberConstants.Position.Arm),
-            new ClimberIOFalcon(ClimberConstants.Position.Spear));
+            new ClimberIOFalcon(ClimberConstants.Position.Spear),
+            new ClimberIOFalcon(ClimberConstants.Position.Arm));
   }
 
   /**
@@ -218,7 +218,7 @@ public class RobotContainer {
     // End Effector Subsystem Simulation (not implemented yet)
     endEffector = new EndEffector(new EndEffectorIONoop());
     // endEffector = new EndEffector(new EndEffectorIOSim());
-    climber = new Climber(new ClimberIONoop());
+    climber = new Climber(new ClimberIONoop(), new ClimberIONoop());
   }
 
   /**
@@ -250,7 +250,7 @@ public class RobotContainer {
 
     // End Effector Subsystem
     endEffector = new EndEffector(new EndEffectorIONoop());
-    climber = new Climber(new ClimberIONoop());
+    climber = new Climber(new ClimberIONoop(), new ClimberIONoop());
   }
 
   /**

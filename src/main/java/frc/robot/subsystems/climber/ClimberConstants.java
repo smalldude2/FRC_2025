@@ -1,7 +1,11 @@
 package frc.robot.subsystems.climber;
 
+import static edu.wpi.first.units.Units.*;
+
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
 /** This file exports all the constants related to the climber subsystem */
@@ -16,17 +20,16 @@ public class ClimberConstants {
   public static final double gearRatio = 100;
 
   // Current limits
-  public static final double maxCurrentSoft = 25.0; // When to log high current
-  public static final int currentLimitSoftMaxCycles =
-      3; // Cycles above the soft current limit before logging
-  public static final double maxCurrent = 30.0; // Battery motor controller current limit
-  public static final double maxCurrentTime =
-      0.5; // Time above the battery current limit until reducing limit
-  public static final double maxStatorCurrent =
-      60.0; // Max motor stator current (motor runs at lower voltage when
-  // not
-  // at full speed so this is always at least the battery current)
-
+  public static final Current softCurrentLimit = Amps.of(25.0);
+  public static final int softCurrentLimitMaxCycles = 5;
+  public static final Current maxCurrent = Amps.of(30.0); // Battery motor controller current limit
+  public static final Time maxCurrentTime =
+      Seconds.of(0.5); // Time above the that will result in reducing the output
+  // power
+  public static final Current maxStatorCurrent =
+      Amps.of(60.0); // Max motor stator current (motor runs at lower voltage
+  // when not at full speed so this is always at least the
+  // battery current)
   // CAN Ids
   public static final int spearMotorCanId = 2;
   public static final int armMotorCanId = 3;

@@ -46,7 +46,7 @@ public class AlgaeIntakeIOFalcon implements AlgaeIntakeIO {
                   AlgaeIntakeConstants.maxCurrentTime.in(Seconds)));
 
           intakeMotor.setNeutralMode(NeutralMode.Brake);
-          intakeMotor.setInverted(position.inverted());
+          intakeMotor.setInverted(this.position.inverted());
 
           // intakeMotor.configAllSettings(TalonSRXConfiguration)
         });
@@ -56,7 +56,11 @@ public class AlgaeIntakeIOFalcon implements AlgaeIntakeIO {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
       new Alert(
-              "Algae intake motor (canid: " + position.canid() + ") did not initialize correctly",
+              "Algae intake motor "
+                  + this.position
+                  + " (canid: "
+                  + this.position.canid()
+                  + ") did not initialize correctly",
               AlertType.kError)
           .set(true);
     }
