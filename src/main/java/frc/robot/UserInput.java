@@ -29,7 +29,7 @@ public class UserInput {
             () -> -driveController.getLeftX(),
             () -> -driveController.getRightX()));
 
-    // Lock to 0° when A button is held
+    // Lock to 0deg when A button is held
     driveController
         .a()
         .whileTrue(
@@ -51,7 +51,7 @@ public class UserInput {
     // Switch to X pattern when X button is pressed
     driveController.x().onTrue(Commands.runOnce(rc.drive::stopWithX, rc.drive));
 
-    // Reset gyro to 0° when B button is pressed
+    // Reset gyro to 0deg when B button is pressed
     driveController
         .b()
         .onTrue(
