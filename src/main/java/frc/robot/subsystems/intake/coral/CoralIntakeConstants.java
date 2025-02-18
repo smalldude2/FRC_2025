@@ -15,6 +15,11 @@ public class CoralIntakeConstants {
   // TODO: Measure real diameter
   public static final Distance compressedWheelCircumference = Inches.of(2.0).times(Math.PI);
 
+  // Constants for coral presence sensor
+  public static final int coralPresenceSensorPort = 0;
+  public static final Voltage coralPresenceSensorHighThreshold = Volts.of(3.0);
+  public static final Voltage coralPresenceSensorConnectedThreshold = Volts.of(0.5);
+
   // Current limits
   public static final double maxCurrent = 30.0;
   public static final double maxCurrentTime = 0.5;

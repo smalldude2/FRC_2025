@@ -20,6 +20,8 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  * <p>In the case of real hardware, it involves two SRX DC motor controllers
  */
 public class CoralIntake extends SubsystemDM {
+  private final CoralPresenceSensorIO presenceSensorIO;
+  private final PresenceSensorIOInputsAutoLogged presenceSensorInputs;
   private final CoralIntakeIO[] coralIntakeIOs;
   private final CoralIntakeIOInputsAutoLogged[] coralIntakeInputs;
   private final SysIdRoutine sysId;
@@ -37,7 +39,9 @@ public class CoralIntake extends SubsystemDM {
     ClosedLoop
   }
 
-  public CoralIntake(CoralIntakeIO... coralIntakeIO) {
+  public CoralIntake(CoralPresenceSensorIO presenceSensorIO, CoralIntakeIO... coralIntakeIO) {
+    this.presenceSensorIO = presenceSensorIO;
+    this.presenceSensorInputs = new PresenceSensorIOInputsAutoLogged();
     this.coralIntakeIOs = coralIntakeIO;
     this.coralIntakeInputs = new CoralIntakeIOInputsAutoLogged[coralIntakeIO.length];
 
@@ -64,6 +68,9 @@ public class CoralIntake extends SubsystemDM {
   @Override
   public void periodic() {
     boolean atClosedLoopSetpoint = state == State.ClosedLoop;
+
+    presenceSensorIO.updateInputs(presenceSensorInputs);
+    Logger.processInputs("CoralIntake/PresenceSensor", presenceSensorInputs);
 
     // Read inputs from each motor
     for (int i = 0; i < coralIntakeIOs.length; i++) {

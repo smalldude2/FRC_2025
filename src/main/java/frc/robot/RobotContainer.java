@@ -13,7 +13,6 @@
 
 package frc.robot;
 
-import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.vision.VisionConstants.camera0Name;
 import static frc.robot.subsystems.vision.VisionConstants.camera1Name;
 import static frc.robot.subsystems.vision.VisionConstants.robotToCamera0;
@@ -46,6 +45,8 @@ import frc.robot.subsystems.intake.coral.CoralIntake;
 import frc.robot.subsystems.intake.coral.CoralIntakeConstants;
 import frc.robot.subsystems.intake.coral.CoralIntakeIO.CoralIntakeIONoop;
 import frc.robot.subsystems.intake.coral.CoralIntakeIOFalcon;
+import frc.robot.subsystems.intake.coral.CoralPresenceSensorIO.CoralPresenceSensorIONoop;
+import frc.robot.subsystems.intake.coral.CoralPresenceSensorIOAnalogue;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOFalcon;
@@ -158,6 +159,7 @@ public class RobotContainer {
     // Coral Subsystem
     coralIntake =
         new CoralIntake(
+            new CoralPresenceSensorIOAnalogue(),
             new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
             new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
 
@@ -211,7 +213,9 @@ public class RobotContainer {
     // AlgaeIntakeIOSim());
 
     // Coral Subsystem Simulation (not implemented yet)
-    coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
+    coralIntake =
+        new CoralIntake(
+            new CoralPresenceSensorIONoop(), new CoralIntakeIONoop(), new CoralIntakeIONoop());
     // coralIntake = new CoralIntake(new CoralIntakeIOSim(), new
     // CoralIntakeIOSim());
 
@@ -246,7 +250,9 @@ public class RobotContainer {
     algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
 
     // Coral Subsystem
-    coralIntake = new CoralIntake(new CoralIntakeIONoop(), new CoralIntakeIONoop());
+    coralIntake =
+        new CoralIntake(
+            new CoralPresenceSensorIONoop(), new CoralIntakeIONoop(), new CoralIntakeIONoop());
 
     // End Effector Subsystem
     endEffector = new EndEffector(new EndEffectorIONoop());
