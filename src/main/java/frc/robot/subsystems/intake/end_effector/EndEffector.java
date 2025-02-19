@@ -49,7 +49,7 @@ public class EndEffector extends SubsystemDM {
             new SysIdRoutine.Config(
                 null,
                 null,
-                Time.ofBaseUnits(1.0, Seconds),
+                Time.ofBaseUnits(4.0, Seconds),
                 (state) -> Logger.recordOutput("EndEffector/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism(
                 (voltage) -> endEffectorIO.setOpenLoop(voltage), null, this));
@@ -181,6 +181,7 @@ public class EndEffector extends SubsystemDM {
         })
         .withTimeout(0.5)
         .andThen(sysId.dynamic(direction))
+        .withTimeout(1.5)
         .beforeStarting(
             () -> {
               if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {

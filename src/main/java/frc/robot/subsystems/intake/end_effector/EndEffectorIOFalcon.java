@@ -23,6 +23,7 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
+import frc.robot.subsystems.elevator.ElevatorConstants;
 
 /** IO implementation for real Falcon motor + can coder */
 public class EndEffectorIOFalcon implements EndEffectorIO {
@@ -32,25 +33,22 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   @SuppressWarnings("resource")
   public EndEffectorIOFalcon() {
     // Config Direction
-    var motorOutputConfig =
-        new MotorOutputConfigs().withInverted(InvertedValue.CounterClockwise_Positive);
+    var motorOutputConfig = new MotorOutputConfigs().withInverted(InvertedValue.CounterClockwise_Positive);
 
     // Config Current Limits
-    var currentLimitConfig =
-        new CurrentLimitsConfigs()
-            .withSupplyCurrentLimit(EndEffectorConstants.maxCurrent)
-            .withSupplyCurrentLowerLimit(EndEffectorConstants.maxCurrent / 4.0)
-            .withSupplyCurrentLimitEnable(true)
-            .withSupplyCurrentLowerTime(EndEffectorConstants.maxCurrentTime)
-            .withStatorCurrentLimit(EndEffectorConstants.maxStatorCurrent)
-            .withStatorCurrentLimitEnable(true);
+    var currentLimitConfig = new CurrentLimitsConfigs()
+        .withSupplyCurrentLimit(EndEffectorConstants.maxCurrent)
+        .withSupplyCurrentLowerLimit(EndEffectorConstants.maxCurrent / 4.0)
+        .withSupplyCurrentLimitEnable(true)
+        .withSupplyCurrentLowerTime(EndEffectorConstants.maxCurrentTime)
+        .withStatorCurrentLimit(EndEffectorConstants.maxStatorCurrent)
+        .withStatorCurrentLimitEnable(true);
 
     // Config Internal Encoder and Cancoder
-    var feedbackConfig =
-        new FeedbackConfigs()
-            .withSensorToMechanismRatio(1.0)
-            .withRotorToSensorRatio(EndEffectorConstants.gearRatio)
-            .withRemoteCANcoder(canCoder);
+    var feedbackConfig = new FeedbackConfigs()
+        .withSensorToMechanismRatio(1.0)
+        .withRotorToSensorRatio(EndEffectorConstants.gearRatio)
+        .withRemoteCANcoder(canCoder);
 
     // Config Motion Profile
     // This limits the max velocity, acceleration and jerk when moving
@@ -75,16 +73,15 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     // Upload the configuration to the motor controller
     tryUntilOk(
         5,
-        () ->
-            endEffectorMotor
-                .getConfigurator()
-                .apply(
-                    new TalonFXConfiguration()
-                        .withMotorOutput(motorOutputConfig)
-                        .withCurrentLimits(currentLimitConfig)
-                        .withFeedback(feedbackConfig)
-                        .withMotionMagic(motionMagicConfig)
-                        .withSlot0(pidSlotConfig)));
+        () -> endEffectorMotor
+            .getConfigurator()
+            .apply(
+                new TalonFXConfiguration()
+                    .withMotorOutput(motorOutputConfig)
+                    .withCurrentLimits(currentLimitConfig)
+                    .withFeedback(feedbackConfig)
+                    .withMotionMagic(motionMagicConfig)
+                    .withSlot0(pidSlotConfig)));
 
     // Enable break mode
     tryUntilOk(5, () -> endEffectorMotor.setNeutralMode(NeutralModeValue.Brake));
@@ -94,10 +91,10 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
       new Alert(
-              "End Effector motor (canid: "
-                  + EndEffectorConstants.endEffectorMotorCanId
-                  + ") did not initialize correctly",
-              AlertType.kError)
+          "End Effector motor (canid: "
+              + EndEffectorConstants.endEffectorMotorCanId
+              + ") did not initialize correctly",
+          AlertType.kError)
           .set(true);
     }
   }
@@ -108,7 +105,11 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
 
     // Read the new data from the motor controller
     ifOk(endEffectorMotor::getPosition, (Angle value) -> inputs.position = value);
-    ifOk(endEffectorMotor::getVelocity, (AngularVelocity value) -> inputs.velocity = value);
+    // ifOk(endEffectorMotor::getVelocity, (AngularVelocity value) ->
+    // inputs.velocity = value);
+    ifOk(
+        endEffectorMotor::getRotorVelocity,
+        (AngularVelocity value) -> inputs.velocity = value.div(ElevatorConstants.gearRatio));
     ifOk(endEffectorMotor::getMotorVoltage, (double value) -> inputs.appliedVolts = value);
     ifOk(endEffectorMotor::getSupplyCurrent, (double value) -> inputs.currentSupplyAmps = value);
     ifOk(endEffectorMotor::getStatorCurrent, (double value) -> inputs.currentStatorAmps = value);
@@ -117,7 +118,8 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   }
 
   /**
-   * Uses a "motion magic" (smooth) motion profile to move the end effector towards the target angle
+   * Uses a "motion magic" (smooth) motion profile to move the end effector
+   * towards the target angle
    *
    * @param angle The new target angle
    */
@@ -133,7 +135,8 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   /**
    * Runs the motor in open loop mode at the specified voltage
    *
-   * <p>Recommenced to be used with software limits (except when homing)
+   * <p>
+   * Recommenced to be used with software limits (except when homing)
    *
    * @param output The voltage to run the motor at
    * @see #enableOpenLoopSoftwareLimitSwitches()
@@ -145,9 +148,11 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   }
 
   /**
-   * Enables software limits to stop the motor significantly before hitting the physical stop
+   * Enables software limits to stop the motor significantly before hitting the
+   * physical stop
    *
-   * <p>This is intended to be used only in open loop mode
+   * <p>
+   * This is intended to be used only in open loop mode
    *
    * @see #setOpenLoop(Voltage)
    */
@@ -164,9 +169,11 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   }
 
   /**
-   * Disables software limits to stop the motor significantly before hitting the physical stop
+   * Disables software limits to stop the motor significantly before hitting the
+   * physical stop
    *
-   * <p>This is intended to be used only in open loop mode
+   * <p>
+   * This is intended to be used only in open loop mode
    *
    * @see #setOpenLoop(Voltage)
    */
