@@ -87,7 +87,8 @@ public class RobotContainer {
       new SmartHIDXbox(
           "Drive Controller",
           Set.of("Logitech Gamepad F310", "Microsoft Xbox Series SX Controller"));
-  private final SmartHID operatorController =
+  private final SmartHID operatorController = new SmartHID("Operator Controller", Set.of(""));
+  private final SmartHID operatorOverrideController =
       new SmartHID("Operator Controller", Set.of("DragonRise Inc Generic USB Joystick"));
 
   // Dashboard inputs
@@ -125,7 +126,7 @@ public class RobotContainer {
 
     // Configure the button bindings
     UserInput.configureDriverButtonBindings(this, driveController);
-    UserInput.configureOperatorButtonBindings(this, operatorController);
+    UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     // Helper for debugging motors in test mode
     motorTest = new MotorTest();
