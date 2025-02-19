@@ -140,6 +140,18 @@ public class Assembly<PosUnit extends Unit> {
   }
 
   /**
+   * Returns true when the observed position of this assambly is within `tolerance` of the ideal
+   * setpoint
+   */
+  public boolean isAtSetpoint(Measure<PosUnit> tolerance) {
+    if (idealSetpoint.isPresent()) {
+      return positionSupplier.get().isNear(idealSetpoint.get(), tolerance);
+    } else {
+      return false;
+    }
+  }
+
+  /**
    * This method implements the ideal setpoint tracking logic
    *
    * <p>IMPORTANT: This method should not be directly called by a command or similar. This should be

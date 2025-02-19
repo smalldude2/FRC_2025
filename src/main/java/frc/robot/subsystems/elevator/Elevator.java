@@ -9,6 +9,7 @@ import edu.wpi.first.units.DistanceUnit;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -46,7 +47,10 @@ public class Elevator extends SubsystemDM {
   /** Modeles the state of the elevator */
   private enum State {
     Homing,
-    Ready
+    Stopped,
+    Forward,
+    Reverse,
+    ClosedLoop,
   }
 
   public Elevator(ElevatorIO elevatorIO) {
@@ -70,7 +74,7 @@ public class Elevator extends SubsystemDM {
                 null,
                 Time.ofBaseUnits(3.0, Seconds),
                 (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism((voltage) -> elevatorIO.setOpenLoop(voltage), null, this));
+            new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
   }
 
   /**
@@ -113,7 +117,7 @@ public class Elevator extends SubsystemDM {
       boolean currentLimitHit = currentLimitCycles > ElevatorConstants.currentLimitMaxCycles;
 
       if (state == State.Homing) {
-        elevatorIO.setOpenLoop(ElevatorConstants.homeOpenLoopPower);
+        setOpenLoop(ElevatorConstants.homeOpenLoopPower);
 
         if (currentLimitHit) {
           badHomeAlert.set(true);
@@ -122,7 +126,7 @@ public class Elevator extends SubsystemDM {
         if (elevatorInputs.reverseLimitSwitch || currentLimitHit) {
           elevatorIO.setHome();
           stop();
-          state = State.Ready;
+          state = State.Stopped;
         } else {
           // Not yet homed
         }
@@ -134,6 +138,13 @@ public class Elevator extends SubsystemDM {
       Logger.recordOutput("Elevator/CurrentLimitHit", currentLimitHit);
     } else {
       currentLimitCycles = 0;
+    }
+
+    // Check if we have reached our setpoint
+    if (state == State.ClosedLoop) {
+      if (assembly.isAtSetpoint(ElevatorConstants.closedLoopSetpointTolerance)) {
+        state = State.Stopped;
+      }
     }
   }
 
@@ -167,10 +178,27 @@ public class Elevator extends SubsystemDM {
     return elevatorInputs.position;
   }
 
+  public Command goToCommand(Distance dist) {
+    return runOnce(() -> setHeight(dist)).until(() -> state == State.Stopped);
+  }
+
+  private void setOpenLoop(Voltage voltage) {
+    assembly.clearSetpoint();
+    elevatorIO.setOpenLoop(voltage);
+
+    double volts = voltage.in(Volts);
+    if (volts > 0.0) {
+      state = State.Forward;
+    } else if (volts < 0.0) {
+      state = State.Reverse;
+    } else {
+      state = State.Stopped;
+    }
+  }
+
   /** Stop the motor from moving */
   public void stop() {
-    assembly.clearSetpoint();
-    elevatorIO.setOpenLoop(Volts.zero());
+    setOpenLoop(Volts.zero());
   }
 
   /** Start homing the elevator */
@@ -208,15 +236,12 @@ public class Elevator extends SubsystemDM {
    * @return A command that calls {@link #home()}
    */
   public Command homeBlockingCommand() {
-    return runOnce(this::home).andThen(Commands.waitUntil(() -> state == State.Ready));
+    return runOnce(this::home).andThen(Commands.waitUntil(() -> state == State.Stopped));
   }
 
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return run(() -> {
-          elevatorIO.setOpenLoop(Volts.zero());
-          state = State.Ready;
-        })
+    return run(this::stop)
         .withTimeout(0.5)
         .andThen(sysId.quasistatic(direction))
         .beforeStarting(
@@ -235,10 +260,7 @@ public class Elevator extends SubsystemDM {
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return run(() -> {
-          elevatorIO.setOpenLoop(Volts.zero());
-          state = State.Ready;
-        })
+    return run(this::stop)
         .withTimeout(0.5)
         .andThen(sysId.dynamic(direction))
         .beforeStarting(

@@ -15,6 +15,8 @@ public class ElevatorConstants {
   public static final Distance topLimit = Meters.of(1.25);
   public static final Distance bottomLimit = Meters.of(0.0);
 
+  public static final Distance closedLoopSetpointTolerance = Centimeters.of(1.0);
+
   // Rotation reduction constants
   public static final double elevatorRotationsPerMeters = 6.74;
   public static final double gearRatio = 36;

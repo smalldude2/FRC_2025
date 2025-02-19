@@ -8,6 +8,7 @@ import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Time;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -30,6 +31,15 @@ public class EndEffector extends SubsystemDM {
   private final Assembly<AngleUnit> assembly;
   private final SysIdRoutine sysId;
 
+  /** Modeles the state of the end effector */
+  private enum State {
+    Stopped,
+    Forward,
+    Reverse,
+    ClosedLoop,
+  }
+
+  private State state = State.Stopped;
   private int currentLimitCycles = 0;
 
   public EndEffector(EndEffectorIO endEffectorIO) {
@@ -51,8 +61,7 @@ public class EndEffector extends SubsystemDM {
                 null,
                 Time.ofBaseUnits(4.0, Seconds),
                 (state) -> Logger.recordOutput("EndEffector/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism(
-                (voltage) -> endEffectorIO.setOpenLoop(voltage), null, this));
+            new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
   }
 
   /**
@@ -97,6 +106,13 @@ public class EndEffector extends SubsystemDM {
     } else {
       currentLimitCycles = 0;
     }
+
+    // Check if we have reached our setpoint
+    if (state == State.ClosedLoop) {
+      if (assembly.isAtSetpoint(EndEffectorConstants.closedLoopSetpointTolerance)) {
+        state = State.Stopped;
+      }
+    }
   }
 
   public Assembly<AngleUnit> getAssembly() {
@@ -136,10 +152,27 @@ public class EndEffector extends SubsystemDM {
     return endEffectorInputs.position;
   }
 
+  public Command goToCommand(Angle angle) {
+    return runOnce(() -> setAngle(angle)).until(() -> state == State.Stopped);
+  }
+
+  private void setOpenLoop(Voltage voltage) {
+    assembly.clearSetpoint();
+    endEffectorIO.setOpenLoop(voltage);
+
+    double volts = voltage.in(Volts);
+    if (volts > 0.0) {
+      state = State.Forward;
+    } else if (volts < 0.0) {
+      state = State.Reverse;
+    } else {
+      state = State.Stopped;
+    }
+  }
+
   /** Stop the motor from moving */
   public void stop() {
-    assembly.clearSetpoint();
-    endEffectorIO.setOpenLoop(Volts.zero());
+    setOpenLoop(Volts.zero());
   }
 
   /**
@@ -155,9 +188,7 @@ public class EndEffector extends SubsystemDM {
 
   /** Returns a command to run a quasistatic test in the specified direction. */
   public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return run(() -> {
-          endEffectorIO.setOpenLoop(Volts.zero());
-        })
+    return run(this::stop)
         .withTimeout(0.5)
         .andThen(sysId.quasistatic(direction))
         .beforeStarting(
@@ -176,9 +207,7 @@ public class EndEffector extends SubsystemDM {
 
   /** Returns a command to run a dynamic test in the specified direction. */
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return run(() -> {
-          endEffectorIO.setOpenLoop(Volts.zero());
-        })
+    return run(this::stop)
         .withTimeout(0.5)
         .andThen(sysId.dynamic(direction))
         .withTimeout(1.5)

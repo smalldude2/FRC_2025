@@ -10,6 +10,8 @@ public class EndEffectorConstants {
   public static final Angle topLimit = Degrees.of(115.0);
   public static final Angle bottomLimit = Degrees.of(-20.0);
 
+  public static final Angle closedLoopSetpointTolerance = Degrees.of(3.0);
+
   // Rotation reduction constants
   public static final double gearRatio = 100.0 / 16.0 * 60.0;
 
