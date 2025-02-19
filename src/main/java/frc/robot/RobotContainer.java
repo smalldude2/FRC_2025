@@ -126,6 +126,7 @@ public class RobotContainer {
 
     // Configure the button bindings
     UserInput.configureDriverButtonBindings(this, driveController);
+    UserInput.configureOperatorButtonBindings(this, operatorController);
     UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     // Helper for debugging motors in test mode
