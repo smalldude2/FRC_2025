@@ -15,7 +15,6 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.measure.Angle;
@@ -23,7 +22,6 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
-import frc.robot.subsystems.elevator.ElevatorConstants;
 
 /** IO implementation for real Falcon motor + can coder */
 public class EndEffectorIOFalcon implements EndEffectorIO {
@@ -54,18 +52,32 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     // This limits the max velocity, acceleration and jerk when moving
     // the end effector
     var motionMagicConfig = new MotionMagicConfigs();
-    motionMagicConfig.MotionMagicCruiseVelocity = 0.0;
-    motionMagicConfig.MotionMagicAcceleration = 0.0;
-    motionMagicConfig.MotionMagicJerk = 0.0;
+    motionMagicConfig.MotionMagicCruiseVelocity = 1.0;
+    motionMagicConfig.MotionMagicAcceleration = 2.0;
+    motionMagicConfig.MotionMagicJerk = 4.0;
 
     // Config PID Controller and Feedforwards
-    var pidSlotConfig = new Slot0Configs().withGravityType(GravityTypeValue.Arm_Cosine);
-    pidSlotConfig.kP = 0.0; // Correction proportional to error
+    // // Fit with gravity (0.77216 accel R^2, 1.9658 accel RMSE, 0.84223 velo R^2,
+    // 0.089563 velo RMSE)
+    // var pidSlotConfig = new
+    // Slot0Configs().withGravityType(GravityTypeValue.Arm_Cosine);
+    // pidSlotConfig.kP = 2.3854; // Correction proportional to error
+    // pidSlotConfig.kI = 0.0; // Correction proportional to the sum of all error
+    // pidSlotConfig.kD = 0.0; // Correction proportional to change in error
+    // pidSlotConfig.kS = 0.358; // Feedforward proportional to static friction
+    // pidSlotConfig.kV = 6.0562; // Feedforward proportional to velocity
+    // pidSlotConfig.kA = 0.13999; // Feedforward proportional to acceleration
+    // pidSlotConfig.kG = 0.39967; // Feedforward proportional to gravity
+
+    // Fit without gravity (0.83725 accel R^2, 1.8082 accel RMSE, 0.82543 velo R^2,
+    // 0.099101 velo RMSE)
+    var pidSlotConfig = new Slot0Configs();
+    pidSlotConfig.kP = 3.0834; // Correction proportional to error
     pidSlotConfig.kI = 0.0; // Correction proportional to the sum of all error
     pidSlotConfig.kD = 0.0; // Correction proportional to change in error
-    pidSlotConfig.kS = 0.0; // Feedforward proportional to static friction
-    pidSlotConfig.kV = 0.0; // Feedforward proportional to velocity
-    pidSlotConfig.kA = 0.0; // Feedforward proportional to acceleration
+    pidSlotConfig.kS = 0.40753; // Feedforward proportional to static friction
+    pidSlotConfig.kV = 5.5014; // Feedforward proportional to velocity
+    pidSlotConfig.kA = 0.14277; // Feedforward proportional to acceleration
     pidSlotConfig.kG = 0.0; // Feedforward proportional to gravity
 
     phoenix6StickyFault = false;
@@ -105,11 +117,11 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
 
     // Read the new data from the motor controller
     ifOk(endEffectorMotor::getPosition, (Angle value) -> inputs.position = value);
-    // ifOk(endEffectorMotor::getVelocity, (AngularVelocity value) ->
-    // inputs.velocity = value);
+    ifOk(endEffectorMotor::getVelocity, (AngularVelocity value) -> inputs.velocity = value);
     ifOk(
         endEffectorMotor::getRotorVelocity,
-        (AngularVelocity value) -> inputs.velocity = value.div(ElevatorConstants.gearRatio));
+        (AngularVelocity value) -> inputs.velocityInternalEncoder = value.div(EndEffectorConstants.gearRatio));
+    ifOk(canCoder::getVelocity, (AngularVelocity value) -> inputs.velocityCancoderDirect = value);
     ifOk(endEffectorMotor::getMotorVoltage, (double value) -> inputs.appliedVolts = value);
     ifOk(endEffectorMotor::getSupplyCurrent, (double value) -> inputs.currentSupplyAmps = value);
     ifOk(endEffectorMotor::getStatorCurrent, (double value) -> inputs.currentStatorAmps = value);
@@ -126,10 +138,10 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   @Override
   public void setAngle(Angle angle) {
     // Create a Motion Magic request, voltage output
-    final MotionMagicVoltage request = new MotionMagicVoltage(0);
+    MotionMagicVoltage request = new MotionMagicVoltage(angle.in(Rotations));
 
     // Set target position
-    endEffectorMotor.setControl(request.withPosition(angle.in(Rotations)));
+    endEffectorMotor.setControl(request);
   }
 
   /**
