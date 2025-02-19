@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.Subsystem;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 /**
@@ -55,20 +56,8 @@ class JoystickProber implements Subsystem {
     }
     lastProbeTimestamp = timestampNow;
 
-    // List of `SmartHID`s that need to be assigned a backend
+    // Make a list of all `SmartHID`s
     List<SmartHID> hids = new ArrayList<>();
-    // List of available controllers
-    List<GenericHID> controllers = new ArrayList<>();
-
-    // Add all connected controllers to `controllers`
-    for (int stick = 0; stick < DriverStation.kJoystickPorts; stick++) {
-      if (DriverStation.isJoystickConnected(stick)) {
-        controllers.add(new GenericHID(stick));
-      }
-    }
-
-    // Build the lists of `SmartHID`s that need probing and remove controllers that
-    // are already taken by a `SmartHID`
     for (var hidRef : hidList) {
       SmartHID hid = hidRef.get();
 
@@ -81,12 +70,24 @@ class JoystickProber implements Subsystem {
       hids.add(hid);
     }
 
+    // Make a list of all available controllers
+    List<GenericHID> controllers = new ArrayList<>();
+    for (int stick = 0; stick < DriverStation.kJoystickPorts; stick++) {
+      if (DriverStation.isJoystickConnected(stick)) {
+        controllers.add(new GenericHID(stick));
+      }
+    }
+
+    // Now we try to match each SmartHID to the most appropriate backend
+    HashSet<SmartHID> alreadyMatched = new HashSet<>();
+
     // Check for any exact matches
     for (SmartHID hid : hids) {
       for (GenericHID controller : controllers) {
         if (hid.matches(controller)) {
           controllers.remove(controller);
           hid.setBackend(controller);
+          alreadyMatched.add(hid);
           break;
         }
       }
@@ -94,16 +95,21 @@ class JoystickProber implements Subsystem {
 
     // Best effort matching
     for (SmartHID hid : hids) {
-      if (!controllers.isEmpty()) {
+      if (!alreadyMatched.contains(hid) && !controllers.isEmpty()) {
         GenericHID controller = controllers.get(0);
         controllers.remove(controller);
         hid.setBackend(controller);
+        alreadyMatched.add(hid);
       }
     }
 
     // Clear backend for any remaining controllers
     for (SmartHID hid : hids) {
-      if (!controllers.isEmpty()) {
+      if (!alreadyMatched.contains(hid)) {
+        if (!controllers.isEmpty()) {
+          throw new RuntimeException("This should be unreachable");
+        }
+
         hid.setBackend(null);
       }
     }
