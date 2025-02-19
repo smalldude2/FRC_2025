@@ -1,6 +1,7 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
 import edu.wpi.first.math.geometry.Pose2d;
@@ -66,13 +67,13 @@ public class UserInput {
         .povUp()
         .onTrue(
             Commands.runOnce(
-                () -> rc.elevator.setHeightMeters(rc.elevator.getHeightMeters() + 0.1),
+                () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.1))),
                 rc.elevator));
     driveController
         .povDown()
         .onTrue(
             Commands.runOnce(
-                () -> rc.elevator.setHeightMeters(rc.elevator.getHeightMeters() - 0.1),
+                () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.1))),
                 rc.elevator));
     driveController
         .povLeft()
@@ -103,13 +104,13 @@ public class UserInput {
         .button(9)
         .onTrue(
             Commands.runOnce(
-                () -> rc.elevator.setHeightMeters(rc.elevator.getHeightMeters() + 0.1),
+                () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.1))),
                 rc.elevator));
     operatorController
         .button(10)
         .onTrue(
             Commands.runOnce(
-                () -> rc.elevator.setHeightMeters(rc.elevator.getHeightMeters() - 0.1),
+                () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.1))),
                 rc.elevator));
     operatorController
         .button(12)

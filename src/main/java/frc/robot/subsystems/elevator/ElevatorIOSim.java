@@ -1,5 +1,6 @@
 package frc.robot.subsystems.elevator;
 
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 
 public class ElevatorIOSim implements ElevatorIO {
@@ -10,7 +11,7 @@ public class ElevatorIOSim implements ElevatorIO {
   }
 
   @Override
-  public void setHeightMeters(double meters) {
+  public void setHeight(Distance dist) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'setHeightMeters'");
   }

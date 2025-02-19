@@ -1,5 +1,7 @@
 package frc.robot.subsystems.elevator;
 
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.MetersPerSecond;
 import static frc.robot.util.Phoenix6Util.ifOk;
 import static frc.robot.util.Phoenix6Util.phoenix6StickyFault;
 import static frc.robot.util.Phoenix6Util.tryUntilOk;
@@ -21,6 +23,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
 import com.ctre.phoenix6.signals.ReverseLimitValue;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -38,7 +42,7 @@ public class ElevatorIOFalcon implements ElevatorIO {
     var currentLimitConfig =
         new CurrentLimitsConfigs()
             .withSupplyCurrentLimit(ElevatorConstants.maxCurrent)
-            .withSupplyCurrentLowerLimit(ElevatorConstants.maxCurrent / 4.0)
+            .withSupplyCurrentLowerLimit(ElevatorConstants.maxCurrent.div(4.0))
             .withSupplyCurrentLimitEnable(true)
             .withSupplyCurrentLowerTime(ElevatorConstants.maxCurrentTime)
             .withStatorCurrentLimit(ElevatorConstants.maxStatorCurrent)
@@ -102,11 +106,14 @@ public class ElevatorIOFalcon implements ElevatorIO {
   public void updateInputs(ElevatorIOInputs inputs) {
     phoenix6StickyFault = false;
 
-    ifOk(elevatorMotor::getPosition, (double value) -> inputs.positionMeters = value);
-    ifOk(elevatorMotor::getVelocity, (double value) -> inputs.velocityMetersPerSec = value);
-    ifOk(elevatorMotor::getMotorVoltage, (double value) -> inputs.appliedVolts = value);
-    ifOk(elevatorMotor::getSupplyCurrent, (double value) -> inputs.currentSupplyAmps = value);
-    ifOk(elevatorMotor::getStatorCurrent, (double value) -> inputs.currentStatorAmps = value);
+    // We use the `double` override since we specified a sensor to mechanism ration
+    // that includes the unit conversion from rotations to meters
+    ifOk(elevatorMotor::getPosition, (double value) -> inputs.position = Meters.of(value));
+    ifOk(elevatorMotor::getVelocity, (double value) -> inputs.velocity = MetersPerSecond.of(value));
+
+    ifOk(elevatorMotor::getMotorVoltage, (Voltage value) -> inputs.appliedVolts = value);
+    ifOk(elevatorMotor::getSupplyCurrent, (Current value) -> inputs.currentSupplyAmps = value);
+    ifOk(elevatorMotor::getStatorCurrent, (Current value) -> inputs.currentStatorAmps = value);
 
     ifOk(
         elevatorMotor::getForwardLimit,
@@ -121,13 +128,13 @@ public class ElevatorIOFalcon implements ElevatorIO {
   }
 
   @Override
-  public void setHeightMeters(double meters) {
+  public void setHeight(Distance dist) {
     if (isHomed) {
       // Create a Motion Magic request, voltage output
-      final MotionMagicVoltage request = new MotionMagicVoltage(0);
+      MotionMagicVoltage request = new MotionMagicVoltage(dist.in(Meters));
 
       // Set target position
-      elevatorMotor.setControl(request.withPosition(meters));
+      elevatorMotor.setControl(request);
     }
   }
 
@@ -148,7 +155,7 @@ public class ElevatorIOFalcon implements ElevatorIO {
         .apply(
             new SoftwareLimitSwitchConfigs()
                 .withForwardSoftLimitEnable(true)
-                .withForwardSoftLimitThreshold(ElevatorConstants.topLimit - 0.05)
+                .withForwardSoftLimitThreshold(ElevatorConstants.topLimit.in(Meters) - 0.05)
                 .withReverseSoftLimitEnable(true)
                 .withReverseSoftLimitThreshold(0.05));
   }

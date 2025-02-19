@@ -1,5 +1,13 @@
 package frc.robot.subsystems.elevator;
 
+import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.Volts;
+
+import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
@@ -9,11 +17,11 @@ public interface ElevatorIO extends OpenLoopIO {
   @AutoLog
   public static class ElevatorIOInputs {
     public boolean connected = false;
-    public double positionMeters = 0.0;
-    public double velocityMetersPerSec = 0.0;
-    public double appliedVolts = 0.0;
-    public double currentSupplyAmps = 0.0;
-    public double currentStatorAmps = 0.0;
+    public Distance position = Meters.zero();
+    public LinearVelocity velocity = MetersPerSecond.zero();
+    public Voltage appliedVolts = Volts.zero();
+    public Current currentSupplyAmps = Amps.zero();
+    public Current currentStatorAmps = Amps.zero();
 
     public boolean forwardLimitSwitch = false;
     public boolean reverseLimitSwitch = false;
@@ -22,7 +30,7 @@ public interface ElevatorIO extends OpenLoopIO {
   public void updateInputs(ElevatorIOInputs inputs);
 
   /** Set the elevator motor height setpoint. */
-  public void setHeightMeters(double meters);
+  public void setHeight(Distance dist);
 
   /** Run the elevator motor's home position. */
   public void setHome();
@@ -32,7 +40,7 @@ public interface ElevatorIO extends OpenLoopIO {
     public void updateInputs(ElevatorIOInputs inputs) {}
 
     @Override
-    public void setHeightMeters(double meters) {}
+    public void setHeight(Distance dist) {}
 
     @Override
     public void setOpenLoop(Voltage output) {}

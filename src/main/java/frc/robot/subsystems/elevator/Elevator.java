@@ -3,6 +3,11 @@ package frc.robot.subsystems.elevator;
 import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.units.DistanceUnit;
+import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -12,6 +17,8 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
+import frc.robot.util.assembly.Assembly;
+import frc.robot.util.assembly.Component;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
@@ -24,6 +31,7 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 public class Elevator extends SubsystemDM {
   private final ElevatorIO elevatorIO;
   private final ElevatorIOInputsAutoLogged elevatorInputs = new ElevatorIOInputsAutoLogged();
+  private final Assembly<DistanceUnit> assembly;
   private final SysIdRoutine sysId;
   private final Alert badHomeAlert =
       new Alert(
@@ -44,6 +52,13 @@ public class Elevator extends SubsystemDM {
   public Elevator(ElevatorIO elevatorIO) {
     this.elevatorIO = elevatorIO;
 
+    assembly =
+        new Assembly<>(this, this::getHeight, elevatorIO::setHeight)
+            // Elevator first stage
+            .addComponent(new Component(this::getRelativePose))
+            // Elevator second stage
+            .addComponent(new Component(this::getRelativePose));
+
     // Registers the sholder motor for open loop testing
     registerTestableModule("Elevator Motor", elevatorIO, Volts.of(-4.0), Volts.of(4.0));
 
@@ -56,6 +71,14 @@ public class Elevator extends SubsystemDM {
                 Time.ofBaseUnits(3.0, Seconds),
                 (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> elevatorIO.setOpenLoop(voltage), null, this));
+  }
+
+  /**
+   * Returns the relative pose of an elevator stage with respect to its parent, this happens to be
+   * the same transform for both stages
+   */
+  private Transform3d getRelativePose() {
+    return new Transform3d(0.0, 0.0, getHeight().in(Meters) / 2.0, Rotation3d.kZero);
   }
 
   @Override
@@ -74,13 +97,15 @@ public class Elevator extends SubsystemDM {
       return;
     }
 
+    assembly.periodic();
+
     // Handle current limiting
     if (elevatorInputs.connected) {
-      double currentLimit =
+      Current currentLimit =
           state == State.Homing
               ? ElevatorConstants.maxHomingCurrent
               : ElevatorConstants.maxCurrentSoft;
-      if (elevatorInputs.currentSupplyAmps > currentLimit) {
+      if (elevatorInputs.currentSupplyAmps.gt(currentLimit)) {
         currentLimitCycles += 1;
       } else {
         currentLimitCycles = 0;
@@ -112,16 +137,25 @@ public class Elevator extends SubsystemDM {
     }
   }
 
+  public Assembly<DistanceUnit> getAssembly() {
+    return assembly;
+  }
+
   /**
    * Sets the height setpoint for the elevator
    *
-   * @param meters The new setpoint
+   * @param dist The new setpoint
    */
-  public void setHeightMeters(double meters) {
-    meters = MathUtil.clamp(meters, ElevatorConstants.bottomLimit, ElevatorConstants.topLimit);
+  public void setHeight(Distance dist) {
+    dist =
+        Meters.of(
+            MathUtil.clamp(
+                dist.in(Meters),
+                ElevatorConstants.bottomLimit.in(Meters),
+                ElevatorConstants.topLimit.in(Meters)));
 
-    Logger.recordOutput("Elevator/LastSetpoint", meters);
-    elevatorIO.setHeightMeters(meters);
+    Logger.recordOutput("Elevator/LastSetpoint", dist);
+    assembly.updateSetpoint(dist);
   }
 
   /**
@@ -129,12 +163,13 @@ public class Elevator extends SubsystemDM {
    *
    * @return The current height of the elevator
    */
-  public double getHeightMeters() {
-    return elevatorInputs.positionMeters;
+  public Distance getHeight() {
+    return elevatorInputs.position;
   }
 
   /** Stop the motor from moving */
   public void stop() {
+    assembly.clearSetpoint();
     elevatorIO.setOpenLoop(Volts.zero());
   }
 

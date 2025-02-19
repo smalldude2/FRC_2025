@@ -21,6 +21,8 @@ import static frc.robot.subsystems.vision.VisionConstants.robotToCamera1;
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.units.AngleUnit;
+import edu.wpi.first.units.DistanceUnit;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberConstants;
@@ -56,9 +58,12 @@ import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.MotorTest;
 import frc.robot.util.SubsystemDM;
+import frc.robot.util.assembly.Zone;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
+import java.util.List;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.littletonrobotics.junction.Logger;
@@ -106,6 +111,8 @@ public class RobotContainer {
       case REPLAY -> setupReplayRobot();
     }
 
+    buildAssemblies();
+
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
@@ -124,11 +131,26 @@ public class RobotContainer {
     motorTest = new MotorTest();
   }
 
+  private void buildAssemblies() {
+    // TODO: Put actual constraints
+    List<Zone<AngleUnit, DistanceUnit>> algaeExclusionZones = List.of();
+    List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones = List.of();
+    BooleanSupplier isAlgae = () -> false;
+    BooleanSupplier isNormal = () -> true;
+
+    endEffector
+        .getAssembly()
+        .withParent(elevator.getAssembly())
+        .addExclusionZones(Zone.andConditionBulk(algaeExclusionZones, isAlgae))
+        .addExclusionZones(Zone.andConditionBulk(normalExclusionZones, isNormal))
+        .build();
+  }
+
   /**
    * This constructs the subsystems for a real robot Creates the subsystems with the real hardware
    * IO implementations
    */
-  public void setupRealRobot() {
+  private void setupRealRobot() {
     // Drivetrain Subsystem
     drive =
         new Drive(
@@ -176,7 +198,7 @@ public class RobotContainer {
    * This constructs the subsystems for a simulated robot Creates the subsystems with the physics
    * sim IO implementations
    */
-  public void setupSimulatedRobot() {
+  private void setupSimulatedRobot() {
     // Setup maple-sim swerve simulation
     driveSimulation =
         new SwerveDriveSimulation(
@@ -229,7 +251,7 @@ public class RobotContainer {
    * This constructs the subsystems for a log replay robot Creates the subsystems with the noop IO
    * implementations
    */
-  public void setupReplayRobot() {
+  private void setupReplayRobot() {
     // Drivetrain Subsystem
     drive =
         new Drive(

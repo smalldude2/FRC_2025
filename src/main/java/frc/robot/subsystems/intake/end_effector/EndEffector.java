@@ -3,6 +3,9 @@ package frc.robot.subsystems.intake.end_effector;
 import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -10,6 +13,8 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
+import frc.robot.util.assembly.Assembly;
+import frc.robot.util.assembly.Component;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -22,12 +27,18 @@ public class EndEffector extends SubsystemDM {
   private final EndEffectorIO endEffectorIO;
   private final EndEffectorIOInputsAutoLogged endEffectorInputs =
       new EndEffectorIOInputsAutoLogged();
+  private final Assembly<AngleUnit> assembly;
   private final SysIdRoutine sysId;
 
   private int currentLimitCycles = 0;
 
   public EndEffector(EndEffectorIO endEffectorIO) {
     this.endEffectorIO = endEffectorIO;
+
+    assembly =
+        new Assembly<>(this, this::getAngle, endEffectorIO::setAngle)
+            // End effector
+            .addComponent(new Component(this::getRelativePose));
 
     // Registers the sholder motor for open loop testing
     registerTestableModule("End Effector", endEffectorIO, Volts.of(-4.0), Volts.of(4.0));
@@ -44,6 +55,14 @@ public class EndEffector extends SubsystemDM {
                 (voltage) -> endEffectorIO.setOpenLoop(voltage), null, this));
   }
 
+  /**
+   * Returns the relative pose of the end effector respect to its parent (the last elevator stage)
+   */
+  private Transform3d getRelativePose() {
+    return new Transform3d(
+        0.1, 0.0, 0.0, new Rotation3d(Radians.zero(), getAngle(), Radians.zero()));
+  }
+
   @Override
   public void periodic() {
     // Read inputs from motor
@@ -57,6 +76,8 @@ public class EndEffector extends SubsystemDM {
       // ---- No other code in periodic below this runs while disabled ----
       return;
     }
+
+    assembly.periodic();
 
     // Handle current limiting
     if (endEffectorInputs.connected) {
@@ -76,6 +97,10 @@ public class EndEffector extends SubsystemDM {
     } else {
       currentLimitCycles = 0;
     }
+  }
+
+  public Assembly<AngleUnit> getAssembly() {
+    return assembly;
   }
 
   /**
@@ -99,7 +124,7 @@ public class EndEffector extends SubsystemDM {
         "EndEffector/LastSetpoint", Angle.ofRelativeUnits(rad, Radians).in(Degrees));
 
     // Send the new setpoint to the motor
-    endEffectorIO.setAngle(Radians.of(rad));
+    assembly.updateSetpoint(angle);
   }
 
   /**
@@ -113,6 +138,7 @@ public class EndEffector extends SubsystemDM {
 
   /** Stop the motor from moving */
   public void stop() {
+    assembly.clearSetpoint();
     endEffectorIO.setOpenLoop(Volts.zero());
   }
 
