@@ -10,6 +10,8 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.PathfindingCommands;
+import frc.robot.subsystems.drive.Drive;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -94,38 +96,41 @@ public class UserInput {
     driveController.rightTrigger().whileTrue(rc.coralIntake.ejectCommand());
   }
 
-  public static void configureOperatorButtonBindings(
-      RobotContainer rc, SmartHID operatorController) {
-    operatorController.button(3).whileTrue(rc.algaeIntake.intakeCommand());
-    operatorController.button(4).whileTrue(rc.algaeIntake.ejectCommand());
-    operatorController.button(1).whileTrue(rc.coralIntake.intakeCommand());
-    operatorController.button(2).whileTrue(rc.coralIntake.ejectCommand());
-    operatorController
+  public static void configureOperatorButtonBindings(RobotContainer rc, SmartHID operatorController) {
+    // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive)); 
+    // operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive)); 
+  }
+
+  public static void configureOperatorOverrideButtonBindings(
+      RobotContainer rc, SmartHID operatorOverrideController) {
+    operatorOverrideController.button(3).whileTrue(rc.algaeIntake.intakeCommand());
+    operatorOverrideController.button(4).whileTrue(rc.algaeIntake.ejectCommand());
+    operatorOverrideController.button(1).whileTrue(rc.coralIntake.intakeCommand());
+    operatorOverrideController.button(2).whileTrue(rc.coralIntake.ejectCommand());
+    operatorOverrideController
         .button(9)
         .onTrue(
             Commands.runOnce(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.1))),
                 rc.elevator));
-    operatorController
+    operatorOverrideController
         .button(10)
         .onTrue(
             Commands.runOnce(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.1))),
                 rc.elevator));
-    operatorController
+    operatorOverrideController
         .button(12)
         .onTrue(
             Commands.runOnce(
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().plus(Degrees.of(1))),
                 rc.endEffector));
-    operatorController
+    operatorOverrideController
         .button(11)
         .onTrue(
             Commands.runOnce(
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Degrees.of(1))),
                 rc.elevator));
   }
-
-  public static void configureOperatorOverrideButtonBindings(
-      RobotContainer rc, SmartHID operatorOverrideController) {}
 }
+
