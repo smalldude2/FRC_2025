@@ -2,6 +2,7 @@ package frc.robot.subsystems.intake.coral;
 
 import static edu.wpi.first.units.Units.*;
 
+import edu.wpi.first.math.filter.Debouncer;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
@@ -25,9 +26,13 @@ public class CoralIntake extends SubsystemDM {
   private final CoralIntakeIO[] coralIntakeIOs;
   private final CoralIntakeIOInputsAutoLogged[] coralIntakeInputs;
   private final SysIdRoutine sysId;
+  // three loop cycles
+  private final Debouncer presenceSensorDebouncer = new Debouncer(0.06);
 
   @AutoLogOutput(key = "CoralIntake/State")
   private State state = State.Stopped;
+
+  private boolean lastCoralPresent = false;
 
   // private int currentLimitCycles = 0;
 
@@ -94,6 +99,17 @@ public class CoralIntake extends SubsystemDM {
       // ---- No other code in periodic below this runs while disabled ----
       return;
     }
+
+    // Check for rising edge on coral presence sensor
+    boolean coralPresent = presenceSensorDebouncer.calculate(presenceSensorInputs.coralPresent);
+    if (coralPresent && !lastCoralPresent) {
+      switch (state) {
+        case Forward -> advanceBy(CoralIntakeConstants.forwardAdvanceDistance);
+        case Reverse -> advanceBy(CoralIntakeConstants.reverseAdvanceDistance);
+        case Stopped, ClosedLoop -> {}
+      }
+    }
+    lastCoralPresent = coralPresent;
 
     // Handle current limiting
     // {

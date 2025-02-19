@@ -20,6 +20,10 @@ public class CoralIntakeConstants {
   public static final Voltage coralPresenceSensorHighThreshold = Volts.of(3.0);
   public static final Voltage coralPresenceSensorConnectedThreshold = Volts.of(0.5);
 
+  // Coral Advance Distances
+  public static final Distance forwardAdvanceDistance = Inches.of(6);
+  public static final Distance reverseAdvanceDistance = forwardAdvanceDistance.unaryMinus();
+
   // Current limits
   public static final double maxCurrent = 30.0;
   public static final double maxCurrentTime = 0.5;
