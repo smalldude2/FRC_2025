@@ -130,7 +130,7 @@ public class RobotContainer {
     UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     // Helper for debugging motors in test mode
-    motorTest = new MotorTest();
+    motorTest = new MotorTest(driveController);
   }
 
   private void buildAssemblies() {
@@ -306,7 +306,7 @@ public class RobotContainer {
   }
 
   /** Test mode implementation */
-  public void updateTest() {
-    motorTest.testPeriodic(driveController);
+  public MotorTest getMotorTester() {
+    return motorTest;
   }
 }

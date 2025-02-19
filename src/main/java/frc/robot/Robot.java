@@ -168,12 +168,19 @@ public class Robot extends LoggedRobot {
     var scheduler = CommandScheduler.getInstance();
     scheduler.cancelAll();
     scheduler.setActiveButtonLoop(new EventLoop());
+
+    robotContainer.getMotorTester().testInit();
   }
 
   /** This function is called periodically during test mode. */
   @Override
   public void testPeriodic() {
-    robotContainer.updateTest();
+    robotContainer.getMotorTester().testPeriodic();
+  }
+
+  @Override
+  public void testExit() {
+    robotContainer.getMotorTester().testExit();
   }
 
   /** This function is called once when the robot is first started up. */
