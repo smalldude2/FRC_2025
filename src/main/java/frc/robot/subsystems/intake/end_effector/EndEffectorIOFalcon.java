@@ -55,9 +55,9 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     // This limits the max velocity, acceleration and jerk when moving
     // the end effector
     var motionMagicConfig = new MotionMagicConfigs();
-    motionMagicConfig.MotionMagicCruiseVelocity = 1.0;
-    motionMagicConfig.MotionMagicAcceleration = 2.0;
-    motionMagicConfig.MotionMagicJerk = 4.0;
+    motionMagicConfig.MotionMagicCruiseVelocity = 1.0 / (2.0 * Math.PI);
+    motionMagicConfig.MotionMagicAcceleration = 2.0 / (2.0 * Math.PI);
+    motionMagicConfig.MotionMagicJerk = 4.0 / (2.0 * Math.PI);
 
     // Config PID Controller and Feedforwards
     // // Fit with gravity (0.77216 accel R^2, 1.9658 accel RMSE, 0.84223 velo R^2,
@@ -75,12 +75,12 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     // Fit without gravity (0.83725 accel R^2, 1.8082 accel RMSE, 0.82543 velo R^2,
     // 0.099101 velo RMSE)
     var pidSlotConfig = new Slot0Configs();
-    pidSlotConfig.kP = 3.0834; // Correction proportional to error
-    pidSlotConfig.kI = 0.0; // Correction proportional to the sum of all error
-    pidSlotConfig.kD = 0.0; // Correction proportional to change in error
+    pidSlotConfig.kP = 3.0834 * (2.0 * Math.PI); // Correction proportional to error
+    pidSlotConfig.kI = 0.0 * (2.0 * Math.PI); // Correction proportional to the sum of all error
+    pidSlotConfig.kD = 0.0 * (2.0 * Math.PI); // Correction proportional to change in error
     pidSlotConfig.kS = 0.40753; // Feedforward proportional to static friction
-    pidSlotConfig.kV = 5.5014; // Feedforward proportional to velocity
-    pidSlotConfig.kA = 0.14277; // Feedforward proportional to acceleration
+    pidSlotConfig.kV = 5.5014 * (2.0 * Math.PI); // Feedforward proportional to velocity
+    pidSlotConfig.kA = 0.14277 * (2.0 * Math.PI); // Feedforward proportional to acceleration
     pidSlotConfig.kG = 0.0; // Feedforward proportional to gravity
 
     phoenix6StickyFault = false;
