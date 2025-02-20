@@ -2,6 +2,7 @@ package frc.robot.subsystems.intake.algae;
 
 import static edu.wpi.first.units.Units.*;
 
+import edu.wpi.first.units.MultUnit;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -27,6 +28,11 @@ public class AlgaeIntake extends SubsystemDM {
   private State state = State.Stopped;
 
   private int reverseCurrentLimitCycles = 0;
+
+  // State used to guess if we are still holding the algae
+  // TODO: Should this be cleared on enable?
+  private boolean hasAlgae = false;
+  private double outputVoltageIntegrater = 0.0; // In volt seconds
 
   /** Models the last direction */
   private enum State {
@@ -93,7 +99,39 @@ public class AlgaeIntake extends SubsystemDM {
     if (reverseCurrentLimitCycles > AlgaeIntakeConstants.fullyInCurrentLimitMaxCycles) {
       stop();
       Log.log("Algae intake hit high current, stopping");
+
+      // Assume we now have an algae
+      hasAlgae = true;
+      outputVoltageIntegrater = 0.0;
     }
+
+    if (hasAlgae) {
+      double avgOutputVoltage = 0.0;
+      for (int i = 0; i < algaeIntakeIOs.length; i++) {
+        avgOutputVoltage += algaeIntakeInputs[i].appliedVolts.in(Volts);
+      }
+      outputVoltageIntegrater += avgOutputVoltage / algaeIntakeIOs.length * 0.02;
+
+      if (outputVoltageIntegrater < 0.0) {
+        outputVoltageIntegrater = 0.0;
+      }
+
+      if (outputVoltageIntegrater
+          > AlgaeIntakeConstants.coralOutThreshold.in(MultUnit.combine(Volts, Seconds))) {
+        hasAlgae = false;
+        outputVoltageIntegrater = 0.0;
+      }
+    }
+  }
+
+  /** Returns our *best effort* guess of we we currently have an algae in the intake */
+  public boolean hasAlgae() {
+    return hasAlgae;
+  }
+
+  public void setHasAlgae(boolean hasAlgae) {
+    this.hasAlgae = hasAlgae;
+    this.outputVoltageIntegrater = 0.0;
   }
 
   /** Starts spinning the algae intake wheels in */

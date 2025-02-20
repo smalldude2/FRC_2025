@@ -2,7 +2,10 @@ package frc.robot.subsystems.intake.algae;
 
 import static edu.wpi.first.units.Units.*;
 
+import edu.wpi.first.units.TimeUnit;
+import edu.wpi.first.units.VoltageUnit;
 import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Mult;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
@@ -10,6 +13,9 @@ public class AlgaeIntakeConstants {
   // The default open loop voltage settings
   public static final Voltage forwardPower = Volts.of(0.6 * 12.0);
   public static final Voltage reversePower = Volts.of(-0.6 * 12.0);
+
+  public static final Mult<VoltageUnit, TimeUnit> coralOutThreshold =
+      Volts.of(7.2).times(Seconds.of(0.5));
 
   // Current limits
   public static final Current maxCurrent = Amp.of(30.0);

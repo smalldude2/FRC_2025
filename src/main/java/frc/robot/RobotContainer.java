@@ -137,8 +137,8 @@ public class RobotContainer {
     // TODO: Put actual constraints
     List<Zone<AngleUnit, DistanceUnit>> algaeExclusionZones = List.of();
     List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones = List.of();
-    BooleanSupplier isAlgae = () -> false;
-    BooleanSupplier isNormal = () -> true;
+    BooleanSupplier isAlgae = () -> algaeIntake.hasAlgae();
+    BooleanSupplier isNormal = () -> !algaeIntake.hasAlgae();
 
     endEffector
         .getAssembly()
