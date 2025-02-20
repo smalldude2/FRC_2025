@@ -65,26 +65,26 @@ public class UserInput {
 
     driveController
         .povUp()
-        .onTrue(
-            Commands.runOnce(
+        .whileTrue(
+            Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.1))),
                 rc.elevator));
     driveController
         .povDown()
-        .onTrue(
-            Commands.runOnce(
+        .whileTrue(
+            Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.1))),
                 rc.elevator));
     driveController
         .povLeft()
-        .onTrue(
-            Commands.runOnce(
+        .whileTrue(
+            Commands.run(
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().plus(Radians.of(0.1))),
                 rc.endEffector));
     driveController
         .povRight()
-        .onTrue(
-            Commands.runOnce(
+        .whileTrue(
+            Commands.run(
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Radians.of(0.1))),
                 rc.endEffector));
 

@@ -5,8 +5,10 @@ import static edu.wpi.first.units.Units.*;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -68,8 +70,10 @@ public class EndEffector extends SubsystemDM {
    * Returns the relative pose of the end effector respect to its parent (the last elevator stage)
    */
   private Transform3d getRelativePose() {
-    return new Transform3d(
-        0.1, 0.0, 0.0, new Rotation3d(Radians.zero(), getAngle(), Radians.zero()));
+    Translation3d rotationOrigin = new Translation3d(0.295, -0.11, 0.28);
+    Rotation3d rotation = new Rotation3d(Radians.zero(), getAngle().unaryMinus(), Radians.zero());
+
+    return new Transform3d(Translation3d.kZero.rotateAround(rotationOrigin, rotation), rotation);
   }
 
   @Override
@@ -90,8 +94,8 @@ public class EndEffector extends SubsystemDM {
 
     // Handle current limiting
     if (endEffectorInputs.connected) {
-      double currentLimit = EndEffectorConstants.maxCurrentSoft;
-      if (endEffectorInputs.currentSupplyAmps > currentLimit) {
+      Current currentLimit = EndEffectorConstants.maxCurrentSoft;
+      if (endEffectorInputs.currentSupplyAmps.gt(currentLimit)) {
         currentLimitCycles += 1;
       } else {
         currentLimitCycles = 0;

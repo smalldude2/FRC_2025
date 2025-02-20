@@ -4,9 +4,14 @@ import static edu.wpi.first.units.Units.*;
 
 import com.ctre.phoenix6.signals.ForwardLimitTypeValue;
 import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
+import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.units.LinearAccelerationUnit;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.LinearAcceleration;
+import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.units.measure.Time;
+import edu.wpi.first.units.measure.Velocity;
 import edu.wpi.first.units.measure.Voltage;
 
 // TODO: Need to know the actual values
@@ -16,6 +21,26 @@ public class ElevatorConstants {
   public static final Distance bottomLimit = Meters.of(0.0);
 
   public static final Distance closedLoopSetpointTolerance = Centimeters.of(1.0);
+
+  // Simulation constants
+  // TODO: what is the difference with the FOC version?
+  public static final DCMotor elevatorMotorGearBox = DCMotor.getFalcon500(1);
+
+  // Motion profiling constants
+  // FIXME: Find a better way to repersent jerk
+  public static final Velocity<LinearAccelerationUnit> jerkLimit =
+      MetersPerSecondPerSecond.of(10.0).per(Second);
+  public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(4.0);
+  public static final LinearVelocity velocityLimit = MetersPerSecond.of(1.0);
+
+  // Sysid Constants
+  public static final double kP = 57.991;
+  public static final double kI = 0.0;
+  public static final double kD = 0.0;
+  public static final double kS = 0.1507;
+  public static final double kV = 24.76;
+  public static final double kA = 0.35156;
+  public static final double kG = 0.09184;
 
   // Rotation reduction constants
   public static final double elevatorRotationsPerMeters = 6.74;

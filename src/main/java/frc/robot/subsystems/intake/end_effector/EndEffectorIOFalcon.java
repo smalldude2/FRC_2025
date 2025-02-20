@@ -19,6 +19,7 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -39,7 +40,7 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     var currentLimitConfig =
         new CurrentLimitsConfigs()
             .withSupplyCurrentLimit(EndEffectorConstants.maxCurrent)
-            .withSupplyCurrentLowerLimit(EndEffectorConstants.maxCurrent / 4.0)
+            .withSupplyCurrentLowerLimit(EndEffectorConstants.maxCurrent.div(4.0))
             .withSupplyCurrentLimitEnable(true)
             .withSupplyCurrentLowerTime(EndEffectorConstants.maxCurrentTime)
             .withStatorCurrentLimit(EndEffectorConstants.maxStatorCurrent)
@@ -56,9 +57,15 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     // This limits the max velocity, acceleration and jerk when moving
     // the end effector
     var motionMagicConfig = new MotionMagicConfigs();
-    motionMagicConfig.MotionMagicCruiseVelocity = 1.0 / (2.0 * Math.PI);
-    motionMagicConfig.MotionMagicAcceleration = 2.0 / (2.0 * Math.PI);
-    motionMagicConfig.MotionMagicJerk = 4.0 / (2.0 * Math.PI);
+    motionMagicConfig.MotionMagicCruiseVelocity = 1.0;
+    motionMagicConfig.MotionMagicAcceleration = 2.0;
+    motionMagicConfig.MotionMagicJerk = 4.0;
+    motionMagicConfig.MotionMagicJerk =
+        EndEffectorConstants.jerkLimit.in(RotationsPerSecondPerSecond.per(Second));
+    motionMagicConfig.MotionMagicAcceleration =
+        EndEffectorConstants.accelerationLimit.in(RotationsPerSecondPerSecond);
+    motionMagicConfig.MotionMagicCruiseVelocity =
+        EndEffectorConstants.velocityLimit.in(RotationsPerSecond);
 
     // Config PID Controller and Feedforwards
     // // Fit with gravity (0.77216 accel R^2, 1.9658 accel RMSE, 0.84223 velo R^2,
@@ -76,13 +83,13 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     // Fit without gravity (0.83725 accel R^2, 1.8082 accel RMSE, 0.82543 velo R^2,
     // 0.099101 velo RMSE)
     var pidSlotConfig = new Slot0Configs();
-    pidSlotConfig.kP = 3.0834 * (2.0 * Math.PI); // Correction proportional to error
-    pidSlotConfig.kI = 0.0 * (2.0 * Math.PI); // Correction proportional to the sum of all error
-    pidSlotConfig.kD = 0.0 * (2.0 * Math.PI); // Correction proportional to change in error
-    pidSlotConfig.kS = 0.40753; // Feedforward proportional to static friction
-    pidSlotConfig.kV = 5.5014 * (2.0 * Math.PI); // Feedforward proportional to velocity
-    pidSlotConfig.kA = 0.14277 * (2.0 * Math.PI); // Feedforward proportional to acceleration
-    pidSlotConfig.kG = 0.0; // Feedforward proportional to gravity
+    pidSlotConfig.kP = EndEffectorConstants.kP * Math.PI * 2.0;
+    pidSlotConfig.kI = EndEffectorConstants.kI * Math.PI * 2.0;
+    pidSlotConfig.kD = EndEffectorConstants.kD * Math.PI * 2.0;
+    pidSlotConfig.kS = EndEffectorConstants.kS;
+    pidSlotConfig.kV = EndEffectorConstants.kV * Math.PI * 2.0;
+    pidSlotConfig.kA = EndEffectorConstants.kA * Math.PI * 2.0;
+    pidSlotConfig.kG = EndEffectorConstants.kG;
 
     phoenix6StickyFault = false;
 
@@ -128,9 +135,9 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
         (AngularVelocity value) ->
             inputs.velocityInternalEncoder = value.div(EndEffectorConstants.gearRatio));
     ifOk(canCoder::getVelocity, (AngularVelocity value) -> inputs.velocityCancoderDirect = value);
-    ifOk(endEffectorMotor::getMotorVoltage, (double value) -> inputs.appliedVolts = value);
-    ifOk(endEffectorMotor::getSupplyCurrent, (double value) -> inputs.currentSupplyAmps = value);
-    ifOk(endEffectorMotor::getStatorCurrent, (double value) -> inputs.currentStatorAmps = value);
+    ifOk(endEffectorMotor::getMotorVoltage, (Voltage value) -> inputs.appliedVolts = value);
+    ifOk(endEffectorMotor::getSupplyCurrent, (Current value) -> inputs.currentSupplyAmps = value);
+    ifOk(endEffectorMotor::getStatorCurrent, (Current value) -> inputs.currentStatorAmps = value);
 
     inputs.connected = !phoenix6StickyFault;
   }

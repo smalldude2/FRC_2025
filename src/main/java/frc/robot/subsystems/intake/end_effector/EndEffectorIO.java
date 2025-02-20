@@ -4,6 +4,7 @@ import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
@@ -17,9 +18,9 @@ public interface EndEffectorIO extends OpenLoopIO {
     public AngularVelocity velocity = RadiansPerSecond.zero();
     public AngularVelocity velocityInternalEncoder = RadiansPerSecond.zero();
     public AngularVelocity velocityCancoderDirect = RadiansPerSecond.zero();
-    public double appliedVolts = 0.0;
-    public double currentSupplyAmps = 0.0;
-    public double currentStatorAmps = 0.0;
+    public Voltage appliedVolts = Volts.zero();
+    public Current currentSupplyAmps = Amps.zero();
+    public Current currentStatorAmps = Amps.zero();
   }
 
   public void updateInputs(EndEffectorIOInputs inputs);

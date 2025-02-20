@@ -13,6 +13,8 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.Radians;
 import static frc.robot.subsystems.vision.VisionConstants.camera0Name;
 import static frc.robot.subsystems.vision.VisionConstants.camera1Name;
 import static frc.robot.subsystems.vision.VisionConstants.robotToCamera0;
@@ -20,6 +22,7 @@ import static frc.robot.subsystems.vision.VisionConstants.robotToCamera1;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.DistanceUnit;
@@ -39,6 +42,7 @@ import frc.robot.subsystems.drive.ModuleIOSpark;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOFalcon;
+import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
@@ -50,14 +54,17 @@ import frc.robot.subsystems.intake.coral.CoralIntakeIOFalcon;
 import frc.robot.subsystems.intake.coral.CoralPresenceSensorIO.CoralPresenceSensorIONoop;
 import frc.robot.subsystems.intake.coral.CoralPresenceSensorIOAnalogue;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
+import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOFalcon;
+import frc.robot.subsystems.intake.end_effector.EndEffectorIOSim;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
 import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.MotorTest;
 import frc.robot.util.SubsystemDM;
+import frc.robot.util.assembly.Range;
 import frc.robot.util.assembly.Zone;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
@@ -135,8 +142,23 @@ public class RobotContainer {
 
   private void buildAssemblies() {
     // TODO: Put actual constraints
-    List<Zone<AngleUnit, DistanceUnit>> algaeExclusionZones = List.of();
-    List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones = List.of();
+    List<Zone<AngleUnit, DistanceUnit>> algaeExclusionZones =
+        List.of(
+            Zone.of(Meters.of(0.5), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
+            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
+            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
+            Zone.of(Meters.of(1.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.86))),
+            Zone.of(Meters.of(1.3), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.90))));
+    List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones =
+        List.of(
+            Zone.of(Meters.of(0.0), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.89))),
+            Zone.of(Meters.of(0.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
+            Zone.of(Meters.of(0.5), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
+            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
+            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
+            Zone.of(Meters.of(1.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.86))),
+            Zone.of(Meters.of(1.3), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.90))));
+
     BooleanSupplier isAlgae = () -> algaeIntake.hasAlgae();
     BooleanSupplier isNormal = () -> !algaeIntake.hasAlgae();
 
@@ -228,7 +250,7 @@ public class RobotContainer {
                 camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
 
     // Elevator Subsystem Simulation (not implemented yet)
-    elevator = new Elevator(new ElevatorIONoop());
+    elevator = new Elevator(new ElevatorIOSim());
     // elevator = new Elevator(new ElevatorIOSim());
 
     // Algae Subsystem Simulation (not implemented yet)
@@ -244,7 +266,7 @@ public class RobotContainer {
     // CoralIntakeIOSim());
 
     // End Effector Subsystem Simulation (not implemented yet)
-    endEffector = new EndEffector(new EndEffectorIONoop());
+    endEffector = new EndEffector(new EndEffectorIOSim());
     // endEffector = new EndEffector(new EndEffectorIOSim());
     climber = new Climber(new ClimberIONoop(), new ClimberIONoop());
   }
@@ -303,6 +325,9 @@ public class RobotContainer {
         "FieldSimulation/Coral", SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
     Logger.recordOutput(
         "FieldSimulation/Algae", SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
+
+    Logger.recordOutput("FieldSimulation/Origin3d", Pose3d.kZero);
+    Logger.recordOutput("FieldSimulation/Origin2d", Pose2d.kZero);
   }
 
   /** Test mode implementation */

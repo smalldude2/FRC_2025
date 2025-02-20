@@ -2,7 +2,15 @@ package frc.robot.subsystems.intake.end_effector;
 
 import static edu.wpi.first.units.Units.*;
 
+import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.units.AngularAccelerationUnit;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.AngularAcceleration;
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.Time;
+import edu.wpi.first.units.measure.Velocity;
 
 /** This file exports all the constants related to the end effector subsystem */
 public class EndEffectorConstants {
@@ -12,20 +20,42 @@ public class EndEffectorConstants {
 
   public static final Angle closedLoopSetpointTolerance = Degrees.of(3.0);
 
+  // Simulation constants
+  // TODO: what is the difference with the FOC version?
+  public static final DCMotor endEffectorMotorGearBox = DCMotor.getFalcon500(1);
+  public static final Distance endEffectorLength = Feet.of(1.0);
+
+  // Motion profiling constants
+  // FIXME: Find a better way to repersent jerk
+  public static final Velocity<AngularAccelerationUnit> jerkLimit =
+      RadiansPerSecondPerSecond.of(6.0).per(Second);
+  public static final AngularAcceleration accelerationLimit = RadiansPerSecondPerSecond.of(3.0);
+  public static final AngularVelocity velocityLimit = RadiansPerSecond.of(1.5);
+
+  // Sysid Constants
+  public static final double kP = 3.0834; // Correction proportional to error
+  public static final double kI = 0.0; // Correction proportional to the sum of all error
+  public static final double kD = 0.0; // Correction proportional to change in error
+  public static final double kS = 0.40753; // Feedforward proportional to static friction
+  public static final double kV = 5.5014; // Feedforward proportional to velocity
+  public static final double kA = 0.14277; // Feedforward proportional to acceleration
+  public static final double kG = 0.0; // Feedforward proportional to gravity
+
   // Rotation reduction constants
   public static final double gearRatio = 100.0 / 16.0 * 60.0;
 
   // Current limits
-  public static final double maxCurrentSoft = 25.0; // When to log high current
+  public static final Current maxCurrentSoft = Amps.of(25.0); // When to log high current
   public static final int currentLimitSoftMaxCycles =
       3; // Cycles above the soft current limit before logging
-  public static final double maxCurrent = 30.0; // Battery motor controller current limit
-  public static final double maxCurrentTime =
-      0.5; // Time above the battery current limit until reducing limit
-  public static final double maxStatorCurrent =
-      60.0; // Max motor stator current (motor runs at lower voltage when
-  // not
-  // at full speed so this is always at least the battery current)
+  public static final Current maxCurrent = Amps.of(30.0); // Battery motor controller current limit
+  public static final Time maxCurrentTime =
+      Seconds.of(0.5); // Time above the battery current limit until reducing
+  // limit
+  public static final Current maxStatorCurrent =
+      Amps.of(60.0); // Max motor stator current (motor runs at lower voltage
+  // when not at full speed so this is always at least the
+  // battery current)
 
   // CAN Ids
   public static final int endEffectorMotorCanId = 20;

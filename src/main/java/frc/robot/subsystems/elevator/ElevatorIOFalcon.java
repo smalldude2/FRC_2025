@@ -2,6 +2,8 @@ package frc.robot.subsystems.elevator;
 
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.MetersPerSecondPerSecond;
+import static edu.wpi.first.units.Units.Second;
 import static frc.robot.util.Phoenix6Util.ifOk;
 import static frc.robot.util.Phoenix6Util.phoenix6StickyFault;
 import static frc.robot.util.Phoenix6Util.tryUntilOk;
@@ -59,18 +61,21 @@ public class ElevatorIOFalcon implements ElevatorIO {
         new FeedbackConfigs().withSensorToMechanismRatio(ElevatorConstants.motorRotationsPerMeter);
 
     var motionMagicConfig = new MotionMagicConfigs();
-    motionMagicConfig.MotionMagicAcceleration = 4.0;
-    motionMagicConfig.MotionMagicCruiseVelocity = 1.0;
-    motionMagicConfig.MotionMagicJerk = 10.0;
+    motionMagicConfig.MotionMagicJerk =
+        ElevatorConstants.jerkLimit.in(MetersPerSecondPerSecond.per(Second));
+    motionMagicConfig.MotionMagicAcceleration =
+        ElevatorConstants.accelerationLimit.in(MetersPerSecondPerSecond);
+    motionMagicConfig.MotionMagicCruiseVelocity =
+        ElevatorConstants.velocityLimit.in(MetersPerSecond);
 
     var pidSlotConfig = new Slot0Configs();
-    pidSlotConfig.kP = 57.991;
-    pidSlotConfig.kI = 0.0;
-    pidSlotConfig.kD = 0.0;
-    pidSlotConfig.kS = 0.1507;
-    pidSlotConfig.kV = 24.76;
-    pidSlotConfig.kA = 0.35156;
-    pidSlotConfig.kG = 0.09184;
+    pidSlotConfig.kP = ElevatorConstants.kP;
+    pidSlotConfig.kI = ElevatorConstants.kI;
+    pidSlotConfig.kD = ElevatorConstants.kD;
+    pidSlotConfig.kS = ElevatorConstants.kS;
+    pidSlotConfig.kV = ElevatorConstants.kV;
+    pidSlotConfig.kA = ElevatorConstants.kA;
+    pidSlotConfig.kG = ElevatorConstants.kG;
 
     phoenix6StickyFault = false;
 
