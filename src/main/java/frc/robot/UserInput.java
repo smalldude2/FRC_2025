@@ -122,13 +122,13 @@ public class UserInput {
         .button(12)
         .onTrue(
             Commands.runOnce(
-                () -> rc.endEffector.setAngle(rc.endEffector.getAngle().plus(Degrees.of(1))),
+                () -> rc.endEffector.setAngle(rc.endEffector.getAngle().plus(Degrees.of(5))),
                 rc.endEffector));
     operatorOverrideController
         .button(11)
         .onTrue(
             Commands.runOnce(
-                () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Degrees.of(1))),
-                rc.elevator));
+                () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Degrees.of(5))),
+                rc.endEffector));
   }
 }
