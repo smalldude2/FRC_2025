@@ -8,6 +8,7 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.Elastic;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.AutoLogOutput;
@@ -23,6 +24,11 @@ public class AlgaeIntake extends SubsystemDM {
   private final AlgaeIntakeIO[] algaeIntakeIOs;
   private final AlgaeIntakeIOInputsAutoLogged[] algaeIntakeInputs;
   private final SysIdRoutine sysId;
+  private final Elastic.Notification notificationAlgaeSeen =
+      new Elastic.Notification(
+          Elastic.Notification.NotificationLevel.INFO,
+          "Algae Seen",
+          "Intake current limit triggered");
 
   @AutoLogOutput(key = "AlgaeIntake/State")
   private State state = State.Stopped;
@@ -103,6 +109,7 @@ public class AlgaeIntake extends SubsystemDM {
       // Assume we now have an algae
       hasAlgae = true;
       outputVoltageIntegrater = 0.0;
+      Elastic.sendNotification(notificationAlgaeSeen);
     }
 
     if (hasAlgae) {

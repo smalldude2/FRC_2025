@@ -14,11 +14,14 @@
 package frc.robot;
 
 import com.pathplanner.lib.commands.PathfindingCommand;
+import edu.wpi.first.net.WebServer;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.Threads;
 import edu.wpi.first.wpilibj.event.EventLoop;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.util.Elastic;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
@@ -93,6 +96,10 @@ public class Robot extends LoggedRobot {
 
     // Encourages the just in time (jit) compiler to compile the pathfinding algos
     PathfindingCommand.warmupCommand().schedule();
+
+    // Expose delpoy directory on a webserver
+    // Used for elastic to download the correct layout from the robot
+    WebServer.start(5800, Filesystem.getDeployDirectory().getPath());
   }
 
   /** This function is called periodically during all modes. */
@@ -134,6 +141,8 @@ public class Robot extends LoggedRobot {
     if (autonomousCommand != null) {
       autonomousCommand.schedule();
     }
+
+    Elastic.selectTab("Autonomous");
   }
 
   /** This function is called periodically during autonomous. */
@@ -155,6 +164,8 @@ public class Robot extends LoggedRobot {
     if (autonomousCommand != null) {
       autonomousCommand.cancel();
     }
+
+    Elastic.selectTab("Teleoperated");
   }
 
   /** This function is called periodically during operator control. */
@@ -170,6 +181,8 @@ public class Robot extends LoggedRobot {
     scheduler.setActiveButtonLoop(new EventLoop());
 
     robotContainer.getMotorTester().testInit();
+
+    Elastic.selectTab("Test");
   }
 
   /** This function is called periodically during test mode. */

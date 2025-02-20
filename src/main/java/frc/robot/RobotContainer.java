@@ -27,6 +27,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.DistanceUnit;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.commands.DashboardCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberConstants;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
@@ -135,6 +136,8 @@ public class RobotContainer {
     UserInput.configureDriverButtonBindings(this, driveController);
     UserInput.configureOperatorButtonBindings(this, operatorController);
     UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
+
+    DashboardCommands.registerDashboardCommands(this);
 
     // Helper for debugging motors in test mode
     motorTest = new MotorTest(driveController);

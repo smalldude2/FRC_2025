@@ -25,10 +25,11 @@ public class UserInput {
     // Default command, normal field-relative drive
     rc.drive.setDefaultCommand(
         DriveCommands.joystickDrive(
-            rc.drive,
-            () -> -driveController.getLeftY(),
-            () -> -driveController.getLeftX(),
-            () -> -driveController.getRightX()));
+                rc.drive,
+                () -> -driveController.getLeftY(),
+                () -> -driveController.getLeftX(),
+                () -> -driveController.getRightX())
+            .withName("Drive Joysticks"));
 
     // Lock to 0deg when A button is held
     driveController

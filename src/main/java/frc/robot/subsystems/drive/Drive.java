@@ -42,10 +42,14 @@ import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.util.sendable.Sendable;
+import edu.wpi.first.util.sendable.SendableBuilder;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
@@ -67,6 +71,9 @@ public class Drive extends SubsystemDM {
   private final GyroIOInputsAutoLogged gyroInputs = new GyroIOInputsAutoLogged();
   private final Module[] modules = new Module[4]; // FL, FR, BL, BR
   private final SysIdRoutine sysId;
+
+  // Field for telemetry
+  private final Field2d field2d = new Field2d();
   private final Alert gyroDisconnectedAlert =
       new Alert("Disconnected gyro, using kinematics as fallback.", AlertType.kError);
 
@@ -84,6 +91,7 @@ public class Drive extends SubsystemDM {
 
   private final Consumer<Pose2d> resetSimulationPoseCallback;
 
+  // TODO: Need to move some of this functionality else where
   public Drive(
       GyroIO gyroIO,
       ModuleIO flModuleIO,
@@ -126,11 +134,13 @@ public class Drive extends SubsystemDM {
     Pathfinding.setPathfinder(new LocalADStarAK());
     PathPlannerLogging.setLogActivePathCallback(
         (activePath) -> {
+          field2d.getObject("Trajectory").setPoses(activePath);
           Logger.recordOutput(
               "Odometry/Trajectory", activePath.toArray(new Pose2d[activePath.size()]));
         });
     PathPlannerLogging.setLogTargetPoseCallback(
         (targetPose) -> {
+          field2d.getObject("TrajectorySetpoint").setPose(targetPose);
           Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
         });
 
@@ -143,6 +153,44 @@ public class Drive extends SubsystemDM {
                 Seconds.of(5),
                 (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> runCharacterization(voltage), null, this));
+
+    // Put put telemetry on driver dash board
+    SmartDashboard.putData("Field", field2d);
+    SmartDashboard.putData(
+        "Swerve Drive",
+        new Sendable() {
+          @Override
+          public void initSendable(SendableBuilder builder) {
+            builder.setSmartDashboardType("SwerveDrive");
+
+            SwerveModuleState frontLeftModule = modules[0].getState();
+            SwerveModuleState frontRightModule = modules[1].getState();
+            SwerveModuleState backLeftModule = modules[2].getState();
+            SwerveModuleState backRightModule = modules[3].getState();
+
+            builder.addDoubleProperty(
+                "Front Left Angle", () -> frontLeftModule.angle.getRadians(), null);
+            builder.addDoubleProperty(
+                "Front Left Velocity", () -> frontLeftModule.speedMetersPerSecond, null);
+
+            builder.addDoubleProperty(
+                "Front Right Angle", () -> frontRightModule.angle.getRadians(), null);
+            builder.addDoubleProperty(
+                "Front Right Velocity", () -> frontRightModule.speedMetersPerSecond, null);
+
+            builder.addDoubleProperty(
+                "Back Left Angle", () -> backLeftModule.angle.getRadians(), null);
+            builder.addDoubleProperty(
+                "Back Left Velocity", () -> backLeftModule.speedMetersPerSecond, null);
+
+            builder.addDoubleProperty(
+                "Back Right Angle", () -> backRightModule.angle.getRadians(), null);
+            builder.addDoubleProperty(
+                "Back Right Velocity", () -> backRightModule.speedMetersPerSecond, null);
+
+            builder.addDoubleProperty("Robot Angle", () -> getRotation().getRadians(), null);
+          }
+        });
   }
 
   @Override
@@ -200,6 +248,8 @@ public class Drive extends SubsystemDM {
       // Apply update
       poseEstimator.updateWithTime(sampleTimestamps[i], rawGyroRotation, modulePositions);
     }
+
+    field2d.setRobotPose(getPose());
 
     // Update gyro alert
     gyroDisconnectedAlert.set(!gyroInputs.connected && Constants.currentMode != Mode.SIM);

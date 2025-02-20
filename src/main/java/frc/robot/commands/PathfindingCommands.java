@@ -45,23 +45,23 @@ public class PathfindingCommands {
       buildProcessorPositions(Meters.of(0.0), 16);
 
   public static Command driveToNearestCoralRight(Drive drive) {
-    return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT);
+    return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT).withName("driveToNearestCoralRight");
   }
 
   public static Command driveToNearestCoralLeft(Drive drive) {
-    return driveToNearest(drive, BLUE_CORAL_POSES_LEFT);
+    return driveToNearest(drive, BLUE_CORAL_POSES_LEFT).withName("driveToNearestCoralLeft");
   }
 
   public static Command driveToNearestAlgae(Drive drive) {
-    return driveToNearest(drive, BLUE_ALGAE_POSES);
+    return driveToNearest(drive, BLUE_ALGAE_POSES).withName("driveToNearestAlgae");
   }
 
   public static Command driveToNearestHumanPlayer(Drive drive) {
-    return driveToNearest(drive, BLUE_HUMAN_PLAYER_POSES);
+    return driveToNearest(drive, BLUE_HUMAN_PLAYER_POSES).withName("driveToNearestHumanPlayer");
   }
 
   public static Command driveToNearestProcessor(Drive drive) {
-    return driveToNearest(drive, BLUE_PROCESSOR_POSES);
+    return driveToNearest(drive, BLUE_PROCESSOR_POSES).withName("driveToNearestProcessor");
   }
 
   private static Command driveToNearest(Drive drive, List<PathPlannerPath> canidatePaths) {

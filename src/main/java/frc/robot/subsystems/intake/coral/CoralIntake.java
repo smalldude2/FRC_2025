@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.Elastic;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
@@ -28,6 +29,9 @@ public class CoralIntake extends SubsystemDM {
   private final SysIdRoutine sysId;
   // three loop cycles
   private final Debouncer presenceSensorDebouncer = new Debouncer(0.06);
+  private final Elastic.Notification notificationCoralSeen =
+      new Elastic.Notification(
+          Elastic.Notification.NotificationLevel.INFO, "Coral Seen", "Presence sensor triggered");
 
   @AutoLogOutput(key = "CoralIntake/State")
   private State state = State.Stopped;
@@ -103,6 +107,8 @@ public class CoralIntake extends SubsystemDM {
     // Check for rising edge on coral presence sensor
     boolean coralPresent = presenceSensorDebouncer.calculate(presenceSensorInputs.coralPresent);
     if (coralPresent && !lastCoralPresent) {
+      Elastic.sendNotification(notificationCoralSeen);
+
       switch (state) {
         case Forward -> advanceBy(CoralIntakeConstants.forwardAdvanceDistance);
         case Reverse -> advanceBy(CoralIntakeConstants.reverseAdvanceDistance);

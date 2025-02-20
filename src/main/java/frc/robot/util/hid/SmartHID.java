@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj.GenericHID.HIDType;
 import edu.wpi.first.wpilibj.event.EventLoop;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.util.Elastic;
 import frc.robot.util.Log;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,6 +21,12 @@ public class SmartHID {
   private final Set<String> preferedController;
   private final EventLoop loop;
   private final Alert noBackendAlert;
+  private final Elastic.Notification notificationConnected =
+      new Elastic.Notification(
+          Elastic.Notification.NotificationLevel.INFO, "Joysticks Connected", "");
+  private final Elastic.Notification notificationDisconnected =
+      new Elastic.Notification(
+          Elastic.Notification.NotificationLevel.WARNING, "Joysticks Disconnected", "");
 
   private GenericHID backend;
   private String cachedControllerName = "";
@@ -74,8 +81,15 @@ public class SmartHID {
           hid.getPOVCount(),
           hid.getButtonCount());
       cachedControllerName = name;
+
+      Elastic.sendNotification(
+          notificationConnected.withDescription("'" + purpose + "' connected to '" + name + "'"));
     } else if (hid == null && backend != null) {
       Log.logf("Disconnected '%s' from '%s'", cachedControllerName, purpose);
+
+      Elastic.sendNotification(
+          notificationConnected.withDescription(
+              "'" + purpose + "' lost connection to '" + cachedControllerName + "'"));
     }
 
     // Update the missing joysticks alart
