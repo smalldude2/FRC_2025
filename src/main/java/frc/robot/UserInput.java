@@ -96,6 +96,21 @@ public class UserInput {
 
   public static void configureOperatorButtonBindings(
       RobotContainer rc, SmartHID operatorController) {
+
+    operatorController
+        .button(9)
+        .onTrue(Commands.runOnce(() -> rc.elevator.setHeight(Meters.of(1.08)), rc.elevator));
+
+    operatorController
+        .button(8)
+        .onTrue(Commands.runOnce(() -> rc.elevator.setHeight(Meters.of(.446)), rc.elevator));
+    operatorController
+        .button(7)
+        .onTrue(Commands.runOnce(() -> rc.elevator.setHeight(Meters.of(.095)), rc.elevator));
+    operatorController
+        .button(6)
+        .onTrue(Commands.runOnce(() -> rc.elevator.setHeight(Meters.of(.0)), rc.elevator));
+
     // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
     // operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
   }
@@ -118,6 +133,20 @@ public class UserInput {
             Commands.runOnce(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.1))),
                 rc.elevator));
+
+    operatorOverrideController
+        .button(6)
+        .onTrue(
+            Commands.runOnce(
+                () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.01))),
+                rc.elevator));
+    operatorOverrideController
+        .button(5)
+        .onTrue(
+            Commands.runOnce(
+                () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.01))),
+                rc.elevator));
+
     operatorOverrideController
         .button(12)
         .onTrue(
