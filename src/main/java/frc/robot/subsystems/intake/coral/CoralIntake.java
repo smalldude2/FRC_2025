@@ -160,45 +160,6 @@ public class CoralIntake extends SubsystemDM {
   }
 
   /**
-   * Creates a command that starts spinning the coral intake in and does not stop the intake
-   *
-   * <p>The command simply calls {@link #intake()} and ends immediately
-   *
-   * <p>In general, {@link #intakeCommand()} should be prefered
-   *
-   * @return A command that calls {@link #intake()}
-   */
-  public Command startIntakeCommand() {
-    return runOnce(this::intake);
-  }
-
-  /**
-   * Creates a command that starts spinning the coral intake out and does not stop the intake
-   *
-   * <p>The command simply calls {@link #eject()} and ends immediately
-   *
-   * <p>In general, {@link #ejectCommand()} should be prefered
-   *
-   * @return A command that calls {@link #eject()}
-   */
-  public Command startEjectCommand() {
-    return runOnce(this::eject);
-  }
-
-  /**
-   * Creates a command that advances the intake by the specified distance
-   *
-   * <p>The command simply calls {@link #advanceBy(Distance)} and ends immediately
-   *
-   * <p>In general, {@link #advanceByCommand()} should be prefered
-   *
-   * @return A command that calls {@link #eject()}
-   */
-  public Command startAdvanceByCommand(Distance len) {
-    return runOnce(() -> advanceBy(len));
-  }
-
-  /**
    * Creates a command that spins the coral intake in and stops when interrupted
    *
    * <p>The command calls {@link #intake()}, runs indefinitely (until interrupted), and then calls
@@ -207,7 +168,7 @@ public class CoralIntake extends SubsystemDM {
    * @return A command for intaking
    */
   public Command intakeCommand() {
-    return startEnd(this::intake, this::stop);
+    return startEnd(this::intake, this::stop).until(() -> state == State.Stopped);
   }
 
   /**
@@ -219,7 +180,7 @@ public class CoralIntake extends SubsystemDM {
    * @return A command for ejecting
    */
   public Command ejectCommand() {
-    return startEnd(this::eject, this::stop);
+    return startEnd(this::eject, this::stop).until(() -> state == State.Stopped);
   }
 
   /**
@@ -232,7 +193,8 @@ public class CoralIntake extends SubsystemDM {
    * @return A command that calls {@link #advanceBy(Distance)}
    */
   public Command advanceByCommand(Distance len) {
-    return runOnce(() -> advanceBy(len)).andThen(Commands.waitUntil(() -> state == State.Stopped));
+    return runOnce(() -> advanceBy(len))
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
   }
 
   /**
