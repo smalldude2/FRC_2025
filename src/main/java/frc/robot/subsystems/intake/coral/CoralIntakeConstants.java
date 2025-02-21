@@ -17,7 +17,7 @@ public class CoralIntakeConstants {
 
   // Constants for coral presence sensor
   public static final int coralPresenceSensorPort = 0;
-  public static final Voltage coralPresenceSensorHighThreshold = Volts.of(3.0);
+  public static final Voltage coralPresenceSensorHighThreshold = Volts.of(2.0);
   public static final Voltage coralPresenceSensorConnectedThreshold = Volts.of(0.5);
 
   // Coral Advance Distances
