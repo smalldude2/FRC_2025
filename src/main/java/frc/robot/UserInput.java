@@ -108,7 +108,7 @@ public class UserInput {
             rc.elevator
                 .goToCommand(Meters.of(.0))
                 .andThen(rc.endEffector.goToCommand(Radians.of(1.8)))
-                .andThen(rc.coralIntake.intakeCommand()));
+                .andThen(rc.coralIntake.ejectCommand()));
     // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
     // operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
   }
