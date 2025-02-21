@@ -102,6 +102,10 @@ public class UserInput {
     operatorController.button(8).whileTrue(rc.elevator.goToCommand(Meters.of(.446)));
     operatorController.button(7).whileTrue(rc.elevator.goToCommand(Meters.of(.095)));
     operatorController.button(6).whileTrue(rc.elevator.goToCommand(Meters.of(.0)));
+    operatorController
+        .button(10)
+        .whileTrue(
+            rc.endEffector.goToCommand(Radians.of(1.8)).andThen(rc.coralIntake.intakeCommand()));
 
     // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
     // operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
@@ -116,39 +120,39 @@ public class UserInput {
     operatorOverrideController
         .button(9)
         .whileTrue(
-            Commands.runOnce(
+            Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.1))),
                 rc.elevator));
     operatorOverrideController
         .button(10)
         .whileTrue(
-            Commands.runOnce(
+            Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.1))),
                 rc.elevator));
 
     operatorOverrideController
         .button(6)
         .whileTrue(
-            Commands.runOnce(
+            Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.01))),
                 rc.elevator));
     operatorOverrideController
         .button(5)
         .whileTrue(
-            Commands.runOnce(
+            Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.01))),
                 rc.elevator));
 
     operatorOverrideController
         .button(12)
         .whileTrue(
-            Commands.runOnce(
+            Commands.run(
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().plus(Degrees.of(5))),
                 rc.endEffector));
     operatorOverrideController
         .button(11)
         .whileTrue(
-            Commands.runOnce(
+            Commands.run(
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Degrees.of(5))),
                 rc.endEffector));
   }
