@@ -131,13 +131,13 @@ public class UserInput {
                 rc.elevator));
 
     operatorOverrideController
-        .button(6)
+        .button(5)
         .whileTrue(
             Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().plus(Meters.of(0.01))),
                 rc.elevator));
     operatorOverrideController
-        .button(5)
+        .button(6)
         .whileTrue(
             Commands.run(
                 () -> rc.elevator.setHeight(rc.elevator.getHeight().minus(Meters.of(0.01))),
@@ -154,6 +154,18 @@ public class UserInput {
         .whileTrue(
             Commands.run(
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Degrees.of(5))),
+                rc.endEffector));
+    operatorOverrideController
+        .button(8)
+        .whileTrue(
+            Commands.run(
+                () -> rc.endEffector.setAngle(rc.endEffector.getAngle().plus(Degrees.of(0.5))),
+                rc.endEffector));
+    operatorOverrideController
+        .button(7)
+        .whileTrue(
+            Commands.run(
+                () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Degrees.of(0.5))),
                 rc.endEffector));
   }
 }

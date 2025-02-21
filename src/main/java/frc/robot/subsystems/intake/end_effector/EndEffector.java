@@ -141,8 +141,7 @@ public class EndEffector extends SubsystemDM {
             EndEffectorConstants.topLimit.in(Radians));
 
     // Record the setpoint in the telemetry
-    Logger.recordOutput(
-        "EndEffector/LastSetpoint", Angle.ofRelativeUnits(rad, Radians).in(Degrees));
+    Logger.recordOutput("EndEffector/LastSetpoint", rad);
 
     // Send the new setpoint to the motor
     assembly.updateSetpoint(angle);
