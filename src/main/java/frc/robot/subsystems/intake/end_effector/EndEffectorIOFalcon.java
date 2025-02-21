@@ -23,7 +23,6 @@ import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 /** IO implementation for real Falcon motor + can coder */
 public class EndEffectorIOFalcon implements EndEffectorIO {
@@ -150,7 +149,6 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   @Override
   public void setAngle(Angle angle) {
     // Create a Motion Magic request, voltage output
-    SmartDashboard.putNumber("EEAngle", angle.in(Rotations));
     MotionMagicVoltage request = new MotionMagicVoltage(angle.in(Rotations));
 
     // Set target position

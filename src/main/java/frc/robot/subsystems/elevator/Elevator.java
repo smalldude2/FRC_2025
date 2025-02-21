@@ -13,7 +13,6 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -159,7 +158,6 @@ public class Elevator extends SubsystemDM {
    * @param dist The new setpoint
    */
   public void setHeight(Distance dist) {
-    SmartDashboard.putNumber("ElevH", dist.in(Meters));
     dist =
         Meters.of(
             MathUtil.clamp(
