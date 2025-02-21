@@ -15,7 +15,7 @@ import edu.wpi.first.units.measure.Velocity;
 /** This file exports all the constants related to the end effector subsystem */
 public class EndEffectorConstants {
   // Rotation range limits
-  public static final Angle topLimit = Degrees.of(115.0);
+  public static final Angle topLimit = Radian.of(1.815);
   public static final Angle bottomLimit = Degrees.of(-20.0);
 
   public static final Angle closedLoopSetpointTolerance = Degrees.of(3.0);
@@ -53,7 +53,8 @@ public class EndEffectorConstants {
       Seconds.of(0.5); // Time above the battery current limit until reducing
   // limit
   public static final Current maxStatorCurrent =
-      Amps.of(60.0); // Max motor stator current (motor runs at lower voltage
+      Amps.of(60.0); // Max motor stator current (motor runs at lower
+  // voltage
   // when not at full speed so this is always at least the
   // battery current)
 

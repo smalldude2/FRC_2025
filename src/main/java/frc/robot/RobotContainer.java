@@ -155,7 +155,7 @@ public class RobotContainer {
             Zone.of(Meters.of(1.3), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.90))));
     List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones =
         List.of(
-            Zone.of(Meters.of(0.0), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.89))),
+            Zone.of(Meters.of(0.0), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.815))),
             Zone.of(Meters.of(0.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
             Zone.of(Meters.of(0.5), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
             Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
