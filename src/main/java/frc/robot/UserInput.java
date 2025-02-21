@@ -105,8 +105,10 @@ public class UserInput {
     operatorController
         .button(10)
         .whileTrue(
-            rc.endEffector.goToCommand(Radians.of(1.8)).andThen(rc.coralIntake.intakeCommand()));
-
+            rc.elevator
+                .goToCommand(Meters.of(.0))
+                .andThen(rc.endEffector.goToCommand(Radians.of(1.8)))
+                .andThen(rc.coralIntake.intakeCommand()));
     // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
     // operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
   }
