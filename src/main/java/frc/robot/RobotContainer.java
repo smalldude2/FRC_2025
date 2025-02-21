@@ -148,20 +148,13 @@ public class RobotContainer {
     // TODO: Put actual constraints
     List<Zone<AngleUnit, DistanceUnit>> algaeExclusionZones =
         List.of(
-            Zone.of(Meters.of(0.5), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
-            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
-            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
-            Zone.of(Meters.of(1.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.86))),
-            Zone.of(Meters.of(1.3), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.90))));
+            Zone.of(Meters.of(0.5), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))));
     List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones =
         List.of(
-            Zone.of(Meters.of(0.0), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.815))),
-            Zone.of(Meters.of(0.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
-            Zone.of(Meters.of(0.5), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))),
-            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
-            Zone.of(Meters.of(0.9), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.76))),
-            Zone.of(Meters.of(1.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.86))),
-            Zone.of(Meters.of(1.3), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.90))));
+            Zone.of(
+                Meters.of(0.0),
+                Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimit)),
+            Zone.of(Meters.of(0.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(1.56))));
 
     BooleanSupplier isAlgae = () -> algaeIntake.hasAlgae();
     BooleanSupplier isNormal = () -> !algaeIntake.hasAlgae();
