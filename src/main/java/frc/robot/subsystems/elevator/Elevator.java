@@ -179,7 +179,8 @@ public class Elevator extends SubsystemDM {
   }
 
   public Command goToCommand(Distance dist) {
-    return runOnce(() -> setHeight(dist)).until(() -> state == State.Stopped);
+    return runOnce(() -> setHeight(dist))
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
   }
 
   private void setOpenLoop(Voltage voltage) {

@@ -13,6 +13,7 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -157,7 +158,8 @@ public class EndEffector extends SubsystemDM {
   }
 
   public Command goToCommand(Angle angle) {
-    return runOnce(() -> setAngle(angle)).until(() -> state == State.Stopped);
+    return runOnce(() -> setAngle(angle))
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
   }
 
   private void setOpenLoop(Voltage voltage) {
