@@ -1,7 +1,11 @@
 package frc.robot.util;
 
+import edu.wpi.first.hal.ControlWord;
 import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.Subsystem;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +31,11 @@ public abstract class SubsystemDM extends SubsystemBase {
 
   /** List to store all our motors */
   public static final List<Motor> ALL_MOTORS = new ArrayList<>();
+
+  /** Instantiates the class that implements the onEnable and onDisable hooks */
+  // This class "uses" it self by hooking into the command scheduler
+  @SuppressWarnings("unused")
+  private static final SubsystemModeHook SUBSYSTEM_MODE_HOOK = new SubsystemModeHook();
 
   /** List to store all the motors in a specific subsystem */
   public final List<Motor> motors = new ArrayList<>();
@@ -61,6 +70,10 @@ public abstract class SubsystemDM extends SubsystemBase {
     super(name);
   }
 
+  public void onEnable(ControlWord controlWord) {}
+
+  public void onDisable(ControlWord controlWord) {}
+
   /**
    * Registers a motor to be included in the open loop test mode
    *
@@ -85,4 +98,42 @@ public abstract class SubsystemDM extends SubsystemBase {
    * @param autoChooser A reference to the auto chooser dropdown
    */
   public void exportDevelopmentAutonomous(LoggedDashboardChooser<Command> autoChooser) {}
+
+  /**
+   * This class implements the onEnable and onDisable methods provided in SubsystemDM by registering
+   * a fake subsystem and polling the robots current status
+   */
+  private static class SubsystemModeHook implements Subsystem {
+    // Store the current and previous status
+    private ControlWord lastControlWord = new ControlWord();
+    private ControlWord currentControlWord = new ControlWord();
+
+    private SubsystemModeHook() {
+      // Hook into the CommandScheduler
+      CommandScheduler.getInstance().registerSubsystem(this);
+    }
+
+    @Override
+    public void periodic() {
+      // Read the current state
+      DriverStation.refreshControlWordFromCache(currentControlWord);
+
+      // Check if we just got enabled
+      if (currentControlWord.getEnabled() && !lastControlWord.getEnabled()) {
+        for (SubsystemDM subsystem : ALL_SUBSYSTEMS) {
+          subsystem.onEnable(currentControlWord);
+        }
+      }
+
+      // Check if we just got disabled
+      if (!currentControlWord.getEnabled() && lastControlWord.getEnabled()) {
+        for (SubsystemDM subsystem : ALL_SUBSYSTEMS) {
+          subsystem.onDisable(currentControlWord);
+        }
+      }
+
+      // Move the current state into the previous state
+      lastControlWord.update(currentControlWord);
+    }
+  }
 }
