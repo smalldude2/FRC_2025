@@ -7,11 +7,13 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.util.Elastic;
 import frc.robot.util.SubsystemDM;
+import java.util.Optional;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
@@ -37,6 +39,7 @@ public class CoralIntake extends SubsystemDM {
   private State state = State.Stopped;
 
   private boolean lastCoralPresent = false;
+  private Optional<Time> stopAfter = Optional.empty();
 
   // private int currentLimitCycles = 0;
 
@@ -109,13 +112,25 @@ public class CoralIntake extends SubsystemDM {
     if (coralPresent && !lastCoralPresent) {
       Elastic.sendNotification(notificationCoralSeen);
 
+      // switch (state) {
+      // case Forward -> advanceBy(CoralIntakeConstants.forwardAdvanceDistance);
+      // case Reverse -> advanceBy(CoralIntakeConstants.reverseAdvanceDistance);
+      // case Stopped, ClosedLoop -> {
+      // }
+      // }
       switch (state) {
-        case Forward -> advanceBy(CoralIntakeConstants.forwardAdvanceDistance);
-        case Reverse -> advanceBy(CoralIntakeConstants.reverseAdvanceDistance);
+        case Forward, Reverse -> advanceBy(CoralIntakeConstants.advanceDuration);
         case Stopped, ClosedLoop -> {}
       }
     }
     lastCoralPresent = coralPresent;
+
+    if (stopAfter.isPresent()) {
+      if (Timer.getTimestamp() > stopAfter.get().in(Seconds)) {
+        stop();
+        stopAfter = Optional.empty();
+      }
+    }
 
     // Handle current limiting
     // {
@@ -234,6 +249,16 @@ public class CoralIntake extends SubsystemDM {
     }
 
     state = State.ClosedLoop;
+  }
+
+  private void advanceBy(Time duration) {
+    // for (CoralIntakeIO io : coralIntakeIOs) {
+    // io.advanceBy(len);
+    // }
+
+    // state = State.ClosedLoop;
+
+    stopAfter = Optional.of(Seconds.of(Timer.getTimestamp()).plus(duration));
   }
 
   /** Returns a command to run a quasistatic test in the specified direction. */

@@ -3,6 +3,7 @@ package frc.robot.subsystems.intake.coral;
 import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
 public class CoralIntakeConstants {
@@ -44,6 +45,7 @@ public class CoralIntakeConstants {
   // Coral Advance Distances
   public static final Distance forwardAdvanceDistance = Inches.of(6);
   public static final Distance reverseAdvanceDistance = forwardAdvanceDistance.unaryMinus();
+  public static final Time advanceDuration = Seconds.of(0.25);
 
   // Current limits
   public static final double maxCurrent = 30.0;
