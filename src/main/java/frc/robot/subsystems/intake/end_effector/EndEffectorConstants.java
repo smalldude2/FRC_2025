@@ -15,6 +15,7 @@ import edu.wpi.first.units.measure.Velocity;
 /** This file exports all the constants related to the end effector subsystem */
 public class EndEffectorConstants {
   // Rotation range limits
+  public static final Angle climbTopLimit = Radian.of(2.125);
   public static final Angle topLimit = Radian.of(1.8);
   public static final Angle bottomLimit = Degrees.of(-20.0);
 
