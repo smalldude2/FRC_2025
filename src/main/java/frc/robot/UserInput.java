@@ -89,10 +89,14 @@ public class UserInput {
                 () -> rc.endEffector.setAngle(rc.endEffector.getAngle().minus(Radians.of(0.1))),
                 rc.endEffector));
 
-    driveController.leftBumper().whileTrue(rc.algaeIntake.intakeCommand());
-    driveController.rightBumper().whileTrue(rc.algaeIntake.ejectCommand());
-    driveController.leftTrigger().whileTrue(rc.coralIntake.intakeCommand());
-    driveController.rightTrigger().whileTrue(rc.coralIntake.ejectCommand());
+    // driveController.leftBumper().whileTrue(rc.algaeIntake.intakeCommand());
+    // driveController.rightBumper().whileTrue(rc.algaeIntake.ejectCommand());
+    // driveController.leftTrigger().whileTrue(rc.coralIntake.intakeCommand());
+    // driveController.rightTrigger().whileTrue(rc.coralIntake.ejectCommand());
+    driveController.leftBumper().whileTrue(rc.climber.extendArmCommand());
+    driveController.rightBumper().whileTrue(rc.climber.extendSpearCommand());
+    driveController.leftTrigger().whileTrue(rc.climber.retractArmCommand());
+    driveController.rightTrigger().whileTrue(rc.climber.retractSpearCommand());
   }
 
   public static void configureOperatorButtonBindings(
