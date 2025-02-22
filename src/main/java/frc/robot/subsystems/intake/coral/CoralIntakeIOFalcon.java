@@ -49,10 +49,42 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
                   CoralIntakeConstants.maxCurrentTime));
 
           intakeMotor.setNeutralMode(NeutralMode.Brake);
+          intakeMotor.configSelectedFeedbackSensor(FeedbackDevice.QuadEncoder);
+          intakeMotor.setSensorPhase(true);
           intakeMotor.setInverted(this.position.inverted());
 
-          // intakeMotor.setSensorPhase(???);
-          intakeMotor.configSelectedFeedbackSensor(FeedbackDevice.QuadEncoder);
+          // Volts/rad -> 1023 * duty cycle / encoder count
+          intakeMotor.config_kP(
+              0,
+              CoralIntakeConstants.kP
+                  * (2.0 * Math.PI)
+                  / CoralIntakeConstants.countsPerRev
+                  / 12.0
+                  * 1023.0);
+          intakeMotor.config_kI(
+              0,
+              CoralIntakeConstants.kI
+                  * (2.0 * Math.PI)
+                  / CoralIntakeConstants.countsPerRev
+                  / 12.0
+                  * 1023.0);
+          intakeMotor.config_kD(
+              0,
+              CoralIntakeConstants.kD
+                  * (2.0 * Math.PI)
+                  / CoralIntakeConstants.countsPerRev
+                  / 12.0
+                  * 1023.0);
+
+          // Volts/(rad/s) -> 1023 * duty cycle / (encoder count/100ms)
+          intakeMotor.config_kF(
+              0,
+              CoralIntakeConstants.kV
+                  * (2.0 * Math.PI)
+                  / CoralIntakeConstants.countsPerRev
+                  / 12.0
+                  * 1023.0
+                  * 10.0);
 
           // intakeMotor.configAllSettings(TalonSRXConfiguration)
         });
@@ -80,11 +112,16 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
     ifOk(
         intakeMotor,
         intakeMotor::getSelectedSensorPosition,
-        (double value) -> inputs.position = Radian.of(value));
+        (double value) ->
+            inputs.position = Rotations.of(value / CoralIntakeConstants.countsPerRev));
     ifOk(
         intakeMotor,
         intakeMotor::getSelectedSensorVelocity,
-        (double value) -> inputs.velocity = RadiansPerSecond.of(value));
+        // The `* 10` is because the velocity from the motor controller is in encoder
+        // counts per 100ms
+        (double value) ->
+            inputs.velocity =
+                RotationsPerSecond.of(value / CoralIntakeConstants.countsPerRev * 10));
     ifOk(
         intakeMotor,
         intakeMotor::getMotorOutputVoltage,

@@ -69,7 +69,7 @@ public class CoralIntake extends SubsystemDM {
             new SysIdRoutine.Config(
                 null,
                 null,
-                Time.ofBaseUnits(3.0, Seconds),
+                Time.ofBaseUnits(6.0, Seconds),
                 (state) -> Logger.recordOutput("CoralIntake/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> openLoopAll(voltage), null, this));
   }

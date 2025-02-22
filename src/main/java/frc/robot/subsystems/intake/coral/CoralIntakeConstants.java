@@ -11,9 +11,30 @@ public class CoralIntakeConstants {
   public static final Voltage reversePower = Volts.of(-0.6 * 12.0);
 
   // The number of encoder counts per output shaft rotation
+  // `* 4` is because quad encoders have 4 edges per pulse
   public static final double countsPerRev = 4.0 * 44.4;
   // TODO: Measure real diameter
   public static final Distance compressedWheelCircumference = Inches.of(2.0).times(Math.PI);
+
+  // Sysid Constants
+  // public static final double kP = 0.38663; // Correction proportional to error
+  // public static final double kI = 0.0; // Correction proportional to the sum of
+  // all error
+  // public static final double kD = 0.0; // Correction proportional to change in
+  // error
+  // public static final double kS = 0.38945; // Feedforward proportional to
+  // static friction
+  // public static final double kV = 0.34011; // Feedforward proportional to
+  // velocity
+  // public static final double kA = 0.02668; // Feedforward proportional to
+  // acceleration
+
+  public static final double kP = 3.0; // Correction proportional to error
+  public static final double kI = 0.0; // Correction proportional to the sum of all error
+  public static final double kD = 0.0; // Correction proportional to change in error
+  public static final double kS = 0.0; // Feedforward proportional to static friction
+  public static final double kV = 0.0; // Feedforward proportional to velocity
+  public static final double kA = 0.0; // Feedforward proportional to acceleration
 
   // Constants for coral presence sensor
   public static final int coralPresenceSensorPort = 0;
