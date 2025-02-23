@@ -160,10 +160,18 @@ public class PathfindingCommands {
     return list;
   }
 
-  /** Takes a provided point and generates a path leading up to it */
+  /**
+   * Takes a provided point and generates a path leading up to it
+   *
+   * <p>Input orientation is assumed to be that of the corosponding april tag. This method rotates
+   * then orientation by 180 deg such that the front of the robot is facing the april tag
+   */
   private static PathPlannerPath lineUpPath(Pose2d endPoint) {
+    endPoint =
+        new Pose2d(endPoint.getTranslation(), endPoint.getRotation().rotateBy(Rotation2d.k180deg));
+
     Pose2d startPoint =
-        endPoint.transformBy(new Transform2d(LINEUP_DISTANCE.in(Meters), 0.0, Rotation2d.kZero));
+        endPoint.transformBy(new Transform2d(-LINEUP_DISTANCE.in(Meters), 0.0, Rotation2d.kZero));
 
     PathPlannerPath path =
         new PathPlannerPath(
