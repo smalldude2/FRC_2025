@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.PathfindingCommands;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -86,8 +87,8 @@ public class UserInput {
                 .goToCommand(Meters.of(.0))
                 .andThen(rc.endEffector.goToCommand(Radians.of(1.8)))
                 .andThen(rc.coralIntake.ejectCommand()));
-    // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
-    // operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
+    operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
+    operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
   }
 
   public static void configureOperatorOverrideButtonBindings(
