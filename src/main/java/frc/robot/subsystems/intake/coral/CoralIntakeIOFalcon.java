@@ -39,9 +39,10 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
           // TODO: Motion magic and sysid for coral intake
 
           intakeMotor.configFactoryDefault();
-          intakeMotor.configContinuousCurrentLimit(((int)CoralIntakeConstants.maxStatorCurrent.in(Amps)));
+          intakeMotor.configContinuousCurrentLimit(
+              ((int) CoralIntakeConstants.maxStatorCurrent.in(Amps)));
           intakeMotor.enableCurrentLimit(true);
-          intakeMotor.configSupplyCurrentLimit(    
+          intakeMotor.configSupplyCurrentLimit(
               new SupplyCurrentLimitConfiguration(
                   true,
                   CoralIntakeConstants.maxCurrent.div(4.0).in(Amps),
