@@ -100,7 +100,6 @@ public class Drive extends SubsystemDM {
 
   private final Consumer<Pose2d> resetSimulationPoseCallback;
 
-  // TODO: Need to move some of this functionality else where
   public Drive(
       GyroIO gyroIO,
       ModuleIO flModuleIO,
@@ -129,29 +128,8 @@ public class Drive extends SubsystemDM {
     // Start odometry thread
     SparkOdometryThread.getInstance().start();
 
-    // Configure AutoBuilder for PathPlanner
-    AutoBuilder.configure(
-        this::getPose,
-        this::setPose,
-        this::getChassisSpeeds,
-        this::runVelocity,
-        new PPHolonomicDriveController(
-            new PIDConstants(5.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0)),
-        ppConfig,
-        () -> DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red,
-        this);
-    Pathfinding.setPathfinder(new LocalADStarAK());
-    PathPlannerLogging.setLogActivePathCallback(
-        (activePath) -> {
-          field2d.getObject("Trajectory").setPoses(activePath);
-          Logger.recordOutput(
-              "Odometry/Trajectory", activePath.toArray(new Pose2d[activePath.size()]));
-        });
-    PathPlannerLogging.setLogTargetPoseCallback(
-        (targetPose) -> {
-          field2d.getObject("TrajectorySetpoint").setPose(targetPose);
-          Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
-        });
+    setupPathPlanner();
+    setupDashboard();
 
     // Configure SysId
     sysId =
@@ -162,9 +140,52 @@ public class Drive extends SubsystemDM {
                 Seconds.of(5),
                 (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> runCharacterization(voltage), null, this));
+  }
 
-    // Put put telemetry on driver dash board
+  /** Configure AutoBuilder for PathPlanner */
+  private void setupPathPlanner() {
+    // Configure using pathplanner for autonomous
+    AutoBuilder.configure(
+        // Give pathplanner the method references necessary to drive the robot
+        this::getPose,
+        this::setPose,
+        this::getChassisSpeeds,
+        this::runVelocity,
+        // PIDs for path following
+        new PPHolonomicDriveController(
+            new PIDConstants(5.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0)),
+        // Robot config defined on DriveConstants
+        ppConfig,
+        // Predicate indicating when path need to be mirrored
+        () -> DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red,
+        // Reference to the subsystem pathing commands should require
+        this);
+
+    // Use a pathfinder that works correctly with advantage kit
+    Pathfinding.setPathfinder(new LocalADStarAK());
+
+    // Allows pathplanner to put the current trajectory on our telemetry
+    PathPlannerLogging.setLogActivePathCallback(
+        (activePath) -> {
+          field2d.getObject("Trajectory").setPoses(activePath);
+          Logger.recordOutput(
+              "Odometry/Trajectory", activePath.toArray(new Pose2d[activePath.size()]));
+        });
+
+    // Allows pathplanner to put the current trajectory setpoint on our telemetry
+    PathPlannerLogging.setLogTargetPoseCallback(
+        (targetPose) -> {
+          field2d.getObject("TrajectorySetpoint").setPose(targetPose);
+          Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
+        });
+  }
+
+  /** Put put telemetry on driver dash board */
+  private void setupDashboard() {
+    // Put the field/odomatry data on the dash board
     SmartDashboard.putData("Field", field2d);
+
+    // Put the swerve drive info on the dash board
     SmartDashboard.putData(
         "Swerve Drive",
         new Sendable() {
