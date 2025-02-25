@@ -32,8 +32,8 @@ import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 
 public class DriveConstants {
   public static final LinearVelocity maxSpeedMetersPerSec = MetersPerSecond.of(5.25); // Mk4n
-  public static final double angularSpeedLimitFraction = 0.4;
   // public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
+  public static final double angularSpeedLimitFraction = 0.4;
   public static final Frequency odometryFrequency = Hertz.of(100.0); // Hz
   public static final Distance trackWidth = Inches.of(24.75);
   public static final Distance wheelBase = Inches.of(24.75);

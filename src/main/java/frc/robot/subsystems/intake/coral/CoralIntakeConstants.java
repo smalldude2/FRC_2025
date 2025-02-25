@@ -2,6 +2,7 @@ package frc.robot.subsystems.intake.coral;
 
 import static edu.wpi.first.units.Units.*;
 
+import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
@@ -48,9 +49,9 @@ public class CoralIntakeConstants {
   public static final Time advanceDuration = Seconds.of(0.25);
 
   // Current limits
-  public static final double maxCurrent = 30.0;
-  public static final double maxCurrentTime = 0.5;
-  public static final int maxStatorCurrent = 60;
+  public static final Current maxCurrent = Amps.of(30.0);
+  public static final Time maxCurrentTime = Seconds.of(0.5);
+  public static final Current maxStatorCurrent = Amps.of(60);
 
   // CAN IDs
   public static final int coralIntakeRightMotorCanId = 50;
