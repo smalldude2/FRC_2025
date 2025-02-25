@@ -61,7 +61,7 @@ public class DriveCommands {
 
     // Return new linear velocity
     return new Pose2d(new Translation2d(), linearDirection)
-        .transformBy(new Transform2d(linearMagnitude, 0.0, new Rotation2d()))
+        .transformBy(new Transform2d(linearMagnitude, 0.0, Rotation2d.kZero))
         .getTranslation();
   }
 
@@ -97,9 +97,7 @@ public class DriveCommands {
           drive.runVelocity(
               ChassisSpeeds.fromFieldRelativeSpeeds(
                   speeds,
-                  isFlipped
-                      ? drive.getRotation().plus(new Rotation2d(Math.PI))
-                      : drive.getRotation()));
+                  isFlipped ? drive.getRotation().plus(Rotation2d.k180deg) : drive.getRotation()));
         },
         drive);
   }
@@ -151,7 +149,7 @@ public class DriveCommands {
                   ChassisSpeeds.fromFieldRelativeSpeeds(
                       speeds,
                       isFlipped
-                          ? drive.getRotation().plus(new Rotation2d(Math.PI))
+                          ? drive.getRotation().plus(Rotation2d.k180deg)
                           : drive.getRotation()));
             },
             drive)
@@ -162,7 +160,16 @@ public class DriveCommands {
 
   public static Command resetOdometryYaw(Drive drive) {
     return Commands.runOnce(
-            () -> drive.setPose(new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
+            () -> {
+              boolean isFlipped =
+                  DriverStation.getAlliance().isPresent()
+                      && DriverStation.getAlliance().get() == Alliance.Red;
+
+              drive.setPose(
+                  new Pose2d(
+                      drive.getPose().getTranslation(),
+                      isFlipped ? Rotation2d.k180deg : Rotation2d.kZero));
+            },
             drive)
         .ignoringDisable(true);
   }
