@@ -160,6 +160,13 @@ public class DriveCommands {
         .beforeStarting(() -> angleController.reset(drive.getRotation().getRadians()));
   }
 
+  public static Command resetOdometryYaw(Drive drive) {
+    return Commands.runOnce(
+            () -> drive.setPose(new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
+            drive)
+        .ignoringDisable(true);
+  }
+
   /**
    * Measures the velocity feedforward constants for the drive motors.
    *

@@ -4,8 +4,6 @@ import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -31,38 +29,13 @@ public class UserInput {
                 () -> -driveController.getRightX())
             .withName("Drive Joysticks"));
 
-    // Lock to 0deg when A button is held
-    driveController
-        .a()
-        .whileTrue(
-            DriveCommands.joystickDriveAtAngle(
-                rc.drive,
-                () -> -driveController.getLeftY(),
-                () -> -driveController.getLeftX(),
-                () -> new Rotation2d()));
-
-    driveController
-        .y()
-        .whileTrue(
-            DriveCommands.joystickDrive(
-                rc.drive,
-                () -> -driveController.getLeftY(),
-                () -> 0.0,
-                () -> -driveController.getRightX()));
-
     // Switch to X pattern when X button is pressed
     driveController.x().onTrue(Commands.runOnce(rc.drive::stopWithX, rc.drive));
 
     // Reset gyro to 0deg when B button is pressed
-    driveController
-        .b()
-        .onTrue(
-            Commands.runOnce(
-                    () ->
-                        rc.drive.setPose(
-                            new Pose2d(rc.drive.getPose().getTranslation(), new Rotation2d())),
-                    rc.drive)
-                .ignoringDisable(true));
+    driveController.b().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
+    driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
+    driveController.start().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
 
     driveController
         .povUp()
