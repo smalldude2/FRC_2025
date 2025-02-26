@@ -43,7 +43,8 @@ public class ElevatorConstants {
   public static final double kG = 0.09184;
 
   // Rotation reduction constants
-  public static final double elevatorRotationsPerMeters = 6.74;
+  public static final double elevatorRotationsPerMeters =
+      6.95; // incorrect ratio 42inch goes 45 inch 7.45;
   public static final double gearRatio = 36;
   public static final double motorRotationsPerMeter = gearRatio * elevatorRotationsPerMeters;
 

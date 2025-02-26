@@ -1,6 +1,7 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
@@ -82,7 +83,7 @@ public class UserInput {
         .button(9)
         .whileTrue(
             ReefCommands.scoreCoral(
-                Meters.of(1.08), Degrees.of(80), rc.elevator, rc.endEffector, rc.coralIntake));
+                Inches.of(45), Degrees.of(70), rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController.button(8).whileTrue(rc.elevator.goToCommand(Meters.of(.446)));
     operatorController.button(7).whileTrue(rc.elevator.goToCommand(Meters.of(.095)));
     operatorController.button(6).whileTrue(rc.elevator.goToCommand(Meters.of(.0)));
