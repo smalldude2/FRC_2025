@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.PathfindingCommands;
+import frc.robot.commands.ReefCommands;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -76,7 +77,12 @@ public class UserInput {
   public static void configureOperatorButtonBindings(
       RobotContainer rc, SmartHID operatorController) {
 
-    operatorController.button(9).whileTrue(rc.elevator.goToCommand(Meters.of(1.08)));
+    // operatorController.button(9).whileTrue(rc.elevator.goToCommand(Meters.of(1.08)));
+    operatorController
+        .button(9)
+        .whileTrue(
+            ReefCommands.scoreCoral(
+                Meters.of(1.08), Degrees.of(80), rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController.button(8).whileTrue(rc.elevator.goToCommand(Meters.of(.446)));
     operatorController.button(7).whileTrue(rc.elevator.goToCommand(Meters.of(.095)));
     operatorController.button(6).whileTrue(rc.elevator.goToCommand(Meters.of(.0)));

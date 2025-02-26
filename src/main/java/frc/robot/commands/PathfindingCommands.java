@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import org.littletonrobotics.junction.Logger;
 
 public class PathfindingCommands {
   // TODO: Determine appropriate pathing constraints
@@ -34,15 +35,48 @@ public class PathfindingCommands {
   private static final Distance LINEUP_DISTANCE = Centimeters.of(40);
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
-  private static final List<PathPlannerPath> BLUE_ALGAE_POSES = buildReafPositions(Meters.of(0.0));
+  private static final List<PathPlannerPath> BLUE_ALGAE_POSES =
+      buildReefPositions(Meters.of(0.25), Meters.of(0.0));
   private static final List<PathPlannerPath> BLUE_CORAL_POSES_RIGHT =
-      buildReafPositions(Inches.of(13.0 / 2.0));
+      buildReefPositions(Meters.of(0.25), Inches.of(13.0 / 2.0));
   private static final List<PathPlannerPath> BLUE_CORAL_POSES_LEFT =
-      buildReafPositions(Inches.of(-13.0 / 2.0));
+      buildReefPositions(Meters.of(0.25), Inches.of(-13.0 / 2.0));
   private static final List<PathPlannerPath> BLUE_HUMAN_PLAYER_POSES =
       buildCoralChutePositions(Meters.of(0.0), 12, 13);
   private static final List<PathPlannerPath> BLUE_PROCESSOR_POSES =
       buildProcessorPositions(Meters.of(0.0), 16);
+
+  public static void addPathsToTelemetry() {
+    Logger.recordOutput(
+        "AlignmentPaths/NearestAlgae",
+        BLUE_ALGAE_POSES.stream()
+            .flatMap((path) -> path.getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
+            .toArray(Translation2d[]::new));
+
+    Logger.recordOutput(
+        "AlignmentPaths/NearestCoralRight",
+        BLUE_CORAL_POSES_RIGHT.stream()
+            .flatMap((path) -> path.getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
+            .toArray(Translation2d[]::new));
+
+    Logger.recordOutput(
+        "AlignmentPaths/NearestCoralLeft",
+        BLUE_CORAL_POSES_LEFT.stream()
+            .flatMap((path) -> path.getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
+            .toArray(Translation2d[]::new));
+
+    Logger.recordOutput(
+        "AlignmentPaths/NearestHumanPlayer",
+        BLUE_HUMAN_PLAYER_POSES.stream()
+            .flatMap((path) -> path.getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
+            .toArray(Translation2d[]::new));
+
+    Logger.recordOutput(
+        "AlignmentPaths/NearestProcessor",
+        BLUE_PROCESSOR_POSES.stream()
+            .flatMap((path) -> path.getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
+            .toArray(Translation2d[]::new));
+  }
 
   public static Command driveToNearestCoralRight(Drive drive) {
     return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT).withName("driveToNearestCoralRight");
@@ -91,7 +125,7 @@ public class PathfindingCommands {
   }
 
   /** Builds a list of paths to points affound the reef */
-  private static List<PathPlannerPath> buildReafPositions(Distance offset) {
+  private static List<PathPlannerPath> buildReefPositions(Distance xoffset, Distance yoffset) {
     // Get two opposite reef april tags
     Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(18).get().toPose2d();
     Pose2d aprilTag2 = VisionConstants.aprilTagLayout.getTagPose(21).get().toPose2d();
@@ -101,7 +135,9 @@ public class PathfindingCommands {
     Pose2d initialPoint =
         aprilTag.transformBy(
             new Transform2d(
-                DriveConstants.wheelBase.in(Meters) / 2.0, offset.in(Meters), Rotation2d.kZero));
+                xoffset.in(Meters) + DriveConstants.frameSize.in(Meters) / 2.0,
+                yoffset.in(Meters),
+                Rotation2d.kZero));
 
     // The center is the average of the both april tag's positions
     Translation2d center = aprilTag.getTranslation().plus(aprilTag2.getTranslation()).div(2.0);
@@ -121,7 +157,8 @@ public class PathfindingCommands {
   }
 
   /** Builds a list of paths to points in front of each human player chute */
-  private static List<PathPlannerPath> buildCoralChutePositions(Distance offset, int... aprilTags) {
+  private static List<PathPlannerPath> buildCoralChutePositions(
+      Distance yoffset, int... aprilTags) {
     List<PathPlannerPath> list = new ArrayList<>();
 
     for (int i = 0; i < aprilTags.length; i++) {
@@ -129,7 +166,7 @@ public class PathfindingCommands {
       Pose2d centerChute =
           aprilTag.transformBy(
               new Transform2d(
-                  DriveConstants.wheelBase.in(Meters) / 2.0, offset.in(Meters), Rotation2d.kZero));
+                  DriveConstants.frameSize.in(Meters) / 2.0, yoffset.in(Meters), Rotation2d.kZero));
 
       for (int chute = -4; chute <= 4; chute++) {
         Pose2d chutePoint =
@@ -144,7 +181,7 @@ public class PathfindingCommands {
   }
 
   /** Builds a list of paths to points in front of the processor */
-  private static List<PathPlannerPath> buildProcessorPositions(Distance offset, int... aprilTags) {
+  private static List<PathPlannerPath> buildProcessorPositions(Distance yoffset, int... aprilTags) {
     List<PathPlannerPath> list = new ArrayList<>();
 
     for (int i = 0; i < aprilTags.length; i++) {
@@ -152,7 +189,7 @@ public class PathfindingCommands {
       Pose2d processor =
           aprilTag.transformBy(
               new Transform2d(
-                  DriveConstants.wheelBase.in(Meters) / 2.0, offset.in(Meters), Rotation2d.kZero));
+                  DriveConstants.frameSize.in(Meters) / 2.0, yoffset.in(Meters), Rotation2d.kZero));
 
       list.add(lineUpPath(processor));
     }

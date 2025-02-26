@@ -43,6 +43,7 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.util.sendable.Sendable;
@@ -58,11 +59,14 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
 import frc.robot.Constants.Mode;
 import frc.robot.commands.DriveCommands;
+import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.util.LocalADStarAK;
 import frc.robot.util.SubsystemDM;
+import java.util.List;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
@@ -97,6 +101,11 @@ public class Drive extends SubsystemDM {
           new Pose2d(),
           VecBuilder.fill(odometryNoise, odometryNoise, odometryNoise),
           VecBuilder.fill(visionNoise, visionNoise, visionNoise));
+
+  private static List<Pose2d> APRIL_TAGS =
+      VisionConstants.aprilTagLayout.getTags().stream()
+          .map((tag) -> tag.pose.toPose2d())
+          .collect(Collectors.toList());
 
   private final Consumer<Pose2d> resetSimulationPoseCallback;
 
@@ -264,6 +273,12 @@ public class Drive extends SubsystemDM {
                 modulePositions[moduleIndex].angle);
         lastModulePositions[moduleIndex] = modulePositions[moduleIndex];
       }
+
+      // Log distance to nearest apriltag
+      Pose2d nearestAprilTag = getPose().nearest(APRIL_TAGS);
+      Distance distance =
+          Meters.of(nearestAprilTag.getTranslation().getDistance(getPose().getTranslation()));
+      Logger.recordOutput("Odometry/DistanceToAprilTag", distance);
 
       // Update gyro angle
       if (gyroInputs.connected) {
