@@ -21,6 +21,7 @@ public class SmartHID {
   private final Set<String> preferedController;
   private final EventLoop loop;
   private final Alert noBackendAlert;
+  private final Alert suboptimalBackendAlert;
   private final Elastic.Notification notificationConnected =
       new Elastic.Notification(
           Elastic.Notification.NotificationLevel.INFO, "Joysticks Connected", "");
@@ -40,7 +41,11 @@ public class SmartHID {
     // Create an alert to indicate when joysticks are not found
     this.noBackendAlert =
         new Alert("Joysticks for '" + purpose + "' not found", AlertType.kWarning);
+    this.suboptimalBackendAlert =
+        new Alert("Joysticks for '" + purpose + "' have subpotimal backend", AlertType.kWarning);
     this.noBackendAlert.set(true);
+
+    setBackend(null);
 
     JoystickProber.INSTANCE.registerHID(this);
   }
@@ -88,12 +93,19 @@ public class SmartHID {
       Log.logf("Disconnected '%s' from '%s'", cachedControllerName, purpose);
 
       Elastic.sendNotification(
-          notificationConnected.withDescription(
+          notificationDisconnected.withDescription(
               "'" + purpose + "' lost connection to '" + cachedControllerName + "'"));
     }
 
-    // Update the missing joysticks alart
+    // Update the missing joysticks alerts
     noBackendAlert.set(hid == null);
+    if (hid != null && !matches(hid)) {
+      suboptimalBackendAlert.setText(
+          "Joysticks for '" + purpose + "' have subpotimal backend (" + cachedControllerName + ")");
+      suboptimalBackendAlert.set(true);
+    } else {
+      suboptimalBackendAlert.set(false);
+    }
 
     backend = hid;
   }
