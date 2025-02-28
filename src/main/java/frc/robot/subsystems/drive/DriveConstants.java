@@ -48,7 +48,8 @@ public class DriveConstants {
         new Translation2d(-trackWidth.div(2.0).in(Meters), -wheelBase.div(2.0).in(Meters)),
       };
 
-  public static final double slewRateRatio = 0.5;
+  public static final double slewRateRatioTranslate = 2.0;
+  public static final double slewRateRatioAngle = 4 * Math.PI;
 
   // Zeroed rotation values for each module, see setup instructions
   public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0.0);

@@ -14,7 +14,8 @@
 package frc.robot.commands;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.drive.DriveConstants.slewRateRatio;
+import static frc.robot.subsystems.drive.DriveConstants.slewRateRatioAngle;
+import static frc.robot.subsystems.drive.DriveConstants.slewRateRatioTranslate;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ProfiledPIDController;
@@ -104,8 +105,8 @@ public class DriveCommands {
       DoubleSupplier xSupplier,
       DoubleSupplier ySupplier,
       DoubleSupplier omegaSupplier) {
-    SlewRateLimiter linearRateFilter = new SlewRateLimiter(slewRateRatio);
-    SlewRateLimiter rotationalRateFilter = new SlewRateLimiter(slewRateRatio);
+    SlewRateLimiter linearRateFilter = new SlewRateLimiter(slewRateRatioTranslate);
+    SlewRateLimiter rotationalRateFilter = new SlewRateLimiter(slewRateRatioAngle);
     return Commands.run(
         () -> {
           // Get linear velocity
@@ -155,7 +156,7 @@ public class DriveCommands {
             new TrapezoidProfile.Constraints(ANGLE_MAX_VELOCITY, ANGLE_MAX_ACCELERATION));
     angleController.enableContinuousInput(-Math.PI, Math.PI);
 
-    SlewRateLimiter linearRateFilter = new SlewRateLimiter(slewRateRatio);
+    SlewRateLimiter linearRateFilter = new SlewRateLimiter(slewRateRatioTranslate);
 
     // Construct command
     return Commands.run(
