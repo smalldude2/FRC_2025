@@ -145,6 +145,8 @@ public class EndEffector extends SubsystemDM {
 
     // Send the new setpoint to the motor
     assembly.updateSetpoint(angle);
+
+    state = State.ClosedLoop;
   }
 
   /**

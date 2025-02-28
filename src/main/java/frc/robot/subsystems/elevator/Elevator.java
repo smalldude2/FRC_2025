@@ -167,6 +167,8 @@ public class Elevator extends SubsystemDM {
 
     Logger.recordOutput("Elevator/LastSetpoint", dist);
     assembly.updateSetpoint(dist);
+
+    state = State.ClosedLoop;
   }
 
   /**
