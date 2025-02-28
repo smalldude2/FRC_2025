@@ -17,16 +17,21 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.drive.DriveConstants.angularSpeedLimitFraction;
 import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
 import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
+import static frc.robot.subsystems.drive.DriveConstants.maxSwerveRotationRate;
 import static frc.robot.subsystems.drive.DriveConstants.moduleTranslations;
 import static frc.robot.subsystems.drive.DriveConstants.odometryNoise;
 import static frc.robot.subsystems.drive.DriveConstants.ppConfig;
+import static frc.robot.subsystems.drive.DriveConstants.useSwerveSetpointGenerator;
 import static frc.robot.subsystems.drive.DriveConstants.visionNoise;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.pathplanner.lib.pathfinding.Pathfinding;
+import com.pathplanner.lib.util.DriveFeedforwards;
 import com.pathplanner.lib.util.PathPlannerLogging;
+import com.pathplanner.lib.util.swerve.SwerveSetpoint;
+import com.pathplanner.lib.util.swerve.SwerveSetpointGenerator;
 import edu.wpi.first.hal.FRCNetComm.tInstances;
 import edu.wpi.first.hal.FRCNetComm.tResourceType;
 import edu.wpi.first.hal.HAL;
@@ -93,6 +98,10 @@ public class Drive extends SubsystemDM {
         new SwerveModulePosition(),
         new SwerveModulePosition()
       };
+
+  private final SwerveSetpointGenerator setpointGenerator;
+  private SwerveSetpoint previousSetpoint;
+
   private SwerveDrivePoseEstimator poseEstimator =
       new SwerveDrivePoseEstimator(
           kinematics,
@@ -130,6 +139,11 @@ public class Drive extends SubsystemDM {
     registerTestableModule("Swerve Front Right", frModuleIO, Volts.of(-4.0), Volts.of(4.0));
     registerTestableModule("Swerve Back Left", blModuleIO, Volts.of(-4.0), Volts.of(4.0));
     registerTestableModule("Swerve Back Right", brModuleIO, Volts.of(-4.0), Volts.of(4.0));
+
+    setpointGenerator = new SwerveSetpointGenerator(ppConfig, maxSwerveRotationRate);
+    previousSetpoint =
+        new SwerveSetpoint(
+            getChassisSpeeds(), getModuleStates(), DriveFeedforwards.zeros(modules.length));
 
     // Usage reporting for swerve template
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
@@ -307,13 +321,23 @@ public class Drive extends SubsystemDM {
    */
   public void runVelocity(ChassisSpeeds speeds) {
     // Calculate module setpoints
-    ChassisSpeeds discreteSpeeds = ChassisSpeeds.discretize(speeds, 0.02);
-    SwerveModuleState[] setpointStates = kinematics.toSwerveModuleStates(discreteSpeeds);
-    SwerveDriveKinematics.desaturateWheelSpeeds(setpointStates, maxSpeedMetersPerSec);
+    SwerveModuleState[] setpointStates;
+    if (useSwerveSetpointGenerator) {
+      previousSetpoint = setpointGenerator.generateSetpoint(previousSetpoint, speeds, 0.02);
+      setpointStates = previousSetpoint.moduleStates();
+
+      Logger.recordOutput("SwerveChassisSpeeds/Setpoints", previousSetpoint.robotRelativeSpeeds());
+    } else {
+      ChassisSpeeds discreteSpeeds = ChassisSpeeds.discretize(speeds, 0.02);
+      setpointStates = kinematics.toSwerveModuleStates(discreteSpeeds);
+      SwerveDriveKinematics.desaturateWheelSpeeds(setpointStates, maxSpeedMetersPerSec);
+
+      Logger.recordOutput("SwerveChassisSpeeds/Setpoints", discreteSpeeds);
+    }
 
     // Log unoptimized setpoints
+    Logger.recordOutput("SwerveChassisSpeeds/Input", speeds);
     Logger.recordOutput("SwerveStates/Setpoints", setpointStates);
-    Logger.recordOutput("SwerveChassisSpeeds/Setpoints", discreteSpeeds);
 
     // Send setpoints to modules
     for (int i = 0; i < 4; i++) {
