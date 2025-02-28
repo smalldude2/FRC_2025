@@ -162,11 +162,10 @@ public class Assembly<PosUnit extends Unit> {
       return;
     }
 
-    Measure<PosUnit> setpoint;
+    Measure<PosUnit> setpoint = idealSetpoint.get();
     if (!parent.isEmpty()) {
-      setpoint = calculatePossibleSetpoint(idealSetpoint.get(), parent.get());
-    } else {
-      setpoint = idealSetpoint.get();
+      Range<PosUnit> range = determineActiveZone(setpoint.unit(), parent.get());
+      setpoint = range.constrain(setpoint);
     }
 
     Logger.recordOutput(name + "/ClampedSetpoint", setpoint);
@@ -174,7 +173,7 @@ public class Assembly<PosUnit extends Unit> {
   }
 
   /**
-   * Determines the valid setpoint closest to the ideal setpoint
+   * Determines the relevant constraint based on the parent's position
    *
    * <p>Looks for the nearest constrant strictly greater than and strictly less than the parent's
    * position
@@ -190,19 +189,18 @@ public class Assembly<PosUnit extends Unit> {
    * constrained setpoint
    */
   @SuppressWarnings("unchecked")
-  private <ParentPosUnit extends Unit> Measure<PosUnit> calculatePossibleSetpoint(
-      Measure<PosUnit> idealSetpoint, Parent<PosUnit, ParentPosUnit> parent) {
+  private <ParentPosUnit extends Unit> Range<PosUnit> determineActiveZone(
+      PosUnit unit, Parent<PosUnit, ParentPosUnit> parent) {
     // Get the parent's current position
     Measure<ParentPosUnit> parentPosition = parent.parent().positionSupplier.get();
 
     Zone<PosUnit, ParentPosUnit> lower = null;
     Zone<PosUnit, ParentPosUnit> higher = null;
 
-    // exclusionZones is sorted, the lower constraint should be the last valid
+    // ExclusionZones is sorted, the lower constraint should be the last valid
     // constraint with a position smaller the the observered position, the higher
     // constraint should be the first valid constraint with a position greater than
     // the observed position
-    // TODO: Check this logic
     for (Zone<PosUnit, ParentPosUnit> zone : parent.exclusionZones()) {
       // Skip inactive constraints
       if (!zone.isActive().getAsBoolean()) {
@@ -240,30 +238,20 @@ public class Assembly<PosUnit extends Unit> {
           MathUtil.interpolate(
               lower.max().baseUnitMagnitude(), higher.max().baseUnitMagnitude(), alpha);
 
-      // Clamp the idealSetpoint to be within that range
-      double magnitude = MathUtil.clamp(idealSetpoint.baseUnitMagnitude(), min, max);
-
-      // Convert the clamped setpoint into a measure
-      return (Measure<PosUnit>) idealSetpoint.unit().ofBaseUnits(magnitude);
+      // Create a range for the current state
+      return Range.of(
+          (Measure<PosUnit>) unit.ofBaseUnits(min), (Measure<PosUnit>) unit.ofBaseUnits(max));
     } else if (lower != null || higher != null) {
       // We found one constraint, use as is
 
       // Identify which constraint is the non-null one
       Zone<PosUnit, ParentPosUnit> bounds = lower != null ? lower : higher;
 
-      // Clamp the idealSetpoint to be within that range
-      double magnitude =
-          MathUtil.clamp(
-              idealSetpoint.baseUnitMagnitude(),
-              bounds.min().baseUnitMagnitude(),
-              bounds.max().baseUnitMagnitude());
-
-      // Convert the clamped setpoint into a measure
-      return (Measure<PosUnit>) idealSetpoint.unit().ofBaseUnits(magnitude);
+      // Return that constraint
+      return bounds.range();
     } else {
-      // We didnt find any constraints, simply return the idealSetpoint
-
-      return idealSetpoint;
+      // We didnt find any constraints, simply return an empyty constraint
+      return Range.unconstrained(unit);
     }
   }
 
