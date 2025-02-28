@@ -85,7 +85,11 @@ public class UserInput {
             ReefCommands.scoreCoral(
                 Inches.of(45), Degrees.of(70), rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController.button(8).whileTrue(rc.elevator.goToCommand(Meters.of(.446)));
-    operatorController.button(7).whileTrue(rc.elevator.goToCommand(Meters.of(.095)));
+    operatorController
+        .button(7)
+        .whileTrue(
+            ReefCommands.scoreCoral(
+                Meters.of(0.096), Radians.of(1.2), rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController.button(6).whileTrue(rc.elevator.goToCommand(Meters.of(.0)));
     operatorController
         .button(10)

@@ -95,7 +95,10 @@ public class RobotContainer {
   private final SmartHIDXbox driveController =
       new SmartHIDXbox(
           "Drive Controller",
-          Set.of("Logitech Gamepad F310", "Microsoft Xbox Series SX Controller"));
+          Set.of(
+              "Logitech Gamepad F310",
+              "Microsoft Xbox Series SX Controller",
+              "Controller Xbox One For Windows"));
   private final SmartHID operatorController =
       new SmartHID("Operator Controller", Set.of("Generic USB Joystick"));
   private final SmartHID operatorOverrideController =

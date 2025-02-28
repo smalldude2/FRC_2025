@@ -37,7 +37,7 @@ public class DriveConstants {
   public static final Frequency odometryFrequency = Hertz.of(100.0); // Hz
   public static final Distance trackWidth = Inches.of(24.75);
   public static final Distance wheelBase = Inches.of(24.75);
-  public static final Distance frameSize = Inches.of(35);
+  public static final Distance frameSize = Inches.of(36);
   public static final Distance driveBaseRadius =
       Meters.of(Math.hypot(trackWidth.div(2.0).in(Meters), wheelBase.div(2.0).in(Meters)));
   public static final Translation2d[] moduleTranslations =
@@ -122,7 +122,7 @@ public class DriveConstants {
       (2 * Math.PI) / 60.0 / turnMotorReduction; // RPM -> Rad/Sec
 
   // Turn PID configuration
-  public static final double turnKp = 2.0;
+  public static final double turnKp = 2.5;
   public static final double turnKd = 0.0;
   public static final double turnSimP = 8.0;
   public static final double turnSimD = 0.0;

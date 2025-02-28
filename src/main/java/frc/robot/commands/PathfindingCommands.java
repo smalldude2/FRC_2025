@@ -31,8 +31,10 @@ import org.littletonrobotics.junction.Logger;
 public class PathfindingCommands {
   // TODO: Determine appropriate pathing constraints
   private static final PathConstraints CONSTRAINTS =
-      new PathConstraints(3.0, 3.0, 2 * Math.PI, 4 * Math.PI);
-  private static final Distance LINEUP_DISTANCE = Centimeters.of(40);
+      new PathConstraints(2.0, 2.0, 2 * Math.PI, 4 * Math.PI);
+  private static final PathConstraints CONSTRAINTS_SLOW =
+      new PathConstraints(0.2, 1.0, 2 * Math.PI, 4 * Math.PI);
+  private static final Distance LINEUP_DISTANCE = Centimeters.of(60);
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
   private static final List<PathPlannerPath> BLUE_ALGAE_POSES =
@@ -217,9 +219,9 @@ public class PathfindingCommands {
             List.of(),
             List.of(),
             List.of(),
-            CONSTRAINTS,
+            CONSTRAINTS_SLOW,
             new IdealStartingState(2.0, endPoint.getRotation()),
-            new GoalEndState(0.1, endPoint.getRotation()),
+            new GoalEndState(0.0, endPoint.getRotation()),
             false);
 
     return path;
