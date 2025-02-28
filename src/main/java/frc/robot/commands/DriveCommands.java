@@ -14,6 +14,7 @@
 package frc.robot.commands;
 
 import static edu.wpi.first.units.Units.*;
+import static frc.robot.subsystems.drive.DriveConstants.slewRateRatio;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ProfiledPIDController;
@@ -24,6 +25,8 @@ import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Timer;
@@ -51,18 +54,46 @@ public class DriveCommands {
 
   private DriveCommands() {}
 
-  private static Translation2d getLinearVelocityFromJoysticks(double x, double y) {
-    // Apply deadband
-    double linearMagnitude = MathUtil.applyDeadband(Math.hypot(x, y), DEADBAND);
-    Rotation2d linearDirection = new Rotation2d(Math.atan2(y, x));
+  /**
+   * Return the velocity after applying a slew rate filter to dampen the acceleration at the
+   * beginning and end of the acceration curve.
+   *
+   * @param drive represents the Drive we will be controlling
+   * @param filter constrains the maximum delta change since the last call
+   * @param x represents the x-axis component of the joystick input
+   * @param y represents the y-axis component of the joystick input
+   * @return Translation2d whose magnitude has been slew-ed.
+   */
+  private static Translation2d getSlewedVelocityTranslationFromJoysticks(
+      Drive drive, SlewRateLimiter filter, double x, double y) {
+    double magnitudeSqr = Math.pow(MathUtil.applyDeadband(Math.hypot(x, y), DEADBAND), 2);
+    LinearVelocity velocityMagnitude =
+        drive.getMaxLinearSpeedMetersPerSec().times(filter.calculate(magnitudeSqr));
+    Rotation2d direction = new Rotation2d(Math.atan2(y, x));
 
-    // Square magnitude for more precise control
-    linearMagnitude = linearMagnitude * linearMagnitude;
-
-    // Return new linear velocity
-    return new Pose2d(new Translation2d(), linearDirection)
-        .transformBy(new Transform2d(linearMagnitude, 0.0, Rotation2d.kZero))
+    // Return new linear velocity translation
+    return new Pose2d(new Translation2d(), direction)
+        .transformBy(new Transform2d(velocityMagnitude.in(MetersPerSecond), 0.0, new Rotation2d()))
         .getTranslation();
+  }
+
+  /**
+   * @param drive represents the Drive we will be controlling
+   * @param filter constrains the maximum delta change since the last call
+   * @param omega represents the angluar component of the joystick input
+   * @return provides an AngularVelocity that is constrainted by the slew rate filter
+   */
+  public static AngularVelocity getSlewedRotationVelocityFromJoysticks(
+      Drive drive, SlewRateLimiter filter, double omega) {
+    // Apply rotation deadband
+    omega = MathUtil.applyDeadband(omega, DEADBAND);
+
+    // Square rotation value for more precise control
+    omega =
+        Math.copySign(Math.pow(omega, 2), omega)
+            * drive.getMaxAngularSpeedRadPerSec().in(RadiansPerSecond);
+
+    return RadiansPerSecond.of(omega);
   }
 
   /**
@@ -73,24 +104,26 @@ public class DriveCommands {
       DoubleSupplier xSupplier,
       DoubleSupplier ySupplier,
       DoubleSupplier omegaSupplier) {
+    SlewRateLimiter linearRateFilter = new SlewRateLimiter(slewRateRatio);
+    SlewRateLimiter rotationalRateFilter = new SlewRateLimiter(slewRateRatio);
     return Commands.run(
         () -> {
           // Get linear velocity
           Translation2d linearVelocity =
-              getLinearVelocityFromJoysticks(xSupplier.getAsDouble(), ySupplier.getAsDouble());
+              getSlewedVelocityTranslationFromJoysticks(
+                  drive, linearRateFilter, xSupplier.getAsDouble(), ySupplier.getAsDouble());
 
-          // Apply rotation deadband
-          double omega = MathUtil.applyDeadband(omegaSupplier.getAsDouble(), DEADBAND);
-
-          // Square rotation value for more precise control
-          omega = Math.copySign(omega * omega, omega);
+          // square omega to smooth rotation fine control
+          AngularVelocity rotationalVelocity =
+              getSlewedRotationVelocityFromJoysticks(
+                  drive, rotationalRateFilter, Math.pow(omegaSupplier.getAsDouble(), 2));
 
           // Convert to field relative speeds & send command
           ChassisSpeeds speeds =
               new ChassisSpeeds(
-                  linearVelocity.getX() * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
-                  linearVelocity.getY() * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
-                  omega * drive.getMaxAngularSpeedRadPerSec().in(RadiansPerSecond));
+                  linearVelocity.getX(),
+                  linearVelocity.getY(),
+                  rotationalVelocity.in(RadiansPerSecond));
           boolean isFlipped =
               DriverStation.getAlliance().isPresent()
                   && DriverStation.getAlliance().get() == Alliance.Red;
@@ -122,12 +155,15 @@ public class DriveCommands {
             new TrapezoidProfile.Constraints(ANGLE_MAX_VELOCITY, ANGLE_MAX_ACCELERATION));
     angleController.enableContinuousInput(-Math.PI, Math.PI);
 
+    SlewRateLimiter linearRateFilter = new SlewRateLimiter(slewRateRatio);
+
     // Construct command
     return Commands.run(
             () -> {
               // Get linear velocity
               Translation2d linearVelocity =
-                  getLinearVelocityFromJoysticks(xSupplier.getAsDouble(), ySupplier.getAsDouble());
+                  getSlewedVelocityTranslationFromJoysticks(
+                      drive, linearRateFilter, xSupplier.getAsDouble(), ySupplier.getAsDouble());
 
               // Calculate angular speed
               double omega =
@@ -136,12 +172,7 @@ public class DriveCommands {
 
               // Convert to field relative speeds & send command
               ChassisSpeeds speeds =
-                  new ChassisSpeeds(
-                      linearVelocity.getX()
-                          * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
-                      linearVelocity.getY()
-                          * drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond),
-                      omega);
+                  new ChassisSpeeds(linearVelocity.getX(), linearVelocity.getY(), omega);
               boolean isFlipped =
                   DriverStation.getAlliance().isPresent()
                       && DriverStation.getAlliance().get() == Alliance.Red;
