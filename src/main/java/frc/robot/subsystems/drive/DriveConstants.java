@@ -20,6 +20,7 @@ import com.pathplanner.lib.config.RobotConfig;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Frequency;
@@ -47,6 +48,13 @@ public class DriveConstants {
         new Translation2d(-trackWidth.div(2.0).in(Meters), wheelBase.div(2.0).in(Meters)),
         new Translation2d(-trackWidth.div(2.0).in(Meters), -wheelBase.div(2.0).in(Meters)),
       };
+
+  public static final double slewRateRatioTranslate = 2.0;
+  public static final double slewRateRatioAngle = 4 * Math.PI;
+
+  // TODO: Tune
+  public static final boolean useSwerveSetpointGenerator = false;
+  public static final AngularVelocity maxSwerveRotationRate = RotationsPerSecond.of(5.0);
 
   // Zeroed rotation values for each module, see setup instructions
   public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0.0);
