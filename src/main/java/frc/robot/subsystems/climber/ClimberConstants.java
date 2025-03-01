@@ -31,13 +31,13 @@ public class ClimberConstants {
   // when not at full speed so this is always at least the
   // battery current)
   // CAN Ids
-  public static final int spearMotorCanId = 2;
+
   public static final int armMotorCanId = 3;
 
   public enum Position {
     // - -> in
     // + -> out
-    Spear(spearMotorCanId),
+
     Arm(armMotorCanId);
 
     private final int canid;

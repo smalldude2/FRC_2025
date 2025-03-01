@@ -38,7 +38,10 @@ public class PathfindingCommands {
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
   private static final List<PathPlannerPath> BLUE_ALGAE_POSES =
-      buildReefPositions(Meters.of(0.25), Meters.of(0.0));
+      buildReefPositions(Meters.of(0.07), Meters.of(0.0)); // changed
+  // to
+  // get
+  // closer
   private static final List<PathPlannerPath> BLUE_CORAL_POSES_RIGHT =
       buildReefPositions(Meters.of(0.25), Inches.of(13.0 / 2.0));
   private static final List<PathPlannerPath> BLUE_CORAL_POSES_LEFT =

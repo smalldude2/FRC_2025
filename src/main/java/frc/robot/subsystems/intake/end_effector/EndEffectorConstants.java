@@ -11,6 +11,7 @@ import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Velocity;
+import edu.wpi.first.units.measure.Voltage;
 
 /** This file exports all the constants related to the end effector subsystem */
 public class EndEffectorConstants {
@@ -58,6 +59,8 @@ public class EndEffectorConstants {
   // voltage
   // when not at full speed so this is always at least the
   // battery current)
+
+  public static final Voltage homeOpenLoopPower = Volts.of(-0.2 * 12.0);
 
   // CAN Ids
   public static final int endEffectorMotorCanId = 20;

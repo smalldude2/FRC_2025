@@ -17,8 +17,8 @@ import org.littletonrobotics.junction.Logger;
  * <p>In the case of real hardware, it involves two SRX DC motor controllers
  */
 public class Climber extends SubsystemDM {
-  private static final int SPEAR_IDX = 0;
-  private static final int ARM_IDX = 1;
+
+  private static final int ARM_IDX = 0;
 
   private final ClimberIO[] climberIOs;
   private final ClimberIOInputsAutoLogged[] climberInputs;
@@ -36,10 +36,8 @@ public class Climber extends SubsystemDM {
     Stopped,
   }
 
-  public Climber(ClimberIO spear, ClimberIO arm) {
-    climberIOs = new ClimberIO[] {spear, arm};
-
-    registerTestableModule("Climber Motor Spear", spear, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+  public Climber(ClimberIO arm) {
+    climberIOs = new ClimberIO[] {arm};
     registerTestableModule("Climber Motor Arm", arm, Units.Volts.of(-4.0), Units.Volts.of(4.0));
 
     this.climberInputs = new ClimberIOInputsAutoLogged[climberIOs.length];
@@ -96,18 +94,6 @@ public class Climber extends SubsystemDM {
     }
   }
 
-  public void retractSpear() {
-    openLoop(SPEAR_IDX, ClimberConstants.retract);
-  }
-
-  public void extendSpear() {
-    openLoop(SPEAR_IDX, ClimberConstants.extend);
-  }
-
-  public void stopSpear() {
-    openLoop(SPEAR_IDX, Volts.zero());
-  }
-
   public void retractArm() {
     openLoop(ARM_IDX, ClimberConstants.retract);
   }
@@ -130,16 +116,6 @@ public class Climber extends SubsystemDM {
     }
   }
 
-  public Command retractSpearCommand() {
-    return startEnd(this::retractSpear, this::stopSpear)
-        .until(() -> state[SPEAR_IDX] == State.Stopped);
-  }
-
-  public Command extendSpearCommand() {
-    return startEnd(this::extendSpear, this::stopSpear)
-        .until(() -> state[SPEAR_IDX] == State.Stopped);
-  }
-
   public Command retractArmCommand() {
     return startEnd(this::retractArm, this::stopArm).until(() -> state[ARM_IDX] == State.Stopped);
   }
@@ -155,7 +131,7 @@ public class Climber extends SubsystemDM {
   /**
    * Run all the specified motor in open loop mode
    *
-   * <p>The motor int must be either {@link Climber#SPEAR_IDX} or {@link Climber#ARM_IDX}
+   * <p>The motor int must be {@link Climber#ARM_IDX}
    *
    * @param motor The index of the motor to run
    * @param voltage The open loop voltage

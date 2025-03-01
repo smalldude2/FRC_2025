@@ -11,6 +11,8 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.wpilibj.Alert;
+import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -25,7 +27,7 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 /**
  * This subsystem handles the rotation of the end effector
  *
- * <p>In the case of real hardware, it involved the sholder motor and a can coder
+ * <p>In the case of real hardware, it involved the shoulder motor and a can coder
  */
 public class EndEffector extends SubsystemDM {
   private final EndEffectorIO endEffectorIO;
@@ -33,17 +35,23 @@ public class EndEffector extends SubsystemDM {
       new EndEffectorIOInputsAutoLogged();
   private final Assembly<AngleUnit> assembly;
   private final SysIdRoutine sysId;
+  private final Alert badHomeAlert =
+      new Alert(
+          "Hit current limit while homing end effector. Home may be set incorrectly.",
+          AlertType.kWarning);
 
   /** Modeles the state of the end effector */
   private enum State {
+    Homing,
     Stopped,
     Forward,
     Reverse,
     ClosedLoop,
   }
 
-  private State state = State.Stopped;
+  private State state = State.Homing;
   private int currentLimitCycles = 0;
+  boolean currentLimitHit = currentLimitCycles > EndEffectorConstants.currentLimitSoftMaxCycles;
 
   public EndEffector(EndEffectorIO endEffectorIO) {
     this.endEffectorIO = endEffectorIO;
@@ -101,7 +109,7 @@ public class EndEffector extends SubsystemDM {
       } else {
         currentLimitCycles = 0;
       }
-      boolean currentLimitHit = currentLimitCycles > EndEffectorConstants.currentLimitSoftMaxCycles;
+      currentLimitHit = currentLimitCycles > EndEffectorConstants.currentLimitSoftMaxCycles;
 
       if (currentLimitHit) {
         // Currently we only log as the motor controller handles current limiting itself
@@ -111,8 +119,25 @@ public class EndEffector extends SubsystemDM {
     } else {
       currentLimitCycles = 0;
     }
+    if (state == State.Homing) {
+      setOpenLoop(EndEffectorConstants.homeOpenLoopPower);
+      Log.logf("Homing");
+
+      if (currentLimitHit) {
+        badHomeAlert.set(true);
+      }
+
+      if (EndEffectorConstants.topLimit == getAngle() || currentLimitHit) {
+        endEffectorIO.setHome();
+        stop();
+        state = State.Stopped;
+      } else {
+        // Not yet homed
+      }
+    }
 
     // Check if we have reached our setpoint
+
     if (state == State.ClosedLoop) {
       if (assembly.isAtSetpoint(EndEffectorConstants.closedLoopSetpointTolerance)) {
         state = State.Stopped;

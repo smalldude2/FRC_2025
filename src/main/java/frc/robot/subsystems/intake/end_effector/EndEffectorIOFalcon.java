@@ -28,6 +28,7 @@ import edu.wpi.first.wpilibj.Alert.AlertType;
 public class EndEffectorIOFalcon implements EndEffectorIO {
   private final TalonFX endEffectorMotor = new TalonFX(EndEffectorConstants.endEffectorMotorCanId);
   private final CANcoder canCoder = new CANcoder(EndEffectorConstants.endEffectorCanCoderCanId);
+  private boolean isHomed = false;
 
   @SuppressWarnings("resource")
   public EndEffectorIOFalcon() {
@@ -149,10 +150,13 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   @Override
   public void setAngle(Angle angle) {
     // Create a Motion Magic request, voltage output
+    // if (isHomed) {
+    // Create a Motion Magic request, voltage output
     MotionMagicVoltage request = new MotionMagicVoltage(angle.in(Rotations));
 
     // Set target position
     endEffectorMotor.setControl(request);
+    // }
   }
 
   /**
@@ -167,6 +171,12 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   @Override
   public void setOpenLoop(Voltage output) {
     endEffectorMotor.setVoltage(output.in(Volts));
+  }
+
+  @Override
+  public void setHome() {
+    endEffectorMotor.setPosition(0);
+    isHomed = true;
   }
 
   /**
