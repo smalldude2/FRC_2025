@@ -121,7 +121,7 @@ public class EndEffector extends SubsystemDM {
     }
     if (state == State.Homing) {
       setOpenLoop(EndEffectorConstants.homeOpenLoopPower);
-      Log.logf("Homing");
+      Log.logf("Homing\n");
 
       if (currentLimitHit) {
         badHomeAlert.set(true);
@@ -167,6 +167,9 @@ public class EndEffector extends SubsystemDM {
 
     // Record the setpoint in the telemetry
     Logger.recordOutput("EndEffector/LastSetpoint", rad);
+    Log.logf(
+        "Post Clamp Angle: %f, Actual Angle: %f, Pre Clamp Angle: %f",
+        rad * 10 / Math.PI, getAngle().in(Degrees), angle.in(Degrees));
 
     // Send the new setpoint to the motor
     assembly.updateSetpoint(angle);

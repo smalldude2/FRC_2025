@@ -16,9 +16,10 @@ import edu.wpi.first.units.measure.Voltage;
 /** This file exports all the constants related to the end effector subsystem */
 public class EndEffectorConstants {
   // Rotation range limits
-  public static final Angle climbTopLimit = Radian.of(2.125);
-  public static final Angle topLimit = Radian.of(1.8);
-  public static final Angle bottomLimit = Degrees.of(-20.0);
+  public static final Angle climbTopLimit =
+      Degrees.of(0); // new climber means this limit should be ee vertical
+  public static final Angle topLimit = Degrees.of(19);
+  public static final Angle bottomLimit = Degrees.of(-90.0);
 
   public static final Angle closedLoopSetpointTolerance = Degrees.of(3.0);
 
@@ -44,7 +45,7 @@ public class EndEffectorConstants {
   public static final double kG = 0.0; // Feedforward proportional to gravity
 
   // Rotation reduction constants
-  public static final double gearRatio = 100.0 / 16.0 * 60.0;
+  public static final double gearRatio = 100.0 / 20.0 * 84.0;
 
   // Current limits
   public static final Current maxCurrentSoft = Amps.of(25.0); // When to log high current

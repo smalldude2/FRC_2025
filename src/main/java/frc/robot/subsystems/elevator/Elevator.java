@@ -22,23 +22,22 @@ import frc.robot.util.assembly.Assembly;
 import frc.robot.util.assembly.Component;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
-import org.littletonrobotics.junction.inputs.LoggableInputs;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
  * This subsystem handles the elevator movement
  *
- * <p>
- * In the case of real hardware, it involved the sholder motor and a can coder
+ * <p>In the case of real hardware, it involved the sholder motor and a can coder
  */
 public class Elevator extends SubsystemDM {
   private final ElevatorIO elevatorIO;
   private final ElevatorIOInputsAutoLogged elevatorInputs = new ElevatorIOInputsAutoLogged();
   private final Assembly<DistanceUnit> assembly;
   private final SysIdRoutine sysId;
-  private final Alert badHomeAlert = new Alert(
-      "Hit current limit while homing elevator. Home may be set incorrectly.",
-      AlertType.kWarning);
+  private final Alert badHomeAlert =
+      new Alert(
+          "Hit current limit while homing elevator. Home may be set incorrectly.",
+          AlertType.kWarning);
 
   @AutoLogOutput(key = "Elevator/State")
   private State state = State.Homing;
@@ -57,28 +56,29 @@ public class Elevator extends SubsystemDM {
   public Elevator(ElevatorIO elevatorIO) {
     this.elevatorIO = elevatorIO;
 
-    assembly = new Assembly<>(this, this::getHeight, elevatorIO::setHeight)
-        // Elevator first stage
-        .addComponent(new Component(this::getRelativePose))
-        // Elevator second stage
-        .addComponent(new Component(this::getRelativePose));
+    assembly =
+        new Assembly<>(this, this::getHeight, elevatorIO::setHeight)
+            // Elevator first stage
+            .addComponent(new Component(this::getRelativePose))
+            // Elevator second stage
+            .addComponent(new Component(this::getRelativePose));
 
     // Registers the sholder motor for open loop testing
     registerTestableModule("Elevator Motor", elevatorIO, Volts.of(-4.0), Volts.of(4.0));
 
     // Configure SysId
-    sysId = new SysIdRoutine(
-        new SysIdRoutine.Config(
-            null,
-            null,
-            Time.ofBaseUnits(3.0, Seconds),
-            (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
-        new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
+    sysId =
+        new SysIdRoutine(
+            new SysIdRoutine.Config(
+                null,
+                null,
+                Time.ofBaseUnits(3.0, Seconds),
+                (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
+            new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
   }
 
   /**
-   * Returns the relative pose of an elevator stage with respect to its parent,
-   * this happens to be
+   * Returns the relative pose of an elevator stage with respect to its parent, this happens to be
    * the same transform for both stages
    */
   private Transform3d getRelativePose() {
@@ -90,7 +90,7 @@ public class Elevator extends SubsystemDM {
     // Read inputs from motor
     elevatorIO.updateInputs(elevatorInputs);
     Logger.processInputs("Elevator", elevatorInputs);
-    Log.logf("State: %s/n", state);
+    // Log.logf("State: %s\n", state);
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
       stop();
@@ -105,9 +105,10 @@ public class Elevator extends SubsystemDM {
 
     // Handle current limiting
     if (elevatorInputs.connected) {
-      Current currentLimit = state == State.Homing
-          ? ElevatorConstants.maxHomingCurrent
-          : ElevatorConstants.maxCurrentSoft;
+      Current currentLimit =
+          state == State.Homing
+              ? ElevatorConstants.maxHomingCurrent
+              : ElevatorConstants.maxCurrentSoft;
       if (elevatorInputs.currentSupplyAmps.gt(currentLimit)) {
         currentLimitCycles += 1;
       } else {
@@ -157,11 +158,12 @@ public class Elevator extends SubsystemDM {
    * @param dist The new setpoint
    */
   public void setHeight(Distance dist) {
-    dist = Meters.of(
-        MathUtil.clamp(
-            dist.in(Meters),
-            ElevatorConstants.bottomLimit.in(Meters),
-            ElevatorConstants.topLimit.in(Meters)));
+    dist =
+        Meters.of(
+            MathUtil.clamp(
+                dist.in(Meters),
+                ElevatorConstants.bottomLimit.in(Meters),
+                ElevatorConstants.topLimit.in(Meters)));
 
     Logger.recordOutput("Elevator/LastSetpoint", dist);
     assembly.updateSetpoint(dist);
@@ -210,8 +212,7 @@ public class Elevator extends SubsystemDM {
   /**
    * Creates a command that stops the motor from moving
    *
-   * <p>
-   * The command simply calls {@link #stop()} and ends immediately
+   * <p>The command simply calls {@link #stop()} and ends immediately
    *
    * @return A command that calls {@link #stop()}
    */
@@ -222,8 +223,7 @@ public class Elevator extends SubsystemDM {
   /**
    * Creates a command that homes the elevator
    *
-   * <p>
-   * The command simply calls {@link #home()} and ends immediately
+   * <p>The command simply calls {@link #home()} and ends immediately
    *
    * @return A command that calls {@link #home()}
    */
@@ -234,8 +234,7 @@ public class Elevator extends SubsystemDM {
   /**
    * Creates a command that homes the elevator and waits until it stops
    *
-   * <p>
-   * The command calls {@link #home()} and waits until the elevator hits home
+   * <p>The command calls {@link #home()} and waits until the elevator hits home
    *
    * @return A command that calls {@link #home()}
    */

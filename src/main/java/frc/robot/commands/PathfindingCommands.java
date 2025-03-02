@@ -38,7 +38,9 @@ public class PathfindingCommands {
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
   private static final List<PathPlannerPath> BLUE_ALGAE_POSES =
-      buildReefPositions(Meters.of(0.07), Meters.of(0.0)); // changed
+      buildReefPositions(Meters.of(0.02), Meters.of(0.0)); // changed,
+  // was
+  // 0.07
   // to
   // get
   // closer
@@ -49,7 +51,7 @@ public class PathfindingCommands {
   private static final List<PathPlannerPath> BLUE_HUMAN_PLAYER_POSES =
       buildCoralChutePositions(Meters.of(0.0), 12, 13);
   private static final List<PathPlannerPath> BLUE_PROCESSOR_POSES =
-      buildProcessorPositions(Meters.of(0.0), 16);
+      buildProcessorPositions(Meters.of(0), Meters.of(.40), 16); // change from .55 for y
 
   public static void addPathsToTelemetry() {
     Logger.recordOutput(
@@ -186,7 +188,8 @@ public class PathfindingCommands {
   }
 
   /** Builds a list of paths to points in front of the processor */
-  private static List<PathPlannerPath> buildProcessorPositions(Distance yoffset, int... aprilTags) {
+  private static List<PathPlannerPath> buildProcessorPositions(
+      Distance yoffset, Distance xoffset, int... aprilTags) {
     List<PathPlannerPath> list = new ArrayList<>();
 
     for (int i = 0; i < aprilTags.length; i++) {
@@ -194,7 +197,9 @@ public class PathfindingCommands {
       Pose2d processor =
           aprilTag.transformBy(
               new Transform2d(
-                  DriveConstants.frameSize.in(Meters) / 2.0, yoffset.in(Meters), Rotation2d.kZero));
+                  xoffset.in(Meters) + DriveConstants.frameSize.in(Meters) / 2.0,
+                  yoffset.in(Meters),
+                  Rotation2d.kZero));
 
       list.add(lineUpPath(processor));
     }

@@ -117,7 +117,9 @@ public class DriveCommands {
           // square omega to smooth rotation fine control
           AngularVelocity rotationalVelocity =
               getSlewedRotationVelocityFromJoysticks(
-                  drive, rotationalRateFilter, Math.pow(omegaSupplier.getAsDouble(), 2));
+                  drive,
+                  rotationalRateFilter,
+                  omegaSupplier.getAsDouble()); // Math.pow(omegaSupplier.getAsDouble(), 2));
 
           // Convert to field relative speeds & send command
           ChassisSpeeds speeds =
