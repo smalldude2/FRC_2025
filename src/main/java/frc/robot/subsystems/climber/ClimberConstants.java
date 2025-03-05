@@ -33,6 +33,7 @@ public class ClimberConstants {
   // CAN Ids
 
   public static final int armMotorCanId = 3;
+  public static final int servoposition = 0;
 
   public enum Position {
     // - -> in

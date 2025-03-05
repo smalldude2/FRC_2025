@@ -45,7 +45,7 @@ public class EndEffectorConstants {
   public static final double kG = 0.0; // Feedforward proportional to gravity
 
   // Rotation reduction constants
-  public static final double gearRatio = 100.0 / 20.0 * 84.0;
+  public static final double gearRatio = 16.0 / 20.0 * 84.0;
 
   // Current limits
   public static final Current maxCurrentSoft = Amps.of(25.0); // When to log high current

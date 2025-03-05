@@ -5,6 +5,7 @@ import static edu.wpi.first.units.Units.Volts;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Servo;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -19,7 +20,7 @@ import org.littletonrobotics.junction.Logger;
 public class Climber extends SubsystemDM {
 
   private static final int ARM_IDX = 0;
-
+  private final Servo servomotor;
   private final ClimberIO[] climberIOs;
   private final ClimberIOInputsAutoLogged[] climberInputs;
 
@@ -43,6 +44,7 @@ public class Climber extends SubsystemDM {
     this.climberInputs = new ClimberIOInputsAutoLogged[climberIOs.length];
     this.currentLimitCycles = new int[climberIOs.length];
     this.state = new State[climberIOs.length];
+    servomotor = new Servo(ClimberConstants.servoposition);
 
     for (int i = 0; i < climberIOs.length; i++) {
       // Initialize the array of inputs
@@ -149,5 +151,19 @@ public class Climber extends SubsystemDM {
       state = State.Stopped;
     }
     this.state[motor] = state;
+  }
+
+  public Command servoClose() {
+    return this.runOnce(
+        () -> {
+          this.servomotor.set(1.0);
+        });
+  }
+
+  public Command servoOpen() {
+    return this.runOnce(
+        () -> {
+          this.servomotor.set(0);
+        });
   }
 }

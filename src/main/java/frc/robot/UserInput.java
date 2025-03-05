@@ -70,6 +70,8 @@ public class UserInput {
         // driveController.rightTrigger().whileTrue(rc.coralIntake.ejectCommand());
         driveController.rightTrigger().whileTrue(rc.climber.extendArmCommand());
         driveController.leftTrigger().whileTrue(rc.climber.retractArmCommand());
+        driveController.rightBumper().whileTrue(rc.climber.servoOpen());
+        driveController.leftBumper().whileTrue(rc.climber.servoClose());
     }
 
     public static void configureOperatorButtonBindings(
