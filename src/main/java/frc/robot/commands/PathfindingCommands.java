@@ -37,21 +37,17 @@ public class PathfindingCommands {
   private static final Distance LINEUP_DISTANCE = Centimeters.of(60);
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
+  // changed, was 0.07 to get closer
   private static final List<PathPlannerPath> BLUE_ALGAE_POSES =
-      buildReefPositions(Meters.of(0.02), Meters.of(0.0)); // changed,
-  // was
-  // 0.07
-  // to
-  // get
-  // closer
+      buildReefPositions(Meters.of(0.02), Meters.of(0.0));
   private static final List<PathPlannerPath> BLUE_CORAL_POSES_RIGHT =
       buildReefPositions(Meters.of(0.25), Inches.of(13.0 / 2.0));
   private static final List<PathPlannerPath> BLUE_CORAL_POSES_LEFT =
       buildReefPositions(Meters.of(0.25), Inches.of(-13.0 / 2.0));
   private static final List<PathPlannerPath> BLUE_HUMAN_PLAYER_POSES =
-      buildCoralChutePositions(Meters.of(0.0), 12, 13);
+      buildCoralChutePositions(Meters.of(0.0), Meters.of(0.0), 12, 13);
   private static final List<PathPlannerPath> BLUE_PROCESSOR_POSES =
-      buildProcessorPositions(Meters.of(0), Meters.of(.40), 16); // change from .55 for y
+      buildProcessorPositions(Meters.of(.40), Meters.of(0), 16); // change from .55 for y
 
   public static void addPathsToTelemetry() {
     Logger.recordOutput(
@@ -165,7 +161,7 @@ public class PathfindingCommands {
 
   /** Builds a list of paths to points in front of each human player chute */
   private static List<PathPlannerPath> buildCoralChutePositions(
-      Distance yoffset, int... aprilTags) {
+      Distance xoffset, Distance yoffset, int... aprilTags) {
     List<PathPlannerPath> list = new ArrayList<>();
 
     for (int i = 0; i < aprilTags.length; i++) {
@@ -173,7 +169,9 @@ public class PathfindingCommands {
       Pose2d centerChute =
           aprilTag.transformBy(
               new Transform2d(
-                  DriveConstants.frameSize.in(Meters) / 2.0, yoffset.in(Meters), Rotation2d.kZero));
+                  xoffset.in(Meters) + DriveConstants.frameSize.in(Meters) / 2.0,
+                  yoffset.in(Meters),
+                  Rotation2d.kZero));
 
       for (int chute = -4; chute <= 4; chute++) {
         Pose2d chutePoint =
@@ -189,7 +187,7 @@ public class PathfindingCommands {
 
   /** Builds a list of paths to points in front of the processor */
   private static List<PathPlannerPath> buildProcessorPositions(
-      Distance yoffset, Distance xoffset, int... aprilTags) {
+      Distance xoffset, Distance yoffset, int... aprilTags) {
     List<PathPlannerPath> list = new ArrayList<>();
 
     for (int i = 0; i < aprilTags.length; i++) {
