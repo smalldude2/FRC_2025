@@ -49,7 +49,6 @@ public class EndEffectorIOSim extends SubsystemBase implements EndEffectorIO {
 
   private SetpointType setpointType = SetpointType.None;
   private double setpoint = 0.0;
-  private double positionOffset = 0.0;
 
   @Override
   public void updateInputs(EndEffectorIOInputs inputs) {
@@ -57,7 +56,7 @@ public class EndEffectorIOSim extends SubsystemBase implements EndEffectorIO {
     double supplyCurrent = armSim.getCurrentDrawAmps();
 
     inputs.connected = true;
-    inputs.position = Radians.of(armSim.getAngleRads() - positionOffset);
+    inputs.position = Radians.of(armSim.getAngleRads());
     inputs.velocity = RadiansPerSecond.of(armSim.getVelocityRadPerSec());
     inputs.appliedVolts = Volts.of(voltage);
     inputs.currentSupplyAmps = Amps.of(supplyCurrent);
@@ -75,11 +74,6 @@ public class EndEffectorIOSim extends SubsystemBase implements EndEffectorIO {
   public void setOpenLoop(Voltage output) {
     setpointType = SetpointType.Voltage;
     setpoint = output.in(Volts);
-  }
-
-  @Override
-  public void setHome() {
-    positionOffset = armSim.getAngleRads();
   }
 
   @Override

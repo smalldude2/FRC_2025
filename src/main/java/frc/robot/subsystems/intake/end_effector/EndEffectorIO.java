@@ -9,7 +9,7 @@ import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
-/** This interface represents an arbitrary end effector hardware implementation */
+/** This interface repersents an arbitrary end effector hardware implementation */
 public interface EndEffectorIO extends OpenLoopIO {
   @AutoLog
   public static class EndEffectorIOInputs {
@@ -28,8 +28,6 @@ public interface EndEffectorIO extends OpenLoopIO {
   /** Set the end effector motor height setpoint. */
   public void setAngle(Angle angle);
 
-  public void setHome();
-
   public class EndEffectorIONoop implements EndEffectorIO {
     @Override
     public void updateInputs(EndEffectorIOInputs inputs) {}
@@ -39,8 +37,5 @@ public interface EndEffectorIO extends OpenLoopIO {
 
     @Override
     public void setOpenLoop(Voltage output) {}
-
-    @Override
-    public void setHome() {}
   }
 }
