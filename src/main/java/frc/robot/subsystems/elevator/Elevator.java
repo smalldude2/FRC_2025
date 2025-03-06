@@ -90,7 +90,7 @@ public class Elevator extends SubsystemDM {
     // Read inputs from motor
     elevatorIO.updateInputs(elevatorInputs);
     Logger.processInputs("Elevator", elevatorInputs);
-    // Log.logf("State: %s\n", state);
+
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
       stop();
@@ -190,6 +190,11 @@ public class Elevator extends SubsystemDM {
     elevatorIO.setOpenLoop(voltage);
 
     double volts = voltage.in(Volts);
+
+    if (state == State.Homing && volts != 0.0) {
+      return;
+    }
+
     if (volts > 0.0) {
       state = State.Forward;
     } else if (volts < 0.0) {
