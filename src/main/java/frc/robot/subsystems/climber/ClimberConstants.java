@@ -36,6 +36,6 @@ public class ClimberConstants {
   public static final int servoChannel = 0;
 
   // PWM pulse widths for the servo controlling the ratchet
-  public static final int ratchetLocked = 500;
-  public static final int ratchetUnlocked = 2500;
+  public static final int ratchetLocked = 1300;
+  public static final int ratchetUnlocked = 1700;
 }
