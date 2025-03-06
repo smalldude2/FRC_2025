@@ -4,12 +4,11 @@ import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
 
-/** This interface repersents an arbitrary end effector hardware implementation */
+/** This interface repersents an arbitrary climber hardware implementation */
 public interface ClimberIO extends OpenLoopIO {
   @AutoLog
   public static class ClimberIOInputs {
@@ -21,19 +20,28 @@ public interface ClimberIO extends OpenLoopIO {
     public boolean reverseLimitSwitch = false;
   }
 
+  public static enum RatchetState {
+    Locked,
+    Unlocked
+  }
+
   public void updateInputs(ClimberIOInputs inputs);
 
-  /** Set the end effector motor height setpoint. */
-  public void setPosition(Distance distance);
+  /**
+   * Sets the position of the servo driving the ratchet
+   *
+   * @parm unlocked Set to true to allow the motor to move freely
+   */
+  public void setRatchet(RatchetState state);
 
   public class ClimberIONoop implements ClimberIO {
     @Override
     public void updateInputs(ClimberIOInputs inputs) {}
 
     @Override
-    public void setPosition(Distance distance) {}
+    public void setOpenLoop(Voltage output) {}
 
     @Override
-    public void setOpenLoop(Voltage output) {}
+    public void setRatchet(RatchetState state) {}
   }
 }

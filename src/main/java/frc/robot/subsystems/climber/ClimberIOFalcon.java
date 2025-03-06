@@ -14,21 +14,29 @@ import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
 import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
-import frc.robot.subsystems.climber.ClimberConstants.Position;
+import edu.wpi.first.wpilibj.Servo;
 
 /** IO implementation for real SRX motor controller */
 public class ClimberIOFalcon implements ClimberIO {
-  private final TalonSRX climberMotor;
-  private final ClimberConstants.Position position;
+  private final TalonSRX climberMotor = new TalonSRX(ClimberConstants.climberCanId);
+  private final Servo servoMotor = new Servo(ClimberConstants.servoChannel);
 
   @SuppressWarnings("resource")
-  public ClimberIOFalcon(Position position) {
-    climberMotor = new TalonSRX(position.canid());
-    this.position = position;
+  public ClimberIOFalcon() {
+    servoMotor.setBoundsMicroseconds(
+        // Set upper limit
+        ClimberConstants.ratchetLocked,
+        // Set default position
+        ClimberConstants.ratchetLocked,
+        ClimberConstants.ratchetLocked,
+        ClimberConstants.ratchetLocked,
+        // Set lower limit
+        ClimberConstants.ratchetUnlocked);
+    // Lock the ratchet
+    setRatchet(RatchetState.Locked);
 
     phoenix5StickyFault = false;
 
@@ -63,14 +71,7 @@ public class ClimberIOFalcon implements ClimberIO {
     if (phoenix5StickyFault) {
       // Its okay to leak this resource because this code will only run once and we
       // are already in a failure mode if this is hit
-      new Alert(
-              "Climber motor "
-                  + this.position
-                  + " (canid: "
-                  + this.position.canid()
-                  + ") did not initialize correctly",
-              AlertType.kError)
-          .set(true);
+      new Alert("Climber motor did not initialize correctly", AlertType.kError).set(true);
     }
   }
 
@@ -114,8 +115,7 @@ public class ClimberIOFalcon implements ClimberIO {
   }
 
   @Override
-  public void setPosition(Distance distance) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'setPosition'");
+  public void setRatchet(RatchetState state) {
+    servoMotor.set(state == RatchetState.Locked ? 1.0 : 0.0);
   }
 }

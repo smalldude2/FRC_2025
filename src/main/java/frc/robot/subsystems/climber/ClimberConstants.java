@@ -32,23 +32,10 @@ public class ClimberConstants {
   // battery current)
   // CAN Ids
 
-  public static final int armMotorCanId = 3;
-  public static final int servoposition = 0;
+  public static final int climberCanId = 3;
+  public static final int servoChannel = 0;
 
-  public enum Position {
-    // - -> in
-    // + -> out
-
-    Arm(armMotorCanId);
-
-    private final int canid;
-
-    Position(int canid) {
-      this.canid = canid;
-    }
-
-    public int canid() {
-      return this.canid;
-    }
-  }
+  // PWM pulse widths for the servo controlling the ratchet
+  public static final int ratchetLocked = 500;
+  public static final int ratchetUnlocked = 2500;
 }

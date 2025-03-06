@@ -6,6 +6,8 @@ import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.subsystems.climber.ClimberIO.RatchetState;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.AutoLogOutput;
@@ -18,7 +20,6 @@ import org.littletonrobotics.junction.Logger;
  */
 public class Climber extends SubsystemDM {
 
-  // private final Servo servomotor;
   private final ClimberIO climberIO;
   private final ClimberIOInputsAutoLogged climberInput = new ClimberIOInputsAutoLogged();
 
@@ -78,24 +79,39 @@ public class Climber extends SubsystemDM {
     }
   }
 
-  public void retract() {
+  private void retract() {
     openLoop(ClimberConstants.retract);
+    unlockRatchet();
   }
 
-  public void extend() {
+  private void extend() {
     openLoop(ClimberConstants.extend);
+    unlockRatchet();
   }
 
-  public void stop() {
+  private void stop() {
     openLoop(Volts.zero());
+    lockRatchet();
+  }
+
+  private void lockRatchet() {
+    climberIO.setRatchet(RatchetState.Locked);
+  }
+
+  private void unlockRatchet() {
+    climberIO.setRatchet(RatchetState.Unlocked);
   }
 
   public Command retractCommand() {
-    return startEnd(this::retract, this::stop).until(() -> state == State.Stopped);
+    return runOnce(this::unlockRatchet)
+        .andThen(Commands.waitSeconds(0.5))
+        .andThen(startEnd(this::retract, this::stop).until(() -> state == State.Stopped));
   }
 
   public Command extendCommand() {
-    return startEnd(this::extend, this::stop).until(() -> state == State.Stopped);
+    return runOnce(this::unlockRatchet)
+        .andThen(Commands.waitSeconds(0.5))
+        .andThen(startEnd(this::extend, this::stop).until(() -> state == State.Stopped));
   }
 
   public Command stopCommand() {
@@ -122,18 +138,4 @@ public class Climber extends SubsystemDM {
       state = State.Stopped;
     }
   }
-
-  // public Command servoClose() {
-  // return this.runOnce(
-  // () -> {
-  // this.servomotor.set(1.0);
-  // });
-  // }
-  //
-  // public Command servoOpen() {
-  // return this.runOnce(
-  // () -> {
-  // this.servomotor.set(0);
-  // });
-  // }
 }

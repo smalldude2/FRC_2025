@@ -30,7 +30,6 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.commands.DashboardCommands;
 import frc.robot.commands.PathfindingCommands;
 import frc.robot.subsystems.climber.Climber;
-import frc.robot.subsystems.climber.ClimberConstants;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
 import frc.robot.subsystems.climber.ClimberIOFalcon;
 import frc.robot.subsystems.drive.Drive;
@@ -215,7 +214,7 @@ public class RobotContainer {
     // End Effector Subsystem
     endEffector = new EndEffector(new EndEffectorIOFalcon());
     // climber subsystem
-    climber = new Climber(new ClimberIOFalcon(ClimberConstants.Position.Arm));
+    climber = new Climber(new ClimberIOFalcon());
   }
 
   /**
