@@ -66,10 +66,10 @@ public class UserInput {
     // driveController.rightBumper().whileTrue(rc.algaeIntake.ejectCommand());
     // driveController.leftTrigger().whileTrue(rc.coralIntake.intakeCommand());
     // driveController.rightTrigger().whileTrue(rc.coralIntake.ejectCommand());
-    driveController.rightTrigger().whileTrue(rc.climber.extendArmCommand());
-    driveController.leftTrigger().whileTrue(rc.climber.retractArmCommand());
-    driveController.rightBumper().whileTrue(rc.climber.servoOpen());
-    driveController.leftBumper().whileTrue(rc.climber.servoClose());
+    driveController.rightTrigger().whileTrue(rc.climber.extendCommand());
+    driveController.leftTrigger().whileTrue(rc.climber.retractCommand());
+    // driveController.rightBumper().whileTrue(rc.climber.servoOpen());
+    // driveController.leftBumper().whileTrue(rc.climber.servoClose());
   }
 
   public static void configureOperatorButtonBindings(

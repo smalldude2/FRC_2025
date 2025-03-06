@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.Volts;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.Servo;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -19,16 +18,15 @@ import org.littletonrobotics.junction.Logger;
  */
 public class Climber extends SubsystemDM {
 
-  private static final int ARM_IDX = 0;
-  private final Servo servomotor;
-  private final ClimberIO[] climberIOs;
-  private final ClimberIOInputsAutoLogged[] climberInputs;
+  // private final Servo servomotor;
+  private final ClimberIO climberIO;
+  private final ClimberIOInputsAutoLogged climberInput = new ClimberIOInputsAutoLogged();
 
   @AutoLogOutput(key = "Climber/CurrentLimitHit")
-  private final int[] currentLimitCycles;
+  private int currentLimitCycles = 0;
 
   @AutoLogOutput(key = "Climber/State")
-  private final State[] state;
+  private State state = State.Stopped;
 
   /** Models the last direction */
   private enum State {
@@ -37,56 +35,40 @@ public class Climber extends SubsystemDM {
     Stopped,
   }
 
-  public Climber(ClimberIO arm) {
-    climberIOs = new ClimberIO[] {arm};
-    registerTestableModule("Climber Motor Arm", arm, Units.Volts.of(-4.0), Units.Volts.of(4.0));
-
-    this.climberInputs = new ClimberIOInputsAutoLogged[climberIOs.length];
-    this.currentLimitCycles = new int[climberIOs.length];
-    this.state = new State[climberIOs.length];
-    servomotor = new Servo(ClimberConstants.servoposition);
-
-    for (int i = 0; i < climberIOs.length; i++) {
-      // Initialize the array of inputs
-      this.climberInputs[i] = new ClimberIOInputsAutoLogged();
-      this.state[i] = State.Stopped;
-    }
+  public Climber(ClimberIO climberIO) {
+    this.climberIO = climberIO;
+    registerTestableModule("Climber Motor", climberIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
   }
 
   @Override
   public void periodic() {
     // Read inputs from each motor
-    boolean[] currentLimitHit = new boolean[climberIOs.length];
-    for (int motorIdx = 0; motorIdx < climberIOs.length; motorIdx++) {
-      var input = climberInputs[motorIdx];
-      climberIOs[motorIdx].updateInputs(input);
-      Logger.processInputs("Climber/Motor" + motorIdx, input);
+    climberIO.updateInputs(climberInput);
+    Logger.processInputs("Climber", climberInput);
 
-      // Handle current limiting
-      {
-        if (input.currentSupplyAmps.gt(ClimberConstants.softCurrentLimit)) {
-          currentLimitCycles[motorIdx] += 1;
-        } else {
-          currentLimitCycles[motorIdx] = 0;
-        }
-
-        currentLimitHit[motorIdx] =
-            currentLimitCycles[motorIdx] > ClimberConstants.softCurrentLimitMaxCycles;
-        if (currentLimitHit[motorIdx]) {
-          // TODO: Is stopping the desired behaivor?
-          stop(motorIdx);
-          Log.log("Climber hit high current, stopping");
-        }
+    // Handle current limiting
+    {
+      if (climberInput.currentSupplyAmps.gt(ClimberConstants.softCurrentLimit)) {
+        currentLimitCycles += 1;
+      } else {
+        currentLimitCycles = 0;
       }
 
-      // Handle limit switches
-      {
-        if (input.forwardLimitSwitch && state[motorIdx] == State.Forward) {
-          stop(motorIdx);
-        }
-        if (input.reverseLimitSwitch && state[motorIdx] == State.Reverse) {
-          stop(motorIdx);
-        }
+      boolean currentLimitHit = currentLimitCycles > ClimberConstants.softCurrentLimitMaxCycles;
+      if (currentLimitHit) {
+        // TODO: Is stopping the desired behaivor?
+        stop();
+        Log.log("Climber hit high current, stopping");
+      }
+    }
+
+    // Handle limit switches
+    {
+      if (climberInput.forwardLimitSwitch && state == State.Forward) {
+        stop();
+      }
+      if (climberInput.reverseLimitSwitch && state == State.Reverse) {
+        stop();
       }
     }
 
@@ -96,34 +78,24 @@ public class Climber extends SubsystemDM {
     }
   }
 
-  public void retractArm() {
-    openLoop(ARM_IDX, ClimberConstants.retract);
+  public void retract() {
+    openLoop(ClimberConstants.retract);
   }
 
-  public void extendArm() {
-    openLoop(ARM_IDX, ClimberConstants.extend);
-  }
-
-  public void stopArm() {
-    openLoop(ARM_IDX, Volts.zero());
-  }
-
-  public void stop(int motor) {
-    openLoop(motor, Units.Volts.zero());
+  public void extend() {
+    openLoop(ClimberConstants.extend);
   }
 
   public void stop() {
-    for (int i = 0; i < climberIOs.length; i++) {
-      openLoop(i, Units.Volts.zero());
-    }
+    openLoop(Volts.zero());
   }
 
-  public Command retractArmCommand() {
-    return startEnd(this::retractArm, this::stopArm).until(() -> state[ARM_IDX] == State.Stopped);
+  public Command retractCommand() {
+    return startEnd(this::retract, this::stop).until(() -> state == State.Stopped);
   }
 
-  public Command extendArmCommand() {
-    return startEnd(this::extendArm, this::stopArm).until(() -> state[ARM_IDX] == State.Stopped);
+  public Command extendCommand() {
+    return startEnd(this::extend, this::stop).until(() -> state == State.Stopped);
   }
 
   public Command stopCommand() {
@@ -138,11 +110,10 @@ public class Climber extends SubsystemDM {
    * @param motor The index of the motor to run
    * @param voltage The open loop voltage
    */
-  public void openLoop(int motor, Voltage voltage) {
-    climberIOs[motor].setOpenLoop(voltage);
+  public void openLoop(Voltage voltage) {
+    climberIO.setOpenLoop(voltage);
 
     double volts = voltage.in(Volts);
-    State state;
     if (volts > 0.0) {
       state = State.Forward;
     } else if (volts < 0.0) {
@@ -150,20 +121,19 @@ public class Climber extends SubsystemDM {
     } else {
       state = State.Stopped;
     }
-    this.state[motor] = state;
   }
 
-  public Command servoClose() {
-    return this.runOnce(
-        () -> {
-          this.servomotor.set(1.0);
-        });
-  }
-
-  public Command servoOpen() {
-    return this.runOnce(
-        () -> {
-          this.servomotor.set(0);
-        });
-  }
+  // public Command servoClose() {
+  // return this.runOnce(
+  // () -> {
+  // this.servomotor.set(1.0);
+  // });
+  // }
+  //
+  // public Command servoOpen() {
+  // return this.runOnce(
+  // () -> {
+  // this.servomotor.set(0);
+  // });
+  // }
 }
