@@ -26,6 +26,7 @@ public class ClimberIOFalcon implements ClimberIO {
 
   @SuppressWarnings("resource")
   public ClimberIOFalcon() {
+    // FIXME: This doesnt seem to do what I would expect
     servoMotor.setBoundsMicroseconds(
         // Set upper limit
         ClimberConstants.ratchetLocked,

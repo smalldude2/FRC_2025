@@ -19,7 +19,6 @@ import org.littletonrobotics.junction.Logger;
  * <p>In the case of real hardware, it involves two SRX DC motor controllers
  */
 public class Climber extends SubsystemDM {
-
   private final ClimberIO climberIO;
   private final ClimberIOInputsAutoLogged climberInput = new ClimberIOInputsAutoLogged();
 
