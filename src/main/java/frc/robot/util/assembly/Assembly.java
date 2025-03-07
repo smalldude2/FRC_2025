@@ -40,6 +40,8 @@ public class Assembly<PosUnit extends Unit> {
     this.name = name;
     this.positionSupplier = positionSupplier;
     this.setpointConsumer = (value) -> setpointConsumer.accept((C) value);
+
+    clearSetpoint();
   }
 
   /**
@@ -125,6 +127,7 @@ public class Assembly<PosUnit extends Unit> {
    */
   public void updateSetpoint(Measure<PosUnit> setpoint) {
     this.idealSetpoint = Optional.of(setpoint);
+    Logger.recordOutput(name + "/LastSetpoint", setpoint);
   }
 
   /**
@@ -137,6 +140,7 @@ public class Assembly<PosUnit extends Unit> {
    */
   public void clearSetpoint() {
     this.idealSetpoint = Optional.empty();
+    Logger.recordOutput(name + "/LastSetpoint", Double.NaN);
   }
 
   /**

@@ -140,12 +140,6 @@ public class EndEffector extends SubsystemDM {
             EndEffectorConstants.bottomLimit.in(Radians),
             EndEffectorConstants.topLimit.in(Radians));
 
-    // Record the setpoint in the telemetry
-    Logger.recordOutput("EndEffector/LastSetpoint", rad);
-    Log.logf(
-        "Post Clamp Angle: %f, Actual Angle: %f, Pre Clamp Angle: %f",
-        rad * 180 / Math.PI, getAngle().in(Degrees), angle.in(Degrees));
-
     // Send the new setpoint to the motor
     assembly.updateSetpoint(Radians.of(rad));
 

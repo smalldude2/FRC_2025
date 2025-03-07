@@ -165,7 +165,6 @@ public class Elevator extends SubsystemDM {
                 ElevatorConstants.bottomLimit.in(Meters),
                 ElevatorConstants.topLimit.in(Meters)));
 
-    Logger.recordOutput("Elevator/LastSetpoint", dist);
     assembly.updateSetpoint(dist);
 
     state = State.ClosedLoop;
