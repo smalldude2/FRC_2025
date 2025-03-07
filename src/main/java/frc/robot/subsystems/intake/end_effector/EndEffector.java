@@ -25,12 +25,12 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 /**
  * This subsystem handles the rotation of the end effector
  *
- * <p>
- * In the case of real hardware, it involved the sholder motor and a can coder
+ * <p>In the case of real hardware, it involved the sholder motor and a can coder
  */
 public class EndEffector extends SubsystemDM {
   private final EndEffectorIO endEffectorIO;
-  private final EndEffectorIOInputsAutoLogged endEffectorInputs = new EndEffectorIOInputsAutoLogged();
+  private final EndEffectorIOInputsAutoLogged endEffectorInputs =
+      new EndEffectorIOInputsAutoLogged();
   private final Assembly<AngleUnit> assembly;
   private final SysIdRoutine sysId;
 
@@ -48,26 +48,27 @@ public class EndEffector extends SubsystemDM {
   public EndEffector(EndEffectorIO endEffectorIO) {
     this.endEffectorIO = endEffectorIO;
 
-    assembly = new Assembly<>(this, this::getAngle, endEffectorIO::setAngle)
-        // End effector
-        .addComponent(new Component(this::getRelativePose));
+    assembly =
+        new Assembly<>(this, this::getAngle, endEffectorIO::setAngle)
+            // End effector
+            .addComponent(new Component(this::getRelativePose));
 
     // Registers the sholder motor for open loop testing
     registerTestableModule("End Effector", endEffectorIO, Volts.of(-4.0), Volts.of(4.0));
 
     // Configure SysId
-    sysId = new SysIdRoutine(
-        new SysIdRoutine.Config(
-            null,
-            Volts.of(5),
-            Time.ofBaseUnits(2.5, Seconds),
-            (state) -> Logger.recordOutput("EndEffector/SysIdState", state.toString())),
-        new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
+    sysId =
+        new SysIdRoutine(
+            new SysIdRoutine.Config(
+                null,
+                Volts.of(5),
+                Time.ofBaseUnits(2.5, Seconds),
+                (state) -> Logger.recordOutput("EndEffector/SysIdState", state.toString())),
+            new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
   }
 
   /**
-   * Returns the relative pose of the end effector respect to its parent (the last
-   * elevator stage)
+   * Returns the relative pose of the end effector respect to its parent (the last elevator stage)
    */
   private Transform3d getRelativePose() {
     Translation3d rotationOrigin = new Translation3d(0.295, -0.11, 0.28);
@@ -133,10 +134,11 @@ public class EndEffector extends SubsystemDM {
     double rad = MathUtil.angleModulus(angle.in(Radians));
 
     // Clamp the angle to be within the legal range
-    rad = MathUtil.clamp(
-        rad,
-        EndEffectorConstants.bottomLimit.in(Radians),
-        EndEffectorConstants.topLimit.in(Radians));
+    rad =
+        MathUtil.clamp(
+            rad,
+            EndEffectorConstants.bottomLimit.in(Radians),
+            EndEffectorConstants.topLimit.in(Radians));
 
     // Record the setpoint in the telemetry
     Logger.recordOutput("EndEffector/LastSetpoint", rad);
@@ -186,8 +188,7 @@ public class EndEffector extends SubsystemDM {
   /**
    * Creates a command that stops the motor from moving
    *
-   * <p>
-   * The command simply calls {@link #stop()} and ends immediately
+   * <p>The command simply calls {@link #stop()} and ends immediately
    *
    * @return A command that calls {@link #stop()}
    */
