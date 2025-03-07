@@ -15,6 +15,10 @@ public interface EndEffectorIO extends OpenLoopIO {
   public static class EndEffectorIOInputs {
     public boolean connected = false;
     public Angle position = Radians.zero();
+    public Angle positionMotorDirect = Radians.zero();
+    public Angle positionMotorAdjusted = Radians.zero();
+    public Angle positionCancoderDirect = Radians.zero();
+    public Angle positionCancoderAdjusted = Radians.zero();
     public AngularVelocity velocity = RadiansPerSecond.zero();
     public AngularVelocity velocityInternalEncoder = RadiansPerSecond.zero();
     public AngularVelocity velocityCancoderDirect = RadiansPerSecond.zero();

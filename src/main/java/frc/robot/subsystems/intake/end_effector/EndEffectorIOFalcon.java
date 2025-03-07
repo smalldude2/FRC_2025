@@ -15,6 +15,7 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.measure.Angle;
@@ -28,6 +29,8 @@ import edu.wpi.first.wpilibj.Alert.AlertType;
 public class EndEffectorIOFalcon implements EndEffectorIO {
   private final TalonFX endEffectorMotor = new TalonFX(EndEffectorConstants.endEffectorMotorCanId);
   private final CANcoder canCoder = new CANcoder(EndEffectorConstants.endEffectorCanCoderCanId);
+
+  private final boolean useInternalEncoder = false;
 
   @SuppressWarnings("resource")
   public EndEffectorIOFalcon() {
@@ -46,11 +49,19 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
             .withStatorCurrentLimitEnable(true);
 
     // Config Internal Encoder and Cancoder
-    var feedbackConfig =
-        new FeedbackConfigs()
-            .withSensorToMechanismRatio(1.0)
-            .withRotorToSensorRatio(EndEffectorConstants.gearRatio)
-            .withRemoteCANcoder(canCoder);
+    FeedbackConfigs feedbackConfig;
+    if (!useInternalEncoder) {
+      feedbackConfig =
+          new FeedbackConfigs()
+              .withSensorToMechanismRatio(1.0)
+              .withRotorToSensorRatio(EndEffectorConstants.gearRatio)
+              .withRemoteCANcoder(canCoder);
+    } else {
+      feedbackConfig =
+          new FeedbackConfigs()
+              .withSensorToMechanismRatio(EndEffectorConstants.gearRatio)
+              .withRotorToSensorRatio(1.0);
+    }
 
     // Config Motion Profile
     // This limits the max velocity, acceleration and jerk when moving
@@ -89,6 +100,7 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     pidSlotConfig.kV = EndEffectorConstants.kV * Math.PI * 2.0;
     pidSlotConfig.kA = EndEffectorConstants.kA * Math.PI * 2.0;
     pidSlotConfig.kG = EndEffectorConstants.kG;
+    pidSlotConfig.GravityType = GravityTypeValue.Arm_Cosine;
 
     phoenix6StickyFault = false;
 
@@ -127,12 +139,29 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
     phoenix6StickyFault = false;
 
     // Read the new data from the motor controller
-    ifOk(endEffectorMotor::getPosition, (Angle value) -> inputs.position = value);
+    ifOk(
+        endEffectorMotor::getPosition,
+        (Angle value) -> inputs.position = value.plus(EndEffectorConstants.positionOffset));
+    ifOk(
+        endEffectorMotor::getRotorPosition,
+        (Angle value) ->
+            inputs.positionMotorAdjusted =
+                value
+                    .div(EndEffectorConstants.gearRatio)
+                    .plus(EndEffectorConstants.positionOffset));
+    ifOk(
+        endEffectorMotor::getRotorPosition,
+        (Angle value) -> inputs.positionMotorDirect = value.div(EndEffectorConstants.gearRatio));
     ifOk(endEffectorMotor::getVelocity, (AngularVelocity value) -> inputs.velocity = value);
     ifOk(
         endEffectorMotor::getRotorVelocity,
         (AngularVelocity value) ->
             inputs.velocityInternalEncoder = value.div(EndEffectorConstants.gearRatio));
+    ifOk(
+        canCoder::getPosition,
+        (Angle value) ->
+            inputs.positionCancoderAdjusted = value.plus(EndEffectorConstants.positionOffset));
+    ifOk(canCoder::getPosition, (Angle value) -> inputs.positionCancoderDirect = value);
     ifOk(canCoder::getVelocity, (AngularVelocity value) -> inputs.velocityCancoderDirect = value);
     ifOk(endEffectorMotor::getMotorVoltage, (Voltage value) -> inputs.appliedVolts = value);
     ifOk(endEffectorMotor::getSupplyCurrent, (Current value) -> inputs.currentSupplyAmps = value);
@@ -149,7 +178,8 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   @Override
   public void setAngle(Angle angle) {
     // Create a Motion Magic request, voltage output
-    MotionMagicVoltage request = new MotionMagicVoltage(angle.in(Rotations));
+    MotionMagicVoltage request =
+        new MotionMagicVoltage(angle.minus(EndEffectorConstants.positionOffset).in(Rotations));
 
     // Set target position
     endEffectorMotor.setControl(request);
@@ -182,10 +212,17 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
         .apply(
             new SoftwareLimitSwitchConfigs()
                 .withForwardSoftLimitEnable(true)
-                .withForwardSoftLimitThreshold(EndEffectorConstants.topLimit.in(Rotations) - 0.05)
+                .withForwardSoftLimitThreshold(
+                    EndEffectorConstants.topLimit
+                            .minus(EndEffectorConstants.positionOffset)
+                            .in(Rotations)
+                        - 0.05)
                 .withReverseSoftLimitEnable(true)
                 .withReverseSoftLimitThreshold(
-                    EndEffectorConstants.bottomLimit.in(Rotations) + 0.05));
+                    EndEffectorConstants.bottomLimit
+                            .minus(EndEffectorConstants.positionOffset)
+                            .in(Rotations)
+                        + 0.05));
   }
 
   /**

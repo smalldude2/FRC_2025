@@ -19,6 +19,7 @@ public class EndEffectorConstants {
       Degrees.of(0); // new climber means this limit should be ee vertical
   public static final Angle topLimit = Degrees.of(19);
   public static final Angle bottomLimit = Degrees.of(-90.0);
+  public static final Angle positionOffset = Radians.of(-1);
 
   public static final Angle closedLoopSetpointTolerance = Degrees.of(3.0);
 
@@ -35,16 +36,16 @@ public class EndEffectorConstants {
   public static final AngularVelocity velocityLimit = RadiansPerSecond.of(1.5);
 
   // Sysid Constants
-  public static final double kP = 3.0834; // Correction proportional to error
-  public static final double kI = 0.0; // Correction proportional to the sum of all error
+  public static final double kP = 6.0; // Correction proportional to error
+  public static final double kI = 1.0; // Correction proportional to the sum of all error
   public static final double kD = 0.0; // Correction proportional to change in error
-  public static final double kS = 0.40753; // Feedforward proportional to static friction
-  public static final double kV = 5.5014; // Feedforward proportional to velocity
-  public static final double kA = 0.14277; // Feedforward proportional to acceleration
-  public static final double kG = 0.0; // Feedforward proportional to gravity
+  public static final double kS = 0.14243; // Feedforward proportional to static friction
+  public static final double kV = 2.599; // Feedforward proportional to velocity
+  public static final double kA = 0.043695; // Feedforward proportional to acceleration
+  public static final double kG = 0.16871; // Feedforward proportional to gravity
 
   // Rotation reduction constants
-  public static final double gearRatio = 16.0 / 20.0 * 84.0;
+  public static final double gearRatio = 36.0 / 20.0 * 84.0;
 
   // Current limits
   public static final Current maxCurrentSoft = Amps.of(25.0); // When to log high current
