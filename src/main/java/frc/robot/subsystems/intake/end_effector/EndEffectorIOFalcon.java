@@ -178,7 +178,8 @@ public class EndEffectorIOFalcon implements EndEffectorIO {
   @Override
   public void setAngle(Angle angle) {
     if (useInternalEncoder) {
-      throw new RuntimeException("Tried to use EndEffectorIOFalcon#setAngle whilst absolute is disabled");
+      throw new RuntimeException(
+          "Tried to use EndEffectorIOFalcon#setAngle whilst absolute is disabled");
     }
 
     // Create a Motion Magic request, voltage output
