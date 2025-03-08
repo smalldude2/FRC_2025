@@ -41,7 +41,7 @@ public class Robot extends LoggedRobot {
   private RobotContainer robotContainer;
 
   public Robot() {
-    // CameraServer.startAutomaticCapture();
+    CameraServer.startAutomaticCapture();
     // We handle our own joysticks warning
     DriverStation.silenceJoystickConnectionWarning(true);
 
