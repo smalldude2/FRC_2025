@@ -63,8 +63,7 @@ public class UserInput {
             ReefScapeCommands.Coral.scoreCoralLevel2(rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController
         .button(6)
-        .whileTrue(
-            ReefScapeCommands.Coral.scoreCoralLevel1(rc.elevator, rc.endEffector, rc.coralIntake));
+        .whileTrue(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));
     operatorController
         .button(10) // human player station
         .whileTrue(

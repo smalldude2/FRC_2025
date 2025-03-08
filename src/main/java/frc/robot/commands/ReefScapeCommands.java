@@ -35,19 +35,13 @@ public class ReefScapeCommands {
     public static Command scoreCoralLevel3(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-          Meters.of(.591), Degrees.of(-17), elevator, endEffector, intake);
+          Meters.of(.63), Degrees.of(-17), elevator, endEffector, intake);
     }
 
     public static Command scoreCoralLevel2(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
           Meters.of(0.18), Degrees.of(-17), elevator, endEffector, intake);
-    }
-
-    public static Command scoreCoralLevel1(
-        Elevator elevator, EndEffector endEffector, CoralIntake intake) {
-      return ReefScapeCommands.Coral.scoreCoral(
-          Meters.of(0), Degrees.of(0), elevator, endEffector, intake);
     }
   }
 
@@ -87,5 +81,9 @@ public class ReefScapeCommands {
                   .andThen(intake.intakeCommand())
                   .andThen(endEffector.goToCommand(Degrees.of(-20))));
     }
+  }
+
+  public static Command homeRobot(Elevator elevator, EndEffector endEffector) {
+    return endEffector.goToCommand(Degrees.of(0)).andThen(elevator.goToCommand(Meters.of(0)));
   }
 }
