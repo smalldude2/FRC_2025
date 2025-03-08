@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.*;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.util.OpenLoopIO;
 import org.littletonrobotics.junction.AutoLog;
@@ -15,9 +14,8 @@ public interface CoralIntakeIO extends OpenLoopIO {
   @AutoLog
   public static class CoralIntakeIOInputs {
     public boolean connected = false;
-    public Angle position = Radian.zero();
-    // TODO: Is this the best place to report this?
-    public double lastPositionSetpoint = 0.0;
+    public Angle position = Radians.zero();
+    public Angle lastPositionSetpoint = Radians.zero();
     public AngularVelocity velocity = RadiansPerSecond.zero();
     public Voltage appliedVolts = Volt.zero();
     public Current currentSupplyAmps = Amp.zero();
@@ -26,7 +24,7 @@ public interface CoralIntakeIO extends OpenLoopIO {
 
   public void updateInputs(CoralIntakeIOInputs inputs);
 
-  public void advanceBy(Distance len);
+  public void goToPosition(Angle pos);
 
   public class CoralIntakeIONoop implements CoralIntakeIO {
     @Override
@@ -36,6 +34,6 @@ public interface CoralIntakeIO extends OpenLoopIO {
     public void setOpenLoop(Voltage output) {}
 
     @Override
-    public void advanceBy(Distance len) {}
+    public void goToPosition(Angle pos) {}
   }
 }

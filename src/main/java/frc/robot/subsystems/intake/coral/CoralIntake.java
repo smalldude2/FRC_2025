@@ -3,7 +3,7 @@ package frc.robot.subsystems.intake.coral;
 import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.math.filter.Debouncer;
-import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -91,7 +91,7 @@ public class CoralIntake extends SubsystemDM {
       Logger.processInputs("CoralIntake/Motor" + i, input);
 
       atClosedLoopSetpoint &=
-          Math.abs(input.position.in(Radians) - input.lastPositionSetpoint)
+          Math.abs(input.position.minus(input.lastPositionSetpoint).in(Radians))
               < CoralIntakeConstants.positionTolerance;
     }
 
@@ -201,13 +201,13 @@ public class CoralIntake extends SubsystemDM {
   /**
    * Creates a command that advances the intake by the specified distance and waits until completion
    *
-   * <p>The command calls {@link #advanceBy(Distance)} and then waits for the intake to stop moving
+   * <p>The command calls {@link #advanceBy(Angle)} and then waits for the intake to stop moving
    *
    * <p>Consider using this with a timeout {@link Command#withTimeout(Time)}
    *
-   * @return A command that calls {@link #advanceBy(Distance)}
+   * @return A command that calls {@link #advanceBy(Angle)}
    */
-  public Command advanceByCommand(Distance len) {
+  public Command advanceByCommand(Angle len) {
     return runOnce(() -> advanceBy(len))
         .andThen(Commands.idle(this).until(() -> state == State.Stopped));
   }
@@ -243,9 +243,9 @@ public class CoralIntake extends SubsystemDM {
     }
   }
 
-  public void advanceBy(Distance len) {
-    for (CoralIntakeIO io : coralIntakeIOs) {
-      io.advanceBy(len);
+  public void advanceBy(Angle len) {
+    for (int i = 0; i < coralIntakeIOs.length; i++) {
+      coralIntakeIOs[i].goToPosition(coralIntakeInputs[i].position.plus(len));
     }
 
     state = State.ClosedLoop;

@@ -10,7 +10,7 @@ import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
-import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -20,7 +20,7 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
   private final TalonSRX intakeMotor;
   private final CoralIntakeConstants.Position position;
 
-  private double lastClosedLoopSetpoint = 0.0;
+  private Angle lastClosedLoopSetpoint = Radians.zero();
 
   @SuppressWarnings("resource")
   public CoralIntakeIOFalcon(CoralIntakeConstants.Position position) {
@@ -151,15 +151,11 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
   }
 
   @Override
-  public void advanceBy(Distance len) {
-    double encoderPosition = intakeMotor.getSelectedSensorPosition();
+  public void goToPosition(Angle pos) {
+    double setpoint = pos.in(Rotations) * CoralIntakeConstants.countsPerRev;
 
-    double encoderDelta =
-        len.div(CoralIntakeConstants.compressedWheelCircumference)
-            .times(CoralIntakeConstants.countsPerRev)
-            .in(Value);
+    intakeMotor.set(ControlMode.MotionMagic, setpoint);
 
-    lastClosedLoopSetpoint = encoderPosition + encoderDelta;
-    intakeMotor.set(ControlMode.MotionMagic, lastClosedLoopSetpoint);
+    lastClosedLoopSetpoint = pos;
   }
 }

@@ -1,6 +1,6 @@
 package frc.robot.subsystems.intake.coral;
 
-import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Voltage;
 
 public class CoralIntakeIOSim implements CoralIntakeIO {
@@ -17,7 +17,7 @@ public class CoralIntakeIOSim implements CoralIntakeIO {
   }
 
   @Override
-  public void advanceBy(Distance len) {
+  public void goToPosition(Angle pos) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'advanceBy'");
   }
