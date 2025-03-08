@@ -9,8 +9,8 @@ import edu.wpi.first.units.measure.Voltage;
 
 public class CoralIntakeConstants {
   // The default open loop voltage settings
-  public static final Voltage forwardPower = Volts.of(0.6 * 12.0);
-  public static final Voltage reversePower = Volts.of(-0.6 * 12.0);
+  public static final Voltage forwardPower = Volts.of(1.0 * 12.0);
+  public static final Voltage reversePower = Volts.of(-1.0 * 12.0);
 
   // The number of encoder counts per output shaft rotation
   // `* 4` is because quad encoders have 4 edges per pulse
@@ -47,7 +47,7 @@ public class CoralIntakeConstants {
   // Coral Advance Distances
   public static final Distance forwardAdvanceDistance = Inches.of(6);
   public static final Distance reverseAdvanceDistance = forwardAdvanceDistance.unaryMinus();
-  public static final Time advanceDuration = Seconds.of(0.25);
+  public static final Time advanceDuration = Seconds.of(0.2);
 
   // Current limits
   public static final Current maxCurrent = Amps.of(30.0);
