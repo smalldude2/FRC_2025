@@ -14,6 +14,7 @@
 package frc.robot;
 
 import com.pathplanner.lib.commands.PathfindingCommand;
+import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.net.WebServer;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Filesystem;
@@ -41,7 +42,7 @@ public class Robot extends LoggedRobot {
   private RobotContainer robotContainer;
 
   public Robot() {
-    // CameraServer.startAutomaticCapture();
+    CameraServer.startAutomaticCapture();
     // We handle our own joysticks warning
     DriverStation.silenceJoystickConnectionWarning(true);
 
