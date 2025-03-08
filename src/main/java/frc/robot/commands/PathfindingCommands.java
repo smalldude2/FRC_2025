@@ -154,7 +154,7 @@ public class PathfindingCommands {
       Rotation2d rot = new Rotation2d(Degrees.of(360.0 / positions * i));
       Pose2d point = initialPoint.rotateAround(center, rot);
 
-      list.add(lineUpPath(point));
+      list.add(lineUpPath(point, 0.0));
     }
 
     return list;
@@ -174,13 +174,13 @@ public class PathfindingCommands {
                   yoffset.in(Meters),
                   Rotation2d.kZero));
 
-      int halfChutePositions = !Constants.isDevelopmentBuild ? 4 : 1;
+      int halfChutePositions = !Constants.isDevelopmentBuild ? 4 : 0;
       for (int chute = -halfChutePositions; chute <= halfChutePositions; chute++) {
         Pose2d chutePoint =
             centerChute.transformBy(
                 new Transform2d(0.0, CHUTE_SPACING.in(Meters) * chute, Rotation2d.kZero));
 
-        list.add(lineUpPath(chutePoint));
+        list.add(lineUpPath(chutePoint, 0.1));
       }
     }
 
@@ -201,7 +201,7 @@ public class PathfindingCommands {
                   yoffset.in(Meters),
                   Rotation2d.kZero));
 
-      list.add(lineUpPath(processor));
+      list.add(lineUpPath(processor, 0.0));
     }
 
     return list;
@@ -212,8 +212,10 @@ public class PathfindingCommands {
    *
    * <p>Input orientation is assumed to be that of the corosponding april tag. This method rotates
    * then orientation by 180 deg such that the front of the robot is facing the april tag
+   *
+   * @param endSpeed TODO
    */
-  private static PathPlannerPath lineUpPath(Pose2d endPoint) {
+  private static PathPlannerPath lineUpPath(Pose2d endPoint, double endSpeed) {
     endPoint =
         new Pose2d(endPoint.getTranslation(), endPoint.getRotation().rotateBy(Rotation2d.k180deg));
 
@@ -229,7 +231,7 @@ public class PathfindingCommands {
             List.of(),
             CONSTRAINTS_SLOW,
             new IdealStartingState(2.0, endPoint.getRotation()),
-            new GoalEndState(0.0, endPoint.getRotation()),
+            new GoalEndState(endSpeed, endPoint.getRotation()),
             false);
 
     return path;
