@@ -18,6 +18,7 @@ import static edu.wpi.first.units.Units.Radians;
 import static frc.robot.subsystems.vision.VisionConstants.camera0Name;
 import static frc.robot.subsystems.vision.VisionConstants.camera1Name;
 import static frc.robot.subsystems.vision.VisionConstants.robotToCamera0;
+import static frc.robot.subsystems.vision.VisionConstants.robotToCamera1;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -243,10 +244,9 @@ public class RobotContainer {
         new Vision(
             drive::addVisionMeasurement,
             new VisionIOPhotonVisionSim(
-                camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose)
-            // new VisionIOPhotonVisionSim(
-            // camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose)
-            );
+                camera0Name, robotToCamera0, driveSimulation::getSimulatedDriveTrainPose),
+            new VisionIOPhotonVisionSim(
+                camera1Name, robotToCamera1, driveSimulation::getSimulatedDriveTrainPose));
 
     // Elevator Subsystem Simulation (not implemented yet)
     elevator = new Elevator(new ElevatorIOSim());
