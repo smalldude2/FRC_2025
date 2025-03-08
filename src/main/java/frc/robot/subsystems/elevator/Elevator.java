@@ -184,6 +184,10 @@ public class Elevator extends SubsystemDM {
         .andThen(Commands.idle(this).until(() -> state == State.Stopped));
   }
 
+  public Command advanceByCommand(Distance dist) {
+    return defer(() -> goToCommand(getHeight().plus(dist)));
+  }
+
   private void setOpenLoop(Voltage voltage) {
     assembly.clearSetpoint();
     elevatorIO.setOpenLoop(voltage);
