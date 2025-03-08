@@ -30,8 +30,8 @@ public class ElevatorConstants {
   // FIXME: Find a better way to repersent jerk
   public static final Velocity<LinearAccelerationUnit> jerkLimit =
       MetersPerSecondPerSecond.of(10.0).per(Second);
-  public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(4.0);
-  public static final LinearVelocity velocityLimit = MetersPerSecond.of(1.0);
+  public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(2.5);
+  public static final LinearVelocity velocityLimit = MetersPerSecond.of(0.4);
 
   // Sysid Constants
   public static final double kP = 57.991;
