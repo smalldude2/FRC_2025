@@ -17,6 +17,7 @@ public class CoralIntakeConstants {
   public static final double countsPerRev = 4.0 * 44.4;
   // TODO: Measure real diameter
   public static final Distance compressedWheelCircumference = Inches.of(2.0).times(Math.PI);
+  public static final double positionTolerance = 0.1;
 
   // Sysid Constants
   // public static final double kP = 0.38663; // Correction proportional to error
@@ -56,8 +57,6 @@ public class CoralIntakeConstants {
   // CAN IDs
   public static final int coralIntakeRightMotorCanId = 50;
   public static final int coralIntakeLeftMotorCanId = 51;
-
-  public static final double positionTolerance = 0.1 * countsPerRev;
 
   /** Repersents a motor position for the Coral Intake */
   public enum Position {

@@ -91,7 +91,7 @@ public class CoralIntake extends SubsystemDM {
       Logger.processInputs("CoralIntake/Motor" + i, input);
 
       atClosedLoopSetpoint &=
-          Math.abs(input.position.minus(input.lastPositionSetpoint).in(Radians))
+          Math.abs(input.position.minus(input.lastPositionSetpoint).in(Rotations))
               < CoralIntakeConstants.positionTolerance;
     }
 

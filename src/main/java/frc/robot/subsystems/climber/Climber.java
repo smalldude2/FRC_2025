@@ -1,9 +1,13 @@
 package frc.robot.subsystems.climber;
 
+import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.wpilibj.Alert;
+import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -21,6 +25,9 @@ import org.littletonrobotics.junction.Logger;
 public class Climber extends SubsystemDM {
   private final ClimberIO climberIO;
   private final ClimberIOInputsAutoLogged climberInput = new ClimberIOInputsAutoLogged();
+  private final Alert badHomeAlert =
+      new Alert(
+          "Climber home not set, reverse climber until limit switch is hit", AlertType.kWarning);
 
   @AutoLogOutput(key = "Climber/CurrentLimitHit")
   private int currentLimitCycles = 0;
@@ -28,16 +35,22 @@ public class Climber extends SubsystemDM {
   @AutoLogOutput(key = "Climber/State")
   private State state = State.Stopped;
 
+  @AutoLogOutput(key = "Climber/Homed")
+  private boolean isHomed = false;
+
   /** Models the last direction */
   private enum State {
     Forward,
     Reverse,
     Stopped,
+    ClosedLoop
   }
 
   public Climber(ClimberIO climberIO) {
     this.climberIO = climberIO;
     registerTestableModule("Climber Motor", climberIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
+
+    badHomeAlert.set(true);
   }
 
   @Override
@@ -62,6 +75,16 @@ public class Climber extends SubsystemDM {
       }
     }
 
+    // Handle reaching setpoint
+    boolean atClosedLoopSetpoint =
+        state == State.ClosedLoop
+            && Math.abs(
+                    climberInput.position.minus(climberInput.lastPositionSetpoint).in(Rotations))
+                < ClimberConstants.positionTolerance;
+    if (atClosedLoopSetpoint) {
+      state = State.Stopped;
+    }
+
     // Handle limit switches
     {
       if (climberInput.forwardLimitSwitch && state == State.Forward) {
@@ -69,6 +92,10 @@ public class Climber extends SubsystemDM {
       }
       if (climberInput.reverseLimitSwitch && state == State.Reverse) {
         stop();
+
+        isHomed = true;
+        climberIO.setHome();
+        badHomeAlert.set(false);
       }
     }
 
@@ -113,6 +140,11 @@ public class Climber extends SubsystemDM {
         .andThen(startEnd(this::extend, this::stop).until(() -> state == State.Stopped));
   }
 
+  public Command goToCommand(Angle len) {
+    return runOnce(() -> goToPosition(len))
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
+  }
+
   public Command stopCommand() {
     return runOnce(this::stop);
   }
@@ -136,5 +168,14 @@ public class Climber extends SubsystemDM {
     } else {
       state = State.Stopped;
     }
+  }
+
+  public void goToPosition(Angle angle) {
+    if (!isHomed) {
+      return;
+    }
+
+    climberIO.goToPosition(angle);
+    state = State.ClosedLoop;
   }
 }

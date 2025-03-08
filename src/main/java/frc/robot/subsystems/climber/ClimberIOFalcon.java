@@ -1,6 +1,9 @@
 package frc.robot.subsystems.climber;
 
 import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Radians;
+import static edu.wpi.first.units.Units.Rotations;
+import static edu.wpi.first.units.Units.RotationsPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 import static frc.robot.util.Phoenix5Util.ifOk;
@@ -8,21 +11,26 @@ import static frc.robot.util.Phoenix5Util.phoenix5StickyFault;
 import static frc.robot.util.Phoenix5Util.tryUntilOk;
 
 import com.ctre.phoenix.motorcontrol.ControlMode;
+import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.LimitSwitchNormal;
 import com.ctre.phoenix.motorcontrol.LimitSwitchSource;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.Servo;
+import frc.robot.subsystems.intake.coral.CoralIntakeConstants;
 
 /** IO implementation for real SRX motor controller */
 public class ClimberIOFalcon implements ClimberIO {
   private final TalonSRX climberMotor = new TalonSRX(ClimberConstants.climberCanId);
   private final Servo servoMotor = new Servo(ClimberConstants.servoChannel);
+
+  private Angle lastClosedLoopSetpoint = Radians.zero();
 
   @SuppressWarnings("resource")
   public ClimberIOFalcon() {
@@ -64,7 +72,39 @@ public class ClimberIOFalcon implements ClimberIO {
                   ClimberConstants.maxCurrentTime.in(Seconds)));
 
           climberMotor.setNeutralMode(NeutralMode.Brake);
+          climberMotor.configSelectedFeedbackSensor(FeedbackDevice.QuadEncoder);
 
+          climberMotor.config_kP(
+              0,
+              ClimberConstants.kP
+                  * (2.0 * Math.PI)
+                  / ClimberConstants.countsPerRev
+                  / 12.0
+                  * 1023.0);
+          climberMotor.config_kI(
+              0,
+              ClimberConstants.kI
+                  * (2.0 * Math.PI)
+                  / ClimberConstants.countsPerRev
+                  / 12.0
+                  * 1023.0);
+          climberMotor.config_kD(
+              0,
+              ClimberConstants.kD
+                  * (2.0 * Math.PI)
+                  / ClimberConstants.countsPerRev
+                  / 12.0
+                  * 1023.0);
+
+          // Volts/(rad/s) -> 1023 * duty cycle / (encoder count/100ms)
+          climberMotor.config_kF(
+              0,
+              ClimberConstants.kV
+                  * (2.0 * Math.PI)
+                  / ClimberConstants.countsPerRev
+                  / 12.0
+                  * 1023.0
+                  * 10.0);
           // intakeMotor.configAllSettings(TalonSRXConfiguration)
         });
 
@@ -81,6 +121,17 @@ public class ClimberIOFalcon implements ClimberIO {
     phoenix5StickyFault = false;
 
     // Read the new data from the motor controller
+    ifOk(
+        climberMotor,
+        climberMotor::getSelectedSensorPosition,
+        (double value) -> inputs.position = Rotations.of(value / ClimberConstants.countsPerRev));
+    ifOk(
+        climberMotor,
+        climberMotor::getSelectedSensorVelocity,
+        // The `* 10` is because the velocity from the motor controller is in encoder
+        // counts per 100ms
+        (double value) ->
+            inputs.velocity = RotationsPerSecond.of(value / ClimberConstants.countsPerRev * 10));
     ifOk(
         climberMotor,
         climberMotor::getMotorOutputVoltage,
@@ -101,6 +152,7 @@ public class ClimberIOFalcon implements ClimberIO {
         climberMotor,
         climberMotor::isRevLimitSwitchClosed,
         (Integer value) -> inputs.reverseLimitSwitch = value == 1);
+    inputs.lastPositionSetpoint = lastClosedLoopSetpoint;
 
     inputs.connected = !phoenix5StickyFault;
   }
@@ -118,5 +170,19 @@ public class ClimberIOFalcon implements ClimberIO {
   @Override
   public void setRatchet(RatchetState state) {
     servoMotor.set(state == RatchetState.Locked ? 1.0 : 0.0);
+  }
+
+  @Override
+  public void goToPosition(Angle pos) {
+    double setpoint = pos.in(Rotations) * CoralIntakeConstants.countsPerRev;
+
+    climberMotor.set(ControlMode.MotionMagic, setpoint);
+
+    lastClosedLoopSetpoint = pos;
+  }
+
+  @Override
+  public void setHome() {
+    climberMotor.setSelectedSensorPosition(0);
   }
 }

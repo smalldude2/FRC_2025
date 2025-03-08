@@ -18,6 +18,15 @@ public class ClimberConstants {
 
   // Rotation reduction constants
   public static final double gearRatio = 100;
+  public static final double countsPerRev = 1024 * gearRatio;
+  public static final double positionTolerance = 0.1;
+
+  public static final double kP = 3.0; // Correction proportional to error
+  public static final double kI = 0.0; // Correction proportional to the sum of all error
+  public static final double kD = 0.0; // Correction proportional to change in error
+  public static final double kS = 0.0; // Feedforward proportional to static friction
+  public static final double kV = 0.0; // Feedforward proportional to velocity
+  public static final double kA = 0.0; // Feedforward proportional to acceleration
 
   // Current limits
   public static final Current softCurrentLimit = Amps.of(25.0);
