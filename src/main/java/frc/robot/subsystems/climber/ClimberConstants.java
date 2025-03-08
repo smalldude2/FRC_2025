@@ -18,7 +18,7 @@ public class ClimberConstants {
 
   // Rotation reduction constants
   public static final double gearRatio = 100;
-  public static final double countsPerRev = 1024 * gearRatio;
+  public static final double countsPerRev = 4 * 1024 * gearRatio;
   public static final double positionTolerance = 0.1;
 
   public static final double kP = 3.0; // Correction proportional to error

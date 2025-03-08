@@ -73,6 +73,7 @@ public class ClimberIOFalcon implements ClimberIO {
 
           climberMotor.setNeutralMode(NeutralMode.Brake);
           climberMotor.configSelectedFeedbackSensor(FeedbackDevice.QuadEncoder);
+          climberMotor.setSensorPhase(true);
 
           climberMotor.config_kP(
               0,

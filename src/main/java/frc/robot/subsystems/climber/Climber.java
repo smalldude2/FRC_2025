@@ -175,7 +175,8 @@ public class Climber extends SubsystemDM {
       return;
     }
 
-    climberIO.goToPosition(angle);
+    // FIXME: need to implement controlling the latch here
+    // climberIO.goToPosition(angle);
     state = State.ClosedLoop;
   }
 }
