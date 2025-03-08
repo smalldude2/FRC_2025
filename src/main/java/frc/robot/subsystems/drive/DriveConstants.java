@@ -97,7 +97,7 @@ public class DriveConstants {
       (2 * Math.PI) / 60.0 / driveMotorReduction; // Rotor RPM ->
   // Wheel Rad/Sec
 
-  public static final double odometryNoise = 0.001;
+  public static final double odometryNoise = 0.005;
   public static final double visionNoise = 0.05;
 
   // Drive PID configuration
