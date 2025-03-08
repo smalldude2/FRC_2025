@@ -13,10 +13,18 @@
 
 package frc.robot.subsystems.vision;
 
-import static frc.robot.subsystems.vision.VisionConstants.*;
+import static frc.robot.subsystems.vision.VisionConstants.angularStdDevBaseline;
+import static frc.robot.subsystems.vision.VisionConstants.angularStdDevMegatag2Factor;
+import static frc.robot.subsystems.vision.VisionConstants.aprilTagLayout;
+import static frc.robot.subsystems.vision.VisionConstants.cameraStdDevFactors;
+import static frc.robot.subsystems.vision.VisionConstants.linearStdDevBaseline;
+import static frc.robot.subsystems.vision.VisionConstants.linearStdDevMegatag2Factor;
+import static frc.robot.subsystems.vision.VisionConstants.maxAmbiguity;
+import static frc.robot.subsystems.vision.VisionConstants.maxZError;
 
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.Vector;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.numbers.N1;
@@ -42,6 +50,8 @@ public class Vision extends SubsystemDM {
   private final VisionIO[] io;
   private final VisionIOInputsAutoLogged[] inputs;
   private final Alert[] disconnectedAlerts;
+
+  private long poseCounter = 0;
 
   public Vision(VisionConsumer consumer, VisionIO... io) {
     this.consumer = consumer;
@@ -75,6 +85,8 @@ public class Vision extends SubsystemDM {
     List<Pose3d> allRobotPoses = new LinkedList<>();
     List<Pose3d> allRobotPosesAccepted = new LinkedList<>();
     List<Pose3d> allRobotPosesRejected = new LinkedList<>();
+
+    boolean hasNewPose = false;
 
     // Loop over cameras
     for (int cameraIndex = 0; cameraIndex < io.length; cameraIndex++) {
@@ -138,11 +150,20 @@ public class Vision extends SubsystemDM {
           angularStdDev *= cameraStdDevFactors[cameraIndex];
         }
 
+        Vector<N3> stdDevs;
+        if (poseCounter > 50) {
+          stdDevs = VecBuilder.fill(linearStdDev, linearStdDev, angularStdDev);
+        } else if (observation.type() != PoseObservationType.MEGATAG_2) {
+          stdDevs =
+              VecBuilder.fill(
+                  0.0001, 0.0001, Double.isFinite(angularStdDev) ? 0.0001 : angularStdDev);
+        } else {
+          continue;
+        }
+
         // Send vision observation
-        consumer.accept(
-            observation.pose().toPose2d(),
-            observation.timestamp(),
-            VecBuilder.fill(linearStdDev, linearStdDev, angularStdDev));
+        consumer.accept(observation.pose().toPose2d(), observation.timestamp(), stdDevs);
+        hasNewPose = true;
       }
 
       // Log camera datadata
@@ -175,6 +196,10 @@ public class Vision extends SubsystemDM {
     Logger.recordOutput(
         "Vision/Summary/RobotPosesRejected",
         allRobotPosesRejected.toArray(new Pose3d[allRobotPosesRejected.size()]));
+
+    if (hasNewPose) {
+      poseCounter++;
+    }
   }
 
   /** Represents an object capable of consuming vision estimates */
