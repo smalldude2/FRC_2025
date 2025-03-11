@@ -7,10 +7,12 @@ import static edu.wpi.first.units.Units.Seconds;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.coral.CoralIntake;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
+import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 
 public class ReefScapeCommands {
   public static class Coral {
@@ -85,5 +87,14 @@ public class ReefScapeCommands {
 
   public static Command homeRobot(Elevator elevator, EndEffector endEffector) {
     return endEffector.goToCommand(Degrees.of(0)).andThen(elevator.goToCommand(Meters.of(0)));
+  }
+
+  public static Command goToHumanPlayer(
+      Drive drive, Elevator elevator, EndEffector endEffector, CoralIntake intake) {
+    return PathfindingCommands.driveToNearestHumanPlayer(drive)
+        .alongWith(
+            elevator.goToCommand(Meters.of(.0)),
+            endEffector.goToCommand(EndEffectorConstants.topLimit),
+            intake.intakeCommand());
   }
 }

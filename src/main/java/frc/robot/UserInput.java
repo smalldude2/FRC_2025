@@ -7,7 +7,6 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
-import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -37,13 +36,18 @@ public class UserInput {
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.start().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
 
-    driveController.povUp().whileTrue(rc.elevator.advanceByCommand(Meters.of(0.1)));
-    driveController.povDown().whileTrue(rc.elevator.advanceByCommand(Meters.of(-0.1)));
-    driveController.povLeft().whileTrue(rc.endEffector.advanceByCommand(Radians.of(0.1)));
-    driveController.povRight().whileTrue(rc.endEffector.advanceByCommand(Radians.of(-0.1)));
+    driveController.povUp().whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.1)));
+    driveController.povDown().whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.1)));
+    driveController.povLeft().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.1)));
+    driveController.povRight().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.1)));
 
     driveController.rightTrigger().whileTrue(rc.climber.extendCommand());
     driveController.leftTrigger().whileTrue(rc.climber.retractCommand());
+    driveController
+        .rightBumper() // human player station
+        .whileTrue(
+            ReefScapeCommands.goToHumanPlayer(
+                rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
   }
 
   public static void configureOperatorButtonBindings(
@@ -68,12 +72,8 @@ public class UserInput {
     operatorController
         .button(10) // human player station
         .whileTrue(
-            PathfindingCommands.driveToNearestHumanPlayer(rc.drive)
-                .alongWith(
-                    rc.elevator
-                        .goToCommand(Meters.of(.0))
-                        .andThen(rc.endEffector.goToCommand(EndEffectorConstants.topLimit)))
-                .andThen(rc.coralIntake.intakeCommand()));
+            ReefScapeCommands.goToHumanPlayer(
+                rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController // level 3 algae
         .button(2)
         .whileTrue(
@@ -103,23 +103,29 @@ public class UserInput {
     operatorOverrideController.button(2).whileTrue(rc.coralIntake.ejectCommand());
 
     // Elevator Overrides
-    operatorOverrideController.button(9).whileTrue(rc.elevator.advanceByCommand(Meters.of(0.1)));
-    operatorOverrideController.button(10).whileTrue(rc.elevator.advanceByCommand(Meters.of(-0.1)));
-    operatorOverrideController.button(5).whileTrue(rc.elevator.advanceByCommand(Meters.of(0.01)));
-    operatorOverrideController.button(6).whileTrue(rc.elevator.advanceByCommand(Meters.of(-0.01)));
+    operatorOverrideController.button(9).whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.1)));
+    operatorOverrideController
+        .button(10)
+        .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.1)));
+    operatorOverrideController
+        .button(5)
+        .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.01)));
+    operatorOverrideController
+        .button(6)
+        .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.01)));
 
     // EndEffector Overrides
     operatorOverrideController
         .button(12)
-        .whileTrue(rc.endEffector.advanceByCommand(Radians.of(0.1)));
+        .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.1)));
     operatorOverrideController
         .button(11)
-        .whileTrue(rc.endEffector.advanceByCommand(Radians.of(-0.1)));
+        .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.1)));
     operatorOverrideController
         .button(8)
-        .whileTrue(rc.endEffector.advanceByCommand(Radians.of(0.01)));
+        .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.01)));
     operatorOverrideController
         .button(7)
-        .whileTrue(rc.endEffector.advanceByCommand(Radians.of(-0.01)));
+        .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.01)));
   }
 }
