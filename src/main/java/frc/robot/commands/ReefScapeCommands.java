@@ -7,6 +7,8 @@ import static edu.wpi.first.units.Units.Seconds;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
@@ -85,10 +87,22 @@ public class ReefScapeCommands {
     }
   }
 
+  /** Only homes Elevator and End Effector */
   public static Command homeRobot(Elevator elevator, EndEffector endEffector) {
     return elevator
         .goToCommand(Meters.of(0))
         .andThen(endEffector.goToCommand(EndEffectorConstants.topLimit));
+  }
+
+  /** Homes Elevator, End Effector, and Climber */
+  public static Command homeRobotFull(Elevator elevator, EndEffector endEffector, Climber climber) {
+    return Commands.either(
+        homeRobot(elevator, endEffector),
+        endEffector
+            .goToCommand(Degrees.zero())
+            .andThen(climber.retractCommand())
+            .andThen(homeRobot(elevator, endEffector)),
+        climber::isHomed);
   }
 
   public static Command goToHumanPlayer(

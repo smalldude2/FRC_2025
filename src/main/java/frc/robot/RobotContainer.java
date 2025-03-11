@@ -29,6 +29,7 @@ import edu.wpi.first.units.DistanceUnit;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.commands.DashboardCommands;
 import frc.robot.commands.PathfindingCommands;
+import frc.robot.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
 import frc.robot.subsystems.climber.ClimberIOFalcon;
@@ -332,5 +333,9 @@ public class RobotContainer {
   /** Test mode implementation */
   public MotorTest getMotorTester() {
     return motorTest;
+  }
+
+  public void scheduleHomingSequence() {
+    ReefScapeCommands.homeRobotFull(elevator, endEffector, climber).schedule();
   }
 }

@@ -168,6 +168,9 @@ public class Robot extends LoggedRobot {
     }
 
     Elastic.selectTab("Teleoperated");
+
+    // Run homing sequence
+    robotContainer.scheduleHomingSequence();
   }
 
   /** This function is called periodically during operator control. */

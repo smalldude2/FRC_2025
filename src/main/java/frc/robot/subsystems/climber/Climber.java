@@ -35,8 +35,8 @@ public class Climber extends SubsystemDM {
   @AutoLogOutput(key = "Climber/State")
   private State state = State.Stopped;
 
-  @AutoLogOutput(key = "Climber/Homed")
-  private boolean isHomed = false;
+  @AutoLogOutput(key = "Climber/HasOrigin")
+  private boolean hasOrigin = false;
 
   /** Models the last direction */
   private enum State {
@@ -93,7 +93,7 @@ public class Climber extends SubsystemDM {
       if (climberInput.reverseLimitSwitch && state == State.Reverse) {
         stop();
 
-        isHomed = true;
+        hasOrigin = true;
         climberIO.setHome();
         badHomeAlert.set(false);
       }
@@ -103,6 +103,10 @@ public class Climber extends SubsystemDM {
     if (DriverStation.isDisabled()) {
       stop();
     }
+  }
+
+  public boolean isHomed() {
+    return climberInput.reverseLimitSwitch;
   }
 
   private void retract() {
@@ -130,14 +134,16 @@ public class Climber extends SubsystemDM {
 
   public Command retractCommand() {
     return runOnce(this::unlockRatchet)
-        .andThen(Commands.waitSeconds(0.5))
-        .andThen(startEnd(this::retract, this::stop).until(() -> state == State.Stopped));
+        .andThen(Commands.waitSeconds(0.25))
+        .andThen(startEnd(this::retract, this::stop).until(() -> state == State.Stopped))
+        .handleInterrupt(this::lockRatchet);
   }
 
   public Command extendCommand() {
     return runOnce(this::unlockRatchet)
-        .andThen(Commands.waitSeconds(0.5))
-        .andThen(startEnd(this::extend, this::stop).until(() -> state == State.Stopped));
+        .andThen(Commands.waitSeconds(0.25))
+        .andThen(startEnd(this::extend, this::stop).until(() -> state == State.Stopped))
+        .handleInterrupt(this::lockRatchet);
   }
 
   public Command goToCommand(Angle len) {
@@ -171,7 +177,7 @@ public class Climber extends SubsystemDM {
   }
 
   public void goToPosition(Angle angle) {
-    if (!isHomed) {
+    if (!hasOrigin) {
       return;
     }
 
