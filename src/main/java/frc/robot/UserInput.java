@@ -53,7 +53,6 @@ public class UserInput {
   public static void configureOperatorButtonBindings(
       RobotContainer rc, SmartHID operatorController) {
 
-    // operatorController.button(9).whileTrue(rc.elevator.goToCommand(Meters.of(1.08)));
     operatorController // level 4
         .button(9)
         .whileTrue(
@@ -86,11 +85,11 @@ public class UserInput {
     operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
     operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
     operatorController.button(11).whileTrue(PathfindingCommands.driveToNearestAlgae(rc.drive));
-    operatorController // processor, maybe change tilt?
+
+    // Score processor, maybe change tilt?
+    operatorController
         .button(3)
-        .whileTrue(
-            PathfindingCommands.driveToNearestProcessor(rc.drive)
-                .andThen(rc.algaeIntake.ejectCommand()));
+        .whileTrue(ReefScapeCommands.scoreProcessor(rc.drive, rc.algaeIntake));
   }
 
   public static void configureOperatorOverrideButtonBindings(

@@ -86,7 +86,9 @@ public class ReefScapeCommands {
   }
 
   public static Command homeRobot(Elevator elevator, EndEffector endEffector) {
-    return endEffector.goToCommand(Degrees.of(0)).andThen(elevator.goToCommand(Meters.of(0)));
+    return elevator
+        .goToCommand(Meters.of(0))
+        .andThen(endEffector.goToCommand(EndEffectorConstants.topLimit));
   }
 
   public static Command goToHumanPlayer(
@@ -96,5 +98,9 @@ public class ReefScapeCommands {
             elevator.goToCommand(Meters.of(.0)),
             endEffector.goToCommand(EndEffectorConstants.topLimit),
             intake.intakeCommand());
+  }
+
+  public static Command scoreProcessor(Drive drive, AlgaeIntake intake) {
+    return PathfindingCommands.driveToNearestProcessor(drive).andThen(intake.ejectCommand());
   }
 }
