@@ -172,7 +172,9 @@ public class AlgaeIntake extends SubsystemDM {
    * @return A command for intaking
    */
   public Command intakeCommand() {
-    return startEnd(this::intake, this::stop).until(() -> state == State.Stopped);
+    return startEnd(this::intake, this::stop)
+        .until(() -> state == State.Stopped)
+        .withName("IntakeAlgae");
   }
 
   /**
@@ -184,7 +186,9 @@ public class AlgaeIntake extends SubsystemDM {
    * @return A command for ejecting
    */
   public Command ejectCommand() {
-    return startEnd(this::eject, this::stop).until(() -> state == State.Stopped);
+    return startEnd(this::eject, this::stop)
+        .until(() -> state == State.Stopped)
+        .withName("EjectAlgae");
   }
 
   /**
@@ -195,7 +199,7 @@ public class AlgaeIntake extends SubsystemDM {
    * @return A command that calls {@link #stop()}
    */
   public Command stopCommand() {
-    return runOnce(this::stop);
+    return runOnce(this::stop).withName("StopAlgae");
   }
 
   /**

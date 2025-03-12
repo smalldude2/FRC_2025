@@ -187,15 +187,16 @@ public class Elevator extends SubsystemDM {
 
   public Command goToCommand(Distance dist) {
     return runOnce(() -> setHeight(dist))
-        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped))
+        .withName("GoToElevator");
   }
 
   public Command advanceByCommand(Distance dist) {
-    return defer(() -> goToCommand(getHeight().plus(dist)));
+    return defer(() -> goToCommand(getHeight().plus(dist))).withName("AdvanceByElevator");
   }
 
   public Command advanceWhileCommand(Distance dist) {
-    return run(() -> setHeight(getHeight().plus(dist)));
+    return run(() -> setHeight(getHeight().plus(dist))).withName("AdvanceWhileElevator");
   }
 
   private void setOpenLoop(Voltage voltage) {
@@ -235,7 +236,7 @@ public class Elevator extends SubsystemDM {
    * @return A command that calls {@link #stop()}
    */
   public Command stopCommand() {
-    return runOnce(this::stop);
+    return runOnce(this::stop).withName("StopElevator");
   }
 
   /**
@@ -246,7 +247,7 @@ public class Elevator extends SubsystemDM {
    * @return A command that calls {@link #home()}
    */
   public Command homeCommand() {
-    return runOnce(this::home);
+    return runOnce(this::home).withName("HomeElevator");
   }
 
   /**
@@ -257,7 +258,9 @@ public class Elevator extends SubsystemDM {
    * @return A command that calls {@link #home()}
    */
   public Command homeBlockingCommand() {
-    return runOnce(this::home).andThen(Commands.waitUntil(() -> state == State.Stopped));
+    return runOnce(this::home)
+        .andThen(Commands.waitUntil(() -> state == State.Stopped))
+        .withName("HomeBlockingElevator");
   }
 
   /** Returns a command to run a quasistatic test in the specified direction. */

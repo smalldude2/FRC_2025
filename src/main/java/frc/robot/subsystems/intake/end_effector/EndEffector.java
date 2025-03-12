@@ -157,15 +157,16 @@ public class EndEffector extends SubsystemDM {
 
   public Command goToCommand(Angle angle) {
     return runOnce(() -> setAngle(angle))
-        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped))
+        .withName("GotoEndEffector");
   }
 
   public Command advanceByCommand(Angle angle) {
-    return defer(() -> goToCommand(getAngle().plus(angle)));
+    return defer(() -> goToCommand(getAngle().plus(angle))).withName("AdvanceByEndEffector");
   }
 
   public Command advanceWhileCommand(Angle angle) {
-    return run(() -> setAngle(getAngle().plus(angle)));
+    return run(() -> setAngle(getAngle().plus(angle))).withName("AdvanceWhileEndEffector");
   }
 
   private void setOpenLoop(Voltage voltage) {
@@ -195,7 +196,7 @@ public class EndEffector extends SubsystemDM {
    * @return A command that calls {@link #stop()}
    */
   public Command stopCommand() {
-    return runOnce(this::stop);
+    return runOnce(this::stop).withName("StopEndEffector");
   }
 
   /** Returns a command to run a quasistatic test in the specified direction. */

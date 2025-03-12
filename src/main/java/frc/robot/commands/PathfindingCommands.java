@@ -104,28 +104,29 @@ public class PathfindingCommands {
 
   private static Command driveToNearest(Drive drive, List<PathPlannerPath> canidatePaths) {
     return Commands.defer(
-        () -> {
-          Pose2d currentPose = drive.getPose();
+            () -> {
+              Pose2d currentPose = drive.getPose();
 
-          // Flip the current pose onto the blue alliance
-          if (AutoBuilder.shouldFlip()) {
-            currentPose = FlippingUtil.flipFieldPose(currentPose);
-          }
+              // Flip the current pose onto the blue alliance
+              if (AutoBuilder.shouldFlip()) {
+                currentPose = FlippingUtil.flipFieldPose(currentPose);
+              }
 
-          PathPlannerPath targetBlue = nearest(currentPose, canidatePaths);
+              PathPlannerPath targetBlue = nearest(currentPose, canidatePaths);
 
-          // Works arround a bug in path planner that causes a crash if the robot is
-          // within 5cm of the path's starting point
-          if (currentPose
-                  .getTranslation()
-                  .getDistance(targetBlue.getStartingDifferentialPose().getTranslation())
-              > 0.05) {
-            return AutoBuilder.pathfindThenFollowPath(targetBlue, CONSTRAINTS);
-          } else {
-            return AutoBuilder.followPath(targetBlue);
-          }
-        },
-        Set.of(drive));
+              // Works arround a bug in path planner that causes a crash if the robot is
+              // within 5cm of the path's starting point
+              if (currentPose
+                      .getTranslation()
+                      .getDistance(targetBlue.getStartingDifferentialPose().getTranslation())
+                  > 0.05) {
+                return AutoBuilder.pathfindThenFollowPath(targetBlue, CONSTRAINTS);
+              } else {
+                return AutoBuilder.followPath(targetBlue);
+              }
+            },
+            Set.of(drive))
+        .withName("driveToNearest");
   }
 
   /** Builds a list of paths to points affound the reef */

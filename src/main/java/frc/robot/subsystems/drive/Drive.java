@@ -368,7 +368,7 @@ public class Drive extends SubsystemDM {
    * @return A command that calls {@link #stop()}
    */
   public Command stopCommand() {
-    return runOnce(this::stop);
+    return runOnce(this::stop).withName("Stop Drivetrain");
   }
 
   /**
@@ -393,7 +393,7 @@ public class Drive extends SubsystemDM {
    * @return A command that calls {@link #stopWithX()}
    */
   public Command stopWithXCommand() {
-    return runOnce(this::stop);
+    return runOnce(this::stop).withName("Stop Drivetrain X");
   }
 
   /** Returns a command to run a quasistatic test in the specified direction. */

@@ -27,25 +27,45 @@ public class ReefScapeCommands {
       return endEffector
           .goToCommand(endEffectorAngle)
           .andThen(elevator.goToCommand(elevatorPosition))
-          .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)));
+          .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
+          .withName("CoralLevel");
     }
 
     public static Command scoreCoralLevel4(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-          Meters.of(1.208), Degrees.of(-17), elevator, endEffector, intake);
+              Meters.of(1.208), Degrees.of(-17), elevator, endEffector, intake)
+          .withName("CoralLevel4");
     }
 
     public static Command scoreCoralLevel3(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-          Meters.of(.63), Degrees.of(-17), elevator, endEffector, intake);
+              Meters.of(.63), Degrees.of(-17), elevator, endEffector, intake)
+          .withName("CoralLevel3");
     }
 
     public static Command scoreCoralLevel2(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-          Meters.of(0.18), Degrees.of(-17), elevator, endEffector, intake);
+              Meters.of(0.18), Degrees.of(-17), elevator, endEffector, intake)
+          .withName("CoralLevel2");
+    }
+
+    public static Command loadCoral(
+        Elevator elevator, EndEffector endEffector, CoralIntake intake) {
+      return Commands.parallel(
+              elevator.goToCommand(Meters.of(.0)),
+              endEffector.goToCommand(EndEffectorConstants.topLimit),
+              intake.intakeCommand())
+          .withName("LoadCoral");
+    }
+
+    public static Command goToHumanPlayer(
+        Drive drive, Elevator elevator, EndEffector endEffector, CoralIntake intake) {
+      return PathfindingCommands.driveToNearestHumanPlayer(drive)
+          .alongWith(loadCoral(elevator, endEffector, intake))
+          .withName("GotoHumanPlayer");
     }
   }
 
@@ -59,7 +79,8 @@ public class ReefScapeCommands {
       return endEffector
           .goToCommand(endEffectorAngle)
           .andThen(elevator.goToCommand(elevatorPosition))
-          .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)));
+          .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
+          .withName("AlgaeLevel");
     }
 
     public static Command scoreAlgaeLevel3(
@@ -71,7 +92,8 @@ public class ReefScapeCommands {
                   .goToCommand(Meters.of(.96))
                   .andThen(endEffector.goToCommand(Degrees.of(-30)))
                   .andThen(intake.intakeCommand())
-                  .andThen(endEffector.goToCommand(Degrees.of(-20))));
+                  .andThen(endEffector.goToCommand(Degrees.of(-20))))
+          .withName("AlgaeLevel3");
     }
 
     public static Command scoreAlgaeLevel2(
@@ -83,7 +105,14 @@ public class ReefScapeCommands {
                   .goToCommand(Meters.of(.56))
                   .andThen(endEffector.goToCommand(Degrees.of(-30)))
                   .andThen(intake.intakeCommand())
-                  .andThen(endEffector.goToCommand(Degrees.of(-20))));
+                  .andThen(endEffector.goToCommand(Degrees.of(-20))))
+          .withName("AlgaeLevel2");
+    }
+
+    public static Command scoreProcessor(Drive drive, AlgaeIntake intake) {
+      return PathfindingCommands.driveToNearestProcessor(drive)
+          .andThen(intake.ejectCommand())
+          .withName("ScoreProcessor");
     }
   }
 
@@ -91,30 +120,19 @@ public class ReefScapeCommands {
   public static Command homeRobot(Elevator elevator, EndEffector endEffector) {
     return elevator
         .goToCommand(Meters.of(0))
-        .andThen(endEffector.goToCommand(EndEffectorConstants.topLimit));
+        .andThen(endEffector.goToCommand(EndEffectorConstants.topLimit))
+        .withName("HomeRobot");
   }
 
   /** Homes Elevator, End Effector, and Climber */
   public static Command homeRobotFull(Elevator elevator, EndEffector endEffector, Climber climber) {
     return Commands.either(
-        homeRobot(elevator, endEffector),
-        endEffector
-            .goToCommand(Degrees.zero())
-            .andThen(climber.retractCommand())
-            .andThen(homeRobot(elevator, endEffector)),
-        climber::isHomed);
-  }
-
-  public static Command goToHumanPlayer(
-      Drive drive, Elevator elevator, EndEffector endEffector, CoralIntake intake) {
-    return PathfindingCommands.driveToNearestHumanPlayer(drive)
-        .alongWith(
-            elevator.goToCommand(Meters.of(.0)),
-            endEffector.goToCommand(EndEffectorConstants.topLimit),
-            intake.intakeCommand());
-  }
-
-  public static Command scoreProcessor(Drive drive, AlgaeIntake intake) {
-    return PathfindingCommands.driveToNearestProcessor(drive).andThen(intake.ejectCommand());
+            homeRobot(elevator, endEffector),
+            endEffector
+                .goToCommand(Degrees.zero())
+                .andThen(climber.retractCommand())
+                .andThen(homeRobot(elevator, endEffector)),
+            climber::isHomed)
+        .withName("HomeRobotFull");
   }
 }

@@ -46,7 +46,7 @@ public class UserInput {
     driveController
         .rightBumper() // human player station
         .whileTrue(
-            ReefScapeCommands.goToHumanPlayer(
+            ReefScapeCommands.Coral.goToHumanPlayer(
                 rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
   }
 
@@ -71,7 +71,7 @@ public class UserInput {
     operatorController
         .button(10) // human player station
         .whileTrue(
-            ReefScapeCommands.goToHumanPlayer(
+            ReefScapeCommands.Coral.goToHumanPlayer(
                 rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController // level 3 algae
         .button(2)
@@ -89,7 +89,7 @@ public class UserInput {
     // Score processor, maybe change tilt?
     operatorController
         .button(3)
-        .whileTrue(ReefScapeCommands.scoreProcessor(rc.drive, rc.algaeIntake));
+        .whileTrue(ReefScapeCommands.Algae.scoreProcessor(rc.drive, rc.algaeIntake));
   }
 
   public static void configureOperatorOverrideButtonBindings(

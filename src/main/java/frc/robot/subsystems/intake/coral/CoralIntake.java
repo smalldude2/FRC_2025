@@ -183,7 +183,9 @@ public class CoralIntake extends SubsystemDM {
    * @return A command for intaking
    */
   public Command intakeCommand() {
-    return startEnd(this::intake, this::stop).until(() -> state == State.Stopped);
+    return startEnd(this::intake, this::stop)
+        .until(() -> state == State.Stopped)
+        .withName("IntakeCoral");
   }
 
   /**
@@ -195,7 +197,9 @@ public class CoralIntake extends SubsystemDM {
    * @return A command for ejecting
    */
   public Command ejectCommand() {
-    return startEnd(this::eject, this::stop).until(() -> state == State.Stopped);
+    return startEnd(this::eject, this::stop)
+        .until(() -> state == State.Stopped)
+        .withName("EjectCoral");
   }
 
   /**
@@ -209,7 +213,14 @@ public class CoralIntake extends SubsystemDM {
    */
   public Command advanceByCommand(Angle len) {
     return runOnce(() -> advanceBy(len))
-        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped))
+        .withName("AdvanceByCoral");
+  }
+
+  public Command advanceByCommand(Time dur) {
+    return runOnce(() -> advanceBy(dur))
+        .andThen(Commands.idle(this).until(() -> state == State.Stopped))
+        .withName("AdvanceByCoralTime");
   }
 
   /**
@@ -220,7 +231,7 @@ public class CoralIntake extends SubsystemDM {
    * @return A command that calls {@link #stop()}
    */
   public Command stopCommand() {
-    return runOnce(this::stop);
+    return runOnce(this::stop).withName("StopCoral");
   }
 
   /**
