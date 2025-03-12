@@ -165,7 +165,7 @@ public class EndEffector extends SubsystemDM {
   }
 
   public Command advanceWhileCommand(Angle angle) {
-    return run(() -> setAngle(getAngle().plus(angle))).finallyDo(() -> setAngle(getAngle()));
+    return run(() -> setAngle(getAngle().plus(angle)));
   }
 
   private void setOpenLoop(Voltage voltage) {

@@ -158,6 +158,12 @@ public class Elevator extends SubsystemDM {
    * @param dist The new setpoint
    */
   public void setHeight(Distance dist) {
+    // Setpoint control doesn't work until homing is complete
+    // Make sure a setpoint call doesn't inadvertently cancel a homing sequence
+    if (state == State.Homing) {
+      return;
+    }
+
     dist =
         Meters.of(
             MathUtil.clamp(
@@ -189,7 +195,7 @@ public class Elevator extends SubsystemDM {
   }
 
   public Command advanceWhileCommand(Distance dist) {
-    return run(() -> setHeight(getHeight().plus(dist))).finallyDo(() -> setHeight(getHeight()));
+    return run(() -> setHeight(getHeight().plus(dist)));
   }
 
   private void setOpenLoop(Voltage voltage) {
