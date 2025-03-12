@@ -61,7 +61,7 @@ public class ReefScapeCommands {
           .withName("LoadCoral");
     }
 
-    public static Command goToHumanPlayer(
+    public static Command goToHumanPlayerAndIntake(
         Drive drive, Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return PathfindingCommands.driveToNearestHumanPlayer(drive)
           .alongWith(loadCoral(elevator, endEffector, intake))
@@ -70,7 +70,7 @@ public class ReefScapeCommands {
   }
 
   public static class Algae {
-    public static Command scoreAlgae(
+    public static Command loadAlgae(
         Distance elevatorPosition,
         Angle endEffectorAngle,
         Elevator elevator,
@@ -83,7 +83,7 @@ public class ReefScapeCommands {
           .withName("AlgaeLevel");
     }
 
-    public static Command scoreAlgaeLevel3(
+    public static Command loadAlgaeLevel3(
         Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
       return endEffector
           .goToCommand(Degrees.of(-5))
@@ -96,7 +96,7 @@ public class ReefScapeCommands {
           .withName("AlgaeLevel3");
     }
 
-    public static Command scoreAlgaeLevel2(
+    public static Command loadAlgaeLevel2(
         Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
       return endEffector
           .goToCommand(Degrees.of(-5))
@@ -109,7 +109,7 @@ public class ReefScapeCommands {
           .withName("AlgaeLevel2");
     }
 
-    public static Command scoreProcessor(Drive drive, AlgaeIntake intake) {
+    public static Command goToProcessorAndScore(Drive drive, AlgaeIntake intake) {
       return PathfindingCommands.driveToNearestProcessor(drive)
           .andThen(intake.ejectCommand())
           .withName("ScoreProcessor");

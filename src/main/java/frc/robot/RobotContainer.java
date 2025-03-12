@@ -27,6 +27,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.DistanceUnit;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.commands.AutonomousCommands;
 import frc.robot.commands.DashboardCommands;
 import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
@@ -143,6 +144,7 @@ public class RobotContainer {
     UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     DashboardCommands.registerDashboardCommands(this);
+    AutonomousCommands.registerNamedCommands(this);
 
     PathfindingCommands.addPathsToTelemetry();
 
