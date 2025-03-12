@@ -1,0 +1,37 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "S2_C2.0"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "CoralLevel4"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "S2_C2.1"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "home"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": true
+}
