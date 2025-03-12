@@ -34,30 +34,30 @@ public class ReefScapeCommands {
     public static Command scoreCoralLevel4(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-              Meters.of(1.208), Degrees.of(-17), elevator, endEffector, intake)
+          Meters.of(1.208), Degrees.of(-17), elevator, endEffector, intake)
           .withName("CoralLevel4");
     }
 
     public static Command scoreCoralLevel3(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-              Meters.of(.63), Degrees.of(-17), elevator, endEffector, intake)
+          Meters.of(.63), Degrees.of(-17), elevator, endEffector, intake)
           .withName("CoralLevel3");
     }
 
     public static Command scoreCoralLevel2(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-              Meters.of(0.18), Degrees.of(-17), elevator, endEffector, intake)
+          Meters.of(0.18), Degrees.of(-17), elevator, endEffector, intake)
           .withName("CoralLevel2");
     }
 
     public static Command loadCoral(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return Commands.parallel(
-              elevator.goToCommand(Meters.of(.0)),
-              endEffector.goToCommand(EndEffectorConstants.topLimit),
-              intake.intakeCommand())
+          elevator.goToCommand(Meters.of(.0)),
+          endEffector.goToCommand(EndEffectorConstants.topLimit),
+          intake.intakeCommand())
           .withName("LoadCoral");
     }
 
@@ -65,7 +65,7 @@ public class ReefScapeCommands {
         Drive drive, Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return PathfindingCommands.driveToNearestHumanPlayer(drive)
           .alongWith(loadCoral(elevator, endEffector, intake))
-          .withName("GotoHumanPlayer");
+          .withName("GoToHumanPlayer");
     }
   }
 
@@ -79,7 +79,7 @@ public class ReefScapeCommands {
       return endEffector
           .goToCommand(endEffectorAngle)
           .andThen(elevator.goToCommand(elevatorPosition))
-          .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
+          .andThen(intake.intakeCommand().withTimeout(Seconds.of(1.0)))
           .withName("AlgaeLevel");
     }
 
@@ -109,10 +109,19 @@ public class ReefScapeCommands {
           .withName("AlgaeLevel2");
     }
 
-    public static Command goToProcessorAndScore(Drive drive, AlgaeIntake intake) {
+    public static Command scoreAlgae(Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
+      return endEffector
+          .goToCommand(Degrees.zero())
+          .andThen(elevator.goToCommand(Meters.zero()))
+          .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
+          .withName("ScoreAlgae");
+    }
+
+    public static Command goToProcessorAndScore(Drive drive, Elevator elevator, EndEffector endEffector,
+        AlgaeIntake intake) {
       return PathfindingCommands.driveToNearestProcessor(drive)
-          .andThen(intake.ejectCommand())
-          .withName("ScoreProcessor");
+          .andThen(scoreAlgae(null, null, intake))
+          .withName("GoToProcessor");
     }
   }
 
@@ -127,12 +136,12 @@ public class ReefScapeCommands {
   /** Homes Elevator, End Effector, and Climber */
   public static Command homeRobotFull(Elevator elevator, EndEffector endEffector, Climber climber) {
     return Commands.either(
-            homeRobot(elevator, endEffector),
-            endEffector
-                .goToCommand(Degrees.zero())
-                .andThen(climber.retractCommand())
-                .andThen(homeRobot(elevator, endEffector)),
-            climber::isHomed)
+        homeRobot(elevator, endEffector),
+        endEffector
+            .goToCommand(Degrees.zero())
+            .andThen(climber.retractCommand())
+            .andThen(homeRobot(elevator, endEffector)),
+        climber::isHomed)
         .withName("HomeRobotFull");
   }
 }
