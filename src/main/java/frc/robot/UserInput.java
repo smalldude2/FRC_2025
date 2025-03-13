@@ -89,7 +89,9 @@ public class UserInput {
     // Score processor, maybe change tilt?
     operatorController
         .button(3)
-        .whileTrue(ReefScapeCommands.Algae.goToProcessorAndScore(rc.drive, rc.algaeIntake));
+        .whileTrue(
+            ReefScapeCommands.Algae.goToProcessorAndScore(
+                rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
   }
 
   public static void configureOperatorOverrideButtonBindings(
