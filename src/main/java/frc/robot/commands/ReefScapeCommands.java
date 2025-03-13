@@ -121,7 +121,7 @@ public class ReefScapeCommands {
     public static Command goToProcessorAndScore(
         Drive drive, Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
       return PathfindingCommands.driveToNearestProcessor(drive)
-          .andThen(scoreAlgae(null, null, intake))
+          .andThen(scoreAlgae(elevator, endEffector, intake))
           .withName("GoToProcessor");
     }
   }
