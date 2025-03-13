@@ -14,8 +14,10 @@
 package frc.robot.commands;
 
 import static edu.wpi.first.units.Units.*;
+import static frc.robot.subsystems.drive.DriveConstants.normalPowerRatio;
 import static frc.robot.subsystems.drive.DriveConstants.slewRateRatioAngle;
 import static frc.robot.subsystems.drive.DriveConstants.slewRateRatioTranslate;
+import static frc.robot.subsystems.drive.DriveConstants.slowPowerRatio;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ProfiledPIDController;
@@ -27,7 +29,6 @@ import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Timer;
@@ -39,6 +40,7 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
@@ -66,15 +68,16 @@ public class DriveCommands {
    * @return Translation2d whose magnitude has been slew-ed.
    */
   private static Translation2d getSlewedVelocityTranslationFromJoysticks(
-      Drive drive, SlewRateLimiter filter, double x, double y) {
+      Drive drive, SlewRateLimiter filter, double x, double y, double powerRatio) {
     double magnitudeSqr = Math.pow(MathUtil.applyDeadband(Math.hypot(x, y), DEADBAND), 2);
-    LinearVelocity velocityMagnitude =
-        drive.getMaxLinearSpeedMetersPerSec().times(filter.calculate(magnitudeSqr));
+    double speedMeters =
+        filter.calculate(
+            drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond) * magnitudeSqr / powerRatio);
     Rotation2d direction = new Rotation2d(Math.atan2(y, x));
 
     // Return new linear velocity translation
     return new Pose2d(new Translation2d(), direction)
-        .transformBy(new Transform2d(velocityMagnitude.in(MetersPerSecond), 0.0, new Rotation2d()))
+        .transformBy(new Transform2d(speedMeters, 0.0, new Rotation2d()))
         .getTranslation();
   }
 
@@ -85,14 +88,18 @@ public class DriveCommands {
    * @return provides an AngularVelocity that is constrainted by the slew rate filter
    */
   public static AngularVelocity getSlewedRotationVelocityFromJoysticks(
-      Drive drive, SlewRateLimiter filter, double omega) {
+      Drive drive, SlewRateLimiter filter, double omega, double powerRatio) {
     // Apply rotation deadband
     omega = MathUtil.applyDeadband(omega, DEADBAND);
 
     // Square rotation value for more precise control
-    omega =
-        Math.copySign(Math.pow(omega, 2), omega)
-            * drive.getMaxAngularSpeedRadPerSec().in(RadiansPerSecond);
+    omega = Math.copySign(Math.pow(omega, 2), omega);
+
+    // Convert input to rad/s
+    omega = omega * drive.getMaxAngularSpeedRadPerSec().in(RadiansPerSecond) / powerRatio;
+
+    // Angular acceleration limit
+    // omega = filter.calculate(omega);
 
     return RadiansPerSecond.of(omega);
   }
@@ -104,22 +111,30 @@ public class DriveCommands {
       Drive drive,
       DoubleSupplier xSupplier,
       DoubleSupplier ySupplier,
-      DoubleSupplier omegaSupplier) {
+      DoubleSupplier omegaSupplier,
+      BooleanSupplier slowMode) {
     SlewRateLimiter linearRateFilter = new SlewRateLimiter(slewRateRatioTranslate);
     SlewRateLimiter rotationalRateFilter = new SlewRateLimiter(slewRateRatioAngle);
     return Commands.run(
         () -> {
+          double powerRatio = slowMode.getAsBoolean() ? slowPowerRatio : normalPowerRatio;
+
           // Get linear velocity
           Translation2d linearVelocity =
               getSlewedVelocityTranslationFromJoysticks(
-                  drive, linearRateFilter, xSupplier.getAsDouble(), ySupplier.getAsDouble());
+                  drive,
+                  linearRateFilter,
+                  xSupplier.getAsDouble(),
+                  ySupplier.getAsDouble(),
+                  powerRatio);
 
           // square omega to smooth rotation fine control
           AngularVelocity rotationalVelocity =
               getSlewedRotationVelocityFromJoysticks(
                   drive,
                   rotationalRateFilter,
-                  omegaSupplier.getAsDouble()); // Math.pow(omegaSupplier.getAsDouble(), 2));
+                  omegaSupplier.getAsDouble(),
+                  powerRatio); // Math.pow(omegaSupplier.getAsDouble(), 2));
 
           // Convert to field relative speeds & send command
           ChassisSpeeds speeds =
@@ -147,7 +162,8 @@ public class DriveCommands {
       Drive drive,
       DoubleSupplier xSupplier,
       DoubleSupplier ySupplier,
-      Supplier<Rotation2d> rotationSupplier) {
+      Supplier<Rotation2d> rotationSupplier,
+      BooleanSupplier slowMode) {
 
     // Create PID controller
     ProfiledPIDController angleController =
@@ -163,10 +179,16 @@ public class DriveCommands {
     // Construct command
     return Commands.run(
             () -> {
+              double powerRatio = slowMode.getAsBoolean() ? slowPowerRatio : normalPowerRatio;
+
               // Get linear velocity
               Translation2d linearVelocity =
                   getSlewedVelocityTranslationFromJoysticks(
-                      drive, linearRateFilter, xSupplier.getAsDouble(), ySupplier.getAsDouble());
+                      drive,
+                      linearRateFilter,
+                      xSupplier.getAsDouble(),
+                      ySupplier.getAsDouble(),
+                      powerRatio);
 
               // Calculate angular speed
               double omega =

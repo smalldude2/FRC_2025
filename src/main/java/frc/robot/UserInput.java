@@ -25,7 +25,8 @@ public class UserInput {
                 rc.drive,
                 () -> -driveController.getLeftY(),
                 () -> -driveController.getLeftX(),
-                () -> -driveController.getRightX())
+                () -> -driveController.getRightX(),
+                () -> driveController.leftBumper().getAsBoolean())
             .withName("Drive Joysticks"));
 
     // Switch to X pattern when X button is pressed

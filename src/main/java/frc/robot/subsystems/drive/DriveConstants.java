@@ -49,8 +49,13 @@ public class DriveConstants {
         new Translation2d(-trackWidth.div(2.0).in(Meters), -wheelBase.div(2.0).in(Meters)),
       };
 
-  public static final double slewRateRatioTranslate = 2.0;
+  public static final double slewRateRatioTranslate = 10.5;
   public static final double slewRateRatioAngle = 4 * Math.PI;
+
+  // Reduction, Bigger = Slower
+  // The max speed gets divided by this number
+  public static final double normalPowerRatio = 1.0;
+  public static final double slowPowerRatio = 2.0;
 
   // TODO: Tune
   public static final boolean useSwerveSetpointGenerator = false;
