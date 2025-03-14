@@ -1,6 +1,6 @@
 package frc.robot.subsystems.climber;
 
-import static edu.wpi.first.units.Units.Rotations;
+import static edu.wpi.first.units.Units.DegreesPerSecond;
 import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.units.Units;
@@ -12,6 +12,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.climber.ClimberIO.RatchetState;
+import frc.robot.util.Elastic;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import org.littletonrobotics.junction.AutoLogOutput;
@@ -28,6 +29,9 @@ public class Climber extends SubsystemDM {
   private final Alert badHomeAlert =
       new Alert(
           "Climber home not set, reverse climber until limit switch is hit", AlertType.kWarning);
+  private final Elastic.Notification moveBadHome =
+      new Elastic.Notification(
+          Elastic.Notification.NotificationLevel.ERROR, "Climber not homed", "");
 
   @AutoLogOutput(key = "Climber/CurrentLimitHit")
   private int currentLimitCycles = 0;
@@ -75,16 +79,6 @@ public class Climber extends SubsystemDM {
       }
     }
 
-    // Handle reaching setpoint
-    boolean atClosedLoopSetpoint =
-        state == State.ClosedLoop
-            && Math.abs(
-                    climberInput.position.minus(climberInput.lastPositionSetpoint).in(Rotations))
-                < ClimberConstants.positionTolerance;
-    if (atClosedLoopSetpoint) {
-      state = State.Stopped;
-    }
-
     // Handle limit switches
     {
       if (climberInput.forwardLimitSwitch && state == State.Forward) {
@@ -102,6 +96,17 @@ public class Climber extends SubsystemDM {
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
       stop();
+    }
+
+    // Handle reaching setpoint
+    if (state == State.ClosedLoop) {
+      unlockRatchet();
+      if (climberInput.position.isNear(
+              climberInput.lastPositionSetpoint, ClimberConstants.positionTolerance)
+          && climberInput.velocity.isNear(
+              DegreesPerSecond.zero(), ClimberConstants.velocityTolerance)) {
+        stop();
+      }
     }
   }
 
@@ -147,8 +152,10 @@ public class Climber extends SubsystemDM {
   }
 
   public Command goToCommand(Angle len) {
-    return runOnce(() -> goToPosition(len))
-        .andThen(Commands.idle(this).until(() -> state == State.Stopped));
+    return runOnce(this::unlockRatchet)
+        .andThen(Commands.waitSeconds(0.25))
+        .andThen(startEnd(() -> goToPosition(len), this::stop).until(() -> state == State.Stopped))
+        .handleInterrupt(this::lockRatchet);
   }
 
   public Command stopCommand() {
@@ -176,13 +183,15 @@ public class Climber extends SubsystemDM {
     }
   }
 
-  public void goToPosition(Angle angle) {
+  private void goToPosition(Angle angle) {
     if (!hasOrigin) {
+      Elastic.sendNotification(moveBadHome);
+
       return;
     }
+    unlockRatchet();
 
-    // FIXME: need to implement controlling the latch here
-    // climberIO.goToPosition(angle);
+    climberIO.goToPosition(angle);
     state = State.ClosedLoop;
   }
 }

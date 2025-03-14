@@ -87,6 +87,9 @@ public class CoralIntakeIOFalcon implements CoralIntakeIO {
                   * 1023.0
                   * 10.0);
 
+          // intakeMotor.configMotionAcceleration(0);
+          // intakeMotor.configMotionCruiseVelocity(0);
+
           // intakeMotor.configAllSettings(TalonSRXConfiguration)
         });
 

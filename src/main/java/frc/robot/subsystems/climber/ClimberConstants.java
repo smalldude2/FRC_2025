@@ -2,27 +2,28 @@ package frc.robot.subsystems.climber;
 
 import static edu.wpi.first.units.Units.*;
 
-import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
 /** This file exports all the constants related to the climber subsystem */
 public class ClimberConstants {
-  public static final Voltage extend = Units.Volts.of(0.6 * 12.0);
-  public static final Voltage retract = Units.Volts.of(-0.6 * 12.0);
+  public static final Voltage extend = Volts.of(0.6 * 12.0);
+  public static final Voltage retract = Volts.of(-0.6 * 12.0);
   // Rotation range limits
-  public static final Distance topLimit = Units.Centimeters.of(90.0);
-  public static final Distance bottomLimit = Units.Centimeters.of(0.0);
+  public static final Angle climbPosition = Radians.of(8.3);
 
   // Rotation reduction constants
   public static final double gearRatio = 100;
   public static final double countsPerRev = 4 * 1024 * gearRatio;
-  public static final double positionTolerance = 0.1;
+  public static final Angle positionTolerance = Degrees.of(3);
+  public static final Angle integralZone = Degrees.of(50);
+  public static final AngularVelocity velocityTolerance = DegreesPerSecond.of(3);
 
   public static final double kP = 3.0; // Correction proportional to error
-  public static final double kI = 0.0; // Correction proportional to the sum of all error
+  public static final double kI = 0.02; // Correction proportional to the sum of all error
   public static final double kD = 0.0; // Correction proportional to change in error
   public static final double kS = 0.0; // Feedforward proportional to static friction
   public static final double kV = 0.0; // Feedforward proportional to velocity

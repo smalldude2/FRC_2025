@@ -7,6 +7,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
+import frc.robot.subsystems.climber.ClimberConstants;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -49,6 +50,8 @@ public class UserInput {
         .whileTrue(
             ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
                 rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
+
+    driveController.a().whileTrue(rc.climber.goToCommand(ClimberConstants.climbPosition));
   }
 
   public static void configureOperatorButtonBindings(

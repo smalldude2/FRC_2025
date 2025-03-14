@@ -23,7 +23,6 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.Servo;
-import frc.robot.subsystems.intake.coral.CoralIntakeConstants;
 
 /** IO implementation for real SRX motor controller */
 public class ClimberIOFalcon implements ClimberIO {
@@ -106,7 +105,14 @@ public class ClimberIOFalcon implements ClimberIO {
                   / 12.0
                   * 1023.0
                   * 10.0);
-          // intakeMotor.configAllSettings(TalonSRXConfiguration)
+
+          climberMotor.config_IntegralZone(
+              0, ClimberConstants.integralZone.in(Rotations) * ClimberConstants.countsPerRev);
+
+          // climberMotor.configMotionAcceleration(0);
+          // climberMotor.configMotionCruiseVelocity(0);
+
+          // climberMotor.configAllSettings(TalonSRXConfiguration)
         });
 
     // Display an alert on the dash board if the motor controller returned an error
@@ -175,9 +181,9 @@ public class ClimberIOFalcon implements ClimberIO {
 
   @Override
   public void goToPosition(Angle pos) {
-    double setpoint = pos.in(Rotations) * CoralIntakeConstants.countsPerRev;
+    double setpoint = pos.in(Rotations) * ClimberConstants.countsPerRev;
 
-    climberMotor.set(ControlMode.MotionMagic, setpoint);
+    climberMotor.set(ControlMode.Position, setpoint);
 
     lastClosedLoopSetpoint = pos;
   }
