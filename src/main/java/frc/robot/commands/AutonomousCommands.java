@@ -15,40 +15,43 @@ public class AutonomousCommands {
 
     NamedCommands.registerCommand(
         "CoralLevel3",
-        rc.drive
-            .stopCommand()
-            .andThen(
+        new HoldLastPose(rc.drive)
+            .withDeadline(
                 ReefScapeCommands.Coral.scoreCoralLevel3(
                     rc.elevator, rc.endEffector, rc.coralIntake)));
 
     NamedCommands.registerCommand(
         "CoralLevel2",
-        rc.drive
-            .stopCommand()
-            .andThen(
+        new HoldLastPose(rc.drive)
+            .withDeadline(
                 ReefScapeCommands.Coral.scoreCoralLevel2(
                     rc.elevator, rc.endEffector, rc.coralIntake)));
+    NamedCommands.registerCommand(
+        "PreCoralLevel4", ReefScapeCommands.Coral.positionCoralLevel4(rc.elevator, rc.endEffector));
+
+    NamedCommands.registerCommand(
+        "PreCoralLevel3", ReefScapeCommands.Coral.positionCoralLevel3(rc.elevator, rc.endEffector));
+
+    NamedCommands.registerCommand(
+        "PreCoralLevel2", ReefScapeCommands.Coral.positionCoralLevel2(rc.elevator, rc.endEffector));
 
     NamedCommands.registerCommand(
         "HumanPlayerCoral",
-        rc.drive
-            .stopCommand()
-            .andThen(
+        new HoldLastPose(rc.drive)
+            .withDeadline(
                 ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake)));
 
     NamedCommands.registerCommand(
         "AlgaeLoad3",
-        rc.drive
-            .stopCommand()
-            .andThen(
+        new HoldLastPose(rc.drive)
+            .withDeadline(
                 ReefScapeCommands.Algae.loadAlgaeLevel3(
                     rc.elevator, rc.endEffector, rc.algaeIntake)));
 
     NamedCommands.registerCommand(
         "AlgaeLoad2",
-        rc.drive
-            .stopCommand()
-            .andThen(
+        new HoldLastPose(rc.drive)
+            .withDeadline(
                 ReefScapeCommands.Algae.loadAlgaeLevel2(
                     rc.elevator, rc.endEffector, rc.algaeIntake)));
 
@@ -56,5 +59,10 @@ public class AutonomousCommands {
         "Home",
         new HoldLastPose(rc.drive)
             .withDeadline(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector)));
+
+    NamedCommands.registerCommand(
+        "HomeNoHold", ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));
+
+    NamedCommands.registerCommand("Hold", new HoldLastPose(rc.drive));
   }
 }

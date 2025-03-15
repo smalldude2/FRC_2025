@@ -96,6 +96,8 @@ public class UserInput {
         .whileTrue(
             ReefScapeCommands.Algae.goToProcessorAndScore(
                 rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+
+    operatorController.povDown().onTrue(rc.elevator.homeCommand());
   }
 
   public static void configureOperatorOverrideButtonBindings(

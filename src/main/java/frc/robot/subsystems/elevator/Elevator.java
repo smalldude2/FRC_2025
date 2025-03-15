@@ -93,9 +93,11 @@ public class Elevator extends SubsystemDM {
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
-      stop();
-      state = State.Homing;
-      badHomeAlert.set(false);
+      if (state != State.Homing) {
+        stop();
+      }
+      // state = State.Homing;
+      // badHomeAlert.set(false);
 
       // ---- No other code in periodic below this runs while disabled ----
       return;

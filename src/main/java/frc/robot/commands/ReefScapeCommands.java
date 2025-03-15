@@ -52,6 +52,35 @@ public class ReefScapeCommands {
           .withName("CoralLevel2");
     }
 
+    public static Command positionCoral(
+        Distance elevatorPosition,
+        Angle endEffectorAngle,
+        Elevator elevator,
+        EndEffector endEffector) {
+      return endEffector
+          .goToCommand(endEffectorAngle)
+          .andThen(elevator.goToCommand(elevatorPosition))
+          .withName("PreCoralLevel");
+    }
+
+    public static Command positionCoralLevel4(Elevator elevator, EndEffector endEffector) {
+      return ReefScapeCommands.Coral.positionCoral(
+              Meters.of(1.208), Degrees.of(-17), elevator, endEffector)
+          .withName("PreCoralLevel4");
+    }
+
+    public static Command positionCoralLevel3(Elevator elevator, EndEffector endEffector) {
+      return ReefScapeCommands.Coral.positionCoral(
+              Meters.of(.63), Degrees.of(-17), elevator, endEffector)
+          .withName("PreCoralLevel3");
+    }
+
+    public static Command positionCoralLevel2(Elevator elevator, EndEffector endEffector) {
+      return ReefScapeCommands.Coral.positionCoral(
+              Meters.of(0.18), Degrees.of(-17), elevator, endEffector)
+          .withName("PreCoralLevel2");
+    }
+
     public static Command loadCoral(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return Commands.parallel(
@@ -132,6 +161,11 @@ public class ReefScapeCommands {
         .goToCommand(Meters.of(0))
         .andThen(endEffector.goToCommand(EndEffectorConstants.topLimit))
         .withName("HomeRobot");
+  }
+
+  public static Command homeRobotForEnable(
+      Elevator elevator, EndEffector endEffector, Climber climber) {
+    return climber.retractCommand();
   }
 
   /** Homes Elevator, End Effector, and Climber */

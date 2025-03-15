@@ -173,7 +173,7 @@ public class DriveConstants {
 
   public static final PPHolonomicDriveController poseController =
       new PPHolonomicDriveController(
-          new PIDConstants(5.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0));
+          new PIDConstants(7.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0));
 
   public static final DriveTrainSimulationConfig mapleSimConfig =
       DriveTrainSimulationConfig.Default()

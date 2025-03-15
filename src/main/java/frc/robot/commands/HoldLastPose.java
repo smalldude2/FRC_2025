@@ -1,19 +1,22 @@
 package frc.robot.commands;
 
+import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.drive.Drive;
-import frc.robot.subsystems.drive.DriveConstants;
 
 public class HoldLastPose extends Command {
   private final Drive drive;
-  private final PPHolonomicDriveController controller = DriveConstants.poseController;
+  private final PPHolonomicDriveController controller =
+      new PPHolonomicDriveController(
+          new PIDConstants(3.0, 0.0, 0.0), new PIDConstants(3.0, 0.0, 0.0));
   private PathPlannerTrajectoryState goal;
 
   public HoldLastPose(Drive drive) {
     this.drive = drive;
+    addRequirements(drive);
   }
 
   @Override
