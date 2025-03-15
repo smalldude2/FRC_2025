@@ -19,7 +19,8 @@ import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
 import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
 import static frc.robot.subsystems.drive.DriveConstants.maxSwerveRotationRate;
 import static frc.robot.subsystems.drive.DriveConstants.moduleTranslations;
-import static frc.robot.subsystems.drive.DriveConstants.odometryNoise;
+import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseAngle;
+import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseTranslate;
 import static frc.robot.subsystems.drive.DriveConstants.ppConfig;
 import static frc.robot.subsystems.drive.DriveConstants.useSwerveSetpointGenerator;
 import static frc.robot.subsystems.drive.DriveConstants.visionNoise;
@@ -108,7 +109,7 @@ public class Drive extends SubsystemDM {
           rawGyroRotation,
           lastModulePositions,
           new Pose2d(),
-          VecBuilder.fill(odometryNoise, odometryNoise, odometryNoise),
+          VecBuilder.fill(odometryNoiseTranslate, odometryNoiseTranslate, odometryNoiseAngle),
           VecBuilder.fill(visionNoise, visionNoise, visionNoise));
 
   private static List<Pose2d> APRIL_TAGS =
@@ -176,7 +177,7 @@ public class Drive extends SubsystemDM {
         this::runVelocity,
         // PIDs for path following
         new PPHolonomicDriveController(
-            new PIDConstants(5.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0)),
+            new PIDConstants(7.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0)),
         // Robot config defined on DriveConstants
         ppConfig,
         // Predicate indicating when path need to be mirrored

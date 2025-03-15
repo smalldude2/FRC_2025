@@ -129,6 +129,7 @@ public class RobotContainer {
     buildAssemblies();
 
     // Set up auto routines
+    AutonomousCommands.registerNamedCommands(this);
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
     // Set up development auto routines (mainly sysid)
@@ -144,7 +145,6 @@ public class RobotContainer {
     UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     DashboardCommands.registerDashboardCommands(this);
-    AutonomousCommands.registerNamedCommands(this);
 
     PathfindingCommands.addPathsToTelemetry();
 
@@ -194,9 +194,9 @@ public class RobotContainer {
     // Vision Subsystem
     vision =
         new Vision(
-            drive::addVisionMeasurement,
-            new VisionIOLimelight(camera0Name, drive::getRotation),
-            new VisionIOLimelight(camera1Name, drive::getRotation));
+            drive::addVisionMeasurement, new VisionIOLimelight(camera0Name, drive::getRotation)
+            // new VisionIOLimelight(camera1Name, drive::getRotation)
+            );
 
     // Elevator Subsystem
     elevator = new Elevator(new ElevatorIOFalcon());
