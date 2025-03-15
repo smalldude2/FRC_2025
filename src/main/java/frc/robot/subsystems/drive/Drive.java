@@ -21,13 +21,12 @@ import static frc.robot.subsystems.drive.DriveConstants.maxSwerveRotationRate;
 import static frc.robot.subsystems.drive.DriveConstants.moduleTranslations;
 import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseAngle;
 import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseTranslate;
+import static frc.robot.subsystems.drive.DriveConstants.poseController;
 import static frc.robot.subsystems.drive.DriveConstants.ppConfig;
 import static frc.robot.subsystems.drive.DriveConstants.useSwerveSetpointGenerator;
 import static frc.robot.subsystems.drive.DriveConstants.visionNoise;
 
 import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.config.PIDConstants;
-import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.pathplanner.lib.pathfinding.Pathfinding;
 import com.pathplanner.lib.util.DriveFeedforwards;
 import com.pathplanner.lib.util.PathPlannerLogging;
@@ -69,6 +68,7 @@ import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.util.LocalADStarAK;
 import frc.robot.util.SubsystemDM;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Consumer;
@@ -118,6 +118,8 @@ public class Drive extends SubsystemDM {
           .collect(Collectors.toList());
 
   private final Consumer<Pose2d> resetSimulationPoseCallback;
+
+  private Optional<Pose2d> lastTrajTarget = Optional.empty();
 
   public Drive(
       GyroIO gyroIO,
@@ -176,8 +178,7 @@ public class Drive extends SubsystemDM {
         this::getChassisSpeeds,
         this::runVelocity,
         // PIDs for path following
-        new PPHolonomicDriveController(
-            new PIDConstants(7.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0)),
+        poseController,
         // Robot config defined on DriveConstants
         ppConfig,
         // Predicate indicating when path need to be mirrored
@@ -199,6 +200,7 @@ public class Drive extends SubsystemDM {
     // Allows pathplanner to put the current trajectory setpoint on our telemetry
     PathPlannerLogging.setLogTargetPoseCallback(
         (targetPose) -> {
+          lastTrajTarget = Optional.of(targetPose);
           field2d.getObject("TrajectorySetpoint").setPose(targetPose);
           Logger.recordOutput("Odometry/TrajectorySetpoint", targetPose);
         });
@@ -349,6 +351,10 @@ public class Drive extends SubsystemDM {
     Logger.recordOutput("SwerveStates/SetpointsOptimized", setpointStates);
   }
 
+  public Optional<Pose2d> getLastTrajTarget() {
+    return lastTrajTarget;
+  }
+
   /** Runs the drive in a straight line with the specified drive output. */
   public void runCharacterization(Voltage output) {
     for (int i = 0; i < 4; i++) {
@@ -413,7 +419,7 @@ public class Drive extends SubsystemDM {
 
   /** Returns the module states (turn angles and drive velocities) for all of the modules. */
   @AutoLogOutput(key = "SwerveStates/Measured")
-  private SwerveModuleState[] getModuleStates() {
+  public SwerveModuleState[] getModuleStates() {
     SwerveModuleState[] states = new SwerveModuleState[4];
     for (int i = 0; i < 4; i++) {
       states[i] = modules[i].getState();
@@ -422,7 +428,7 @@ public class Drive extends SubsystemDM {
   }
 
   /** Returns the module positions (turn angles and drive positions) for all of the modules. */
-  private SwerveModulePosition[] getModulePositions() {
+  public SwerveModulePosition[] getModulePositions() {
     SwerveModulePosition[] states = new SwerveModulePosition[4];
     for (int i = 0; i < 4; i++) {
       states[i] = modules[i].getPosition();
@@ -432,7 +438,7 @@ public class Drive extends SubsystemDM {
 
   /** Returns the measured chassis speeds of the robot. */
   @AutoLogOutput(key = "SwerveChassisSpeeds/Measured")
-  private ChassisSpeeds getChassisSpeeds() {
+  public ChassisSpeeds getChassisSpeeds() {
     return kinematics.toChassisSpeeds(getModuleStates());
   }
 

@@ -8,9 +8,8 @@ public class AutonomousCommands {
 
     NamedCommands.registerCommand(
         "CoralLevel4",
-        rc.drive
-            .stopCommand()
-            .andThen(
+        new HoldLastPose(rc.drive)
+            .withDeadline(
                 ReefScapeCommands.Coral.scoreCoralLevel4(
                     rc.elevator, rc.endEffector, rc.coralIntake)));
 
@@ -55,6 +54,7 @@ public class AutonomousCommands {
 
     NamedCommands.registerCommand(
         "Home",
-        rc.drive.stopCommand().andThen(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector)));
+        new HoldLastPose(rc.drive)
+            .withDeadline(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector)));
   }
 }
