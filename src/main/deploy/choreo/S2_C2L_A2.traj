@@ -16,9 +16,9 @@
  },
  "params":{
   "waypoints":[
-    {"x":{"exp":"7.136738300323486 m", "val":7.136738300323486}, "y":{"exp":"3.9859273433685303 m", "val":3.9859273433685303}, "heading":{"exp":"3.141592653589793 rad", "val":3.141592653589793}, "intervals":17, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"6.094844341278076 m", "val":6.094844341278076}, "y":{"exp":"3.8485348224639893 m", "val":3.8485348224639897}, "heading":{"exp":"3.141592653589793 rad", "val":3.141592653589793}, "intervals":5, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"6.094844341278076 m", "val":6.094844341278076}, "y":{"exp":"4.00882625579834 m", "val":4.00882625579834}, "heading":{"exp":"3.141592653589793 rad", "val":3.141592653589793}, "intervals":59, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"7.136738300323486 m", "val":7.136738300323486}, "y":{"exp":"3.9859273433685303 m", "val":3.9859273433685303}, "heading":{"exp":"3.141592653589793 rad", "val":3.141592653589793}, "intervals":10, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"6.094844341278076 m", "val":6.094844341278076}, "y":{"exp":"3.8485348224639893 m", "val":3.8485348224639897}, "heading":{"exp":"3.141592653589793 rad", "val":3.141592653589793}, "intervals":4, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"6.094844341278076 m", "val":6.094844341278076}, "y":{"exp":"4.00882625579834 m", "val":4.00882625579834}, "heading":{"exp":"3.141592653589793 rad", "val":3.141592653589793}, "intervals":30, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
     {"x":{"exp":"6.346730709075928 m", "val":6.346730709075928}, "y":{"exp":"0.4709668457508087 m", "val":0.4709668457508087}, "heading":{"exp":"-1.5707963267948966 rad", "val":-1.5707963267948966}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
   "constraints":[
     {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},

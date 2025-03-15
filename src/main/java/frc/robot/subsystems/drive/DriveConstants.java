@@ -32,7 +32,7 @@ import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
 import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 
 public class DriveConstants {
-  public static final LinearVelocity maxSpeedMetersPerSec = MetersPerSecond.of(5.25); // Mk4n
+  public static final LinearVelocity maxSpeedMetersPerSec = MetersPerSecond.of(4.0); // Mk4n
   // public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
   public static final double angularSpeedLimitFraction = 0.4;
   public static final Frequency odometryFrequency = Hertz.of(100.0); // Hz
@@ -55,7 +55,7 @@ public class DriveConstants {
   // Reduction, Bigger = Slower
   // The max speed gets divided by this number
   public static final double normalPowerRatio = 1.0;
-  public static final double slowPowerRatio = 2.0;
+  public static final double slowPowerRatio = 5.0;
 
   // TODO: Tune
   public static final boolean useSwerveSetpointGenerator = false;
@@ -89,7 +89,7 @@ public class DriveConstants {
 
   // Drive motor configuration
   public static final Current driveMotorCurrentLimit = Amp.of(50);
-  public static final Distance wheelRadiusMeters = Inches.of(1.884);
+  public static final Distance wheelRadiusMeters = Inches.of(1.927);
   // public static final double driveMotorReduction = 6.75; // MK4i L2 gear ratio
   public static final double driveMotorReduction = 5.9; // MK4n L2 gear ratio
   public static final DCMotor driveGearbox = DCMotor.getNEO(1);
@@ -143,7 +143,7 @@ public class DriveConstants {
   public static final double turnPIDMaxInput = 2 * Math.PI; // Radians
 
   // PathPlanner configuration
-  public static final Mass robotMassKg = Kilogram.of(74.088);
+  public static final Mass robotMassKg = Pounds.of(135);
   public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(6.883);
   public static final double wheelCOF = 1.2;
   public static final RobotConfig ppConfig =
