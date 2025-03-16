@@ -9,8 +9,9 @@ import frc.robot.subsystems.drive.Drive;
 
 public class HoldLastPose extends Command {
   private final Drive drive;
-  private final PPHolonomicDriveController controller = new PPHolonomicDriveController(
-      new PIDConstants(3.0, 0.0, 0.0), new PIDConstants(3.0, 0.0, 0.0));
+  private final PPHolonomicDriveController controller =
+      new PPHolonomicDriveController(
+          new PIDConstants(3.0, 0.0, 0.0), new PIDConstants(3.0, 0.0, 0.0));
   private PathPlannerTrajectoryState goal;
 
   public HoldLastPose(Drive drive) {
