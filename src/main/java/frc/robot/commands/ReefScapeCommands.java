@@ -25,8 +25,9 @@ public class ReefScapeCommands {
         EndEffector endEffector,
         CoralIntake intake) {
       return endEffector
-          .goToCommand(endEffectorAngle)
-          .andThen(elevator.goToCommand(elevatorPosition))
+          .goToCommand(Degrees.zero())
+          .alongWith(elevator.goToCommand(elevatorPosition))
+          .andThen(endEffector.goToCommand(endEffectorAngle))
           .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
           .withName("CoralLevel");
     }
@@ -58,8 +59,8 @@ public class ReefScapeCommands {
         Elevator elevator,
         EndEffector endEffector) {
       return endEffector
-          .goToCommand(endEffectorAngle)
-          .andThen(elevator.goToCommand(elevatorPosition))
+          .goToCommand(Degrees.zero())
+          .alongWith(elevator.goToCommand(elevatorPosition))
           .withName("PreCoralLevel");
     }
 

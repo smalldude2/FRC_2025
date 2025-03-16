@@ -31,9 +31,9 @@ public class EndEffectorConstants {
   // Motion profiling constants
   // FIXME: Find a better way to repersent jerk
   public static final Velocity<AngularAccelerationUnit> jerkLimit =
-      RadiansPerSecondPerSecond.of(6.0).per(Second);
-  public static final AngularAcceleration accelerationLimit = RadiansPerSecondPerSecond.of(3.0);
-  public static final AngularVelocity velocityLimit = RadiansPerSecond.of(1.5);
+      RadiansPerSecondPerSecond.of(60.0).per(Second);
+  public static final AngularAcceleration accelerationLimit = RadiansPerSecondPerSecond.of(10);
+  public static final AngularVelocity velocityLimit = RadiansPerSecond.of(5);
 
   // Sysid Constants
   public static final double kP = 6.0; // Correction proportional to error
