@@ -8,8 +8,8 @@
     {"x":4.519559383392334, "y":1.2878507375717163, "heading":2.1384631180768703, "intervals":51, "split":false, "fixTranslation":true, "fixHeading":false, "overrideIntervals":false},
     {"x":2.0032567977905273, "y":1.3234553337097168, "heading":-2.199592519409856, "intervals":19, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
     {"x":1.151136040687561, "y":1.0861852169036863, "heading":-2.199592519409856, "intervals":19, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":1.731594443321228, "y":1.6410795450210571, "heading":-2.199592519409856, "intervals":49, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":2.1906490325927734, "y":3.4589650630950928, "heading":0.2879815543973708, "intervals":26, "split":true, "fixTranslation":true, "fixHeading":false, "overrideIntervals":false},
+    {"x":1.731594443321228, "y":1.6410795450210571, "heading":-2.199592519409856, "intervals":49, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":2.1906490325927734, "y":3.4589650630950928, "heading":0.2879815543973708, "intervals":26, "split":false, "fixTranslation":true, "fixHeading":false, "overrideIntervals":false},
     {"x":2.9142181873321533, "y":3.869839668273926, "heading":0.0, "intervals":7, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
   "constraints":[
     {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
@@ -29,8 +29,8 @@
     {"x":{"exp":"4.519559383392334 m", "val":4.519559383392334}, "y":{"exp":"1.2878507375717163 m", "val":1.2878507375717163}, "heading":{"exp":"2.1384631180768703 rad", "val":2.1384631180768703}, "intervals":51, "split":false, "fixTranslation":true, "fixHeading":false, "overrideIntervals":false},
     {"x":{"exp":"2.0032567977905273 m", "val":2.0032567977905273}, "y":{"exp":"1.3234553337097168 m", "val":1.3234553337097168}, "heading":{"exp":"-2.199592519409856 rad", "val":-2.199592519409856}, "intervals":19, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
     {"x":{"exp":"1.151136040687561 m", "val":1.151136040687561}, "y":{"exp":"1.0861852169036865 m", "val":1.0861852169036863}, "heading":{"exp":"-2.199592519409856 rad", "val":-2.199592519409856}, "intervals":19, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"1.731594443321228 m", "val":1.731594443321228}, "y":{"exp":"1.6410795450210571 m", "val":1.6410795450210571}, "heading":{"exp":"-2.199592519409856 rad", "val":-2.199592519409856}, "intervals":49, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"2.1906490325927734 m", "val":2.1906490325927734}, "y":{"exp":"3.4589650630950928 m", "val":3.4589650630950928}, "heading":{"exp":"0.2879815543973708 rad", "val":0.2879815543973708}, "intervals":26, "split":true, "fixTranslation":true, "fixHeading":false, "overrideIntervals":false},
+    {"x":{"exp":"1.731594443321228 m", "val":1.731594443321228}, "y":{"exp":"1.6410795450210571 m", "val":1.6410795450210571}, "heading":{"exp":"-2.199592519409856 rad", "val":-2.199592519409856}, "intervals":49, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"2.1906490325927734 m", "val":2.1906490325927734}, "y":{"exp":"3.4589650630950928 m", "val":3.4589650630950928}, "heading":{"exp":"0.2879815543973708 rad", "val":0.2879815543973708}, "intervals":26, "split":false, "fixTranslation":true, "fixHeading":false, "overrideIntervals":false},
     {"x":{"exp":"2.9142181873321533 m", "val":2.9142181873321533}, "y":{"exp":"3.869839668273926 m", "val":3.869839668273926}, "heading":{"exp":"0 rad", "val":0.0}, "intervals":7, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
   "constraints":[
     {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
@@ -298,7 +298,7 @@
     {"t":7.39805, "x":2.91006, "y":3.86886, "heading":-0.00178, "vx":0.17787, "vy":0.04184, "omega":0.05119, "ax":-3.80402, "ay":-0.89965, "alpha":-1.11269, "fx":[-56.20572,-59.49709,-59.74214,-57.49407], "fy":[-21.42228,-8.78831,-7.13333,-17.74585]},
     {"t":7.42142, "x":2.91318, "y":3.8696, "heading":-0.00059, "vx":0.08898, "vy":0.02082, "omega":0.02519, "ax":-3.80782, "ay":-0.89094, "alpha":-1.07781, "fx":[-56.3604,-59.50385,-59.73991,-57.56728], "fy":[-21.03259,-8.79719,-7.20113,-17.52578]},
     {"t":7.44479, "x":2.91422, "y":3.86984, "heading":0.0, "vx":0.0, "vy":0.0, "omega":0.0, "ax":0.0, "ay":0.0, "alpha":0.0, "fx":[0.0,0.0,0.0,0.0], "fy":[0.0,0.0,0.0,0.0]}],
-  "splits":[0,50,134,153,214]
+  "splits":[0,50,134,153,172]
  },
  "events":[]
 }

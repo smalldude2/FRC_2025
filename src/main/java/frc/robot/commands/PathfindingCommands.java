@@ -34,7 +34,7 @@ public class PathfindingCommands {
   private static final PathConstraints CONSTRAINTS =
       new PathConstraints(2.0, 2.0, 2 * Math.PI, 4 * Math.PI);
   private static final PathConstraints CONSTRAINTS_SLOW =
-      new PathConstraints(0.2, 1.0, 2 * Math.PI, 4 * Math.PI);
+      new PathConstraints(0.4, 1.0, 2 * Math.PI, 4 * Math.PI);
   private static final Distance LINEUP_DISTANCE = Centimeters.of(60);
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
@@ -126,6 +126,7 @@ public class PathfindingCommands {
               }
             },
             Set.of(drive))
+        .andThen(new HoldLastPose(drive))
         .withName("driveToNearest");
   }
 

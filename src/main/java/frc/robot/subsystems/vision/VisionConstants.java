@@ -46,10 +46,15 @@ public class VisionConstants {
 
   // Standard deviation multipliers for each camera
   // (Adjust to trust some cameras more than others)
-  public static double[] cameraStdDevFactors =
+  public static double[] cameraStdDevFactorsTranslate =
       new double[] {
         1.0, // Camera 0
         2.5 // Camera 1
+      };
+  public static double[] cameraStdDevFactorsAngle =
+      new double[] {
+        1.0, // Camera 0
+        Double.POSITIVE_INFINITY // Camera 1
       };
 
   // Multipliers to apply for MegaTag 2 observations

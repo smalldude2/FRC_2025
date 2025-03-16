@@ -16,7 +16,8 @@ package frc.robot.subsystems.vision;
 import static frc.robot.subsystems.vision.VisionConstants.angularStdDevBaseline;
 import static frc.robot.subsystems.vision.VisionConstants.angularStdDevMegatag2Factor;
 import static frc.robot.subsystems.vision.VisionConstants.aprilTagLayout;
-import static frc.robot.subsystems.vision.VisionConstants.cameraStdDevFactors;
+import static frc.robot.subsystems.vision.VisionConstants.cameraStdDevFactorsAngle;
+import static frc.robot.subsystems.vision.VisionConstants.cameraStdDevFactorsTranslate;
 import static frc.robot.subsystems.vision.VisionConstants.linearStdDevBaseline;
 import static frc.robot.subsystems.vision.VisionConstants.linearStdDevMegatag2Factor;
 import static frc.robot.subsystems.vision.VisionConstants.maxAmbiguity;
@@ -145,9 +146,9 @@ public class Vision extends SubsystemDM {
           linearStdDev *= linearStdDevMegatag2Factor;
           angularStdDev *= angularStdDevMegatag2Factor;
         }
-        if (cameraIndex < cameraStdDevFactors.length) {
-          linearStdDev *= cameraStdDevFactors[cameraIndex];
-          angularStdDev *= cameraStdDevFactors[cameraIndex];
+        if (cameraIndex < cameraStdDevFactorsTranslate.length) {
+          linearStdDev *= cameraStdDevFactorsTranslate[cameraIndex];
+          angularStdDev *= cameraStdDevFactorsAngle[cameraIndex];
         }
 
         Vector<N3> stdDevs;
