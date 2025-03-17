@@ -1,6 +1,8 @@
 package frc.robot.subsystems.elevator;
 
-import static edu.wpi.first.units.Units.*;
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Rotation3d;
@@ -146,6 +148,13 @@ public class Elevator extends SubsystemDM {
     if (state == State.ClosedLoop) {
       if (assembly.isAtSetpoint(ElevatorConstants.closedLoopSetpointTolerance)) {
         state = State.Stopped;
+      }
+
+      var setpoint = assembly.getIdealSetpoint();
+      if (setpoint.isPresent()
+          && elevatorInputs.reverseLimitSwitch
+          && setpoint.get().lt(elevatorInputs.position)) {
+        stop();
       }
     }
   }

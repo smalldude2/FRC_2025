@@ -143,6 +143,10 @@ public class Assembly<PosUnit extends Unit> {
     Logger.recordOutput(name + "/LastSetpoint", Double.NaN);
   }
 
+  public Optional<Measure<PosUnit>> getIdealSetpoint() {
+    return idealSetpoint;
+  }
+
   /**
    * Returns true when the observed position of this assambly is within `tolerance` of the ideal
    * setpoint
