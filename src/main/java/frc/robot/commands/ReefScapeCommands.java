@@ -166,7 +166,11 @@ public class ReefScapeCommands {
 
   public static Command homeRobotForEnable(
       Elevator elevator, EndEffector endEffector, Climber climber) {
-    return climber.retractCommand();
+    return climber
+        .retractCommand()
+        // Put end effector into closed mode on enable
+        .alongWith(
+            Commands.runOnce(() -> endEffector.setAngle(endEffector.getAngle()), endEffector));
   }
 
   /** Homes Elevator, End Effector, and Climber */
