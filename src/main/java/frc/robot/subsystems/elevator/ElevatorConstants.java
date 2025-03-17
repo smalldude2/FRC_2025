@@ -29,23 +29,23 @@ public class ElevatorConstants {
   // Motion profiling constants
   // FIXME: Find a better way to repersent jerk
   public static final Velocity<LinearAccelerationUnit> jerkLimit =
-      MetersPerSecondPerSecond.of(10.0).per(Second);
-  public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(2.5);
-  public static final LinearVelocity velocityLimit = MetersPerSecond.of(0.4);
+      MetersPerSecondPerSecond.of(12.5).per(Second);
+  public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(3.125);
+  public static final LinearVelocity velocityLimit = MetersPerSecond.of(0.5);
 
   // Sysid Constants
-  public static final double kP = 57.991;
+  public static final double kP = 22.437;
   public static final double kI = 0.0;
   public static final double kD = 0.0;
-  public static final double kS = 0.1507;
-  public static final double kV = 24.76;
-  public static final double kA = 0.35156;
-  public static final double kG = 0.09184;
+  public static final double kS = 0.084147;
+  public static final double kV = 20.734;
+  public static final double kA = 0.22083;
+  public static final double kG = 0.19453;
 
   // Rotation reduction constants
   // FIXME: incorrect ratio 42inch goes 45 inch 7.45;
   public static final double elevatorRotationsPerMeters = 6.95;
-  public static final double gearRatio = 36;
+  public static final double gearRatio = 36.0 / 24.0 * 18.0;
   public static final double motorRotationsPerMeter = gearRatio * elevatorRotationsPerMeters;
 
   // Current limits
