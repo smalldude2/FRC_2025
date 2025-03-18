@@ -105,7 +105,9 @@ public class Elevator extends SubsystemDM {
       return;
     }
 
-    assembly.periodic();
+    if (state != State.Homing) {
+      assembly.periodic();
+    }
 
     // Handle current limiting
     if (elevatorInputs.connected) {
@@ -127,10 +129,15 @@ public class Elevator extends SubsystemDM {
           badHomeAlert.set(true);
         }
 
+        // Are we done homing?
         if (elevatorInputs.reverseLimitSwitch || currentLimitHit) {
           elevatorIO.setHome();
           stop();
-          state = State.Stopped;
+
+          if (assembly.getIdealSetpoint().isPresent()) {
+            Log.log("Going to queued Elevator Setpoint");
+            state = State.ClosedLoop;
+          }
         } else {
           // Not yet homed
         }
@@ -155,6 +162,7 @@ public class Elevator extends SubsystemDM {
           && elevatorInputs.reverseLimitSwitch
           && setpoint.get().lt(elevatorInputs.position)) {
         stop();
+        Log.log("Elevator hit limit switch in closed loop mode");
       }
     }
   }
@@ -169,12 +177,6 @@ public class Elevator extends SubsystemDM {
    * @param dist The new setpoint
    */
   public void setHeight(Distance dist) {
-    // Setpoint control doesn't work until homing is complete
-    // Make sure a setpoint call doesn't inadvertently cancel a homing sequence
-    if (state == State.Homing) {
-      return;
-    }
-
     dist =
         Meters.of(
             MathUtil.clamp(
@@ -184,7 +186,11 @@ public class Elevator extends SubsystemDM {
 
     assembly.updateSetpoint(dist);
 
-    state = State.ClosedLoop;
+    // Setpoint control doesn't work until homing is complete
+    // Make sure a setpoint call doesn't inadvertently cancel a homing sequence
+    if (state != State.Homing) {
+      state = State.ClosedLoop;
+    }
   }
 
   /**
@@ -211,7 +217,9 @@ public class Elevator extends SubsystemDM {
   }
 
   private void setOpenLoop(Voltage voltage) {
-    assembly.clearSetpoint();
+    if (state != State.Homing) {
+      assembly.clearSetpoint();
+    }
     elevatorIO.setOpenLoop(voltage);
 
     double volts = voltage.in(Volts);
