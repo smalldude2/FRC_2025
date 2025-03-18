@@ -3,8 +3,8 @@ package frc.robot.commands.custom;
 import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
 import frc.robot.subsystems.drive.Drive;
 
-public class HoldLastPoseCommand extends GoToPoseCommand {
-  public HoldLastPoseCommand(Drive drive) {
+public class HoldLastPathPlannerPoseCommand extends HoldPoseCommand {
+  public HoldLastPathPlannerPoseCommand(Drive drive) {
     super(drive, null);
   }
 

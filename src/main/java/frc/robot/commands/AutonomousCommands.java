@@ -1,29 +1,34 @@
 package frc.robot.commands;
 
+import static edu.wpi.first.units.Units.Centimeters;
+
 import com.pathplanner.lib.auto.NamedCommands;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
 import frc.robot.RobotContainer;
-import frc.robot.commands.custom.HoldLastPoseCommand;
+import frc.robot.commands.custom.HoldAdvancePoseCommand;
+import frc.robot.commands.custom.HoldLastPathPlannerPoseCommand;
 
 public class AutonomousCommands {
   public static void registerNamedCommands(RobotContainer rc) {
 
     NamedCommands.registerCommand(
         "CoralLevel4",
-        new HoldLastPoseCommand(rc.drive)
+        new HoldLastPathPlannerPoseCommand(rc.drive)
             .withDeadline(
                 ReefScapeCommands.Coral.scoreCoralLevel4(
                     rc.elevator, rc.endEffector, rc.coralIntake)));
 
     NamedCommands.registerCommand(
         "CoralLevel3",
-        new HoldLastPoseCommand(rc.drive)
+        new HoldLastPathPlannerPoseCommand(rc.drive)
             .withDeadline(
                 ReefScapeCommands.Coral.scoreCoralLevel3(
                     rc.elevator, rc.endEffector, rc.coralIntake)));
 
     NamedCommands.registerCommand(
         "CoralLevel2",
-        new HoldLastPoseCommand(rc.drive)
+        new HoldLastPathPlannerPoseCommand(rc.drive)
             .withDeadline(
                 ReefScapeCommands.Coral.scoreCoralLevel2(
                     rc.elevator, rc.endEffector, rc.coralIntake)));
@@ -38,32 +43,45 @@ public class AutonomousCommands {
 
     NamedCommands.registerCommand(
         "HumanPlayerCoral",
-        new HoldLastPoseCommand(rc.drive)
+        new HoldLastPathPlannerPoseCommand(rc.drive)
             .withDeadline(
                 ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake)));
 
     NamedCommands.registerCommand(
         "AlgaeLoad3",
-        new HoldLastPoseCommand(rc.drive)
+        new HoldLastPathPlannerPoseCommand(rc.drive)
             .withDeadline(
                 ReefScapeCommands.Algae.loadAlgaeLevel3(
                     rc.elevator, rc.endEffector, rc.algaeIntake)));
 
     NamedCommands.registerCommand(
         "AlgaeLoad2",
-        new HoldLastPoseCommand(rc.drive)
+        new HoldLastPathPlannerPoseCommand(rc.drive)
             .withDeadline(
                 ReefScapeCommands.Algae.loadAlgaeLevel2(
                     rc.elevator, rc.endEffector, rc.algaeIntake)));
 
     NamedCommands.registerCommand(
         "Home",
-        new HoldLastPoseCommand(rc.drive)
+        new HoldLastPathPlannerPoseCommand(rc.drive)
             .withDeadline(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector)));
 
     NamedCommands.registerCommand(
         "HomeNoHold", ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));
 
-    NamedCommands.registerCommand("Hold", new HoldLastPoseCommand(rc.drive));
+    NamedCommands.registerCommand("Hold", new HoldLastPathPlannerPoseCommand(rc.drive));
+
+    NamedCommands.registerCommand(
+        "PushY+",
+        new HoldAdvancePoseCommand(
+                rc.drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
+            .withTimeout(1.0));
+
+    NamedCommands.registerCommand(
+        "PushY-",
+        new HoldAdvancePoseCommand(
+                rc.drive,
+                new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
+            .withTimeout(1.0));
   }
 }

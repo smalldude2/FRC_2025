@@ -19,7 +19,7 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.Constants;
-import frc.robot.commands.custom.HoldLastPoseCommand;
+import frc.robot.commands.custom.HoldLastPathPlannerPoseCommand;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.vision.VisionConstants;
@@ -127,7 +127,7 @@ public class PathfindingCommands {
               }
             },
             Set.of(drive))
-        .andThen(new HoldLastPoseCommand(drive))
+        .andThen(new HoldLastPathPlannerPoseCommand(drive))
         .withName("driveToNearest");
   }
 

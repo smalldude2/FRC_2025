@@ -7,14 +7,14 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.drive.Drive;
 
-public class GoToPoseCommand extends Command {
+public class HoldPoseCommand extends Command {
   protected final Drive drive;
   protected PPHolonomicDriveController controller =
       new PPHolonomicDriveController(
           new PIDConstants(3.0, 0.0, 0.0), new PIDConstants(3.0, 0.0, 0.0));
   protected PathPlannerTrajectoryState goal;
 
-  public GoToPoseCommand(Drive drive, PathPlannerTrajectoryState goal) {
+  public HoldPoseCommand(Drive drive, PathPlannerTrajectoryState goal) {
     this.drive = drive;
     this.goal = goal;
     addRequirements(drive);

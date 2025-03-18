@@ -156,7 +156,7 @@ public class DriveConstants {
 
   // PathPlanner configuration
   public static final Mass robotMassKg = Pounds.of(135);
-  public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(6.883);
+  public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(9.0);
   public static final double wheelCOF = 1.2;
   public static final RobotConfig ppConfig =
       new RobotConfig(
