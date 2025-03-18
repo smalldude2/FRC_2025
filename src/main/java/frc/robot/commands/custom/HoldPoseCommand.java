@@ -32,15 +32,16 @@ public class HoldPoseCommand extends Command {
     }
 
     ChassisSpeeds speeds = controller.calculateRobotRelativeSpeeds(drive.getPose(), goal);
-    if (Math.abs(speeds.vxMetersPerSecond) < 0.03) {
+
+    // Minimum speed thresholds
+    if (Math.hypot(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond) < 0.03) {
       speeds.vxMetersPerSecond = 0.0;
-    }
-    if (Math.abs(speeds.vyMetersPerSecond) < 0.03) {
       speeds.vyMetersPerSecond = 0.0;
     }
     if (Math.abs(speeds.omegaRadiansPerSecond) < 0.02) {
       speeds.omegaRadiansPerSecond = 0.0;
     }
+
     drive.runVelocity(speeds);
   }
 
