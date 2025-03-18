@@ -6,8 +6,8 @@ import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import frc.robot.RobotContainer;
-import frc.robot.commands.custom.HoldAdvancePoseCommand;
-import frc.robot.commands.custom.HoldLastPathPlannerPoseCommand;
+import frc.robot.commands.hold_pose.HoldAdvancePoseCommand;
+import frc.robot.commands.hold_pose.HoldLastPathPlannerPoseCommand;
 
 public class AutonomousCommands {
   public static void registerNamedCommands(RobotContainer rc) {

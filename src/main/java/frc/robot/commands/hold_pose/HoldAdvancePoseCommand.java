@@ -1,4 +1,4 @@
-package frc.robot.commands.custom;
+package frc.robot.commands.hold_pose;
 
 import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
 import edu.wpi.first.math.geometry.Transform2d;
