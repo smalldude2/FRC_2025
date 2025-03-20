@@ -177,7 +177,7 @@ public class PathfindingCommands {
                   yoffset.in(Meters),
                   Rotation2d.kZero));
 
-      int halfChutePositions = !Constants.isDevelopmentBuild ? 4 : 0;
+      int halfChutePositions = !Constants.isDevelopmentBuild ? 3 : 0;
       for (int chute = -halfChutePositions; chute <= halfChutePositions; chute++) {
         Pose2d chutePoint =
             centerChute.transformBy(
