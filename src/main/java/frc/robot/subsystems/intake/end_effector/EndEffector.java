@@ -19,6 +19,7 @@ import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import frc.robot.util.assembly.Assembly;
 import frc.robot.util.assembly.Component;
+import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -42,7 +43,10 @@ public class EndEffector extends SubsystemDM {
     ClosedLoop,
   }
 
+  @AutoLogOutput(key = "EndEffector/State")
   private State state = State.Stopped;
+
+  @AutoLogOutput(key = "EndEffector/CurrentLimitCycles")
   private int currentLimitCycles = 0;
 
   public EndEffector(EndEffectorIO endEffectorIO) {

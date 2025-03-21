@@ -46,6 +46,7 @@ public class Elevator extends SubsystemDM {
   @AutoLogOutput(key = "Elevator/State")
   private State state = State.Homing;
 
+  @AutoLogOutput(key = "Elevator/CurrentLimitCycles")
   private int currentLimitCycles = 0;
 
   /** Modeles the state of the elevator */

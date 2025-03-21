@@ -33,11 +33,14 @@ public class AlgaeIntake extends SubsystemDM {
   @AutoLogOutput(key = "AlgaeIntake/State")
   private State state = State.Stopped;
 
+  @AutoLogOutput(key = "AlgaeIntake/ReverseCurrentLimitCycles")
   private int reverseCurrentLimitCycles = 0;
 
   // State used to guess if we are still holding the algae
   // TODO: Should this be cleared on enable?
+  @AutoLogOutput(key = "AlgaeIntake/HasAlgaeBestEffort")
   private boolean hasAlgae = false;
+
   private double outputVoltageIntegrater = 0.0; // In volt seconds
 
   /** Models the last direction */
