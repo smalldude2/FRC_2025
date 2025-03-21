@@ -42,6 +42,8 @@ public class Climber extends SubsystemDM {
   @AutoLogOutput(key = "Climber/HasOrigin")
   private boolean hasOrigin = false;
 
+  private boolean firstLoop = true;
+
   /** Models the last direction */
   private enum State {
     Forward,
@@ -84,7 +86,7 @@ public class Climber extends SubsystemDM {
       if (climberInput.forwardLimitSwitch && state == State.Forward) {
         stop();
       }
-      if (climberInput.reverseLimitSwitch && state == State.Reverse) {
+      if (climberInput.reverseLimitSwitch && (state == State.Reverse || firstLoop)) {
         stop();
 
         hasOrigin = true;
@@ -108,6 +110,8 @@ public class Climber extends SubsystemDM {
         stop();
       }
     }
+
+    firstLoop = false;
   }
 
   public boolean isHomed() {
