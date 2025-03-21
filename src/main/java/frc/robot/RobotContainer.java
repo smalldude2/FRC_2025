@@ -162,6 +162,9 @@ public class RobotContainer {
             Zone.of(
                 Meters.of(0.0),
                 Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimit)),
+            Zone.of(
+                Meters.of(0.02),
+                Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimit)),
             Zone.of(Meters.of(0.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(-0.1))));
 
     BooleanSupplier isAlgae = () -> algaeIntake.hasAlgae();

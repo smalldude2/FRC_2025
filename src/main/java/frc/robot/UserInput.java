@@ -36,7 +36,6 @@ public class UserInput {
     driveController.x().onTrue(Commands.runOnce(rc.drive::stopWithX, rc.drive));
 
     // Reset gyro to 0deg when B button is pressed
-    driveController.b().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.start().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
 
@@ -60,6 +59,7 @@ public class UserInput {
             rc.climber
                 .goToCommand(ClimberConstants.climbPosition)
                 .finallyDo(() -> Elastic.sendNotification(climbNotif)));
+    driveController.b().onTrue(rc.elevator.homeCommand());
   }
 
   public static void configureOperatorButtonBindings(
@@ -104,8 +104,6 @@ public class UserInput {
         .whileTrue(
             ReefScapeCommands.Algae.goToProcessorAndScore(
                 rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
-
-    operatorController.povDown().onTrue(rc.elevator.homeCommand());
   }
 
   public static void configureOperatorOverrideButtonBindings(

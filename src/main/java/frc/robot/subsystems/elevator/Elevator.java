@@ -1,5 +1,6 @@
 package frc.robot.subsystems.elevator;
 
+import static edu.wpi.first.units.Units.Centimeters;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
@@ -38,8 +39,9 @@ public class Elevator extends SubsystemDM {
   private final SysIdRoutine sysId;
   private final Alert badHomeAlert =
       new Alert(
-          "Hit current limit while homing elevator. Home may be set incorrectly.",
-          AlertType.kWarning);
+          "Home may be set incorrectly. Only re-home if behavior is incorrect", AlertType.kWarning);
+  private final Alert needRehomeAlert =
+      new Alert("Elevator limit hit unexpectedly, RE-HOME ELEVATOR", AlertType.kWarning);
 
   @AutoLogOutput(key = "Elevator/State")
   private State state = State.Homing;
@@ -163,6 +165,18 @@ public class Elevator extends SubsystemDM {
           && setpoint.get().lt(elevatorInputs.position)) {
         stop();
         Log.log("Elevator hit limit switch in closed loop mode");
+        if (elevatorInputs.position.minus(setpoint.get()).gt(Centimeters.of(1.5))) {
+          needRehomeAlert.set(true);
+        }
+      }
+    }
+
+    if (state != State.Homing && elevatorInputs.reverseLimitSwitch) {
+      if (elevatorInputs.position.isNear(Centimeters.of(0), Centimeters.of(15))) {
+        elevatorIO.setHome();
+        badHomeAlert.set(true);
+      } else {
+        needRehomeAlert.set(true);
       }
     }
   }
@@ -245,6 +259,7 @@ public class Elevator extends SubsystemDM {
   /** Start homing the elevator */
   public void home() {
     state = State.Homing;
+    needRehomeAlert.set(false);
   }
 
   /**
