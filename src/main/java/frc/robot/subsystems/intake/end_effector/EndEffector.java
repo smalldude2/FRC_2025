@@ -72,7 +72,9 @@ public class EndEffector extends SubsystemDM {
    */
   private Transform3d getRelativePose() {
     Translation3d rotationOrigin = new Translation3d(0.295, -0.11, 0.28);
-    Rotation3d rotation = new Rotation3d(Radians.zero(), getAngle().unaryMinus(), Radians.zero());
+    Rotation3d rotation =
+        new Rotation3d(
+            Radians.zero(), getAngle().unaryMinus().minus(Degrees.of(94)), Radians.zero());
 
     return new Transform3d(Translation3d.kZero.rotateAround(rotationOrigin, rotation), rotation);
   }
