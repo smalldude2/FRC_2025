@@ -58,6 +58,8 @@ public class UserInput {
         .whileTrue(
             rc.climber
                 .goToCommand(ClimberConstants.climbPosition)
+                .alongWith(
+                    rc.endEffector.goToCommand(Radians.of(-0.972)), rc.coralIntake.ejectCommand())
                 .finallyDo(() -> Elastic.sendNotification(climbNotif)));
     driveController.b().onTrue(rc.elevator.homeCommand());
   }
