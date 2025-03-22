@@ -14,7 +14,6 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.Radians;
 import static frc.robot.subsystems.vision.VisionConstants.camera0Name;
 import static frc.robot.subsystems.vision.VisionConstants.camera1Name;
 import static frc.robot.subsystems.vision.VisionConstants.robotToCamera0;
@@ -156,7 +155,9 @@ public class RobotContainer {
     // TODO: Put actual constraints
     List<Zone<AngleUnit, DistanceUnit>> algaeExclusionZones =
         List.of(
-            Zone.of(Meters.of(0.5), Range.of(EndEffectorConstants.bottomLimit, Radians.of(-0.1))));
+            Zone.of(
+                Meters.of(0.5),
+                Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimitColision)));
     List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones =
         List.of(
             Zone.of(
@@ -165,7 +166,9 @@ public class RobotContainer {
             Zone.of(
                 Meters.of(0.02),
                 Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimit)),
-            Zone.of(Meters.of(0.1), Range.of(EndEffectorConstants.bottomLimit, Radians.of(-0.1))));
+            Zone.of(
+                Meters.of(0.1),
+                Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimitColision)));
 
     BooleanSupplier isAlgae = () -> algaeIntake.hasAlgae();
     BooleanSupplier isNormal = () -> !algaeIntake.hasAlgae();

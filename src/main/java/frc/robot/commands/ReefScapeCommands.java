@@ -25,7 +25,7 @@ public class ReefScapeCommands {
         EndEffector endEffector,
         CoralIntake intake) {
       return endEffector
-          .goToCommand(Degrees.zero())
+          .goToCommand(EndEffectorConstants.topLimitColision)
           .alongWith(elevator.goToCommand(elevatorPosition))
           .andThen(endEffector.goToCommand(endEffectorAngle))
           .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
@@ -59,7 +59,7 @@ public class ReefScapeCommands {
         Elevator elevator,
         EndEffector endEffector) {
       return endEffector
-          .goToCommand(Degrees.zero())
+          .goToCommand(EndEffectorConstants.topLimitColision)
           .alongWith(elevator.goToCommand(elevatorPosition))
           .withName("PreCoralLevel");
     }
@@ -142,7 +142,7 @@ public class ReefScapeCommands {
     public static Command scoreAlgae(
         Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
       return endEffector
-          .goToCommand(Degrees.zero())
+          .goToCommand(EndEffectorConstants.topLimitColision)
           .andThen(elevator.goToCommand(Meters.zero()))
           .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
           .withName("ScoreAlgae");
@@ -178,7 +178,7 @@ public class ReefScapeCommands {
     return Commands.either(
             homeRobot(elevator, endEffector),
             endEffector
-                .goToCommand(Degrees.zero())
+                .goToCommand(EndEffectorConstants.topLimitColision)
                 .andThen(climber.retractCommand())
                 .andThen(homeRobot(elevator, endEffector)),
             climber::isHomed)
