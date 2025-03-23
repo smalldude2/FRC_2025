@@ -39,8 +39,7 @@ public class SmartHID {
     this.loop = loop;
 
     // Create an alert to indicate when joysticks are not found
-    this.noBackendAlert =
-        new Alert("Joysticks for '" + purpose + "' not found", AlertType.kWarning);
+    this.noBackendAlert = new Alert("Joysticks for '" + purpose + "' not found", AlertType.kError);
     this.suboptimalBackendAlert =
         new Alert("Joysticks for '" + purpose + "' have subpotimal backend", AlertType.kWarning);
     this.noBackendAlert.set(true);
