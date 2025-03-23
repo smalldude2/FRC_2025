@@ -15,6 +15,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import frc.robot.util.assembly.Assembly;
@@ -88,6 +89,8 @@ public class EndEffector extends SubsystemDM {
     // Read inputs from motor
     endEffectorIO.updateInputs(endEffectorInputs);
     Logger.processInputs("EndEffector", endEffectorInputs);
+
+    ConnectionAlertHelper.reportConnected("EndEffector", endEffectorInputs.connected);
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {

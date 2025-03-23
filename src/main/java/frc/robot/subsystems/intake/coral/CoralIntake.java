@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Elastic;
 import frc.robot.util.SubsystemDM;
 import java.util.Optional;
@@ -93,6 +94,9 @@ public class CoralIntake extends SubsystemDM {
       atClosedLoopSetpoint &=
           Math.abs(input.position.minus(input.lastPositionSetpoint).in(Rotations))
               < CoralIntakeConstants.positionTolerance;
+
+      ConnectionAlertHelper.reportConnected(
+          "Coral Intake " + Integer.toString(i), coralIntakeInputs[i].connected);
     }
 
     if (atClosedLoopSetpoint) {

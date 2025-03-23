@@ -8,6 +8,7 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Elastic;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -80,6 +81,9 @@ public class AlgaeIntake extends SubsystemDM {
     for (int i = 0; i < algaeIntakeIOs.length; i++) {
       algaeIntakeIOs[i].updateInputs(algaeIntakeInputs[i]);
       Logger.processInputs("AlgaeIntake/Motor" + i, algaeIntakeInputs[i]);
+
+      ConnectionAlertHelper.reportConnected(
+          "Algae Intake " + Integer.toString(i), algaeIntakeInputs[i].connected);
     }
 
     // Stop moving when disabled

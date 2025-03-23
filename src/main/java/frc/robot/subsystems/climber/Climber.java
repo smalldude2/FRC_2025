@@ -12,6 +12,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.climber.ClimberIO.RatchetState;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Elastic;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -64,6 +65,8 @@ public class Climber extends SubsystemDM {
     // Read inputs from each motor
     climberIO.updateInputs(climberInput);
     Logger.processInputs("Climber", climberInput);
+
+    ConnectionAlertHelper.reportConnected("Climber", climberInput.connected);
 
     // Handle current limiting
     {

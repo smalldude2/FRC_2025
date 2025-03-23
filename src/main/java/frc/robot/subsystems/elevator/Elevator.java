@@ -19,6 +19,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import frc.robot.util.assembly.Assembly;
@@ -95,6 +96,8 @@ public class Elevator extends SubsystemDM {
     // Read inputs from motor
     elevatorIO.updateInputs(elevatorInputs);
     Logger.processInputs("Elevator", elevatorInputs);
+
+    ConnectionAlertHelper.reportConnected("Elevator", elevatorInputs.connected);
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
