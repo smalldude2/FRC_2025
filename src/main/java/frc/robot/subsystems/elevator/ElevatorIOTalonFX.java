@@ -31,13 +31,13 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 
-public class ElevatorIOFalcon implements ElevatorIO {
+public class ElevatorIOTalonFX implements ElevatorIO {
   private final TalonFX elevatorMotor = new TalonFX(ElevatorConstants.elevatorMotorCanId);
 
   private boolean isHomed = false;
 
   @SuppressWarnings("resource")
-  public ElevatorIOFalcon() {
+  public ElevatorIOTalonFX() {
     var motorOutputConfig =
         new MotorOutputConfigs().withInverted(InvertedValue.CounterClockwise_Positive);
 

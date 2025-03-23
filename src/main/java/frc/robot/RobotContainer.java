@@ -43,23 +43,23 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOSpark;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
-import frc.robot.subsystems.elevator.ElevatorIOFalcon;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
+import frc.robot.subsystems.elevator.ElevatorIOTalonFX;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
-import frc.robot.subsystems.intake.algae.AlgaeIntakeIOFalcon;
+import frc.robot.subsystems.intake.algae.AlgaeIntakeIOTalonSRX;
 import frc.robot.subsystems.intake.coral.CoralIntake;
 import frc.robot.subsystems.intake.coral.CoralIntakeConstants;
 import frc.robot.subsystems.intake.coral.CoralIntakeIO.CoralIntakeIONoop;
-import frc.robot.subsystems.intake.coral.CoralIntakeIOFalcon;
+import frc.robot.subsystems.intake.coral.CoralIntakeIOTalonSRX;
 import frc.robot.subsystems.intake.coral.CoralPresenceSensorIO.CoralPresenceSensorIONoop;
 import frc.robot.subsystems.intake.coral.CoralPresenceSensorIOAnalogue;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
-import frc.robot.subsystems.intake.end_effector.EndEffectorIOFalcon;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOSim;
+import frc.robot.subsystems.intake.end_effector.EndEffectorIOTalonFX;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
 import frc.robot.subsystems.vision.VisionIOLimelight;
@@ -205,23 +205,23 @@ public class RobotContainer {
             new VisionIOLimelight(camera1Name, drive::getRotation));
 
     // Elevator Subsystem
-    elevator = new Elevator(new ElevatorIOFalcon());
+    elevator = new Elevator(new ElevatorIOTalonFX());
 
     // Algae Subsystem
     algaeIntake =
         new AlgaeIntake(
-            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Top),
-            new AlgaeIntakeIOFalcon(AlgaeIntakeConstants.Position.Bottom));
+            new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Top),
+            new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Bottom));
 
     // Coral Subsystem
     coralIntake =
         new CoralIntake(
             new CoralPresenceSensorIOAnalogue(),
-            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Right),
-            new CoralIntakeIOFalcon(CoralIntakeConstants.Position.Left));
+            new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Right),
+            new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Left));
 
     // End Effector Subsystem
-    endEffector = new EndEffector(new EndEffectorIOFalcon());
+    endEffector = new EndEffector(new EndEffectorIOTalonFX());
     // climber subsystem
     climber = new Climber(new ClimberIOFalcon());
   }

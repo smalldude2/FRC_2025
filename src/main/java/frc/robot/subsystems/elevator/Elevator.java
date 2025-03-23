@@ -308,13 +308,13 @@ public class Elevator extends SubsystemDM {
         .andThen(sysId.quasistatic(direction))
         .beforeStarting(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });
@@ -327,13 +327,13 @@ public class Elevator extends SubsystemDM {
         .andThen(sysId.dynamic(direction).withTimeout(3.0))
         .beforeStarting(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });

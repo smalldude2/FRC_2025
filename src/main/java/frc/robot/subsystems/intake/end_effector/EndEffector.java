@@ -215,13 +215,13 @@ public class EndEffector extends SubsystemDM {
         .andThen(sysId.quasistatic(direction))
         .beforeStarting(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });
@@ -235,13 +235,13 @@ public class EndEffector extends SubsystemDM {
         .withTimeout(1.05)
         .beforeStarting(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });
