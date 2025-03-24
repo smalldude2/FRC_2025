@@ -34,18 +34,18 @@ public class ElevatorConstants {
   public static final LinearVelocity velocityLimit = MetersPerSecond.of(0.5);
 
   // Sysid Constants
-  public static final double kP = 22.437;
+  public static final double kP = 5.8;
   public static final double kI = 0.0;
   public static final double kD = 0.0;
-  public static final double kS = 0.084147;
-  public static final double kV = 20.734;
-  public static final double kA = 0.22083;
-  public static final double kG = 0.19453;
+  public static final double kS = 0.0;
+  public static final double kV = 4.5;
+  public static final double kA = 0.092204;
+  public static final double kG = 0.34433;
 
   // Rotation reduction constants
   // FIXME: incorrect ratio 42inch goes 45 inch 7.45;
   public static final double elevatorRotationsPerMeters = 6.95;
-  public static final double gearRatio = 36.0 / 24.0 * 18.0;
+  public static final double gearRatio = 16.0 / 24.0 * 18.0;
   public static final double motorRotationsPerMeter = gearRatio * elevatorRotationsPerMeters;
 
   // Current limits

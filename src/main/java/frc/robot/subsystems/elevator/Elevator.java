@@ -78,7 +78,7 @@ public class Elevator extends SubsystemDM {
             new SysIdRoutine.Config(
                 null,
                 null,
-                Time.ofBaseUnits(6.0, Seconds),
+                Time.ofBaseUnits(3.5, Seconds),
                 (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
   }
@@ -324,7 +324,7 @@ public class Elevator extends SubsystemDM {
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(this::stop)
         .withTimeout(0.5)
-        .andThen(sysId.dynamic(direction).withTimeout(3.0))
+        .andThen(sysId.dynamic(direction).withTimeout(1))
         .beforeStarting(
             () -> {
               if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
