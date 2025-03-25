@@ -30,17 +30,17 @@ public class ElevatorConstants {
   // FIXME: Find a better way to repersent jerk
   public static final Velocity<LinearAccelerationUnit> jerkLimit =
       MetersPerSecondPerSecond.of(12.5).per(Second);
-  public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(3.125);
-  public static final LinearVelocity velocityLimit = MetersPerSecond.of(0.5);
+  public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(3);
+  public static final LinearVelocity velocityLimit = MetersPerSecond.of(1.1);
 
   // Sysid Constants
-  public static final double kP = 5.8;
+  public static final double kP = 12.052;
   public static final double kI = 0.0;
   public static final double kD = 0.0;
-  public static final double kS = 0.0;
-  public static final double kV = 4.5;
-  public static final double kA = 0.092204;
-  public static final double kG = 0.34433;
+  public static final double kS = 0.01;
+  public static final double kV = 9.5124;
+  public static final double kA = 0.18605;
+  public static final double kG = 0.32567;
 
   // Rotation reduction constants
   // FIXME: incorrect ratio 42inch goes 45 inch 7.45;
@@ -50,8 +50,8 @@ public class ElevatorConstants {
 
   // Current limits
   public static final Current maxHomingCurrent = Amps.of(10.0);
-  public static final Current maxCurrentSoft = Amps.of(25.0);
-  public static final Current maxCurrent = Amps.of(30.0);
+  public static final Current maxCurrentSoft = Amps.of(35.0);
+  public static final Current maxCurrent = Amps.of(40.0);
   public static final Time maxCurrentTime = Seconds.of(0.5);
   public static final Current maxStatorCurrent = Amps.of(60.0);
   public static final Voltage homeOpenLoopPower = Volts.of(-0.2 * 12.0);
