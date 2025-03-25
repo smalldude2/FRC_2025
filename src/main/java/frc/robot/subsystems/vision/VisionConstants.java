@@ -49,12 +49,12 @@ public class VisionConstants {
   public static double[] cameraStdDevFactorsTranslate =
       new double[] {
         1.0, // Camera 0
-        2.5 // Camera 1
+        1.0 // Camera 1
       };
   public static double[] cameraStdDevFactorsAngle =
       new double[] {
         1.0, // Camera 0
-        Double.POSITIVE_INFINITY // Camera 1
+        1.0 // Camera 1
       };
 
   // Multipliers to apply for MegaTag 2 observations
