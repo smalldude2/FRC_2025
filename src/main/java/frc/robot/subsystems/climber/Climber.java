@@ -12,6 +12,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.climber.ClimberIO.RatchetState;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Elastic;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -42,6 +43,8 @@ public class Climber extends SubsystemDM {
   @AutoLogOutput(key = "Climber/HasOrigin")
   private boolean hasOrigin = false;
 
+  private boolean firstLoop = true;
+
   /** Models the last direction */
   private enum State {
     Forward,
@@ -62,6 +65,8 @@ public class Climber extends SubsystemDM {
     // Read inputs from each motor
     climberIO.updateInputs(climberInput);
     Logger.processInputs("Climber", climberInput);
+
+    ConnectionAlertHelper.reportConnected("Climber", climberInput.connected);
 
     // Handle current limiting
     {
@@ -84,7 +89,7 @@ public class Climber extends SubsystemDM {
       if (climberInput.forwardLimitSwitch && state == State.Forward) {
         stop();
       }
-      if (climberInput.reverseLimitSwitch && state == State.Reverse) {
+      if (climberInput.reverseLimitSwitch && (state == State.Reverse || firstLoop)) {
         stop();
 
         hasOrigin = true;
@@ -108,6 +113,8 @@ public class Climber extends SubsystemDM {
         stop();
       }
     }
+
+    firstLoop = false;
   }
 
   public boolean isHomed() {

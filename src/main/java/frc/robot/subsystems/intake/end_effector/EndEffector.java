@@ -15,10 +15,12 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import frc.robot.util.assembly.Assembly;
 import frc.robot.util.assembly.Component;
+import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -42,7 +44,10 @@ public class EndEffector extends SubsystemDM {
     ClosedLoop,
   }
 
+  @AutoLogOutput(key = "EndEffector/State")
   private State state = State.Stopped;
+
+  @AutoLogOutput(key = "EndEffector/CurrentLimitCycles")
   private int currentLimitCycles = 0;
 
   public EndEffector(EndEffectorIO endEffectorIO) {
@@ -72,7 +77,9 @@ public class EndEffector extends SubsystemDM {
    */
   private Transform3d getRelativePose() {
     Translation3d rotationOrigin = new Translation3d(0.295, -0.11, 0.28);
-    Rotation3d rotation = new Rotation3d(Radians.zero(), getAngle().unaryMinus(), Radians.zero());
+    Rotation3d rotation =
+        new Rotation3d(
+            Radians.zero(), getAngle().unaryMinus().minus(Degrees.of(94)), Radians.zero());
 
     return new Transform3d(Translation3d.kZero.rotateAround(rotationOrigin, rotation), rotation);
   }
@@ -82,6 +89,8 @@ public class EndEffector extends SubsystemDM {
     // Read inputs from motor
     endEffectorIO.updateInputs(endEffectorInputs);
     Logger.processInputs("EndEffector", endEffectorInputs);
+
+    ConnectionAlertHelper.reportConnected("EndEffector", endEffectorInputs.connected);
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
@@ -206,13 +215,13 @@ public class EndEffector extends SubsystemDM {
         .andThen(sysId.quasistatic(direction))
         .beforeStarting(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });
@@ -226,13 +235,13 @@ public class EndEffector extends SubsystemDM {
         .withTimeout(1.05)
         .beforeStarting(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (endEffectorIO instanceof EndEffectorIOFalcon falcon) {
+              if (endEffectorIO instanceof EndEffectorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });

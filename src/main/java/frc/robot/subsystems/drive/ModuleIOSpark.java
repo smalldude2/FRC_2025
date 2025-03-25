@@ -17,7 +17,10 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.drive.DriveConstants.*;
 import static frc.robot.util.SparkUtil.*;
 
+import com.ctre.phoenix6.StatusCode;
+import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.hardware.CANcoder;
+import com.revrobotics.REVLibError;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkBase;
@@ -33,6 +36,7 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -187,7 +191,14 @@ public class ModuleIOSpark implements ModuleIO {
                 turnConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters));
     tryUntilOk(
         5,
-        () -> turnEncoder.setPosition(customEncoder.getAbsolutePosition().getValue().in(Radians)));
+        () -> {
+          StatusSignal<Angle> position = customEncoder.getAbsolutePosition();
+          // Handle cancoder faults
+          if (position.getStatus() != StatusCode.OK) {
+            return REVLibError.kError;
+          }
+          return turnEncoder.setPosition(position.getValue().in(Radians));
+        });
 
     if (sparkStickyFault) {
       // Its okay to leak this resource because this code will only run once and we

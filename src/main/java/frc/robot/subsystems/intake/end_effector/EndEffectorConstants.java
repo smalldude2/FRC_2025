@@ -18,7 +18,8 @@ public class EndEffectorConstants {
   public static final Angle climbTopLimit =
       Degrees.of(0); // new climber means this limit should be ee vertical
   public static final Angle topLimit = Degrees.of(19);
-  public static final Angle bottomLimit = Degrees.of(-90.0);
+  public static final Angle topLimitColision = Radians.of(-0.1);
+  public static final Angle bottomLimit = Radians.of(-1.152);
   public static final Angle positionOffset = Radians.of(-1);
 
   public static final Angle closedLoopSetpointTolerance = Degrees.of(3.0);
@@ -31,7 +32,7 @@ public class EndEffectorConstants {
   // Motion profiling constants
   // FIXME: Find a better way to repersent jerk
   public static final Velocity<AngularAccelerationUnit> jerkLimit =
-      RadiansPerSecondPerSecond.of(60.0).per(Second);
+      RadiansPerSecondPerSecond.of(40.0).per(Second);
   public static final AngularAcceleration accelerationLimit = RadiansPerSecondPerSecond.of(10);
   public static final AngularVelocity velocityLimit = RadiansPerSecond.of(5);
 

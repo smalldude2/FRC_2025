@@ -1,5 +1,6 @@
 package frc.robot.subsystems.elevator;
 
+import static edu.wpi.first.units.Units.Centimeters;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
@@ -18,6 +19,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import frc.robot.util.assembly.Assembly;
@@ -38,12 +40,14 @@ public class Elevator extends SubsystemDM {
   private final SysIdRoutine sysId;
   private final Alert badHomeAlert =
       new Alert(
-          "Hit current limit while homing elevator. Home may be set incorrectly.",
-          AlertType.kWarning);
+          "Home may be set incorrectly. Only re-home if behavior is incorrect", AlertType.kWarning);
+  private final Alert needRehomeAlert =
+      new Alert("Elevator limit hit unexpectedly, RE-HOME ELEVATOR", AlertType.kWarning);
 
   @AutoLogOutput(key = "Elevator/State")
   private State state = State.Homing;
 
+  @AutoLogOutput(key = "Elevator/CurrentLimitCycles")
   private int currentLimitCycles = 0;
 
   /** Modeles the state of the elevator */
@@ -74,7 +78,7 @@ public class Elevator extends SubsystemDM {
             new SysIdRoutine.Config(
                 null,
                 null,
-                Time.ofBaseUnits(6.0, Seconds),
+                Time.ofBaseUnits(3.5, Seconds),
                 (state) -> Logger.recordOutput("Elevator/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> setOpenLoop(voltage), null, this));
   }
@@ -92,6 +96,8 @@ public class Elevator extends SubsystemDM {
     // Read inputs from motor
     elevatorIO.updateInputs(elevatorInputs);
     Logger.processInputs("Elevator", elevatorInputs);
+
+    ConnectionAlertHelper.reportConnected("Elevator", elevatorInputs.connected);
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
@@ -163,6 +169,18 @@ public class Elevator extends SubsystemDM {
           && setpoint.get().lt(elevatorInputs.position)) {
         stop();
         Log.log("Elevator hit limit switch in closed loop mode");
+        if (elevatorInputs.position.minus(setpoint.get()).gt(Centimeters.of(1.5))) {
+          needRehomeAlert.set(true);
+        }
+      }
+    }
+
+    if (state != State.Homing && elevatorInputs.reverseLimitSwitch) {
+      if (elevatorInputs.position.isNear(Centimeters.of(0), Centimeters.of(15))) {
+        elevatorIO.setHome();
+        badHomeAlert.set(true);
+      } else {
+        needRehomeAlert.set(true);
       }
     }
   }
@@ -245,6 +263,7 @@ public class Elevator extends SubsystemDM {
   /** Start homing the elevator */
   public void home() {
     state = State.Homing;
+    needRehomeAlert.set(false);
   }
 
   /**
@@ -289,13 +308,13 @@ public class Elevator extends SubsystemDM {
         .andThen(sysId.quasistatic(direction))
         .beforeStarting(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });
@@ -305,16 +324,16 @@ public class Elevator extends SubsystemDM {
   public Command sysIdDynamic(SysIdRoutine.Direction direction) {
     return run(this::stop)
         .withTimeout(0.5)
-        .andThen(sysId.dynamic(direction).withTimeout(3.0))
+        .andThen(sysId.dynamic(direction).withTimeout(1))
         .beforeStarting(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.enableOpenLoopSoftwareLimitSwitches();
               }
             })
         .finallyDo(
             () -> {
-              if (elevatorIO instanceof ElevatorIOFalcon falcon) {
+              if (elevatorIO instanceof ElevatorIOTalonFX falcon) {
                 falcon.disableOpenLoopSoftwareLimitSwitches();
               }
             });

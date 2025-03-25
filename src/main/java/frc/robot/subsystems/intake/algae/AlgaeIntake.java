@@ -8,6 +8,7 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.Elastic;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -33,11 +34,14 @@ public class AlgaeIntake extends SubsystemDM {
   @AutoLogOutput(key = "AlgaeIntake/State")
   private State state = State.Stopped;
 
+  @AutoLogOutput(key = "AlgaeIntake/ReverseCurrentLimitCycles")
   private int reverseCurrentLimitCycles = 0;
 
   // State used to guess if we are still holding the algae
   // TODO: Should this be cleared on enable?
+  @AutoLogOutput(key = "AlgaeIntake/HasAlgaeBestEffort")
   private boolean hasAlgae = false;
+
   private double outputVoltageIntegrater = 0.0; // In volt seconds
 
   /** Models the last direction */
@@ -77,6 +81,9 @@ public class AlgaeIntake extends SubsystemDM {
     for (int i = 0; i < algaeIntakeIOs.length; i++) {
       algaeIntakeIOs[i].updateInputs(algaeIntakeInputs[i]);
       Logger.processInputs("AlgaeIntake/Motor" + i, algaeIntakeInputs[i]);
+
+      ConnectionAlertHelper.reportConnected(
+          "Algae Intake " + Integer.toString(i), algaeIntakeInputs[i].connected);
     }
 
     // Stop moving when disabled

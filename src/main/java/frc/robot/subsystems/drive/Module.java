@@ -21,8 +21,7 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
-import edu.wpi.first.wpilibj.Alert;
-import edu.wpi.first.wpilibj.Alert.AlertType;
+import frc.robot.util.ConnectionAlertHelper;
 import org.littletonrobotics.junction.Logger;
 
 /** This class implements the logic for managing each swerve module */
@@ -31,20 +30,11 @@ public class Module {
   private final ModuleIOInputsAutoLogged inputs = new ModuleIOInputsAutoLogged();
   private final int index;
 
-  private final Alert driveDisconnectedAlert;
-  private final Alert turnDisconnectedAlert;
   private SwerveModulePosition[] odometryPositions = new SwerveModulePosition[] {};
 
   public Module(ModuleIO io, int index) {
     this.io = io;
     this.index = index;
-    driveDisconnectedAlert =
-        new Alert(
-            "Disconnected drive motor on module " + Integer.toString(index) + ".",
-            AlertType.kError);
-    turnDisconnectedAlert =
-        new Alert(
-            "Disconnected turn motor on module " + Integer.toString(index) + ".", AlertType.kError);
   }
 
   public void periodic() {
@@ -61,8 +51,10 @@ public class Module {
     }
 
     // Update alerts
-    driveDisconnectedAlert.set(!inputs.driveConnected);
-    turnDisconnectedAlert.set(!inputs.turnConnected);
+    ConnectionAlertHelper.reportConnected(
+        "Swerve Drive Motor, Module: " + Integer.toString(index), inputs.driveConnected);
+    ConnectionAlertHelper.reportConnected(
+        "Swerve Turn Motor, Module: " + Integer.toString(index), inputs.turnConnected);
   }
 
   /** Runs the module with the specified setpoint state. Mutates the state to optimize it. */

@@ -26,14 +26,14 @@ import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 
 /** IO implementation for real Falcon motor + can coder */
-public class EndEffectorIOFalcon implements EndEffectorIO {
+public class EndEffectorIOTalonFX implements EndEffectorIO {
   private final TalonFX endEffectorMotor = new TalonFX(EndEffectorConstants.endEffectorMotorCanId);
   private final CANcoder canCoder = new CANcoder(EndEffectorConstants.endEffectorCanCoderCanId);
 
   private final boolean useInternalEncoder = false;
 
   @SuppressWarnings("resource")
-  public EndEffectorIOFalcon() {
+  public EndEffectorIOTalonFX() {
     // Config Direction
     var motorOutputConfig =
         new MotorOutputConfigs().withInverted(InvertedValue.CounterClockwise_Positive);

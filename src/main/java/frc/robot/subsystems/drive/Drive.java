@@ -53,18 +53,15 @@ import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.util.sendable.Sendable;
 import edu.wpi.first.util.sendable.SendableBuilder;
-import edu.wpi.first.wpilibj.Alert;
-import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.robot.Constants;
-import frc.robot.Constants.Mode;
 import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.vision.VisionConstants;
+import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.LocalADStarAK;
 import frc.robot.util.SubsystemDM;
 import java.util.List;
@@ -87,8 +84,6 @@ public class Drive extends SubsystemDM {
 
   // Field for telemetry
   private final Field2d field2d = new Field2d();
-  private final Alert gyroDisconnectedAlert =
-      new Alert("Disconnected gyro, using kinematics as fallback.", AlertType.kError);
 
   private SwerveDriveKinematics kinematics = new SwerveDriveKinematics(moduleTranslations);
   private Rotation2d rawGyroRotation = new Rotation2d();
@@ -253,8 +248,11 @@ public class Drive extends SubsystemDM {
   public void periodic() {
     // Read inputs from each motor
     odometryLock.lock(); // Prevents odometry updates while reading data
+
     gyroIO.updateInputs(gyroInputs);
     Logger.processInputs("Drive/Gyro", gyroInputs);
+    ConnectionAlertHelper.reportConnected("Gyro", gyroInputs.connected);
+
     for (var module : modules) {
       module.periodic();
     }
@@ -312,9 +310,6 @@ public class Drive extends SubsystemDM {
     }
 
     field2d.setRobotPose(getPose());
-
-    // Update gyro alert
-    gyroDisconnectedAlert.set(!gyroInputs.connected && Constants.currentMode != Mode.SIM);
   }
 
   /**
