@@ -36,7 +36,7 @@
           }
         },
         {
-          "type": "deadline",
+          "type": "parallel",
           "data": {
             "commands": [
               {
@@ -46,22 +46,9 @@
                 }
               },
               {
-                "type": "sequential",
+                "type": "path",
                 "data": {
-                  "commands": [
-                    {
-                      "type": "path",
-                      "data": {
-                        "pathName": "S3_Push.1"
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "Hold"
-                      }
-                    }
-                  ]
+                  "pathName": "S3_Push.1"
                 }
               }
             ]
