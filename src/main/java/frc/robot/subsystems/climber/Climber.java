@@ -123,7 +123,7 @@ public class Climber extends SubsystemDM {
 
   private void retract() {
     openLoop(ClimberConstants.retract);
-    unlockRatchet();
+    // unlockRatchet();
   }
 
   private void extend() {
@@ -145,10 +145,12 @@ public class Climber extends SubsystemDM {
   }
 
   public Command retractCommand() {
-    return runOnce(this::unlockRatchet)
-        .andThen(Commands.waitSeconds(0.25))
-        .andThen(startEnd(this::retract, this::stop).until(() -> state == State.Stopped))
-        .handleInterrupt(this::lockRatchet);
+    // return runOnce(this::unlockRatchet)
+    // .andThen(Commands.waitSeconds(0.25))
+    // .andThen(startEnd(this::retract, this::stop).until(() -> state ==
+    // State.Stopped))
+    // .handleInterrupt(this::lockRatchet);
+    return startEnd(this::retract, this::stop).until(() -> state == State.Stopped);
   }
 
   public Command extendCommand() {
