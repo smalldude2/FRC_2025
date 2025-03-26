@@ -34,8 +34,8 @@ public class ElevatorConstants {
   public static final LinearVelocity velocityLimit = MetersPerSecond.of(1.1);
 
   // Sysid Constants
-  public static final double kP = 12.052;
-  public static final double kI = 0.0;
+  public static final double kP = 20;
+  public static final double kI = 10;
   public static final double kD = 0.0;
   public static final double kS = 0.01;
   public static final double kV = 9.5124;
