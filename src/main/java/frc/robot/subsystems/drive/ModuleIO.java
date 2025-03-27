@@ -37,6 +37,7 @@ public interface ModuleIO extends OpenLoopIO {
     public boolean turnConnected = false;
     public Rotation2d turnPosition = new Rotation2d();
     public AngularVelocity turnVelocityRadPerSec = RadiansPerSecond.zero();
+    public Voltage turnBusVolts = Volt.zero();
     public Voltage turnAppliedVolts = Volt.zero();
     public Current turnCurrentAmps = Amp.zero();
 

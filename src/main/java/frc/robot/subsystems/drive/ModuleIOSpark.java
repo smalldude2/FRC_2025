@@ -253,7 +253,10 @@ public class ModuleIOSpark implements ModuleIO {
     ifOk(
         turnSpark,
         new DoubleSupplier[] {turnSpark::getAppliedOutput, turnSpark::getBusVoltage},
-        (values) -> inputs.turnAppliedVolts = Volts.of(values[0] * values[1]));
+        (values) -> {
+          inputs.turnAppliedVolts = Volts.of(values[0] * values[1]);
+          inputs.turnBusVolts = Volts.of(values[1]);
+        });
     ifOk(
         turnSpark, turnSpark::getOutputCurrent, (value) -> inputs.turnCurrentAmps = Amps.of(value));
     inputs.turnConnected = !sparkStickyFault;
