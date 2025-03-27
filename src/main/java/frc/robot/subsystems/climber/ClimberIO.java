@@ -19,8 +19,10 @@ public interface ClimberIO extends OpenLoopIO {
     public boolean connected = false;
     public Voltage appliedVolts = Volts.zero();
     public Angle position = Radians.zero();
+    public Angle positionCancoder = Radians.zero();
     public Angle lastPositionSetpoint = Radians.zero();
     public AngularVelocity velocity = RadiansPerSecond.zero();
+    public AngularVelocity velocityCancoder = RadiansPerSecond.zero();
     public Current currentSupplyAmps = Amps.zero();
     public Current currentStatorAmps = Amps.zero();
     public boolean forwardLimitSwitch = false;

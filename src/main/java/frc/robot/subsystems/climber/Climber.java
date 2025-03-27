@@ -1,8 +1,12 @@
 package frc.robot.subsystems.climber;
 
 import static edu.wpi.first.units.Units.DegreesPerSecond;
+import static edu.wpi.first.units.Units.Radians;
+import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.Volts;
 
+import edu.wpi.first.math.controller.ProfiledPIDController;
+import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Voltage;
@@ -34,6 +38,13 @@ public class Climber extends SubsystemDM {
       new Elastic.Notification(
           Elastic.Notification.NotificationLevel.ERROR, "Climber not homed", "");
 
+  private final ProfiledPIDController pid =
+      new ProfiledPIDController(
+          ClimberConstants.pos_rio_kP,
+          ClimberConstants.pos_rio_kI,
+          ClimberConstants.pos_rio_kD,
+          new TrapezoidProfile.Constraints(ClimberConstants.max_velo, ClimberConstants.max_accel));
+
   @AutoLogOutput(key = "Climber/CurrentLimitHit")
   private int currentLimitCycles = 0;
 
@@ -50,7 +61,8 @@ public class Climber extends SubsystemDM {
     Forward,
     Reverse,
     Stopped,
-    ClosedLoop
+    ClosedLoop,
+    ClosedLoopRio
   }
 
   public Climber(ClimberIO climberIO) {
@@ -58,6 +70,10 @@ public class Climber extends SubsystemDM {
     registerTestableModule("Climber Motor", climberIO, Units.Volts.of(-4.0), Units.Volts.of(4.0));
 
     badHomeAlert.set(true);
+
+    pid.setTolerance(ClimberConstants.positionTolerance.in(Radians));
+    pid.setIZone(ClimberConstants.integralZone.in(Radians));
+    pid.setIntegratorRange(-5, 5);
   }
 
   @Override
@@ -113,6 +129,18 @@ public class Climber extends SubsystemDM {
         stop();
       }
     }
+    if (state == State.ClosedLoopRio) {
+      unlockRatchet();
+
+      double volts = pid.calculate(climberInput.positionCancoder.in(Radians));
+      climberIO.setOpenLoop(Volts.of(volts));
+
+      if (pid.atGoal()
+          && climberInput.velocity.isNear(
+              DegreesPerSecond.zero(), ClimberConstants.velocityTolerance)) {
+        stop();
+      }
+    }
 
     firstLoop = false;
   }
@@ -123,7 +151,7 @@ public class Climber extends SubsystemDM {
 
   private void retract() {
     openLoop(ClimberConstants.retract);
-    // unlockRatchet();
+    unlockRatchet();
   }
 
   private void extend() {
@@ -145,12 +173,12 @@ public class Climber extends SubsystemDM {
   }
 
   public Command retractCommand() {
-    // return runOnce(this::unlockRatchet)
-    // .andThen(Commands.waitSeconds(0.25))
-    // .andThen(startEnd(this::retract, this::stop).until(() -> state ==
-    // State.Stopped))
-    // .handleInterrupt(this::lockRatchet);
-    return startEnd(this::retract, this::stop).until(() -> state == State.Stopped);
+    return runOnce(this::unlockRatchet)
+        .andThen(Commands.waitSeconds(0.25))
+        .andThen(startEnd(this::retract, this::stop).until(() -> state == State.Stopped))
+        .handleInterrupt(this::lockRatchet);
+    // return startEnd(this::retract, this::stop).until(() -> state ==
+    // State.Stopped);
   }
 
   public Command extendCommand() {
@@ -200,7 +228,14 @@ public class Climber extends SubsystemDM {
     }
     unlockRatchet();
 
-    climberIO.goToPosition(angle);
-    state = State.ClosedLoop;
+    // climberIO.goToPosition(angle);
+    // state = State.ClosedLoop;
+
+    pid.reset(
+        new TrapezoidProfile.State(
+            climberInput.positionCancoder.in(Radians),
+            climberInput.velocityCancoder.in(RadiansPerSecond)));
+    pid.setGoal(angle.in(Radians));
+    state = State.ClosedLoopRio;
   }
 }

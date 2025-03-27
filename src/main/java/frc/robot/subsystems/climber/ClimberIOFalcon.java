@@ -9,6 +9,8 @@ import static edu.wpi.first.units.Units.Volts;
 import static frc.robot.util.Phoenix5Util.ifOk;
 import static frc.robot.util.Phoenix5Util.phoenix5StickyFault;
 import static frc.robot.util.Phoenix5Util.tryUntilOk;
+import static frc.robot.util.Phoenix6Util.ifOk;
+import static frc.robot.util.Phoenix6Util.phoenix6StickyFault;
 
 import com.ctre.phoenix.motorcontrol.ControlMode;
 import com.ctre.phoenix.motorcontrol.FeedbackDevice;
@@ -17,8 +19,10 @@ import com.ctre.phoenix.motorcontrol.LimitSwitchSource;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.SupplyCurrentLimitConfiguration;
 import com.ctre.phoenix.motorcontrol.can.TalonSRX;
+import com.ctre.phoenix6.hardware.CANcoder;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
@@ -28,6 +32,7 @@ import edu.wpi.first.wpilibj.Servo;
 public class ClimberIOFalcon implements ClimberIO {
   private final TalonSRX climberMotor = new TalonSRX(ClimberConstants.climberCanId);
   private final Servo servoMotor = new Servo(ClimberConstants.servoChannel);
+  private final CANcoder canCoder = new CANcoder(ClimberConstants.climberCanCoderCanId);
 
   private Angle lastClosedLoopSetpoint = Radians.zero();
 
@@ -76,21 +81,21 @@ public class ClimberIOFalcon implements ClimberIO {
 
           climberMotor.config_kP(
               0,
-              ClimberConstants.kP
+              ClimberConstants.pos_kP
                   * (2.0 * Math.PI)
                   / ClimberConstants.countsPerRev
                   / 12.0
                   * 1023.0);
           climberMotor.config_kI(
               0,
-              ClimberConstants.kI
+              ClimberConstants.pos_kI
                   * (2.0 * Math.PI)
                   / ClimberConstants.countsPerRev
                   / 12.0
                   * 1023.0);
           climberMotor.config_kD(
               0,
-              ClimberConstants.kD
+              ClimberConstants.pos_kD
                   * (2.0 * Math.PI)
                   / ClimberConstants.countsPerRev
                   / 12.0
@@ -99,7 +104,7 @@ public class ClimberIOFalcon implements ClimberIO {
           // Volts/(rad/s) -> 1023 * duty cycle / (encoder count/100ms)
           climberMotor.config_kF(
               0,
-              ClimberConstants.kV
+              ClimberConstants.pos_kV
                   * (2.0 * Math.PI)
                   / ClimberConstants.countsPerRev
                   / 12.0
@@ -126,6 +131,7 @@ public class ClimberIOFalcon implements ClimberIO {
   @Override
   public void updateInputs(ClimberIOInputs inputs) {
     phoenix5StickyFault = false;
+    phoenix6StickyFault = false;
 
     // Read the new data from the motor controller
     ifOk(
@@ -159,9 +165,11 @@ public class ClimberIOFalcon implements ClimberIO {
         climberMotor,
         climberMotor::isRevLimitSwitchClosed,
         (Integer value) -> inputs.reverseLimitSwitch = value == 1);
+    ifOk(canCoder::getPosition, (Angle value) -> inputs.positionCancoder = value);
+    ifOk(canCoder::getVelocity, (AngularVelocity value) -> inputs.velocityCancoder = value);
     inputs.lastPositionSetpoint = lastClosedLoopSetpoint;
 
-    inputs.connected = !phoenix5StickyFault;
+    inputs.connected = !phoenix5StickyFault && !phoenix6StickyFault;
   }
 
   /**

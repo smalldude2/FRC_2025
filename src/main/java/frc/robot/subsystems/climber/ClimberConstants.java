@@ -12,22 +12,30 @@ import edu.wpi.first.units.measure.Voltage;
 public class ClimberConstants {
   public static final Voltage extend = Volts.of(0.6 * 12.0);
   public static final Voltage retract = Volts.of(-0.6 * 12.0);
-  // Rotation range limits
-  public static final Angle climbPosition = Radians.of(10.3);
+  // Upper bound: 0.744
+  public static final Angle climbPosition = Radians.of(0.725);
 
   // Rotation reduction constants
   public static final double gearRatio = 100;
   public static final double countsPerRev = 4 * 1024 * gearRatio;
-  public static final Angle positionTolerance = Degrees.of(3);
-  public static final Angle integralZone = Degrees.of(50);
-  public static final AngularVelocity velocityTolerance = DegreesPerSecond.of(3);
+  public static final Angle positionTolerance = Degrees.of(0.5);
+  public static final Angle integralZone = Degrees.of(15);
+  public static final AngularVelocity velocityTolerance = DegreesPerSecond.of(1);
 
-  public static final double kP = 3.5; // Correction proportional to error
-  public static final double kI = 0.04; // Correction proportional to the sum of all error
-  public static final double kD = 0.0; // Correction proportional to change in error
-  public static final double kS = 0.0; // Feedforward proportional to static friction
-  public static final double kV = 0.0; // Feedforward proportional to velocity
-  public static final double kA = 0.0; // Feedforward proportional to acceleration
+  // Velocity PID on motor controller
+  public static final double pos_kP = 3.5; // Correction proportional to error
+  public static final double pos_kI = 0.04; // Correction proportional to the sum of all error
+  public static final double pos_kD = 0.0; // Correction proportional to change in error
+  public static final double pos_kS = 0.0; // Feedforward proportional to static friction
+  public static final double pos_kV = 0.0; // Feedforward proportional to velocity
+  public static final double pos_kA = 0.0; // Feedforward proportional to acceleration
+
+  // Position PID on rio
+  public static final double pos_rio_kP = 100.0; // Correction proportional to error
+  public static final double pos_rio_kI = 100.0; // Correction proportional to the sum of all error
+  public static final double pos_rio_kD = 0.0; // Correction proportional to change in error
+  public static final double max_velo = 0.5; // Trapezoidal max velo
+  public static final double max_accel = 2.0; // Trapezoidal max accel
 
   // Current limits
   public static final Current softCurrentLimit = Amps.of(25.0);
@@ -42,7 +50,8 @@ public class ClimberConstants {
   // battery current)
   // CAN Ids
 
-  public static final int climberCanId = 3;
+  public static final int climberCanId = 60;
+  public static final int climberCanCoderCanId = 61;
   public static final int servoChannel = 0;
 
   // PWM pulse widths for the servo controlling the ratchet
