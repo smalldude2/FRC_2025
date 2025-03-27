@@ -177,8 +177,10 @@ public class Elevator extends SubsystemDM {
 
     if (state != State.Homing && elevatorInputs.reverseLimitSwitch) {
       if (elevatorInputs.position.isNear(Centimeters.of(0), Centimeters.of(15))) {
-        elevatorIO.setHome();
-        badHomeAlert.set(true);
+        if (!elevatorInputs.position.isNear(Centimeters.of(0), Centimeters.of(0.05))) {
+          elevatorIO.setHome();
+          badHomeAlert.set(true);
+        }
       } else {
         needRehomeAlert.set(true);
       }
