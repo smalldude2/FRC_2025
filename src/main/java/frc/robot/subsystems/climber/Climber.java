@@ -73,7 +73,7 @@ public class Climber extends SubsystemDM {
 
     pid.setTolerance(ClimberConstants.positionTolerance.in(Radians));
     pid.setIZone(ClimberConstants.integralZone.in(Radians));
-    pid.setIntegratorRange(-5, 5);
+    pid.setIntegratorRange(-ClimberConstants.pos_maxI, ClimberConstants.pos_maxI);
   }
 
   @Override
@@ -114,6 +114,11 @@ public class Climber extends SubsystemDM {
       }
     }
 
+    // Software limit
+    if (climberInput.positionCancoder.gt(ClimberConstants.fullOut) && state == State.Forward) {
+      stop();
+    }
+
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
       stop();
@@ -133,7 +138,10 @@ public class Climber extends SubsystemDM {
       unlockRatchet();
 
       double volts = pid.calculate(climberInput.positionCancoder.in(Radians));
-      climberIO.setOpenLoop(Volts.of(volts));
+      double feedforward = ClimberConstants.pos_climb_kFF;
+      climberIO.setOpenLoop(Volts.of(volts + feedforward));
+
+      Logger.recordOutput("Climber/PID_iacc", pid.getAccumulatedError());
 
       if (pid.atGoal()
           && climberInput.velocity.isNear(

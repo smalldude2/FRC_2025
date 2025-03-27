@@ -14,6 +14,7 @@ public class ClimberConstants {
   public static final Voltage retract = Volts.of(-0.6 * 12.0);
   // Upper bound: 0.744
   public static final Angle climbPosition = Radians.of(0.725);
+  public static final Angle fullOut = Radians.of(1.6);
 
   // Rotation reduction constants
   public static final double gearRatio = 100;
@@ -31,9 +32,11 @@ public class ClimberConstants {
   public static final double pos_kA = 0.0; // Feedforward proportional to acceleration
 
   // Position PID on rio
-  public static final double pos_rio_kP = 100.0; // Correction proportional to error
-  public static final double pos_rio_kI = 100.0; // Correction proportional to the sum of all error
+  public static final double pos_rio_kP = 50.0; // Correction proportional to error
+  public static final double pos_rio_kI = 2.5; // Correction proportional to the sum of all error
   public static final double pos_rio_kD = 0.0; // Correction proportional to change in error
+  public static final double pos_climb_kFF = -1.5;
+  public static final double pos_maxI = 5;
   public static final double max_velo = 0.5; // Trapezoidal max velo
   public static final double max_accel = 2.0; // Trapezoidal max accel
 
