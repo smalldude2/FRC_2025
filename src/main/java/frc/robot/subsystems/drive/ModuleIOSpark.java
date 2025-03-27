@@ -230,7 +230,10 @@ public class ModuleIOSpark implements ModuleIO {
     ifOk(
         driveSpark,
         new DoubleSupplier[] {driveSpark::getAppliedOutput, driveSpark::getBusVoltage},
-        (values) -> inputs.driveAppliedVolts = Volt.of(values[0] * values[1]));
+        (values) -> {
+          inputs.driveAppliedVolts = Volts.of(values[0] * values[1]);
+          inputs.driveBusVolts = Volts.of(values[1]);
+        });
     ifOk(
         driveSpark,
         driveSpark::getOutputCurrent,

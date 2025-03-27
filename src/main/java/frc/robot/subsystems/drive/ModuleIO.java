@@ -30,6 +30,7 @@ public interface ModuleIO extends OpenLoopIO {
     public boolean driveConnected = false;
     public Angle drivePositionRad = Radian.zero();
     public AngularVelocity driveVelocityRadPerSec = RadiansPerSecond.zero();
+    public Voltage driveBusVolts = Volt.zero();
     public Voltage driveAppliedVolts = Volt.zero();
     public Current driveCurrentAmps = Amp.zero();
 
