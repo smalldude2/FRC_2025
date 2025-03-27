@@ -28,6 +28,7 @@ import edu.wpi.first.units.DistanceUnit;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.commands.AutonomousCommands;
 import frc.robot.commands.DashboardCommands;
+import frc.robot.commands.ManualAuto;
 import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.Climber;
@@ -130,6 +131,8 @@ public class RobotContainer {
     // Set up auto routines
     AutonomousCommands.registerNamedCommands(this);
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
+
+    ManualAuto.generateManualAutos(this, autoChooser);
 
     // Set up development auto routines (mainly sysid)
     if (Constants.isDevelopmentBuild) {

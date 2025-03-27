@@ -33,22 +33,22 @@ import org.littletonrobotics.junction.Logger;
 public class PathfindingCommands {
   // TODO: Determine appropriate pathing constraints
   private static final PathConstraints CONSTRAINTS =
-      new PathConstraints(2.0, 2.0, 2 * Math.PI, 4 * Math.PI);
+      new PathConstraints(3, 6.0, 2 * Math.PI, 4 * Math.PI);
   private static final PathConstraints CONSTRAINTS_SLOW =
-      new PathConstraints(0.4, 1.0, 2 * Math.PI, 4 * Math.PI);
+      new PathConstraints(1.0, 1.0, 2 * Math.PI, 4 * Math.PI);
   private static final Distance LINEUP_DISTANCE = Centimeters.of(60);
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
   // changed, was 0.07 to get closer
-  private static final List<PathPlannerPath> BLUE_ALGAE_POSES =
+  public static final List<PathPlannerPath> BLUE_ALGAE_POSES =
       buildReefPositions(Meters.of(0.02), Meters.of(0.0));
-  private static final List<PathPlannerPath> BLUE_CORAL_POSES_RIGHT =
+  public static final List<PathPlannerPath> BLUE_CORAL_POSES_RIGHT =
       buildReefPositions(Meters.of(0.25), Inches.of(13.0 / 2.0));
-  private static final List<PathPlannerPath> BLUE_CORAL_POSES_LEFT =
+  public static final List<PathPlannerPath> BLUE_CORAL_POSES_LEFT =
       buildReefPositions(Meters.of(0.25), Inches.of(-13.0 / 2.0));
-  private static final List<PathPlannerPath> BLUE_HUMAN_PLAYER_POSES =
+  public static final List<PathPlannerPath> BLUE_HUMAN_PLAYER_POSES =
       buildCoralChutePositions(Meters.of(0.0), Meters.of(0.0), 12, 13);
-  private static final List<PathPlannerPath> BLUE_PROCESSOR_POSES =
+  public static final List<PathPlannerPath> BLUE_PROCESSOR_POSES =
       buildProcessorPositions(Meters.of(.40), Meters.of(0), 16); // change from .55 for y
 
   public static void addPathsToTelemetry() {
@@ -115,23 +115,34 @@ public class PathfindingCommands {
 
               PathPlannerPath targetBlue = nearest(currentPose, canidatePaths);
 
-              // Works arround a bug in path planner that causes a crash if the robot is
-              // within 5cm of the path's starting point
-              if (currentPose
-                      .getTranslation()
-                      .getDistance(targetBlue.getStartingDifferentialPose().getTranslation())
-                  > 0.05) {
-                return AutoBuilder.pathfindThenFollowPath(targetBlue, CONSTRAINTS);
-              } else {
-                return AutoBuilder.followPath(targetBlue);
-              }
+              return commandForPath(drive, targetBlue);
             },
             Set.of(drive))
         .andThen(new HoldLastPathPlannerPoseCommand(drive))
         .withName("driveToNearest");
   }
 
-  /** Builds a list of paths to points affound the reef */
+  public static Command commandForPath(Drive drive, PathPlannerPath path) {
+    return Commands.defer(
+            () -> {
+              Pose2d currentPose = drive.getPose();
+
+              // Works around a bug in path planner that causes a crash if the robot is
+              // within 5cm of the path's starting point
+              if (currentPose
+                      .getTranslation()
+                      .getDistance(path.getStartingDifferentialPose().getTranslation())
+                  > 0.05) {
+                return AutoBuilder.pathfindThenFollowPath(path, CONSTRAINTS);
+              } else {
+                return AutoBuilder.followPath(path);
+              }
+            },
+            Set.of(drive))
+        .withName("commandForPath");
+  }
+
+  /** Builds a list of paths to points around the reef */
   private static List<PathPlannerPath> buildReefPositions(Distance xoffset, Distance yoffset) {
     // Get two opposite reef april tags
     Pose2d aprilTag = VisionConstants.aprilTagLayout.getTagPose(18).get().toPose2d();
@@ -233,7 +244,7 @@ public class PathfindingCommands {
             List.of(),
             List.of(),
             CONSTRAINTS_SLOW,
-            new IdealStartingState(2.0, endPoint.getRotation()),
+            new IdealStartingState(CONSTRAINTS_SLOW.maxVelocity(), endPoint.getRotation()),
             new GoalEndState(endSpeed, endPoint.getRotation()),
             false);
 

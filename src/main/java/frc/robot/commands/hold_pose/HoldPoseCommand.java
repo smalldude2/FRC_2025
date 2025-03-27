@@ -11,7 +11,7 @@ public class HoldPoseCommand extends Command {
   protected final Drive drive;
   protected PPHolonomicDriveController controller =
       new PPHolonomicDriveController(
-          new PIDConstants(3.0, 0.0, 0.0), new PIDConstants(3.0, 0.0, 0.0));
+          new PIDConstants(7.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0));
   protected PathPlannerTrajectoryState goal;
 
   public HoldPoseCommand(Drive drive, PathPlannerTrajectoryState goal) {

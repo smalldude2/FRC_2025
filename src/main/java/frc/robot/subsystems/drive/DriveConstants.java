@@ -100,7 +100,7 @@ public class DriveConstants {
 
   // Drive motor configuration
   public static final Current driveMotorCurrentLimit = Amp.of(50);
-  public static final Distance wheelRadiusMeters = Inches.of(1.906);
+  public static final Distance wheelRadiusMeters = Inches.of(1.897);
   // public static final double driveMotorReduction = 6.75; // MK4i L2 gear ratio
   public static final double driveMotorReduction = 5.9; // MK4n L2 gear ratio
   public static final DCMotor driveGearbox = DCMotor.getNEO(1);
