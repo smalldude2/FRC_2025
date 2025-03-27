@@ -33,9 +33,9 @@ import org.littletonrobotics.junction.Logger;
 public class PathfindingCommands {
   // TODO: Determine appropriate pathing constraints
   private static final PathConstraints CONSTRAINTS =
-      new PathConstraints(3, 6.0, 2 * Math.PI, 4 * Math.PI);
+      new PathConstraints(3, 4, 2 * Math.PI, 4 * Math.PI);
   private static final PathConstraints CONSTRAINTS_SLOW =
-      new PathConstraints(1.0, 1.0, 2 * Math.PI, 4 * Math.PI);
+      new PathConstraints(1.0, 1, 2 * Math.PI, 4 * Math.PI);
   private static final Distance LINEUP_DISTANCE = Centimeters.of(60);
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
@@ -153,7 +153,7 @@ public class PathfindingCommands {
     Pose2d initialPoint =
         aprilTag.transformBy(
             new Transform2d(
-                xoffset.in(Meters) + DriveConstants.frameSize.in(Meters) / 2.0,
+                xoffset.in(Meters) + DriveConstants.bumperSize.in(Meters) / 2.0,
                 yoffset.in(Meters),
                 Rotation2d.kZero));
 
@@ -184,7 +184,7 @@ public class PathfindingCommands {
       Pose2d centerChute =
           aprilTag.transformBy(
               new Transform2d(
-                  xoffset.in(Meters) + DriveConstants.frameSize.in(Meters) / 2.0,
+                  xoffset.in(Meters) + DriveConstants.bumperSize.in(Meters) / 2.0,
                   yoffset.in(Meters),
                   Rotation2d.kZero));
 
@@ -211,7 +211,7 @@ public class PathfindingCommands {
       Pose2d processor =
           aprilTag.transformBy(
               new Transform2d(
-                  xoffset.in(Meters) + DriveConstants.frameSize.in(Meters) / 2.0,
+                  xoffset.in(Meters) + DriveConstants.bumperSize.in(Meters) / 2.0,
                   yoffset.in(Meters),
                   Rotation2d.kZero));
 

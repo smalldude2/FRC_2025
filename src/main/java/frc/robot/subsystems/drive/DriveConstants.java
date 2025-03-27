@@ -49,7 +49,7 @@ public class DriveConstants {
   public static final Frequency odometryFrequency = Hertz.of(100.0); // Hz
   public static final Distance trackWidth = Inches.of(24.75);
   public static final Distance wheelBase = Inches.of(24.75);
-  public static final Distance frameSize = Inches.of(36);
+  public static final Distance bumperSize = Inches.of(36);
   public static final Distance driveBaseRadius =
       Meters.of(Math.hypot(trackWidth.div(2.0).in(Meters), wheelBase.div(2.0).in(Meters)));
   public static final Translation2d[] moduleTranslations =
