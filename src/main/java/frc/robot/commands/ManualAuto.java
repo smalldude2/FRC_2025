@@ -1,6 +1,9 @@
 package frc.robot.commands;
 
+import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.path.PathPlannerPath;
+import com.pathplanner.lib.util.FlippingUtil;
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.RobotContainer;
@@ -13,12 +16,12 @@ public class ManualAuto {
   public static void generateManualAutos(
       RobotContainer rc, LoggedDashboardChooser<Command> autoChooser) {
     autoChooser.addOption(
-        "Manual L2x3",
+        "Manual L4x3",
         coralAuto(
             rc,
-            new AutoNode(2, Side.Left, 2, 0, true),
-            new AutoNode(0, Side.Right, 2, 0, true),
-            new AutoNode(0, Side.Left, 2, 0, true)));
+            new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd),
+            new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd),
+            new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd)));
   }
 
   public enum Side {
@@ -26,8 +29,14 @@ public class ManualAuto {
     Left
   }
 
+  public enum PrePosition {
+    AtPathStart,
+    NearEnd,
+    None
+  }
+
   public record AutoNode(
-      int position, Side side, int level, int coralStation, boolean prePosition) {}
+      int position, Side side, int level, int coralStation, PrePosition prePosition) {}
   ;
 
   public static Command coralAuto(RobotContainer rc, AutoNode... nodes) {
@@ -62,10 +71,33 @@ public class ManualAuto {
             default -> throw new RuntimeException("No coral level " + node.level());
           };
 
-      Command driveCommand =
-          PathfindingCommands.commandForPath(rc.drive, paths.get(node.position()));
-      if (node.prePosition()) {
-        driveCommand = driveCommand.alongWith(preScore);
+      PathPlannerPath drivePath = paths.get(node.position());
+      Command driveCommand = PathfindingCommands.commandForPath(rc.drive, drivePath);
+      switch (node.prePosition()) {
+        case AtPathStart -> {
+          driveCommand = driveCommand.alongWith(preScore);
+        }
+        case NearEnd -> {
+          driveCommand =
+              driveCommand.deadlineFor(
+                  Commands.waitUntil(
+                          () -> {
+                            Pose2d targetPose = drivePath.getStartingDifferentialPose();
+
+                            // Flip the current pose onto the blue alliance
+                            if (AutoBuilder.shouldFlip()) {
+                              targetPose = FlippingUtil.flipFieldPose(targetPose);
+                            }
+
+                            return rc.drive
+                                    .getPose()
+                                    .getTranslation()
+                                    .getDistance(targetPose.getTranslation())
+                                < 0.5;
+                          })
+                      .andThen(preScore));
+        }
+        case None -> {}
       }
 
       Command scoreCommand = new HoldLastPathPlannerPoseCommand(rc.drive).withDeadline(score);
