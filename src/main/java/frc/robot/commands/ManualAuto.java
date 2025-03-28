@@ -22,6 +22,17 @@ public class ManualAuto {
             new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd),
             new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd),
             new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd)));
+
+    autoChooser.addOption(
+        "Manual S1_L4",
+        coralAuto(
+            rc,
+            new AutoNode(4, Side.Right, 4, 1, PrePosition.NearEnd),
+            new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd),
+            new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd)));
+
+    autoChooser.addOption(
+        "Manual S2_L4", coralAuto(rc, new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd)));
   }
 
   public enum Side {
@@ -102,6 +113,13 @@ public class ManualAuto {
 
       Command scoreCommand = new HoldLastPathPlannerPoseCommand(rc.drive).withDeadline(score);
 
+      cmd = cmd.andThen(driveCommand).andThen(scoreCommand);
+
+      boolean last = node == nodes[nodes.length - 1];
+      if (last) {
+        break;
+      }
+
       Command pickup =
           PathfindingCommands.commandForPath(
                   rc.drive, PathfindingCommands.BLUE_HUMAN_PLAYER_POSES.get(node.coralStation()))
@@ -109,7 +127,7 @@ public class ManualAuto {
               .withDeadline(
                   ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake));
 
-      cmd = cmd.andThen(driveCommand).andThen(scoreCommand).andThen(pickup);
+      cmd = cmd.andThen(pickup);
     }
 
     return cmd;
