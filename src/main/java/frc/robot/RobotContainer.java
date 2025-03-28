@@ -25,7 +25,9 @@ import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.AngleUnit;
 import edu.wpi.first.units.DistanceUnit;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.AutonomousCommands;
 import frc.robot.commands.DashboardCommands;
 import frc.robot.commands.ManualAuto;
@@ -130,7 +132,15 @@ public class RobotContainer {
 
     // Set up auto routines
     AutonomousCommands.registerNamedCommands(this);
-    autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
+    autoChooser =
+        new LoggedDashboardChooser<>(
+            "Auto Choices",
+            Constants.loadPathPlannerPaths
+                ? AutoBuilder.buildAutoChooser()
+                : new SendableChooser<>());
+    if (!Constants.loadPathPlannerPaths) {
+      autoChooser.addDefaultOption("None", Commands.none());
+    }
 
     ManualAuto.generateManualAutos(this, autoChooser);
 

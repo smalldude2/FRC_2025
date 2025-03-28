@@ -16,7 +16,7 @@ public class ManualAuto {
   public static void generateManualAutos(
       RobotContainer rc, LoggedDashboardChooser<Command> autoChooser) {
     autoChooser.addOption(
-        "Manual L4x3",
+        "Manual S3_L4",
         coralAuto(
             rc,
             new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd),
