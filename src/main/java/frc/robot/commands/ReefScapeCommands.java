@@ -35,21 +35,21 @@ public class ReefScapeCommands {
     public static Command scoreCoralLevel4(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-              Meters.of(1.208), Degrees.of(-20.5), elevator, endEffector, intake)
+              Meters.of(1.081), Degrees.of(-20.5), elevator, endEffector, intake)
           .withName("CoralLevel4");
     }
 
     public static Command scoreCoralLevel3(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-              Meters.of(.63), Degrees.of(-17), elevator, endEffector, intake)
+              Meters.of(.58), Degrees.of(-17), elevator, endEffector, intake)
           .withName("CoralLevel3");
     }
 
     public static Command scoreCoralLevel2(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-              Meters.of(0.18), Degrees.of(-17), elevator, endEffector, intake)
+              Meters.of(0.13), Degrees.of(-17), elevator, endEffector, intake)
           .withName("CoralLevel2");
     }
 
@@ -66,19 +66,19 @@ public class ReefScapeCommands {
 
     public static Command positionCoralLevel4(Elevator elevator, EndEffector endEffector) {
       return ReefScapeCommands.Coral.positionCoral(
-              Meters.of(1.208), Degrees.of(-20.5), elevator, endEffector)
+              Meters.of(1.081), Degrees.of(-20.5), elevator, endEffector)
           .withName("PreCoralLevel4");
     }
 
     public static Command positionCoralLevel3(Elevator elevator, EndEffector endEffector) {
       return ReefScapeCommands.Coral.positionCoral(
-              Meters.of(.63), Degrees.of(-17), elevator, endEffector)
+              Meters.of(.58), Degrees.of(-17), elevator, endEffector)
           .withName("PreCoralLevel3");
     }
 
     public static Command positionCoralLevel2(Elevator elevator, EndEffector endEffector) {
       return ReefScapeCommands.Coral.positionCoral(
-              Meters.of(0.18), Degrees.of(-17), elevator, endEffector)
+              Meters.of(0.13), Degrees.of(-17), elevator, endEffector)
           .withName("PreCoralLevel2");
     }
 
@@ -119,7 +119,7 @@ public class ReefScapeCommands {
           .goToCommand(Degrees.of(-5))
           .andThen(
               elevator
-                  .goToCommand(Meters.of(.96))
+                  .goToCommand(Meters.of(.91))
                   .andThen(endEffector.goToCommand(Degrees.of(-30)))
                   .andThen(intake.intakeCommand())
                   .andThen(endEffector.goToCommand(Degrees.of(-20))))
@@ -132,7 +132,7 @@ public class ReefScapeCommands {
           .goToCommand(Degrees.of(-5))
           .andThen(
               elevator
-                  .goToCommand(Meters.of(.56))
+                  .goToCommand(Meters.of(.51))
                   .andThen(endEffector.goToCommand(Degrees.of(-30)))
                   .andThen(intake.intakeCommand())
                   .andThen(endEffector.goToCommand(Degrees.of(-20))))
