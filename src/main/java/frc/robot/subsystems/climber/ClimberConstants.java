@@ -13,7 +13,7 @@ public class ClimberConstants {
   public static final Voltage extend = Volts.of(0.6 * 12.0);
   public static final Voltage retract = Volts.of(-0.6 * 12.0);
   // Upper bound: 0.744
-  public static final Angle climbPosition = Radians.of(0.725);
+  public static final Angle climbPosition = Radians.of(0.708);
   public static final Angle fullOut = Radians.of(1.6);
 
   // Rotation reduction constants
