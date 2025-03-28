@@ -35,7 +35,7 @@ public class ReefScapeCommands {
     public static Command scoreCoralLevel4(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return ReefScapeCommands.Coral.scoreCoral(
-              Meters.of(1.081), Degrees.of(-20.5), elevator, endEffector, intake)
+              Meters.of(1.094), Degrees.of(-20.5), elevator, endEffector, intake)
           .withName("CoralLevel4");
     }
 
@@ -66,7 +66,7 @@ public class ReefScapeCommands {
 
     public static Command positionCoralLevel4(Elevator elevator, EndEffector endEffector) {
       return ReefScapeCommands.Coral.positionCoral(
-              Meters.of(1.081), Degrees.of(-20.5), elevator, endEffector)
+              Meters.of(1.094), Degrees.of(-20.5), elevator, endEffector)
           .withName("PreCoralLevel4");
     }
 
