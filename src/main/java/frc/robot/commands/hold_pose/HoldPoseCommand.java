@@ -3,6 +3,7 @@ package frc.robot.commands.hold_pose;
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.drive.Drive;
@@ -18,6 +19,17 @@ public class HoldPoseCommand extends Command {
     this.drive = drive;
     this.goal = goal;
     addRequirements(drive);
+  }
+
+  public HoldPoseCommand(Drive drive) {
+    this(drive, null);
+  }
+
+  public HoldPoseCommand withPose(Pose2d pose) {
+    goal = new PathPlannerTrajectoryState();
+    goal.pose = pose;
+
+    return this;
   }
 
   @Override

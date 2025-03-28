@@ -4,10 +4,12 @@ import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Seconds;
 
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.commands.hold_pose.HoldLastPathPlannerPoseCommand;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.elevator.Elevator;
@@ -25,7 +27,7 @@ public class ReefScapeCommands {
         EndEffector endEffector,
         CoralIntake intake) {
       return endEffector
-          .goToCommand(EndEffectorConstants.topLimitColision)
+          .goToCommand(EndEffectorConstants.topLimitCollision)
           .alongWith(elevator.goToCommand(elevatorPosition))
           .andThen(endEffector.goToCommand(endEffectorAngle))
           .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
@@ -59,7 +61,7 @@ public class ReefScapeCommands {
         Elevator elevator,
         EndEffector endEffector) {
       return endEffector
-          .goToCommand(EndEffectorConstants.topLimitColision)
+          .goToCommand(EndEffectorConstants.topLimitCollision)
           .alongWith(elevator.goToCommand(elevatorPosition))
           .withName("PreCoralLevel");
     }
@@ -103,46 +105,79 @@ public class ReefScapeCommands {
     public static Command loadAlgae(
         Distance elevatorPosition,
         Angle endEffectorAngle,
+        Drive drive,
         Elevator elevator,
         EndEffector endEffector,
         AlgaeIntake intake) {
-      return endEffector
-          .goToCommand(endEffectorAngle)
-          .andThen(elevator.goToCommand(elevatorPosition))
-          .andThen(intake.intakeCommand().withTimeout(Seconds.of(1.0)))
-          .withName("AlgaeLevel");
+      return PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES)
+          .andThen(
+              endEffector
+                  .goToCommand(EndEffectorConstants.topLimitCollision)
+                  .alongWith(elevator.goToCommand(elevatorPosition)),
+              PathfindingCommands.lineupToNearest(drive, PathfindingCommands.BLUE_ALGAE_POSES),
+              elevator
+                  .goToCommand(elevatorPosition)
+                  .andThen(
+                      endEffector
+                          .goToCommand(endEffectorAngle)
+                          .alongWith(new HoldLastPathPlannerPoseCommand(drive))
+                          .withDeadline(Commands.waitSeconds(1)),
+                      drive
+                          .run(() -> drive.runVelocity(new ChassisSpeeds(-0.5, 0.0, 0.0)))
+                          .withTimeout(1),
+                      drive.stopCommand()))
+          .deadlineFor(intake.intakeCommand())
+          .withName("LoadAlgae");
+    }
+
+    public static Command loadAlgaeAfterCoral(
+        Distance elevatorPosition,
+        Angle endEffectorAngle,
+        Drive drive,
+        Elevator elevator,
+        EndEffector endEffector,
+        AlgaeIntake intake) {
+      return PathfindingCommands.driveToEndOf(drive, PathfindingCommands.BLUE_ALGAE_POSES)
+          // .alongWith(endEffector.goToCommand(endEffectorAngle))
+          .andThen(endEffector.goToCommand(endEffectorAngle))
+          .andThen(
+              elevator.goToCommand(elevatorPosition),
+              drive.run(() -> drive.runVelocity(new ChassisSpeeds(-0.5, 0.0, 0.0))).withTimeout(1),
+              drive.stopCommand())
+          .deadlineFor(intake.intakeCommand())
+          .withName("LoadAlgaeAfterCoral");
     }
 
     public static Command loadAlgaeLevel3(
-        Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
-      return endEffector
-          .goToCommand(Degrees.of(-5))
-          .andThen(
-              elevator
-                  .goToCommand(Meters.of(.91))
-                  .andThen(endEffector.goToCommand(Degrees.of(-30)))
-                  .andThen(intake.intakeCommand())
-                  .andThen(endEffector.goToCommand(Degrees.of(-20))))
+        Drive drive, Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
+      return loadAlgae(Meters.of(.81), Degrees.of(-30), drive, elevator, endEffector, intake)
           .withName("AlgaeLevel3");
     }
 
     public static Command loadAlgaeLevel2(
-        Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
-      return endEffector
-          .goToCommand(Degrees.of(-5))
-          .andThen(
-              elevator
-                  .goToCommand(Meters.of(.51))
-                  .andThen(endEffector.goToCommand(Degrees.of(-30)))
-                  .andThen(intake.intakeCommand())
-                  .andThen(endEffector.goToCommand(Degrees.of(-20))))
+        Drive drive, Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
+      return loadAlgae(Meters.of(.49), Degrees.of(-30), drive, elevator, endEffector, intake)
           .withName("AlgaeLevel2");
+    }
+
+    public static Command loadAlgaeAfterCoralLevel3(
+        Drive drive, Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
+      return loadAlgaeAfterCoral(
+              Meters.of(.81), Degrees.of(-30), drive, elevator, endEffector, intake)
+          .withName("AlgaeAfterCoralLevel3");
+    }
+
+    public static Command loadAlgaeAfterCoralLevel2(
+        Drive drive, Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
+      return loadAlgaeAfterCoral(
+              Meters.of(.49), Degrees.of(-30), drive, elevator, endEffector, intake)
+          .withName("AlgaeAfterCoralLevel2");
     }
 
     public static Command scoreAlgae(
         Elevator elevator, EndEffector endEffector, AlgaeIntake intake) {
       return endEffector
-          .goToCommand(EndEffectorConstants.topLimitColision)
+          .goToCommand(EndEffectorConstants.topLimitCollision)
           .andThen(elevator.goToCommand(Meters.zero()))
           .andThen(intake.ejectCommand().withTimeout(Seconds.of(1.0)))
           .withName("ScoreAlgae");
@@ -178,7 +213,7 @@ public class ReefScapeCommands {
     return Commands.either(
             homeRobot(elevator, endEffector),
             endEffector
-                .goToCommand(EndEffectorConstants.topLimitColision)
+                .goToCommand(EndEffectorConstants.topLimitCollision)
                 .andThen(climber.retractCommand())
                 .andThen(homeRobot(elevator, endEffector)),
             climber::isHomed)

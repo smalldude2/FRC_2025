@@ -47,19 +47,19 @@ public class AutonomousCommands {
             .withDeadline(
                 ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake)));
 
-    NamedCommands.registerCommand(
-        "AlgaeLoad3",
-        new HoldLastPathPlannerPoseCommand(rc.drive)
-            .withDeadline(
-                ReefScapeCommands.Algae.loadAlgaeLevel3(
-                    rc.elevator, rc.endEffector, rc.algaeIntake)));
+    // NamedCommands.registerCommand(
+    // "AlgaeLoad3",
+    // new HoldLastPathPlannerPoseCommand(rc.drive)
+    // .withDeadline(
+    // ReefScapeCommands.Algae.loadAlgaeLevel3(
+    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake)));
 
-    NamedCommands.registerCommand(
-        "AlgaeLoad2",
-        new HoldLastPathPlannerPoseCommand(rc.drive)
-            .withDeadline(
-                ReefScapeCommands.Algae.loadAlgaeLevel2(
-                    rc.elevator, rc.endEffector, rc.algaeIntake)));
+    // NamedCommands.registerCommand(
+    // "AlgaeLoad2",
+    // new HoldLastPathPlannerPoseCommand(rc.drive)
+    // .withDeadline(
+    // ReefScapeCommands.Algae.loadAlgaeLevel2(
+    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake)));
 
     NamedCommands.registerCommand(
         "Home",

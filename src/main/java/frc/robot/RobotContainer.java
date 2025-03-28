@@ -170,7 +170,8 @@ public class RobotContainer {
         List.of(
             Zone.of(
                 Meters.of(0.5),
-                Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimitColision)));
+                Range.of(
+                    EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimitCollision)));
     List<Zone<AngleUnit, DistanceUnit>> normalExclusionZones =
         List.of(
             Zone.of(
@@ -181,7 +182,8 @@ public class RobotContainer {
                 Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimit)),
             Zone.of(
                 Meters.of(0.1),
-                Range.of(EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimitColision)));
+                Range.of(
+                    EndEffectorConstants.bottomLimit, EndEffectorConstants.topLimitCollision)));
 
     BooleanSupplier isAlgae = () -> algaeIntake.hasAlgae();
     BooleanSupplier isNormal = () -> !algaeIntake.hasAlgae();

@@ -3,6 +3,8 @@ package frc.robot;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
+import edu.wpi.first.wpilibj.GenericHID;
+import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.PathfindingCommands;
@@ -66,44 +68,56 @@ public class UserInput {
   public static void configureOperatorButtonBindings(
       RobotContainer rc, SmartHID operatorController) {
 
-    operatorController // level 4
+    // Coral scoring positions
+    operatorController
         .button(9)
         .whileTrue(
             ReefScapeCommands.Coral.scoreCoralLevel4(rc.elevator, rc.endEffector, rc.coralIntake));
-    operatorController // level 3
+    operatorController
         .button(8)
         .whileTrue(
             ReefScapeCommands.Coral.scoreCoralLevel3(rc.elevator, rc.endEffector, rc.coralIntake));
-    operatorController // l2
+    operatorController
         .button(7)
         .whileTrue(
             ReefScapeCommands.Coral.scoreCoralLevel2(rc.elevator, rc.endEffector, rc.coralIntake));
     operatorController
         .button(6)
         .whileTrue(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));
-    operatorController
-        .button(10) // human player station
-        .whileTrue(
-            ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
-                rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
-    operatorController // level 3 algae
-        .button(2)
-        .whileTrue(
-            ReefScapeCommands.Algae.loadAlgaeLevel3(rc.elevator, rc.endEffector, rc.algaeIntake));
-    operatorController // level 2 algae
-        .button(1)
-        .whileTrue(
-            ReefScapeCommands.Algae.loadAlgaeLevel2(rc.elevator, rc.endEffector, rc.algaeIntake));
 
+    // Drive to coral reef position
     operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
     operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
-    operatorController.button(11).whileTrue(PathfindingCommands.driveToNearestAlgae(rc.drive));
 
-    // Score processor, maybe change tilt?
+    // Pickup coral from human player station
     operatorController
         .button(3)
         .whileTrue(
-            ReefScapeCommands.Algae.goToProcessorAndScore(
+            ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
+                rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
+
+    // Remove algae
+    operatorController
+        .button(2)
+        .whileTrue(
+            ReefScapeCommands.Algae.loadAlgaeLevel3(
+                rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+    operatorController
+        .button(1)
+        .whileTrue(
+            ReefScapeCommands.Algae.loadAlgaeLevel2(
+                rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+
+    // Remove algae after coral score
+    operatorController
+        .button(11)
+        .whileTrue(
+            ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
+                rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+    operatorController
+        .button(10)
+        .whileTrue(
+            ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
                 rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
   }
 

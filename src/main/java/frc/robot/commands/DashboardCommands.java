@@ -60,10 +60,12 @@ public class DashboardCommands {
 
     SmartDashboard.putData(
         "Commands/Algae/LoadLevel3",
-        ReefScapeCommands.Algae.loadAlgaeLevel3(rc.elevator, rc.endEffector, rc.algaeIntake));
+        ReefScapeCommands.Algae.loadAlgaeLevel3(
+            rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
     SmartDashboard.putData(
         "Commands/Algae/LoadLevel2",
-        ReefScapeCommands.Algae.loadAlgaeLevel2(rc.elevator, rc.endEffector, rc.algaeIntake));
+        ReefScapeCommands.Algae.loadAlgaeLevel2(
+            rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
     SmartDashboard.putData(
         "Commands/Algae/Score",
         ReefScapeCommands.Algae.scoreAlgae(rc.elevator, rc.endEffector, rc.algaeIntake));

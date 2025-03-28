@@ -18,7 +18,7 @@ public class EndEffectorConstants {
   public static final Angle climbTopLimit =
       Degrees.of(0); // new climber means this limit should be ee vertical
   public static final Angle topLimit = Degrees.of(19);
-  public static final Angle topLimitColision = Radians.of(-0.2);
+  public static final Angle topLimitCollision = Radians.of(-0.2);
   public static final Angle bottomLimit = Radians.of(-1.152);
   public static final Angle positionOffset = Radians.of(-1);
 

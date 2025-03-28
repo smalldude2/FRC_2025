@@ -1,12 +1,17 @@
 package frc.robot.commands;
 
+import static edu.wpi.first.units.Units.Centimeters;
+
 import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FlippingUtil;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.RobotContainer;
+import frc.robot.commands.PathfindingCommands.PathData;
+import frc.robot.commands.hold_pose.HoldAdvancePoseCommand;
 import frc.robot.commands.hold_pose.HoldLastPathPlannerPoseCommand;
 import java.util.List;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
@@ -15,24 +20,51 @@ public class ManualAuto {
 
   public static void generateManualAutos(
       RobotContainer rc, LoggedDashboardChooser<Command> autoChooser) {
+
     autoChooser.addOption(
         "Manual S3_L4",
         coralAuto(
             rc,
-            new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd),
-            new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd),
-            new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd)));
+            new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd, false),
+            new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd, true),
+            new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
         "Manual S1_L4",
         coralAuto(
             rc,
-            new AutoNode(4, Side.Right, 4, 1, PrePosition.NearEnd),
-            new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd),
-            new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd)));
+            new AutoNode(4, Side.Right, 4, 1, PrePosition.NearEnd, false),
+            new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd, true),
+            new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
-        "Manual S2_L4", coralAuto(rc, new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd)));
+        "Manual S3_Push_L2L4",
+        new HoldAdvancePoseCommand(
+                rc.drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
+            .withTimeout(1.0)
+            .andThen(
+                coralAuto(
+                    rc,
+                    new AutoNode(2, Side.Left, 2, 0, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd, false))));
+
+    autoChooser.addOption(
+        "Manual S1_Push_L2L4",
+        new HoldAdvancePoseCommand(
+                rc.drive,
+                new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
+            .withTimeout(1.0)
+            .andThen(
+                coralAuto(
+                    rc,
+                    new AutoNode(4, Side.Right, 2, 1, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd, false))));
+
+    autoChooser.addOption(
+        "Manual S2_L4",
+        coralAuto(rc, new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true)));
   }
 
   public enum Side {
@@ -47,14 +79,19 @@ public class ManualAuto {
   }
 
   public record AutoNode(
-      int position, Side side, int level, int coralStation, PrePosition prePosition) {}
+      int position,
+      Side side,
+      int level,
+      int coralStation,
+      PrePosition prePosition,
+      boolean removeAlgae) {}
   ;
 
   public static Command coralAuto(RobotContainer rc, AutoNode... nodes) {
     Command cmd = Commands.none();
 
     for (AutoNode node : nodes) {
-      List<PathPlannerPath> paths =
+      List<PathData> paths =
           switch (node.side()) {
             case Right -> PathfindingCommands.BLUE_CORAL_POSES_RIGHT;
             case Left -> PathfindingCommands.BLUE_CORAL_POSES_LEFT;
@@ -82,7 +119,7 @@ public class ManualAuto {
             default -> throw new RuntimeException("No coral level " + node.level());
           };
 
-      PathPlannerPath drivePath = paths.get(node.position());
+      PathData drivePath = paths.get(node.position());
       Command driveCommand = PathfindingCommands.commandForPath(rc.drive, drivePath);
       switch (node.prePosition()) {
         case AtPathStart -> {
@@ -93,7 +130,7 @@ public class ManualAuto {
               driveCommand.deadlineFor(
                   Commands.waitUntil(
                           () -> {
-                            Pose2d targetPose = drivePath.getStartingDifferentialPose();
+                            Pose2d targetPose = drivePath.start();
 
                             // Flip the current pose onto the blue alliance
                             if (AutoBuilder.shouldFlip()) {
@@ -114,6 +151,29 @@ public class ManualAuto {
       Command scoreCommand = new HoldLastPathPlannerPoseCommand(rc.drive).withDeadline(score);
 
       cmd = cmd.andThen(driveCommand).andThen(scoreCommand);
+
+      if (node.removeAlgae()) {
+        Command removeAlgae;
+        if (node.position() % 2 == 0) {
+          if (node.level() < 4) {
+            throw new RuntimeException("Can not pickup L3 algae from level " + node.level());
+          }
+
+          removeAlgae =
+              ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
+                  rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+        } else {
+          if (node.level() < 3) {
+            throw new RuntimeException("Can not pickup L2 algae from level " + node.level());
+          }
+
+          removeAlgae =
+              ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
+                  rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+        }
+
+        cmd = cmd.andThen(removeAlgae);
+      }
 
       boolean last = node == nodes[nodes.length - 1];
       if (last) {

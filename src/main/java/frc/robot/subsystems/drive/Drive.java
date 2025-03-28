@@ -350,6 +350,10 @@ public class Drive extends SubsystemDM {
     return lastTrajTarget;
   }
 
+  public void addTrajTarget(Pose2d pose) {
+    lastTrajTarget = Optional.of(pose);
+  }
+
   /** Runs the drive in a straight line with the specified drive output. */
   public void runCharacterization(Voltage output) {
     for (int i = 0; i < 4; i++) {
