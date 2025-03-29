@@ -39,8 +39,7 @@ public class ElevatorIOTalonFX implements ElevatorIO {
 
   @SuppressWarnings("resource")
   public ElevatorIOTalonFX() {
-    var motorOutputConfig =
-        new MotorOutputConfigs().withInverted(InvertedValue.CounterClockwise_Positive);
+    var motorOutputConfig = new MotorOutputConfigs().withInverted(InvertedValue.Clockwise_Positive);
 
     var currentLimitConfig =
         new CurrentLimitsConfigs()
