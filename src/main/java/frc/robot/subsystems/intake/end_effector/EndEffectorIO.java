@@ -25,6 +25,8 @@ public interface EndEffectorIO extends OpenLoopIO {
     public Voltage appliedVolts = Volts.zero();
     public Current currentSupplyAmps = Amps.zero();
     public Current currentStatorAmps = Amps.zero();
+
+    public long positionSetpointCounter = 0;
   }
 
   public void updateInputs(EndEffectorIOInputs inputs);

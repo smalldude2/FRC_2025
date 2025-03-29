@@ -23,6 +23,8 @@ public interface ElevatorIO extends OpenLoopIO {
     public Current currentSupplyAmps = Amps.zero();
     public Current currentStatorAmps = Amps.zero();
 
+    public long positionSetpointCounter = 0;
+
     public boolean forwardLimitSwitch = false;
     public boolean reverseLimitSwitch = false;
   }

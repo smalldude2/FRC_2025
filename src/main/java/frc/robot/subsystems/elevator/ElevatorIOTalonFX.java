@@ -34,6 +34,7 @@ import edu.wpi.first.wpilibj.Alert.AlertType;
 public class ElevatorIOTalonFX implements ElevatorIO {
   private final TalonFX elevatorMotor = new TalonFX(ElevatorConstants.elevatorMotorCanId);
 
+  private long positionSetpointCounter = 0;
   private boolean isHomed = false;
 
   @SuppressWarnings("resource")
@@ -129,6 +130,8 @@ public class ElevatorIOTalonFX implements ElevatorIO {
         (ReverseLimitValue value) ->
             inputs.reverseLimitSwitch = value == ReverseLimitValue.ClosedToGround);
 
+    inputs.positionSetpointCounter = positionSetpointCounter;
+
     inputs.connected = !phoenix6StickyFault;
   }
 
@@ -140,6 +143,8 @@ public class ElevatorIOTalonFX implements ElevatorIO {
 
       // Set target position
       elevatorMotor.setControl(request);
+
+      positionSetpointCounter++;
     }
   }
 

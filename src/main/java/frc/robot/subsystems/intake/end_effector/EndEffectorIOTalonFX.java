@@ -29,8 +29,9 @@ import edu.wpi.first.wpilibj.Alert.AlertType;
 public class EndEffectorIOTalonFX implements EndEffectorIO {
   private final TalonFX endEffectorMotor = new TalonFX(EndEffectorConstants.endEffectorMotorCanId);
   private final CANcoder canCoder = new CANcoder(EndEffectorConstants.endEffectorCanCoderCanId);
-
   private final boolean useInternalEncoder = false;
+
+  private long positionSetpointCounter = 0;
 
   @SuppressWarnings("resource")
   public EndEffectorIOTalonFX() {
@@ -167,6 +168,8 @@ public class EndEffectorIOTalonFX implements EndEffectorIO {
     ifOk(endEffectorMotor::getSupplyCurrent, (Current value) -> inputs.currentSupplyAmps = value);
     ifOk(endEffectorMotor::getStatorCurrent, (Current value) -> inputs.currentStatorAmps = value);
 
+    inputs.positionSetpointCounter = positionSetpointCounter;
+
     inputs.connected = !phoenix6StickyFault;
   }
 
@@ -188,6 +191,8 @@ public class EndEffectorIOTalonFX implements EndEffectorIO {
 
     // Set target position
     endEffectorMotor.setControl(request);
+
+    positionSetpointCounter++;
   }
 
   /**
