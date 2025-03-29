@@ -22,23 +22,23 @@ public class ManualAuto {
       RobotContainer rc, LoggedDashboardChooser<Command> autoChooser) {
 
     autoChooser.addOption(
-        "Manual S3_L4",
+        "Manual S3_C2L4_C0L4",
         coralAuto(
             rc,
             new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd, false),
-            new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd, true),
+            new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd, false),
             new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
-        "Manual S1_L4",
+        "Manual S1_C4L4_C0L4",
         coralAuto(
             rc,
             new AutoNode(4, Side.Right, 4, 1, PrePosition.NearEnd, false),
-            new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd, true),
+            new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd, false),
             new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
-        "Manual S3_Push_L2L4",
+        "Manual S3_Push_C2L2_C0L4",
         new HoldAdvancePoseCommand(
                 rc.drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
             .withTimeout(1.0)
@@ -50,7 +50,7 @@ public class ManualAuto {
                     new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd, false))));
 
     autoChooser.addOption(
-        "Manual S1_Push_L2L4",
+        "Manual S1_Push_C4L2_C0L4",
         new HoldAdvancePoseCommand(
                 rc.drive,
                 new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
@@ -63,7 +63,48 @@ public class ManualAuto {
                     new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd, false))));
 
     autoChooser.addOption(
-        "Manual S2_L4",
+        "Manual S3_C2L4_C1L4",
+        coralAuto(
+            rc,
+            new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd, false),
+            new AutoNode(1, Side.Right, 4, 0, PrePosition.NearEnd, false),
+            new AutoNode(1, Side.Left, 4, 0, PrePosition.NearEnd, false)));
+
+    autoChooser.addOption(
+        "Manual S1_C4L4_C5L4",
+        coralAuto(
+            rc,
+            new AutoNode(4, Side.Right, 4, 1, PrePosition.NearEnd, false),
+            new AutoNode(5, Side.Left, 4, 1, PrePosition.NearEnd, false),
+            new AutoNode(5, Side.Right, 4, 1, PrePosition.NearEnd, false)));
+
+    autoChooser.addOption(
+        "Manual S3_Push_C2L2_C1L4",
+        new HoldAdvancePoseCommand(
+                rc.drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
+            .withTimeout(1.0)
+            .andThen(
+                coralAuto(
+                    rc,
+                    new AutoNode(2, Side.Left, 2, 0, PrePosition.NearEnd, false),
+                    new AutoNode(1, Side.Right, 4, 0, PrePosition.NearEnd, false),
+                    new AutoNode(1, Side.Left, 4, 0, PrePosition.NearEnd, false))));
+
+    autoChooser.addOption(
+        "Manual S1_Push_C4L2_C5L4",
+        new HoldAdvancePoseCommand(
+                rc.drive,
+                new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
+            .withTimeout(1.0)
+            .andThen(
+                coralAuto(
+                    rc,
+                    new AutoNode(4, Side.Right, 2, 1, PrePosition.NearEnd, false),
+                    new AutoNode(5, Side.Left, 4, 1, PrePosition.NearEnd, false),
+                    new AutoNode(5, Side.Right, 4, 1, PrePosition.NearEnd, false))));
+
+    autoChooser.addOption(
+        "Manual S2_C3L4",
         coralAuto(rc, new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true)));
   }
 
