@@ -33,9 +33,9 @@ import org.littletonrobotics.junction.Logger;
 
 public class PathfindingCommands {
   // TODO: Determine appropriate pathing constraints
-  private static final PathConstraints CONSTRAINTS =
+  public static final PathConstraints CONSTRAINTS =
       new PathConstraints(3.0, 4.0, 2 * Math.PI, 4 * Math.PI);
-  private static final PathConstraints CONSTRAINTS_SLOW =
+  public static final PathConstraints CONSTRAINTS_SLOW =
       new PathConstraints(1.0, 1.0, 2 * Math.PI, 4 * Math.PI);
   private static final Distance LINEUP_DISTANCE = Centimeters.of(60);
   private static final Distance CHUTE_SPACING = Inches.of(8);

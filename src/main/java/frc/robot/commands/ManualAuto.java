@@ -110,13 +110,13 @@ public class ManualAuto {
         "Manual S2_C3L4_A2",
         coralAuto(
             rc,
-            new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true),
+            new AutoNode(3, Side.Right, 4, -1, PrePosition.NearEnd, true),
             new AutoNode(2, Side.Algae, -1, -1, PrePosition.None, false)));
     autoChooser.addOption(
         "Manual S2_C3L4_A4",
         coralAuto(
             rc,
-            new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true),
+            new AutoNode(3, Side.Right, 4, -1, PrePosition.NearEnd, true),
             new AutoNode(4, Side.Algae, -1, -1, PrePosition.None, false)));
   }
 
@@ -153,7 +153,6 @@ public class ManualAuto {
           };
 
       PathData drivePath = paths.get(node.position());
-      Command driveCommand = PathfindingCommands.commandForPath(rc.drive, drivePath);
 
       if (node.side() == Side.Right || node.side() == Side.Left) {
         // Score coral command
@@ -180,6 +179,8 @@ public class ManualAuto {
               case 4 -> ReefScapeCommands.Coral.positionCoralLevel4(rc.elevator, rc.endEffector);
               default -> throw new RuntimeException("No coral level " + node.level());
             };
+
+        Command driveCommand = PathfindingCommands.commandForPath(rc.drive, drivePath);
 
         // Modify drive command for prepositioning
         switch (node.prePosition()) {
@@ -239,8 +240,8 @@ public class ManualAuto {
 
         // If this is the last node, we shouldn't go back to the human player station
         boolean last = node == nodes[nodes.length - 1];
-        if (last) {
-          break;
+        if (last || node.coralStation() < 0) {
+          continue;
         }
 
         // Add command to go to human player station
@@ -253,6 +254,9 @@ public class ManualAuto {
 
         cmd = cmd.andThen(pickup);
       } else if (node.side() == Side.Algae) {
+        Command driveCommand =
+            AutoBuilder.pathfindToPoseFlipped(drivePath.start(), PathfindingCommands.CONSTRAINTS);
+
         Command removeAlgae =
             node.position() % 2 == 0
                 ? ReefScapeCommands.Algae.loadAlgaeLevel3(
