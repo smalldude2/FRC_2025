@@ -25,17 +25,17 @@ public class ManualAuto {
         "Manual S3_C2L4_C0L4",
         coralAuto(
             rc,
-            new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd, false),
-            new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd, false),
-            new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd, false)));
+            new AutoNode(2, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
+            new AutoNode(0, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
+            new AutoNode(0, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
         "Manual S1_C4L4_C0L4",
         coralAuto(
             rc,
-            new AutoNode(4, Side.Right, 4, 1, PrePosition.NearEnd, false),
-            new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd, false),
-            new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd, false)));
+            new AutoNode(4, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
+            new AutoNode(0, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
+            new AutoNode(0, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
         "Manual S3_Push_C2L2_C0L4",
@@ -45,9 +45,9 @@ public class ManualAuto {
             .andThen(
                 coralAuto(
                     rc,
-                    new AutoNode(2, Side.Left, 2, 0, PrePosition.NearEnd, false),
-                    new AutoNode(0, Side.Right, 4, 0, PrePosition.NearEnd, false),
-                    new AutoNode(0, Side.Left, 4, 0, PrePosition.NearEnd, false))));
+                    new AutoNode(2, Side.Left, 2, HumanPlayer.Right, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false))));
 
     autoChooser.addOption(
         "Manual S1_Push_C4L2_C0L4",
@@ -58,25 +58,25 @@ public class ManualAuto {
             .andThen(
                 coralAuto(
                     rc,
-                    new AutoNode(4, Side.Right, 2, 1, PrePosition.NearEnd, false),
-                    new AutoNode(0, Side.Left, 4, 1, PrePosition.NearEnd, false),
-                    new AutoNode(0, Side.Right, 4, 1, PrePosition.NearEnd, false))));
+                    new AutoNode(4, Side.Right, 2, HumanPlayer.Left, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
+                    new AutoNode(0, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false))));
 
     autoChooser.addOption(
         "Manual S3_C2L4_C1L4",
         coralAuto(
             rc,
-            new AutoNode(2, Side.Left, 4, 0, PrePosition.NearEnd, false),
-            new AutoNode(1, Side.Right, 4, 0, PrePosition.NearEnd, false),
-            new AutoNode(1, Side.Left, 4, 0, PrePosition.NearEnd, false)));
+            new AutoNode(2, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
+            new AutoNode(1, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
+            new AutoNode(1, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
         "Manual S1_C4L4_C5L4",
         coralAuto(
             rc,
-            new AutoNode(4, Side.Right, 4, 1, PrePosition.NearEnd, false),
-            new AutoNode(5, Side.Left, 4, 1, PrePosition.NearEnd, false),
-            new AutoNode(5, Side.Right, 4, 1, PrePosition.NearEnd, false)));
+            new AutoNode(4, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
+            new AutoNode(5, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
+            new AutoNode(5, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false)));
 
     autoChooser.addOption(
         "Manual S3_Push_C2L2_C1L4",
@@ -86,9 +86,9 @@ public class ManualAuto {
             .andThen(
                 coralAuto(
                     rc,
-                    new AutoNode(2, Side.Left, 2, 0, PrePosition.NearEnd, false),
-                    new AutoNode(1, Side.Right, 4, 0, PrePosition.NearEnd, false),
-                    new AutoNode(1, Side.Left, 4, 0, PrePosition.NearEnd, false))));
+                    new AutoNode(2, Side.Left, 2, HumanPlayer.Right, PrePosition.NearEnd, false),
+                    new AutoNode(1, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
+                    new AutoNode(1, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false))));
 
     autoChooser.addOption(
         "Manual S1_Push_C4L2_C5L4",
@@ -99,31 +99,38 @@ public class ManualAuto {
             .andThen(
                 coralAuto(
                     rc,
-                    new AutoNode(4, Side.Right, 2, 1, PrePosition.NearEnd, false),
-                    new AutoNode(5, Side.Left, 4, 1, PrePosition.NearEnd, false),
-                    new AutoNode(5, Side.Right, 4, 1, PrePosition.NearEnd, false))));
+                    new AutoNode(4, Side.Right, 2, HumanPlayer.Left, PrePosition.NearEnd, false),
+                    new AutoNode(5, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
+                    new AutoNode(5, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false))));
 
     autoChooser.addOption(
         "Manual S2_C3L4",
-        coralAuto(rc, new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true)));
+        coralAuto(
+            rc, new AutoNode(3, Side.Right, 4, HumanPlayer.DontPickup, PrePosition.NearEnd, true)));
     autoChooser.addOption(
         "Manual S2_C3L4_A2",
         coralAuto(
             rc,
-            new AutoNode(3, Side.Right, 4, -1, PrePosition.NearEnd, true),
-            new AutoNode(2, Side.Algae, -1, -1, PrePosition.None, false)));
+            new AutoNode(3, Side.Right, 4, HumanPlayer.DontPickup, PrePosition.NearEnd, true),
+            new AutoNode(2, Side.Algae, -1, HumanPlayer.DontPickup, PrePosition.None, false)));
     autoChooser.addOption(
         "Manual S2_C3L4_A4",
         coralAuto(
             rc,
-            new AutoNode(3, Side.Right, 4, -1, PrePosition.NearEnd, true),
-            new AutoNode(4, Side.Algae, -1, -1, PrePosition.None, false)));
+            new AutoNode(3, Side.Right, 4, HumanPlayer.DontPickup, PrePosition.NearEnd, true),
+            new AutoNode(4, Side.Algae, -1, HumanPlayer.DontPickup, PrePosition.None, false)));
   }
 
   public enum Side {
     Right,
     Algae,
     Left
+  }
+
+  public enum HumanPlayer {
+    Right,
+    Left,
+    DontPickup
   }
 
   public enum PrePosition {
@@ -136,7 +143,7 @@ public class ManualAuto {
       int position,
       Side side,
       int level,
-      int coralStation,
+      HumanPlayer coralStation,
       PrePosition prePosition,
       boolean removeAlgae) {}
   ;
@@ -240,14 +247,20 @@ public class ManualAuto {
 
         // If this is the last node, we shouldn't go back to the human player station
         boolean last = node == nodes[nodes.length - 1];
-        if (last || node.coralStation() < 0) {
+        if (last || node.coralStation() == HumanPlayer.DontPickup) {
           continue;
         }
 
+        List<PathData> hpPaths =
+            switch (node.coralStation()) {
+              case Right -> PathfindingCommands.BLUE_HUMAN_PLAYER_POSES_RIGHT;
+              case Left -> PathfindingCommands.BLUE_HUMAN_PLAYER_POSES_LEFT;
+              default -> null;
+            };
+
         // Add command to go to human player station
         Command pickup =
-            PathfindingCommands.commandForPath(
-                    rc.drive, PathfindingCommands.BLUE_HUMAN_PLAYER_POSES.get(node.coralStation()))
+            PathfindingCommands.driveToNearest(rc.drive, hpPaths)
                 .andThen(new HoldLastPathPlannerPoseCommand(rc.drive))
                 .withDeadline(
                     ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake));
