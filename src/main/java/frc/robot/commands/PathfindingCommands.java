@@ -48,7 +48,7 @@ public class PathfindingCommands {
   public static final List<PathData> BLUE_CORAL_POSES_LEFT =
       buildReefPositions(Meters.of(0.25), Inches.of(-13.0 / 2.0));
   public static final List<PathData> BLUE_HUMAN_PLAYER_POSES =
-      buildCoralChutePositions(Meters.of(-0.04), Meters.of(0.0), 12, 13);
+      buildCoralChutePositions(Meters.of(-0.08), Meters.of(0.0), 12, 13);
   public static final List<PathData> BLUE_PROCESSOR_POSES =
       buildProcessorPositions(Meters.of(.40), Meters.of(0), 16);
 
