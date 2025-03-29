@@ -94,7 +94,7 @@ public class EndEffector extends SubsystemDM {
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
-      stop();
+      // stop();
 
       // ---- No other code in periodic below this runs while disabled ----
       return;

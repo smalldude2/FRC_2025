@@ -1,7 +1,7 @@
 package frc.robot.subsystems.elevator;
 
-import static edu.wpi.first.units.Units.Centimeters;
 import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.Millimeters;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
@@ -45,14 +45,15 @@ public class Elevator extends SubsystemDM {
       new Alert("Elevator limit hit unexpectedly, RE-HOME ELEVATOR", AlertType.kWarning);
 
   @AutoLogOutput(key = "Elevator/State")
-  private State state = State.Homing;
+  private State state = State.HomingDown;
 
   @AutoLogOutput(key = "Elevator/CurrentLimitCycles")
   private int currentLimitCycles = 0;
 
   /** Modeles the state of the elevator */
   private enum State {
-    Homing,
+    HomingDown,
+    HomingUp,
     Stopped,
     Forward,
     Reverse,
@@ -101,9 +102,9 @@ public class Elevator extends SubsystemDM {
 
     // Stop moving when disabled
     if (DriverStation.isDisabled()) {
-      if (state != State.Homing) {
-        stop();
-      }
+      // if (!isHoming()) {
+      // stop();
+      // }
       // state = State.Homing;
       // badHomeAlert.set(false);
 
@@ -111,16 +112,14 @@ public class Elevator extends SubsystemDM {
       return;
     }
 
-    if (state != State.Homing) {
+    if (!isHoming()) {
       assembly.periodic();
     }
 
     // Handle current limiting
     if (elevatorInputs.connected) {
       Current currentLimit =
-          state == State.Homing
-              ? ElevatorConstants.maxHomingCurrent
-              : ElevatorConstants.maxCurrentSoft;
+          isHoming() ? ElevatorConstants.maxHomingCurrent : ElevatorConstants.maxCurrentSoft;
       if (elevatorInputs.currentSupplyAmps.gt(currentLimit)) {
         currentLimitCycles += 1;
       } else {
@@ -128,24 +127,37 @@ public class Elevator extends SubsystemDM {
       }
       boolean currentLimitHit = currentLimitCycles > ElevatorConstants.currentLimitMaxCycles;
 
-      if (state == State.Homing) {
-        setOpenLoop(ElevatorConstants.homeOpenLoopPower);
+      if (isHoming()) {
+        if (state == State.HomingDown) {
+          setOpenLoop(ElevatorConstants.homeOpenLoopPowerDown);
 
-        if (currentLimitHit) {
-          badHomeAlert.set(true);
-        }
-
-        // Are we done homing?
-        if (elevatorInputs.reverseLimitSwitch || currentLimitHit) {
-          elevatorIO.setHome();
-          stop();
-
-          if (assembly.getIdealSetpoint().isPresent()) {
-            Log.log("Going to queued Elevator Setpoint");
-            state = State.ClosedLoop;
+          if (currentLimitHit) {
+            badHomeAlert.set(true);
           }
-        } else {
-          // Not yet homed
+
+          // Are we done homing?
+          if (elevatorInputs.reverseLimitSwitch || currentLimitHit) {
+            state = State.HomingUp;
+            stop();
+          } else {
+            // Not yet homed
+          }
+        } else if (state == State.HomingUp) {
+          setOpenLoop(ElevatorConstants.homeOpenLoopPowerUp);
+
+          if (!elevatorInputs.reverseLimitSwitch) {
+            elevatorIO.setHome();
+            stop();
+
+            if (assembly.getIdealSetpoint().isPresent()) {
+              Log.log("Going to queued Elevator Setpoint");
+              state = State.ClosedLoop;
+            } else {
+              state = State.Stopped;
+            }
+          } else {
+            // Not yet homed
+          }
         }
       }
 
@@ -159,31 +171,28 @@ public class Elevator extends SubsystemDM {
 
     // Check if we have reached our setpoint
     if (state == State.ClosedLoop) {
+      var setpoint = assembly.getIdealSetpoint();
+      if (setpoint.isEmpty()) {
+        stop();
+      }
+
       if (assembly.isAtSetpoint(ElevatorConstants.closedLoopSetpointTolerance)) {
         state = State.Stopped;
       }
 
-      var setpoint = assembly.getIdealSetpoint();
-      if (setpoint.isPresent()
-          && elevatorInputs.reverseLimitSwitch
-          && setpoint.get().lt(elevatorInputs.position)) {
+      if (elevatorInputs.reverseLimitSwitch && setpoint.get().lt(elevatorInputs.position)) {
         stop();
         Log.log("Elevator hit limit switch in closed loop mode");
-        if (elevatorInputs.position.minus(setpoint.get()).gt(Centimeters.of(1.5))) {
-          needRehomeAlert.set(true);
-        }
+        // if (elevatorInputs.position.minus(setpoint.get()).gt(Centimeters.of(1.5))) {
+        // needRehomeAlert.set(true);
+        // }
       }
     }
 
-    if (state != State.Homing && elevatorInputs.reverseLimitSwitch) {
-      if (elevatorInputs.position.isNear(Centimeters.of(0), Centimeters.of(15))) {
-        if (!elevatorInputs.position.isNear(Centimeters.of(0), Centimeters.of(0.05))) {
-          elevatorIO.setHome();
-          badHomeAlert.set(true);
-        }
-      } else {
-        needRehomeAlert.set(true);
-      }
+    if (!isHoming()
+        && elevatorInputs.reverseLimitSwitch
+        && elevatorInputs.position.gt(Millimeters.of(2))) {
+      needRehomeAlert.set(true);
     }
   }
 
@@ -208,7 +217,7 @@ public class Elevator extends SubsystemDM {
 
     // Setpoint control doesn't work until homing is complete
     // Make sure a setpoint call doesn't inadvertently cancel a homing sequence
-    if (state != State.Homing) {
+    if (!isHoming()) {
       state = State.ClosedLoop;
     }
   }
@@ -237,17 +246,16 @@ public class Elevator extends SubsystemDM {
   }
 
   private void setOpenLoop(Voltage voltage) {
-    if (state != State.Homing) {
+    if (!isHoming()) {
       assembly.clearSetpoint();
     }
     elevatorIO.setOpenLoop(voltage);
 
-    double volts = voltage.in(Volts);
-
-    if (state == State.Homing && volts != 0.0) {
+    if (isHoming()) {
       return;
     }
 
+    double volts = voltage.in(Volts);
     if (volts > 0.0) {
       state = State.Forward;
     } else if (volts < 0.0) {
@@ -264,8 +272,13 @@ public class Elevator extends SubsystemDM {
 
   /** Start homing the elevator */
   public void home() {
-    state = State.Homing;
+    state = State.HomingDown;
     needRehomeAlert.set(false);
+    badHomeAlert.set(false);
+  }
+
+  public boolean isHoming() {
+    return state == State.HomingDown || state == State.HomingUp;
   }
 
   /**

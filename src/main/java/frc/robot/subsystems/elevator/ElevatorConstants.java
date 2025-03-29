@@ -18,7 +18,7 @@ import edu.wpi.first.units.measure.Voltage;
 public class ElevatorConstants {
   // Movement range limits
   public static final Distance topLimit = Meters.of(1.25);
-  public static final Distance bottomLimit = Meters.of(0.0);
+  public static final Distance bottomLimit = Centimeters.of(-1.0);
 
   public static final Distance closedLoopSetpointTolerance = Centimeters.of(2.0);
 
@@ -54,7 +54,8 @@ public class ElevatorConstants {
   public static final Current maxCurrent = Amps.of(40.0);
   public static final Time maxCurrentTime = Seconds.of(0.5);
   public static final Current maxStatorCurrent = Amps.of(60.0);
-  public static final Voltage homeOpenLoopPower = Volts.of(-0.2 * 12.0);
+  public static final Voltage homeOpenLoopPowerDown = Volts.of(-0.2 * 12.0);
+  public static final Voltage homeOpenLoopPowerUp = Volts.of(0.1 * 12.0);
   public static final int currentLimitMaxCycles = 3;
 
   // CAN Ids

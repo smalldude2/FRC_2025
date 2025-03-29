@@ -13,6 +13,7 @@ import frc.robot.commands.hold_pose.HoldLastPathPlannerPoseCommand;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.elevator.ElevatorConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.coral.CoralIntake;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
@@ -87,7 +88,7 @@ public class ReefScapeCommands {
     public static Command loadCoral(
         Elevator elevator, EndEffector endEffector, CoralIntake intake) {
       return Commands.parallel(
-              elevator.goToCommand(Meters.of(.0)),
+              elevator.goToCommand(ElevatorConstants.bottomLimit),
               endEffector.goToCommand(EndEffectorConstants.topLimit),
               intake.intakeCommand())
           .withName("LoadCoral");
@@ -194,7 +195,7 @@ public class ReefScapeCommands {
   /** Only homes Elevator and End Effector */
   public static Command homeRobot(Elevator elevator, EndEffector endEffector) {
     return elevator
-        .goToCommand(Meters.of(0))
+        .goToCommand(ElevatorConstants.bottomLimit)
         .andThen(endEffector.goToCommand(EndEffectorConstants.topLimit))
         .withName("HomeRobot");
   }
