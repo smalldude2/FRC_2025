@@ -106,10 +106,23 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S2_C3L4",
         coralAuto(rc, new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true)));
+    autoChooser.addOption(
+        "Manual S2_C3L4_A2",
+        coralAuto(
+            rc,
+            new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true),
+            new AutoNode(2, Side.Algae, -1, -1, PrePosition.None, false)));
+    autoChooser.addOption(
+        "Manual S2_C3L4_A4",
+        coralAuto(
+            rc,
+            new AutoNode(3, Side.Right, 4, 1, PrePosition.NearEnd, true),
+            new AutoNode(4, Side.Algae, -1, -1, PrePosition.None, false)));
   }
 
   public enum Side {
     Right,
+    Algae,
     Left
   }
 
@@ -135,100 +148,123 @@ public class ManualAuto {
       List<PathData> paths =
           switch (node.side()) {
             case Right -> PathfindingCommands.BLUE_CORAL_POSES_RIGHT;
+            case Algae -> PathfindingCommands.BLUE_ALGAE_POSES;
             case Left -> PathfindingCommands.BLUE_CORAL_POSES_LEFT;
-          };
-
-      Command score =
-          switch (node.level()) {
-            case 2 ->
-                ReefScapeCommands.Coral.scoreCoralLevel2(
-                    rc.elevator, rc.endEffector, rc.coralIntake);
-            case 3 ->
-                ReefScapeCommands.Coral.scoreCoralLevel3(
-                    rc.elevator, rc.endEffector, rc.coralIntake);
-            case 4 ->
-                ReefScapeCommands.Coral.scoreCoralLevel4(
-                    rc.elevator, rc.endEffector, rc.coralIntake);
-            default -> throw new RuntimeException("No coral level " + node.level());
-          };
-
-      Command preScore =
-          switch (node.level()) {
-            case 2 -> ReefScapeCommands.Coral.positionCoralLevel2(rc.elevator, rc.endEffector);
-            case 3 -> ReefScapeCommands.Coral.positionCoralLevel3(rc.elevator, rc.endEffector);
-            case 4 -> ReefScapeCommands.Coral.positionCoralLevel4(rc.elevator, rc.endEffector);
-            default -> throw new RuntimeException("No coral level " + node.level());
           };
 
       PathData drivePath = paths.get(node.position());
       Command driveCommand = PathfindingCommands.commandForPath(rc.drive, drivePath);
-      switch (node.prePosition()) {
-        case AtPathStart -> {
-          driveCommand = driveCommand.alongWith(preScore);
+
+      if (node.side() == Side.Right || node.side() == Side.Left) {
+        // Score coral command
+        Command score =
+            switch (node.level()) {
+              case 2 ->
+                  ReefScapeCommands.Coral.scoreCoralLevel2(
+                      rc.elevator, rc.endEffector, rc.coralIntake);
+              case 3 ->
+                  ReefScapeCommands.Coral.scoreCoralLevel3(
+                      rc.elevator, rc.endEffector, rc.coralIntake);
+              case 4 ->
+                  ReefScapeCommands.Coral.scoreCoralLevel4(
+                      rc.elevator, rc.endEffector, rc.coralIntake);
+              default -> throw new RuntimeException("No coral level " + node.level());
+            };
+        score = new HoldLastPathPlannerPoseCommand(rc.drive).withDeadline(score);
+
+        // Preposition coral command
+        Command preScore =
+            switch (node.level()) {
+              case 2 -> ReefScapeCommands.Coral.positionCoralLevel2(rc.elevator, rc.endEffector);
+              case 3 -> ReefScapeCommands.Coral.positionCoralLevel3(rc.elevator, rc.endEffector);
+              case 4 -> ReefScapeCommands.Coral.positionCoralLevel4(rc.elevator, rc.endEffector);
+              default -> throw new RuntimeException("No coral level " + node.level());
+            };
+
+        // Modify drive command for prepositioning
+        switch (node.prePosition()) {
+          case AtPathStart -> {
+            driveCommand = driveCommand.alongWith(preScore);
+          }
+          case NearEnd -> {
+            driveCommand =
+                driveCommand.deadlineFor(
+                    Commands.waitUntil(
+                            () -> {
+                              Pose2d targetPose = drivePath.start();
+
+                              // Flip the current pose onto the blue alliance
+                              if (AutoBuilder.shouldFlip()) {
+                                targetPose = FlippingUtil.flipFieldPose(targetPose);
+                              }
+
+                              return rc.drive
+                                      .getPose()
+                                      .getTranslation()
+                                      .getDistance(targetPose.getTranslation())
+                                  < 0.5;
+                            })
+                        .andThen(preScore));
+          }
+          case None -> {}
         }
-        case NearEnd -> {
-          driveCommand =
-              driveCommand.deadlineFor(
-                  Commands.waitUntil(
-                          () -> {
-                            Pose2d targetPose = drivePath.start();
 
-                            // Flip the current pose onto the blue alliance
-                            if (AutoBuilder.shouldFlip()) {
-                              targetPose = FlippingUtil.flipFieldPose(targetPose);
-                            }
+        // Add drive to coral and score commands to the auto
+        cmd = cmd.andThen(driveCommand, score);
 
-                            return rc.drive
-                                    .getPose()
-                                    .getTranslation()
-                                    .getDistance(targetPose.getTranslation())
-                                < 0.5;
-                          })
-                      .andThen(preScore));
-        }
-        case None -> {}
-      }
+        // Add command to remove algae after scoring coral
+        if (node.removeAlgae()) {
+          Command removeAlgae;
+          if (node.position() % 2 == 0) {
+            if (node.level() < 4) {
+              throw new RuntimeException("Can not pickup L3 algae from level " + node.level());
+            }
 
-      Command scoreCommand = new HoldLastPathPlannerPoseCommand(rc.drive).withDeadline(score);
+            removeAlgae =
+                ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
+                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+          } else {
+            if (node.level() < 3) {
+              throw new RuntimeException("Can not pickup L2 algae from level " + node.level());
+            }
 
-      cmd = cmd.andThen(driveCommand).andThen(scoreCommand);
-
-      if (node.removeAlgae()) {
-        Command removeAlgae;
-        if (node.position() % 2 == 0) {
-          if (node.level() < 4) {
-            throw new RuntimeException("Can not pickup L3 algae from level " + node.level());
+            removeAlgae =
+                ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
+                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
           }
 
-          removeAlgae =
-              ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
-                  rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
-        } else {
-          if (node.level() < 3) {
-            throw new RuntimeException("Can not pickup L2 algae from level " + node.level());
-          }
-
-          removeAlgae =
-              ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
-                  rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+          // Add remove algae command to auto
+          cmd = cmd.andThen(removeAlgae);
         }
 
-        cmd = cmd.andThen(removeAlgae);
+        // If this is the last node, we shouldn't go back to the human player station
+        boolean last = node == nodes[nodes.length - 1];
+        if (last) {
+          break;
+        }
+
+        // Add command to go to human player station
+        Command pickup =
+            PathfindingCommands.commandForPath(
+                    rc.drive, PathfindingCommands.BLUE_HUMAN_PLAYER_POSES.get(node.coralStation()))
+                .andThen(new HoldLastPathPlannerPoseCommand(rc.drive))
+                .withDeadline(
+                    ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake));
+
+        cmd = cmd.andThen(pickup);
+      } else if (node.side() == Side.Algae) {
+        Command removeAlgae =
+            node.position() % 2 == 0
+                ? ReefScapeCommands.Algae.loadAlgaeLevel3(
+                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake)
+                : ReefScapeCommands.Algae.loadAlgaeLevel2(
+                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+
+        // Add drive to algae and remove commands to auto
+        cmd = cmd.andThen(driveCommand, removeAlgae);
+      } else {
+        throw new RuntimeException("Unknown Side " + node.side());
       }
-
-      boolean last = node == nodes[nodes.length - 1];
-      if (last) {
-        break;
-      }
-
-      Command pickup =
-          PathfindingCommands.commandForPath(
-                  rc.drive, PathfindingCommands.BLUE_HUMAN_PLAYER_POSES.get(node.coralStation()))
-              .andThen(new HoldLastPathPlannerPoseCommand(rc.drive))
-              .withDeadline(
-                  ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake));
-
-      cmd = cmd.andThen(pickup);
     }
 
     return cmd;
