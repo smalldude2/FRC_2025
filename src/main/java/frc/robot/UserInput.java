@@ -60,7 +60,7 @@ public class UserInput {
         .whileTrue(
             rc.climber
                 .goToCommand(ClimberConstants.climbPosition)
-                .alongWith(rc.endEffector.goToCommand(Radians.of(-0.5)))
+                .alongWith(rc.endEffector.goToCommand(Radians.of(-0.88)))
                 .finallyDo(() -> Elastic.sendNotification(climbNotif)));
     driveController.b().onTrue(rc.elevator.homeCommand());
   }

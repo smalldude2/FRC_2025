@@ -21,7 +21,7 @@ import edu.wpi.first.wpilibj.RobotBase;
  * (log replay from a file).
  */
 public final class Constants {
-  public static final boolean isDevelopmentBuild = true;
+  public static final boolean isDevelopmentBuild = false;
   public static final boolean loadPathPlannerPaths = false;
 
   public static final Mode simMode = Mode.SIM;
