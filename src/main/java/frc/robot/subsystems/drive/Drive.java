@@ -14,17 +14,7 @@
 package frc.robot.subsystems.drive;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.drive.DriveConstants.angularSpeedLimitFraction;
-import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
-import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
-import static frc.robot.subsystems.drive.DriveConstants.maxSwerveRotationRate;
-import static frc.robot.subsystems.drive.DriveConstants.moduleTranslations;
-import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseAngle;
-import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseTranslate;
-import static frc.robot.subsystems.drive.DriveConstants.poseController;
-import static frc.robot.subsystems.drive.DriveConstants.ppConfig;
-import static frc.robot.subsystems.drive.DriveConstants.useSwerveSetpointGenerator;
-import static frc.robot.subsystems.drive.DriveConstants.visionNoise;
+import static frc.robot.subsystems.drive.DriveConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.pathfinding.Pathfinding;
@@ -60,6 +50,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.subsystems.drive_og.GyroIOInputsAutoLogged;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.LocalADStarAK;

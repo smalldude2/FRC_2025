@@ -35,6 +35,8 @@ public interface ModuleIO extends OpenLoopIO {
     public Current driveCurrentAmps = Amp.zero();
 
     public boolean turnConnected = false;
+    public boolean turnEncoderConnected = false;
+    public Rotation2d turnAbsolutePosition = new Rotation2d();
     public Rotation2d turnPosition = new Rotation2d();
     public AngularVelocity turnVelocityRadPerSec = RadiansPerSecond.zero();
     public Voltage turnBusVolts = Volt.zero();
@@ -56,6 +58,7 @@ public interface ModuleIO extends OpenLoopIO {
   public void setTurnOpenLoop(Voltage output);
 
   /** Run the drive motor at the specified velocity. */
+  // TODO: Use units api
   public void setDriveVelocity(double velocityRadPerSec);
 
   /** Run the turn motor to the specified rotation. */

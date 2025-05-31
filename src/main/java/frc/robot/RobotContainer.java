@@ -44,6 +44,8 @@ import frc.robot.subsystems.drive.GyroIOSim;
 import frc.robot.subsystems.drive.ModuleIO.ModuleIONoop;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOSpark;
+import frc.robot.subsystems.drive.ModuleIOTalonFX;
+import frc.robot.subsystems.drive_layla.TunerConstants;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
@@ -206,39 +208,58 @@ public class RobotContainer {
         new Drive(
             new GyroIOPigeon2(),
             // new GyroIONavX(),
-            new ModuleIOSpark(0),
-            new ModuleIOSpark(1),
-            new ModuleIOSpark(2),
-            new ModuleIOSpark(3),
+            new ModuleIOTalonFX(TunerConstants.FrontLeft),
+            new ModuleIOTalonFX(TunerConstants.FrontRight),
+            new ModuleIOTalonFX(TunerConstants.BackLeft),
+            new ModuleIOTalonFX(TunerConstants.BackRight),
             (pose) -> {});
 
+    // // Vision Subsystem
+    // vision =
+    //     new Vision(
+    //         drive::addVisionMeasurement,
+    //         new VisionIOLimelight(camera0Name, drive::getRotation),
+    //         new VisionIOLimelight(camera1Name, drive::getRotation));
+
+    // // Elevator Subsystem
+    // elevator = new Elevator(new ElevatorIOTalonFX());
+
+    // // Algae Subsystem
+    // algaeIntake =
+    //     new AlgaeIntake(
+    //         new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Top),
+    //         new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Bottom));
+
+    // // Coral Subsystem
+    // coralIntake =
+    //     new CoralIntake(
+    //         new CoralPresenceSensorIOAnalogue(),
+    //         new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Right),
+    //         new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Left));
+
+    // // End Effector Subsystem
+    // endEffector = new EndEffector(new EndEffectorIOTalonFX());
+    // // climber subsystem
+    // climber = new Climber(new ClimberIOFalcon());
+
+    
     // Vision Subsystem
-    vision =
-        new Vision(
-            drive::addVisionMeasurement,
-            new VisionIOLimelight(camera0Name, drive::getRotation),
-            new VisionIOLimelight(camera1Name, drive::getRotation));
+    vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
 
     // Elevator Subsystem
-    elevator = new Elevator(new ElevatorIOTalonFX());
+    elevator = new Elevator(new ElevatorIONoop());
 
     // Algae Subsystem
-    algaeIntake =
-        new AlgaeIntake(
-            new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Top),
-            new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Bottom));
+    algaeIntake = new AlgaeIntake(new AlgaeIntakeIONoop(), new AlgaeIntakeIONoop());
 
     // Coral Subsystem
     coralIntake =
         new CoralIntake(
-            new CoralPresenceSensorIOAnalogue(),
-            new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Right),
-            new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Left));
+            new CoralPresenceSensorIONoop(), new CoralIntakeIONoop(), new CoralIntakeIONoop());
 
     // End Effector Subsystem
-    endEffector = new EndEffector(new EndEffectorIOTalonFX());
-    // climber subsystem
-    climber = new Climber(new ClimberIOFalcon());
+    endEffector = new EndEffector(new EndEffectorIONoop());
+    climber = new Climber(new ClimberIONoop());
   }
 
   /**
