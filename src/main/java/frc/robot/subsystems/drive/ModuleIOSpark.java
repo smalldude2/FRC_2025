@@ -15,6 +15,7 @@ package frc.robot.subsystems.drive;
 
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.drive.DriveConstants.*;
+import static frc.robot.subsystems.drive.SparkConstants.*;
 import static frc.robot.util.SparkUtil.*;
 
 import com.ctre.phoenix6.StatusCode;

@@ -1,7 +1,6 @@
 package frc.robot.commands.hold_pose;
 
 import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
-
 import frc.robot.subsystems.drive.Drive;
 
 public class HoldLastPathPlannerPoseCommand extends HoldPoseCommand {

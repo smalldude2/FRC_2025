@@ -57,7 +57,7 @@ public class ModuleIOTalonFX implements ModuleIO {
   private final VelocityVoltage velocityVoltageRequest = new VelocityVoltage(0.0);
 
   // Torque-current control requests
-//   private final TorqueCurrentFOC torqueCurrentRequest = new TorqueCurrentFOC(0);
+  //   private final TorqueCurrentFOC torqueCurrentRequest = new TorqueCurrentFOC(0);
   private final PositionTorqueCurrentFOC positionTorqueCurrentRequest =
       new PositionTorqueCurrentFOC(0.0);
   private final VelocityTorqueCurrentFOC velocityTorqueCurrentRequest =
@@ -90,8 +90,10 @@ public class ModuleIOTalonFX implements ModuleIO {
       SwerveModuleConstants<TalonFXConfiguration, TalonFXConfiguration, CANcoderConfiguration>
           constants) {
     this.constants = constants;
-    driveTalon = new TalonFX(constants.DriveMotorId, TalonFXConstants.DrivetrainConstants.CANBusName);
-    turnTalon = new TalonFX(constants.SteerMotorId, TalonFXConstants.DrivetrainConstants.CANBusName);
+    driveTalon =
+        new TalonFX(constants.DriveMotorId, TalonFXConstants.DrivetrainConstants.CANBusName);
+    turnTalon =
+        new TalonFX(constants.SteerMotorId, TalonFXConstants.DrivetrainConstants.CANBusName);
     cancoder = new CANcoder(constants.EncoderId, TalonFXConstants.DrivetrainConstants.CANBusName);
 
     // Configure drive motor

@@ -19,10 +19,8 @@ import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.KilogramSquareMeters;
 import static edu.wpi.first.units.Units.Kilograms;
 import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.Pounds;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
-import static edu.wpi.first.units.Units.Volts;
 
 import com.pathplanner.lib.config.ModuleConfig;
 import com.pathplanner.lib.config.PIDConstants;
@@ -43,21 +41,38 @@ import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
 import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 
 public class DriveConstants {
-  public static final LinearVelocity maxSpeedMetersPerSec = MetersPerSecond.of(4.0); // Mk4n
+  public static final LinearVelocity maxSpeedMetersPerSec =
+      TalonFXConstants.kSpeedAt12Volts; // Mk4n
   // public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
-  public static final double angularSpeedLimitFraction = 0.4;
+  public static final double angularSpeedLimitFraction = 1.0;
   public static final Frequency odometryFrequency = Hertz.of(100.0); // Hz
-  public static final Distance trackWidth = Inches.of(24.75);
-  public static final Distance wheelBase = Inches.of(24.75);
+  // public static final Distance trackWidth = Inches.of(24.75);
+  // public static final Distance wheelBase = Inches.of(24.75);
   public static final Distance bumperSize = Inches.of(36);
   public static final Distance driveBaseRadius =
-      Meters.of(Math.hypot(trackWidth.div(2.0).in(Meters), wheelBase.div(2.0).in(Meters)));
+      Meters.of(
+          Math.max(
+              Math.max(
+                  Math.hypot(
+                      TalonFXConstants.FrontLeft.LocationX, TalonFXConstants.FrontLeft.LocationY),
+                  Math.hypot(
+                      TalonFXConstants.FrontRight.LocationX,
+                      TalonFXConstants.FrontRight.LocationY)),
+              Math.max(
+                  Math.hypot(
+                      TalonFXConstants.BackLeft.LocationX, TalonFXConstants.BackLeft.LocationY),
+                  Math.hypot(
+                      TalonFXConstants.BackRight.LocationX,
+                      TalonFXConstants.BackRight.LocationY))));
   public static final Translation2d[] moduleTranslations =
       new Translation2d[] {
-        new Translation2d(trackWidth.div(2.0).in(Meters), wheelBase.div(2.0).in(Meters)),
-        new Translation2d(trackWidth.div(2.0).in(Meters), -wheelBase.div(2.0).in(Meters)),
-        new Translation2d(-trackWidth.div(2.0).in(Meters), wheelBase.div(2.0).in(Meters)),
-        new Translation2d(-trackWidth.div(2.0).in(Meters), -wheelBase.div(2.0).in(Meters)),
+        new Translation2d(
+            TalonFXConstants.FrontLeft.LocationX, TalonFXConstants.FrontLeft.LocationY),
+        new Translation2d(
+            TalonFXConstants.FrontRight.LocationX, TalonFXConstants.FrontRight.LocationY),
+        new Translation2d(TalonFXConstants.BackLeft.LocationX, TalonFXConstants.BackLeft.LocationY),
+        new Translation2d(
+            TalonFXConstants.BackRight.LocationX, TalonFXConstants.BackRight.LocationY)
       };
 
   public static final double slewRateRatioTranslate = 10.5;
@@ -79,53 +94,34 @@ public class DriveConstants {
   public static final Rotation2d backRightZeroRotation = new Rotation2d(0.0);
 
   // Device CAN IDs
-  public static final int pigeonCanId = 10;
+  public static final int pigeonCanId = TalonFXConstants.DrivetrainConstants.Pigeon2Id;
 
-  public static final int frontLeftDriveCanId = 1;
-  public static final int backLeftDriveCanId = 5;
-  public static final int frontRightDriveCanId = 3;
-  public static final int backRightDriveCanId = 7;
+  public static final int frontLeftDriveCanId = TalonFXConstants.FrontLeft.DriveMotorId;
+  public static final int backLeftDriveCanId = TalonFXConstants.BackLeft.DriveMotorId;
+  public static final int frontRightDriveCanId = TalonFXConstants.FrontRight.DriveMotorId;
+  public static final int backRightDriveCanId = TalonFXConstants.BackRight.DriveMotorId;
 
-  public static final int frontLeftTurnCanId = 2;
-  public static final int backLeftTurnCanId = 6;
-  public static final int frontRightTurnCanId = 4;
-  public static final int backRightTurnCanId = 8;
+  public static final int frontLeftTurnCanId = TalonFXConstants.FrontLeft.SteerMotorId;
+  public static final int backLeftTurnCanId = TalonFXConstants.BackLeft.SteerMotorId;
+  public static final int frontRightTurnCanId = TalonFXConstants.FrontRight.SteerMotorId;
+  public static final int backRightTurnCanId = TalonFXConstants.BackRight.SteerMotorId;
 
-  public static final int frontLeftEncoderCanId = 1;
-  public static final int backLeftEncoderCanId = 5;
-  public static final int frontRightEncoderCanId = 3;
-  public static final int backRightEncoderCanId = 7;
+  public static final int frontLeftEncoderCanId = TalonFXConstants.FrontLeft.EncoderId;
+  public static final int backLeftEncoderCanId = TalonFXConstants.BackLeft.EncoderId;
+  public static final int frontRightEncoderCanId = TalonFXConstants.FrontRight.EncoderId;
+  public static final int backRightEncoderCanId = TalonFXConstants.BackRight.EncoderId;
 
   public static final boolean navxInverted = false;
 
   // Drive motor configuration
-  public static final Current driveMotorCurrentLimit = Amp.of(50);
-  public static final Distance wheelRadiusMeters = Inches.of(1.897);
-  // public static final double driveMotorReduction = 6.75; // MK4i L2 gear ratio
-  public static final double driveMotorReduction = 5.9; // MK4n L2 gear ratio
-  public static final DCMotor driveGearbox = DCMotor.getNEO(1);
-
-  // Drive encoder configuration
-  public static final double driveEncoderPositionFactor =
-      2 * Math.PI / driveMotorReduction; // Rotor Rotations ->
-  // Wheel Radians
-  public static final double driveEncoderVelocityFactor =
-      (2 * Math.PI) / 60.0 / driveMotorReduction; // Rotor RPM ->
-  // Wheel Rad/Sec
+  public static final Current driveMotorCurrentLimit = TalonFXConstants.kSlipCurrent;
+  public static final Distance wheelRadiusMeters = TalonFXConstants.kWheelRadius;
+  public static final double driveMotorReduction = TalonFXConstants.kDriveGearRatio;
+  public static final DCMotor driveGearbox = DCMotor.getKrakenX60(1);
 
   public static final double odometryNoiseTranslate = 0.005;
   public static final double odometryNoiseAngle = 0.02;
   public static final double visionNoise = 0.05;
-
-  // Drive PID configuration
-  public static final double driveKp = 0.0;
-  public static final double driveKd = 0.0;
-  public static final double driveKs = 0.19415;
-  public static final double driveKv = 0.12069;
-  public static final double driveSimP = 0.236;
-  public static final double driveSimD = 0.0;
-  public static final double driveSimKs = 0.0343;
-  public static final double driveSimKv = 0.1695;
 
   // Turn motor configuration
   public static final boolean turnInverted = true;
@@ -136,27 +132,13 @@ public class DriveConstants {
 
   // Turn encoder configuration
   public static final boolean turnEncoderInverted = false;
-  // public static final double turnEncoderPositionFactor = 2 * Math.PI; //
-  // Rotations -> Radians
-  // public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0;
-  // // RPM ->
-  // Rad/Sec
-  public static final double turnEncoderPositionFactor =
-      2 * Math.PI / turnMotorReduction; // Rotations -> Radians
-  public static final double turnEncoderVelocityFactor =
-      (2 * Math.PI) / 60.0 / turnMotorReduction; // RPM -> Rad/Sec
-
-  // Turn PID configuration
-  public static final double turnKp = 2.5;
-  public static final double turnKd = 0.0;
-  public static final double turnSimP = 8.0;
-  public static final double turnSimD = 0.0;
-  public static final double turnPIDMinInput = 0; // Radians
-  public static final double turnPIDMaxInput = 2 * Math.PI; // Radians
 
   // PathPlanner configuration
+
+  // TODO: Change the mass
   public static final Mass robotMassKg = Pounds.of(135);
-  public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(9.0);
+  // TODO: Change the moment of inertia
+  public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(7.0);
   public static final double wheelCOF = 1.2;
   public static final RobotConfig ppConfig =
       new RobotConfig(
@@ -187,8 +169,8 @@ public class DriveConstants {
                   turnGearbox,
                   driveMotorReduction,
                   turnMotorReduction,
-                  Volts.of(0.1),
-                  Volts.of(0.2),
+                  TalonFXConstants.kSteerFrictionVoltage,
+                  TalonFXConstants.kDriveFrictionVoltage,
                   wheelRadiusMeters,
                   KilogramSquareMeters.of(0.03),
                   wheelCOF));

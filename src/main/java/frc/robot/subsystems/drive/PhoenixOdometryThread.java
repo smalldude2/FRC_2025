@@ -7,14 +7,13 @@
 
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.Hertz;
+
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.StatusSignal;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.RobotController;
-
-import static edu.wpi.first.units.Units.Hertz;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
@@ -115,12 +114,13 @@ public class PhoenixOdometryThread extends Thread {
       signalsLock.lock();
       try {
         if (isCANFD && phoenixSignals.length > 0) {
-          BaseStatusSignal.waitForAll(2.0 / DriveConstants.odometryFrequency.in(Hertz), phoenixSignals);
+          BaseStatusSignal.waitForAll(
+              2.0 / DriveConstants.odometryFrequency.in(Hertz), phoenixSignals);
         } else {
           // "waitForAll" does not support blocking on multiple signals with a bus
           // that is not CAN FD, regardless of Pro licensing. No reasoning for this
           // behavior is provided by the documentation.
-          Thread.sleep((long) (1000.0 /DriveConstants.odometryFrequency.in(Hertz)));
+          Thread.sleep((long) (1000.0 / DriveConstants.odometryFrequency.in(Hertz)));
           if (phoenixSignals.length > 0) BaseStatusSignal.refreshAll(phoenixSignals);
         }
       } catch (InterruptedException e) {

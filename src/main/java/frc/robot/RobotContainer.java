@@ -35,7 +35,6 @@ import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
-import frc.robot.subsystems.climber.ClimberIOFalcon;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.GyroIO.GyroIONoop;
@@ -43,31 +42,22 @@ import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.drive.GyroIOSim;
 import frc.robot.subsystems.drive.ModuleIO.ModuleIONoop;
 import frc.robot.subsystems.drive.ModuleIOSim;
-import frc.robot.subsystems.drive.ModuleIOSpark;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
-import frc.robot.subsystems.drive_layla.TunerConstants;
+import frc.robot.subsystems.drive.TalonFXConstants;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
-import frc.robot.subsystems.elevator.ElevatorIOTalonFX;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
-import frc.robot.subsystems.intake.algae.AlgaeIntakeConstants;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
-import frc.robot.subsystems.intake.algae.AlgaeIntakeIOTalonSRX;
 import frc.robot.subsystems.intake.coral.CoralIntake;
-import frc.robot.subsystems.intake.coral.CoralIntakeConstants;
 import frc.robot.subsystems.intake.coral.CoralIntakeIO.CoralIntakeIONoop;
-import frc.robot.subsystems.intake.coral.CoralIntakeIOTalonSRX;
 import frc.robot.subsystems.intake.coral.CoralPresenceSensorIO.CoralPresenceSensorIONoop;
-import frc.robot.subsystems.intake.coral.CoralPresenceSensorIOAnalogue;
 import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOSim;
-import frc.robot.subsystems.intake.end_effector.EndEffectorIOTalonFX;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
-import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.MotorTest;
 import frc.robot.util.SubsystemDM;
@@ -208,10 +198,10 @@ public class RobotContainer {
         new Drive(
             new GyroIOPigeon2(),
             // new GyroIONavX(),
-            new ModuleIOTalonFX(TunerConstants.FrontLeft),
-            new ModuleIOTalonFX(TunerConstants.FrontRight),
-            new ModuleIOTalonFX(TunerConstants.BackLeft),
-            new ModuleIOTalonFX(TunerConstants.BackRight),
+            new ModuleIOTalonFX(TalonFXConstants.FrontLeft),
+            new ModuleIOTalonFX(TalonFXConstants.FrontRight),
+            new ModuleIOTalonFX(TalonFXConstants.BackLeft),
+            new ModuleIOTalonFX(TalonFXConstants.BackRight),
             (pose) -> {});
 
     // // Vision Subsystem
@@ -242,7 +232,6 @@ public class RobotContainer {
     // // climber subsystem
     // climber = new Climber(new ClimberIOFalcon());
 
-    
     // Vision Subsystem
     vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
 

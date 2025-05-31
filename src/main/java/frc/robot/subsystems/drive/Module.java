@@ -21,7 +21,6 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
-import frc.robot.subsystems.drive_og.ModuleIOInputsAutoLogged;
 import frc.robot.util.ConnectionAlertHelper;
 import org.littletonrobotics.junction.Logger;
 
