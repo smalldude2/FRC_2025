@@ -50,8 +50,7 @@ public class TalonFXConstants {
 
   // The remote sensor feedback type to use for the steer motors;
   // When not Pro-licensed, Fused*/Sync* automatically fall back to Remote*
-  //   public static final SteerFeedbackType kSteerFeedbackType = SteerFeedbackType.FusedCANcoder;
-  public static final SteerFeedbackType kSteerFeedbackType = SteerFeedbackType.RemoteCANcoder;
+  public static final SteerFeedbackType kSteerFeedbackType = SteerFeedbackType.FusedCANcoder;
 
   // The stator current at which the wheels start to slip;
   // This needs to be tuned to your individual robot
@@ -87,8 +86,8 @@ public class TalonFXConstants {
 
   public static final double kDriveGearRatio = 6.746031746031747;
   public static final double kSteerGearRatio = 21.428571428571427;
-  public static final Distance kWheelRadius = Inches.of(2.0);
-
+  public static final Distance kWheelRadius = Inches.of(2);
+  // switched the true and false values
   public static final boolean kInvertLeftSide = true;
   public static final boolean kInvertRightSide = false;
 
@@ -137,9 +136,9 @@ public class TalonFXConstants {
   public static final int kFrontLeftDriveMotorId = 4;
   public static final int kFrontLeftSteerMotorId = 6;
   public static final int kFrontLeftEncoderId = 5;
-  public static final Angle kFrontLeftEncoderOffset = Rotations.of(0.1123046875);
-  public static final boolean kFrontLeftSteerMotorInverted = false;
-  public static final boolean kFrontLeftEncoderInverted = true;
+  public static final Angle kFrontLeftEncoderOffset = Rotations.of(0.118896484375);
+  public static final boolean kFrontLeftSteerMotorInverted = true;
+  public static final boolean kFrontLeftEncoderInverted = false;
 
   public static final Distance kFrontLeftXPos = Inches.of(12.5);
   public static final Distance kFrontLeftYPos = Inches.of(12.5);
@@ -148,9 +147,9 @@ public class TalonFXConstants {
   public static final int kFrontRightDriveMotorId = 1;
   public static final int kFrontRightSteerMotorId = 3;
   public static final int kFrontRightEncoderId = 2;
-  public static final Angle kFrontRightEncoderOffset = Rotations.of(0.10107421875);
-  public static final boolean kFrontRightSteerMotorInverted = false;
-  public static final boolean kFrontRightEncoderInverted = true;
+  public static final Angle kFrontRightEncoderOffset = Rotations.of(0.108642578125);
+  public static final boolean kFrontRightSteerMotorInverted = true;
+  public static final boolean kFrontRightEncoderInverted = false;
 
   public static final Distance kFrontRightXPos = Inches.of(12.5);
   public static final Distance kFrontRightYPos = Inches.of(-12.5);
@@ -159,9 +158,9 @@ public class TalonFXConstants {
   public static final int kBackLeftDriveMotorId = 7;
   public static final int kBackLeftSteerMotorId = 9;
   public static final int kBackLeftEncoderId = 8;
-  public static final Angle kBackLeftEncoderOffset = Rotations.of(-0.105224609375);
-  public static final boolean kBackLeftSteerMotorInverted = false;
-  public static final boolean kBackLeftEncoderInverted = true;
+  public static final Angle kBackLeftEncoderOffset = Rotations.of(-0.106689453125);
+  public static final boolean kBackLeftSteerMotorInverted = true;
+  public static final boolean kBackLeftEncoderInverted = false;
 
   public static final Distance kBackLeftXPos = Inches.of(-12.5);
   public static final Distance kBackLeftYPos = Inches.of(12.5);
@@ -170,9 +169,9 @@ public class TalonFXConstants {
   public static final int kBackRightDriveMotorId = 10;
   public static final int kBackRightSteerMotorId = 12;
   public static final int kBackRightEncoderId = 11;
-  public static final Angle kBackRightEncoderOffset = Rotations.of(0.323486328125);
-  public static final boolean kBackRightSteerMotorInverted = false;
-  public static final boolean kBackRightEncoderInverted = true;
+  public static final Angle kBackRightEncoderOffset = Rotations.of(0.33447265625);
+  public static final boolean kBackRightSteerMotorInverted = true;
+  public static final boolean kBackRightEncoderInverted = false;
 
   public static final Distance kBackRightXPos = Inches.of(-12.5);
   public static final Distance kBackRightYPos = Inches.of(-12.5);
@@ -229,6 +228,11 @@ public class TalonFXConstants {
               kInvertRightSide,
               kBackRightSteerMotorInverted,
               kBackRightEncoderInverted);
+
+  /**
+   * Creates a CommandSwerveDrivetrain instance. This should only be called once in your robot
+   * program,.
+   */
 
   /** Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected device types. */
   public static class TunerSwerveDrivetrain extends SwerveDrivetrain<TalonFX, TalonFX, CANcoder> {
