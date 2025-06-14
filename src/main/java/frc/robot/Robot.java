@@ -42,6 +42,7 @@ import org.littletonrobotics.urcl.URCL;
 public class Robot extends LoggedRobot {
   private Command autonomousCommand;
   private RobotContainer robotContainer;
+  public static int count = 0;
 
   public Robot() {
     CameraServer.startAutomaticCapture();

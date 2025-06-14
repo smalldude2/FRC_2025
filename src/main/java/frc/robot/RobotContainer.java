@@ -56,6 +56,7 @@ import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOSim;
+import frc.robot.subsystems.siblingElevator.SiblingElevator;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
@@ -110,6 +111,7 @@ public class RobotContainer {
   public CoralIntake coralIntake;
   public EndEffector endEffector;
   public Climber climber;
+  public SiblingElevator siblingElevator;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -203,6 +205,7 @@ public class RobotContainer {
             new ModuleIOTalonFX(TalonFXConstants.BackLeft),
             new ModuleIOTalonFX(TalonFXConstants.BackRight),
             (pose) -> {});
+    siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
 
     // // Vision Subsystem
     // vision =

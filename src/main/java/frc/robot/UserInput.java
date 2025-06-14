@@ -40,11 +40,14 @@ public class UserInput {
     // Reset gyro to 0deg when B button is pressed
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.start().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
-
-    driveController.povUp().whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.1)));
-    driveController.povDown().whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.1)));
-    driveController.povLeft().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.1)));
-    driveController.povRight().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.1)));
+    driveController.povUp().whileTrue(rc.siblingElevator.homingCommand());
+    driveController.povRight().whileTrue(rc.siblingElevator.moveToPosition(1));
+    driveController.povDown().whileTrue(rc.siblingElevator.moveToPosition(2));
+    driveController.povLeft().whileTrue(rc.siblingElevator.moveToPosition(3));
+    // driveController.povUp().whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.1)));
+    // driveController.povDown().whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.1)));
+    // driveController.povLeft().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.1)));
+    // driveController.povRight().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.1)));
 
     driveController.rightTrigger().whileTrue(rc.climber.extendCommand());
     driveController.leftTrigger().whileTrue(rc.climber.retractCommand());
