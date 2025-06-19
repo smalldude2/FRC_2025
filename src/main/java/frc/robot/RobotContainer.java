@@ -56,6 +56,8 @@ import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOSim;
+import frc.robot.subsystems.groundIntake.GroundIntake;
+import frc.robot.subsystems.groundIntake.GroundIntakeConstants;
 import frc.robot.subsystems.siblingElevator.SiblingElevator;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
@@ -73,6 +75,7 @@ import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
+
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -111,6 +114,7 @@ public class RobotContainer {
   public CoralIntake coralIntake;
   public EndEffector endEffector;
   public Climber climber;
+  public GroundIntake groundIntake;
   public SiblingElevator siblingElevator;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -252,6 +256,10 @@ public class RobotContainer {
     // End Effector Subsystem
     endEffector = new EndEffector(new EndEffectorIONoop());
     climber = new Climber(new ClimberIONoop());
+
+    // Ground Intake Subsystem
+    groundIntake = new GroundIntake();
+
   }
 
   /**

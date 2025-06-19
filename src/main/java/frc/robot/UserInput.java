@@ -49,8 +49,14 @@ public class UserInput {
     // driveController.povLeft().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.1)));
     // driveController.povRight().whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.1)));
 
-    driveController.rightTrigger().whileTrue(rc.climber.extendCommand());
-    driveController.leftTrigger().whileTrue(rc.climber.retractCommand());
+    // driveController.rightTrigger().whileTrue(rc.climber.extendCommand());
+    // driveController.leftTrigger().whileTrue(rc.climber.retractCommand());
+
+    // Distributed ground intake commands on the drivecontroller for testing purposes (overrid
+    // climber commands)
+    driveController.rightTrigger().whileTrue(rc.groundIntake.IntakeCoral());
+    driveController.leftTrigger().whileTrue(rc.groundIntake.ExtendIntake());
+
     driveController
         .rightBumper() // human player station
         .whileTrue(
