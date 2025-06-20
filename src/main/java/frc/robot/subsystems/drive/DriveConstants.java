@@ -75,6 +75,14 @@ public class DriveConstants {
             TalonFXConstants.BackRight.LocationX, TalonFXConstants.BackRight.LocationY)
       };
 
+  public static final SwerveModuleType frontLeftType = SwerveModuleType.Mk4iL2;
+  public static final SwerveModuleType frontRightType = SwerveModuleType.Mk4iL2;
+  public static final SwerveModuleType backLeftType = SwerveModuleType.Mk4nL2;
+  public static final SwerveModuleType backRightType = SwerveModuleType.Mk4nL2;
+
+  public static final SwerveModuleType[] moduleTypes =
+      new SwerveModuleType[] {frontLeftType, frontRightType, backLeftType, backRightType};
+
   public static final double slewRateRatioTranslate = 10.5;
   public static final double slewRateRatioAngle = 4 * Math.PI;
 
@@ -116,7 +124,7 @@ public class DriveConstants {
   // Drive motor configuration
   public static final Current driveMotorCurrentLimit = TalonFXConstants.kSlipCurrent;
   public static final Distance wheelRadiusMeters = TalonFXConstants.kWheelRadius;
-  public static final double driveMotorReduction = TalonFXConstants.kDriveGearRatio;
+  //   public static final double driveMotorReduction = TalonFXConstants.kDriveGearRatio;
   public static final DCMotor driveGearbox = DCMotor.getKrakenX60(1);
 
   public static final double odometryNoiseTranslate = 0.005;
@@ -127,8 +135,8 @@ public class DriveConstants {
   public static final boolean turnInverted = true;
   public static final Current turnMotorCurrentLimit = Amp.of(20);
   // public static final double turnMotorReduction = 150.0 / 7.0; // Mk4i
-  public static final double turnMotorReduction = 18.75; // Mk4n
-  public static final DCMotor turnGearbox = DCMotor.getNEO(1);
+  //   public static final double turnMotorReduction = 18.75; // Mk4n
+  public static final DCMotor turnGearbox = DCMotor.getKrakenX60(1);
 
   // Turn encoder configuration
   public static final boolean turnEncoderInverted = false;
@@ -148,7 +156,7 @@ public class DriveConstants {
               wheelRadiusMeters,
               maxSpeedMetersPerSec,
               wheelCOF,
-              driveGearbox.withReduction(driveMotorReduction),
+              driveGearbox.withReduction(SwerveModuleType.DEFAULT.driveReduction),
               driveMotorCurrentLimit,
               1),
           moduleTranslations);
@@ -167,10 +175,10 @@ public class DriveConstants {
               new SwerveModuleSimulationConfig(
                   driveGearbox,
                   turnGearbox,
-                  driveMotorReduction,
-                  turnMotorReduction,
-                  TalonFXConstants.kSteerFrictionVoltage,
+                  SwerveModuleType.DEFAULT.driveReduction,
+                  SwerveModuleType.DEFAULT.turnReduction,
                   TalonFXConstants.kDriveFrictionVoltage,
+                  TalonFXConstants.kSteerFrictionVoltage,
                   wheelRadiusMeters,
                   KilogramSquareMeters.of(0.03),
                   wheelCOF));

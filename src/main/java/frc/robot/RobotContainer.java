@@ -202,12 +202,14 @@ public class RobotContainer {
     // Drivetrain Subsystem
     drive =
         new Drive(
-            new GyroIOPigeon2(),
             // new GyroIONavX(),
-            new ModuleIOTalonFX(TalonFXConstants.FrontLeft),
-            new ModuleIOTalonFX(TalonFXConstants.FrontRight),
-            new ModuleIOTalonFX(TalonFXConstants.BackLeft),
-            new ModuleIOTalonFX(TalonFXConstants.BackRight),
+            new GyroIOPigeon2(),
+            // TODO: This is a bad way to condition the gear ratio on the module type, but i didnt
+            // want to edit the auto generated tuner constants file
+            new ModuleIOTalonFX(0, TalonFXConstants.FrontLeft),
+            new ModuleIOTalonFX(1, TalonFXConstants.FrontRight),
+            new ModuleIOTalonFX(2, TalonFXConstants.BackLeft),
+            new ModuleIOTalonFX(3, TalonFXConstants.BackRight),
             (pose) -> {});
     siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
 

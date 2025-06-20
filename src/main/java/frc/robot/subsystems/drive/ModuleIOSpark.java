@@ -124,8 +124,9 @@ public class ModuleIOSpark implements ModuleIO {
         .voltageCompensation(12.0);
     driveConfig
         .encoder
-        .positionConversionFactor(driveEncoderPositionFactor)
-        .velocityConversionFactor(driveEncoderVelocityFactor)
+        .positionConversionFactor(2.0 * Math.PI / DriveConstants.moduleTypes[module].driveReduction)
+        .velocityConversionFactor(
+            (2.0 * Math.PI) / 60.0 / DriveConstants.moduleTypes[module].driveReduction)
         .uvwMeasurementPeriod(10)
         .uvwAverageDepth(2);
     driveConfig
@@ -161,8 +162,9 @@ public class ModuleIOSpark implements ModuleIO {
     turnConfig
         .encoder
         // .inverted(turnEncoderInverted)
-        .positionConversionFactor(turnEncoderPositionFactor)
-        .velocityConversionFactor(turnEncoderVelocityFactor)
+        .positionConversionFactor(2.0 * Math.PI / DriveConstants.moduleTypes[module].turnReduction)
+        .velocityConversionFactor(
+            (2.0 * Math.PI) / 60.0 / DriveConstants.moduleTypes[module].turnReduction)
         // .averageDepth(2);
         .uvwAverageDepth(2);
     turnConfig

@@ -87,8 +87,14 @@ public class ModuleIOTalonFX implements ModuleIO {
   private final Debouncer turnEncoderConnectedDebounce = new Debouncer(0.5);
 
   public ModuleIOTalonFX(
+      int module,
       SwerveModuleConstants<TalonFXConfiguration, TalonFXConfiguration, CANcoderConfiguration>
           constants) {
+    constants =
+        constants
+            .withDriveMotorGearRatio(DriveConstants.moduleTypes[module].driveReduction)
+            .withSteerMotorGearRatio(DriveConstants.moduleTypes[module].turnReduction);
+
     this.constants = constants;
     driveTalon =
         new TalonFX(constants.DriveMotorId, TalonFXConstants.DrivetrainConstants.CANBusName);
