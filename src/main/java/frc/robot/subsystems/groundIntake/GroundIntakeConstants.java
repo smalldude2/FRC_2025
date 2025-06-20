@@ -31,11 +31,10 @@ public class GroundIntakeConstants {
   public static final int fullyInCurrentLimitMaxCycles = 3;
 
   // CAN IDs
-  public static final int driveMotorCanId = 22;
+  public static final int driveMotorCanId = 20;
   public static final int tiltMotorCanId = 21;
 
   // Inversion Settings
   public static final boolean driveMotorInverted = false;
   public static final boolean tiltMotorInverted = false;
-
 }

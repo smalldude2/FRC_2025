@@ -17,9 +17,9 @@ import frc.robot.util.SubsystemDM;
 // import com.revrobotics.spark.SparkLimitSwitch;
 // import edu.wpi.first.wpilibj.motorcontrol.Spark;
 
-public class GroundIntake extends SubsystemDM {
+public class GroundIntakeOld extends SubsystemDM {
 
-  DigitalInput limitSwitch = new DigitalInput(0);
+  DigitalInput limitSwitch = new DigitalInput(2);
 
   public IntakeMotor driveIntakeMotor;
   public IntakeMotor tiltIntakeMotor;
@@ -56,15 +56,13 @@ public class GroundIntake extends SubsystemDM {
     }
   }
 
-  public GroundIntake() {
+  public GroundIntakeOld() {
     driveIntakeMotor =
         new IntakeMotor(
-            GroundIntakeConstants.driveMotorCanId,
-            GroundIntakeConstants.driveMotorInverted);
+            GroundIntakeConstants.driveMotorCanId, GroundIntakeConstants.driveMotorInverted);
     tiltIntakeMotor =
         new IntakeMotor(
-            GroundIntakeConstants.tiltMotorCanId,
-            GroundIntakeConstants.tiltMotorInverted);
+            GroundIntakeConstants.tiltMotorCanId, GroundIntakeConstants.tiltMotorInverted);
   }
 
   // -------------------------------------------------------------------------------------

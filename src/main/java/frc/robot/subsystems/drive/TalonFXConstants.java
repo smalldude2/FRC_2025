@@ -155,8 +155,8 @@ public class TalonFXConstants {
   public static final Distance kFrontRightYPos = Inches.of(-12.5);
 
   // Back Left
-  public static final int kBackLeftDriveMotorId = 7;
-  public static final int kBackLeftSteerMotorId = 9;
+  public static final int kBackLeftDriveMotorId = 9;
+  public static final int kBackLeftSteerMotorId = 7;
   public static final int kBackLeftEncoderId = 8;
   public static final Angle kBackLeftEncoderOffset = Rotations.of(-0.106689453125);
   public static final boolean kBackLeftSteerMotorInverted = true;

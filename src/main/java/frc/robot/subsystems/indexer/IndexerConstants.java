@@ -27,7 +27,7 @@ public class IndexerConstants {
   public static final int fullyInCurrentLimitMaxCycles = 3;
 
   // CAN IDs
-  public static final int IndexMotorCanId = 30; // Need to change to correct CAN ID
+  public static final int IndexMotorCanId = 21; // Need to change to correct CAN ID
 
   // Invert settings
   public static final boolean IndexMotorInverted = false;

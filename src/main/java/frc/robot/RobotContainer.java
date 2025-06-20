@@ -47,6 +47,8 @@ import frc.robot.subsystems.drive.TalonFXConstants;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
+import frc.robot.subsystems.groundIntake.GroundIntakeNew;
+import frc.robot.subsystems.groundIntake.GroundIntakeOld;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
 import frc.robot.subsystems.intake.coral.CoralIntake;
@@ -56,8 +58,6 @@ import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOSim;
-import frc.robot.subsystems.groundIntake.GroundIntake;
-import frc.robot.subsystems.groundIntake.GroundIntakeConstants;
 import frc.robot.subsystems.siblingElevator.SiblingElevator;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
@@ -75,7 +75,6 @@ import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
-
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -114,7 +113,8 @@ public class RobotContainer {
   public CoralIntake coralIntake;
   public EndEffector endEffector;
   public Climber climber;
-  public GroundIntake groundIntake;
+  public GroundIntakeOld groundIntake;
+  public GroundIntakeNew groundIntakeCommands;
   public SiblingElevator siblingElevator;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -258,8 +258,8 @@ public class RobotContainer {
     climber = new Climber(new ClimberIONoop());
 
     // Ground Intake Subsystem
-    groundIntake = new GroundIntake();
-
+    // groundIntake = new GroundIntakeOld();
+    groundIntakeCommands = new GroundIntakeNew();
   }
 
   /**
