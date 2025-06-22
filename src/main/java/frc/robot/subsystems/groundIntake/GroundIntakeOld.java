@@ -147,7 +147,7 @@ public class GroundIntakeOld extends SubsystemDM {
 
   public void Extend() {
     tiltMotor.setEncoderPosition(0);
-    tiltMotor.setPos(15);
+    // tiltMotor.setPos(15);
     tiltMotor.setBrakeMode(true);
     state = State.Extending;
   }

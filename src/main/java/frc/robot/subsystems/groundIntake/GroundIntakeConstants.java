@@ -7,8 +7,8 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
 public class GroundIntakeConstants {
-  public static final double IntakePower = -0.5;
-  public static final double EjectPower = 0.5;
+  public static final double IntakePower = -0.8;
+  public static final double EjectPower = 0.8;
 
   public static final double tiltBack = -0.3;
   public static final double tiltForward = 0.3;

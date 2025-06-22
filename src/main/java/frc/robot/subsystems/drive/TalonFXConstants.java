@@ -158,7 +158,7 @@ public class TalonFXConstants {
   public static final int kBackLeftDriveMotorId = 9;
   public static final int kBackLeftSteerMotorId = 7;
   public static final int kBackLeftEncoderId = 8;
-  public static final Angle kBackLeftEncoderOffset = Rotations.of(-0.106689453125);
+  public static final Angle kBackLeftEncoderOffset = Rotations.of(-0.185791);
   public static final boolean kBackLeftSteerMotorInverted = true;
   public static final boolean kBackLeftEncoderInverted = false;
 
@@ -169,7 +169,7 @@ public class TalonFXConstants {
   public static final int kBackRightDriveMotorId = 10;
   public static final int kBackRightSteerMotorId = 12;
   public static final int kBackRightEncoderId = 11;
-  public static final Angle kBackRightEncoderOffset = Rotations.of(0.33447265625);
+  public static final Angle kBackRightEncoderOffset = Rotations.of(-0.058105);
   public static final boolean kBackRightSteerMotorInverted = true;
   public static final boolean kBackRightEncoderInverted = false;
 

@@ -9,11 +9,11 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
 public class IndexerConstants {
-  public static final double IndexPower = -0.5;
-  public static final double EjectPower = 0.5;
+  public static final double IndexPower = -0.55;
+  public static final double EjectPower = 0.55;
 
   // Constants for coral presence sensor (this might need to change)
-  public static final int presenceSensorPort = 1;
+  public static final int presenceSensorPort = 3;
   public static final Voltage presenceSensorHighThreshold = Volts.of(2.0);
   public static final Voltage presenceSensorConnectedThreshold = Volts.of(0.5);
 
@@ -27,7 +27,7 @@ public class IndexerConstants {
   public static final int fullyInCurrentLimitMaxCycles = 3;
 
   // CAN IDs
-  public static final int IndexMotorCanId = 21; // Need to change to correct CAN ID
+  public static final int IndexMotorCanId = 22; // Need to change to correct CAN ID
 
   // Invert settings
   public static final boolean IndexMotorInverted = false;

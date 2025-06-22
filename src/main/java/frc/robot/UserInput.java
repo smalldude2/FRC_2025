@@ -54,8 +54,13 @@ public class UserInput {
 
     // Distributed ground intake commands on the drivecontroller for testing purposes (overrid
     // climber commands)
-    driveController.rightTrigger().onTrue(rc.groundIntakeCommands.IntakeCoralCommand());
-    driveController.leftTrigger().whileTrue(rc.groundIntakeCommands.ExtendIntakeCommand());
+    driveController
+        .rightTrigger()
+        .whileTrue(
+            rc.groundIntakeCommands.IntakeCoralCommand().alongWith(rc.indexer.IndexCommand()));
+
+    driveController.a().whileTrue(rc.groundIntakeCommands.ExtendIntakeCommand());
+    driveController.b().whileTrue(rc.groundIntakeCommands.GoToZero());
 
     driveController
         .rightBumper() // human player station

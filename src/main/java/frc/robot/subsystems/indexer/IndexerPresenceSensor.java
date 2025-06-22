@@ -8,19 +8,20 @@ import edu.wpi.first.wpilibj.AnalogInput;
 public class IndexerPresenceSensor {
   private final AnalogInput input = new AnalogInput(IndexerConstants.presenceSensorPort);
 
-  private boolean connected;
-  public boolean coralPresent;
-  public Voltage coralPresenceSensorVoltage;
+  private boolean connected = false;
+  public boolean coralPresent = false;
+  public Voltage coralPresenceSensorVoltage = Volts.of(0);
 
-  public void updateInputs(IndexerPresenceSensor inputs) {
+  public void updateInputs(IndexerPresenceSensor presenceSensor) {
     double voltage = input.getVoltage();
 
-    inputs.connected = voltage > IndexerConstants.presenceSensorConnectedThreshold.in(Volts);
-    inputs.coralPresent = voltage > IndexerConstants.presenceSensorHighThreshold.in(Volts);
-    inputs.coralPresenceSensorVoltage = Volts.of(voltage);
+    presenceSensor.connected =
+        voltage > IndexerConstants.presenceSensorConnectedThreshold.in(Volts);
+    presenceSensor.coralPresent = voltage > IndexerConstants.presenceSensorHighThreshold.in(Volts);
+    presenceSensor.coralPresenceSensorVoltage = Volts.of(voltage);
 
-    this.connected = inputs.connected;
-    this.coralPresent = inputs.coralPresent;
-    this.coralPresenceSensorVoltage = inputs.coralPresenceSensorVoltage;
+    this.connected = presenceSensor.connected;
+    this.coralPresent = presenceSensor.coralPresent;
+    this.coralPresenceSensorVoltage = presenceSensor.coralPresenceSensorVoltage;
   }
 }

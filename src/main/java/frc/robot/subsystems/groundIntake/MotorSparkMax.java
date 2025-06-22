@@ -262,6 +262,11 @@ public class MotorSparkMax extends SubsystemBase {
         .setReference(position, ControlType.kPosition, ClosedLoopSlot.kSlot0);
   }
 
+  // public void setPos(double position, ControlType controlType) {
+  //   lastDesiredPosition = position;
+  //   motor.getClosedLoopController().setReference(position, controlType, ClosedLoopSlot.kSlot0);
+  // }
+
   public void setVelocity(double velocity) {
     motor
         .getClosedLoopController()

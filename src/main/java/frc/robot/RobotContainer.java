@@ -49,6 +49,7 @@ import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.groundIntake.GroundIntakeNew;
 import frc.robot.subsystems.groundIntake.GroundIntakeOld;
+import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
 import frc.robot.subsystems.intake.coral.CoralIntake;
@@ -115,6 +116,8 @@ public class RobotContainer {
   public Climber climber;
   public GroundIntakeOld groundIntake;
   public GroundIntakeNew groundIntakeCommands;
+
+  public Indexer indexer;
   public SiblingElevator siblingElevator;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -262,6 +265,9 @@ public class RobotContainer {
     // Ground Intake Subsystem
     // groundIntake = new GroundIntakeOld();
     groundIntakeCommands = new GroundIntakeNew();
+
+    // Indexer Subsystem
+    indexer = new Indexer();
   }
 
   /**
