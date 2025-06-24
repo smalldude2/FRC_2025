@@ -48,7 +48,6 @@ import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.groundIntake.GroundIntakeNew;
-import frc.robot.subsystems.groundIntake.GroundIntakeOld;
 import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
@@ -114,7 +113,6 @@ public class RobotContainer {
   public CoralIntake coralIntake;
   public EndEffector endEffector;
   public Climber climber;
-  public GroundIntakeOld groundIntake;
   public GroundIntakeNew groundIntakeCommands;
 
   public Indexer indexer;
@@ -166,7 +164,6 @@ public class RobotContainer {
   }
 
   private void buildAssemblies() {
-    // TODO: Put actual constraints
     List<Zone<AngleUnit, DistanceUnit>> algaeExclusionZones =
         List.of(
             Zone.of(
@@ -207,7 +204,7 @@ public class RobotContainer {
         new Drive(
             // new GyroIONavX(),
             new GyroIOPigeon2(),
-            // TODO: This is a bad way to condition the gear ratio on the module type, but i didnt
+            // This is a bad way to condition the gear ratio on the module type, but i didnt
             // want to edit the auto generated tuner constants file
             new ModuleIOTalonFX(0, TalonFXConstants.FrontLeft),
             new ModuleIOTalonFX(1, TalonFXConstants.FrontRight),

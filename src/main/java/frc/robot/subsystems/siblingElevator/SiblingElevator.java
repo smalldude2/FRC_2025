@@ -3,6 +3,7 @@ package frc.robot.subsystems.siblingElevator;
 import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.motors.MotorKraken;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 

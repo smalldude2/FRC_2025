@@ -155,7 +155,6 @@ public class CoralIntake extends SubsystemDM {
     // boolean currentLimitHit = currentLimitCycles >
     // CoralIntakeConstants.fullyInCurrentLimitMaxCycles;
     // if (currentLimitHit) {
-    // // TODO: Is stopping the desired behaivor?
     // stop();
     // Log.log("Coral intake hit high current, stopping");
     // }

@@ -38,7 +38,7 @@ public class AlgaeIntake extends SubsystemDM {
   private int reverseCurrentLimitCycles = 0;
 
   // State used to guess if we are still holding the algae
-  // TODO: Should this be cleared on enable?
+  // todo: Should this be cleared on enable?
   @AutoLogOutput(key = "AlgaeIntake/HasAlgaeBestEffort")
   private boolean hasAlgae = false;
 

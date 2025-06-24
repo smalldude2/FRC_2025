@@ -25,12 +25,12 @@ public class EndEffectorConstants {
   public static final Angle closedLoopSetpointTolerance = Degrees.of(3.0);
 
   // Simulation constants
-  // TODO: what is the difference with the FOC version?
+  // todo: what is the difference with the FOC version?
   public static final DCMotor endEffectorMotorGearBox = DCMotor.getFalcon500(1);
   public static final Distance endEffectorLength = Feet.of(1.0);
 
   // Motion profiling constants
-  // FIXME: Find a better way to repersent jerk
+  // fixme: Find a better way to repersent jerk
   public static final Velocity<AngularAccelerationUnit> jerkLimit =
       RadiansPerSecondPerSecond.of(40.0).per(Second);
   public static final AngularAcceleration accelerationLimit = RadiansPerSecondPerSecond.of(10);

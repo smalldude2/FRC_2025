@@ -1,22 +1,20 @@
-package frc.robot.subsystems.groundIntake;
+package frc.robot.subsystems.motors;
 
 import static edu.wpi.first.units.Units.Amps;
-import static edu.wpi.first.units.Units.RPM;
 import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
-import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.ClosedLoopSlot;
-import com.revrobotics.spark.SparkBase;
-import com.revrobotics.spark.SparkBase.*;
+import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkBase.PersistMode;
+import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.SparkRelativeEncoder;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
@@ -48,11 +46,8 @@ import org.littletonrobotics.junction.Logger;
  */
 public class MotorSparkMax extends SubsystemBase {
   private SparkMax motor;
-  private SparkBase motorS;
-  private SparkRelativeEncoder encoder;
   private SparkMax followMotor;
   private String name;
-  private CommandXboxController controller;
   private int followId;
   private boolean brakeMode;
   private boolean invert;
@@ -66,10 +61,11 @@ public class MotorSparkMax extends SubsystemBase {
   private SparkMaxConfig motorConfig;
   private double positionConversionFactor = 1.0;
   private double velocityConversionFactor = 1.0;
-  private boolean testMode = false;
-  private int numberCyclesForDisplay = 1000000;
+  // private boolean testMode = false;
+  // private int numberCyclesForDisplay = 1000000;
   private final SysIdRoutine sysId;
-  private MotorKrakenInputsAutoLogged inputs = new MotorKrakenInputsAutoLogged();
+
+  // private MotorKrakenInputsAutoLogged inputs = new MotorKrakenInputsAutoLogged();
 
   // private final VoltageOut voltage = new VoltageOut(0);
 
@@ -80,7 +76,6 @@ public class MotorSparkMax extends SubsystemBase {
       CommandXboxController controller,
       boolean brakeMode,
       boolean invert) {
-    this.controller = controller;
     this.name = name;
     this.followId = followId;
     this.brakeMode = brakeMode;
@@ -128,10 +123,6 @@ public class MotorSparkMax extends SubsystemBase {
           "Created %s dual motors ids:<%d,%d> firmware:<%s,%s> \n",
           name, id, followId, motor.getFirmwareString(), followMotor.getFirmwareString());
     else Log.logf("Created %s motor id:%d firmware:%s \n", name, id, motor.getFirmwareString());
-  }
-
-  public void setTestMode(boolean value) {
-    testMode = value;
   }
 
   public void setLogging(boolean value) {
@@ -349,19 +340,13 @@ public class MotorSparkMax extends SubsystemBase {
     //   SmartDashboard.putNumber("RPM", round2(getSpeed() / velocityConversionFactor / 60));
     //   SmartDashboard.putNumber("Err", getError());
     // }
-    // if (Robot.count % 10 == 0) {
-    //   logPeriodic();
-    // }
-    // if (testMode) {
-    //   //testCases();
-    // }
 
-    inputs.position = Rotations.of(getPos());
-    inputs.velocity = RPM.of(getSpeed());
-    inputs.appliedVolts = Volts.of(getMotorVoltage());
-    inputs.currentStatorAmps = Amps.of(getMotorCurrent());
-    inputs.currentSupplyAmps = Amps.of(getMotorCurrent());
-    Logger.processInputs(name, inputs);
+    // inputs.position = Rotations.of(getPos());
+    // inputs.velocity = RPM.of(getSpeed());
+    // inputs.appliedVolts = Volts.of(getMotorVoltage());
+    // inputs.currentStatorAmps = Amps.of(getMotorCurrent());
+    // inputs.currentSupplyAmps = Amps.of(getMotorCurrent());
+    // Logger.processInputs(name, inputs);
   }
 
   void testTimes() {
@@ -407,10 +392,10 @@ public class MotorSparkMax extends SubsystemBase {
     }
   }
 
-  public void setSmartTicks(int numberLoopsForDisplay) {
-    if (numberLoopsForDisplay <= 0) this.numberCyclesForDisplay = Integer.MAX_VALUE;
-    else this.numberCyclesForDisplay = numberLoopsForDisplay;
-  }
+  // public void setSmartTicks(int numberLoopsForDisplay) {
+  //   if (numberLoopsForDisplay <= 0) this.numberCyclesForDisplay = Integer.MAX_VALUE;
+  //   else this.numberCyclesForDisplay = numberLoopsForDisplay;
+  // }
 
   private void setVoltage(Voltage value) {
     /* Use velocity voltage */

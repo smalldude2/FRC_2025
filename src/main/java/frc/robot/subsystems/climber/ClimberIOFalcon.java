@@ -38,7 +38,7 @@ public class ClimberIOFalcon implements ClimberIO {
 
   @SuppressWarnings("resource")
   public ClimberIOFalcon() {
-    // FIXME: This doesnt seem to do what I would expect
+    // fixme: This doesnt seem to do what I would expect
     servoMotor.setBoundsMicroseconds(
         // Set upper limit
         ClimberConstants.ratchetLocked,
@@ -58,7 +58,7 @@ public class ClimberIOFalcon implements ClimberIO {
         climberMotor,
         5,
         () -> {
-          // TODO: Consider using configAllSettings() to avoid making multiple calls
+          // todo: Consider using configAllSettings() to avoid making multiple calls
 
           climberMotor.configFactoryDefault();
           climberMotor.configContinuousCurrentLimit(

@@ -32,7 +32,7 @@ import java.util.Set;
 import org.littletonrobotics.junction.Logger;
 
 public class PathfindingCommands {
-  // TODO: Determine appropriate pathing constraints
+  // todo: Determine appropriate pathing constraints
   public static final PathConstraints CONSTRAINTS =
       new PathConstraints(3.0, 4.0, 2 * Math.PI, 4 * Math.PI);
   public static final PathConstraints CONSTRAINTS_SLOW =
@@ -315,7 +315,7 @@ public class PathfindingCommands {
    * <p>Input orientation is assumed to be that of the corosponding april tag. This method rotates
    * then orientation by 180 deg such that the front of the robot is facing the april tag
    *
-   * @param endSpeed TODO
+   * @param endSpeed
    */
   private static PathData lineUpPath(Pose2d endPoint, double endSpeed) {
     endPoint =

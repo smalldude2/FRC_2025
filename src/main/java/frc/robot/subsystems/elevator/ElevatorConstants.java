@@ -14,7 +14,7 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Velocity;
 import edu.wpi.first.units.measure.Voltage;
 
-// TODO: Need to know the actual values
+// todo: Need to know the actual values
 public class ElevatorConstants {
   // Movement range limits
   public static final Distance topLimit = Meters.of(1.25);
@@ -23,11 +23,11 @@ public class ElevatorConstants {
   public static final Distance closedLoopSetpointTolerance = Centimeters.of(2.0);
 
   // Simulation constants
-  // TODO: what is the difference with the FOC version?
+  // todo: what is the difference with the FOC version?
   public static final DCMotor elevatorMotorGearBox = DCMotor.getFalcon500(1);
 
   // Motion profiling constants
-  // FIXME: Find a better way to repersent jerk
+  // fixme: Find a better way to repersent jerk
   public static final Velocity<LinearAccelerationUnit> jerkLimit =
       MetersPerSecondPerSecond.of(12.5).per(Second);
   public static final LinearAcceleration accelerationLimit = MetersPerSecondPerSecond.of(3);
@@ -43,7 +43,7 @@ public class ElevatorConstants {
   public static final double kG = 0.32567;
 
   // Rotation reduction constants
-  // FIXME: incorrect ratio 42inch goes 45 inch 7.45;
+  // fixme: incorrect ratio 42inch goes 45 inch 7.45;
   public static final double elevatorRotationsPerMeters = 6.95;
   public static final double gearRatio = 16.0 / 24.0 * 18.0;
   public static final double motorRotationsPerMeter = gearRatio * elevatorRotationsPerMeters;

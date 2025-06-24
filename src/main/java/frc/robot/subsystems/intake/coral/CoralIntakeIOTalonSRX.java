@@ -35,8 +35,8 @@ public class CoralIntakeIOTalonSRX implements CoralIntakeIO {
         intakeMotor,
         5,
         () -> {
-          // TODO: Consider using configAllSettings() to avoid making multiple calls
-          // TODO: Motion magic and sysid for coral intake
+          // todo: Consider using configAllSettings() to avoid making multiple calls
+          // todo: Motion magic and sysid for coral intake
 
           intakeMotor.configFactoryDefault();
           intakeMotor.configContinuousCurrentLimit(

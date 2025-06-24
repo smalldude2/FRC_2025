@@ -28,7 +28,7 @@ public class Component {
    * Determines this assembly's position in 3d space by recursively summing the relative positions
    * of its parents
    */
-  // TODO: Consider caching output and invalidating once per cycle
+  // todo: Consider caching output and invalidating once per cycle
   public Pose3d getPose3d() {
     Pose3d parentPose = parent.map(Component::getPose3d).orElse(Pose3d.kZero);
     return parentPose.plus(relativePositionSupplier.get());

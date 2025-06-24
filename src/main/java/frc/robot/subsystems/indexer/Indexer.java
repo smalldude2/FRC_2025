@@ -2,6 +2,7 @@ package frc.robot.subsystems.indexer;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.motors.MotorSparkMax;
 import frc.robot.util.SubsystemDM;
 
 public class Indexer extends SubsystemDM {

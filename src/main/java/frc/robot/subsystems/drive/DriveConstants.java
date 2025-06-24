@@ -91,7 +91,6 @@ public class DriveConstants {
   public static final double normalPowerRatio = 1.0;
   public static final double slowPowerRatio = 5.0;
 
-  // TODO: Tune
   public static final boolean useSwerveSetpointGenerator = false;
   public static final AngularVelocity maxSwerveRotationRate = RotationsPerSecond.of(5.0);
 
@@ -143,9 +142,9 @@ public class DriveConstants {
 
   // PathPlanner configuration
 
-  // TODO: Change the mass
+  // todo: Change the mass
   public static final Mass robotMassKg = Pounds.of(135);
-  // TODO: Change the moment of inertia
+  // todo: Change the moment of inertia
   public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(7.0);
   public static final double wheelCOF = 1.2;
   public static final RobotConfig ppConfig =
@@ -169,7 +168,7 @@ public class DriveConstants {
       DriveTrainSimulationConfig.Default()
           .withCustomModuleTranslations(moduleTranslations)
           .withRobotMass(robotMassKg)
-          // TODO: Make this depend on if we use a navx or pigeon
+          // todo: Make this depend on if we use a navx or pigeon
           .withGyro(COTS.ofPigeon2())
           .withSwerveModule(
               new SwerveModuleSimulationConfig(

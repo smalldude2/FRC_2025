@@ -119,7 +119,7 @@ public class ModuleIOSpark implements ModuleIO {
     var driveConfig = new SparkMaxConfig();
     driveConfig
         .idleMode(IdleMode.kBrake)
-        // TODO: Do we want to cast like this?
+        // todo Do we want to cast like this?
         .smartCurrentLimit((int) driveMotorCurrentLimit.in(Amps))
         .voltageCompensation(12.0);
     driveConfig
@@ -156,7 +156,7 @@ public class ModuleIOSpark implements ModuleIO {
     turnConfig
         .inverted(turnInverted)
         .idleMode(IdleMode.kBrake)
-        // TODO: Should we cast like this?
+        // todo: Should we cast like this?
         .smartCurrentLimit((int) turnMotorCurrentLimit.in(Amps))
         .voltageCompensation(12.0);
     turnConfig

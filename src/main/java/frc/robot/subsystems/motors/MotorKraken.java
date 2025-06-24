@@ -1,8 +1,5 @@
-package frc.robot.subsystems.siblingElevator;
+package frc.robot.subsystems.motors;
 
-import static edu.wpi.first.units.Units.Amps;
-import static edu.wpi.first.units.Units.Radians;
-import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 import static edu.wpi.first.units.Units.RotationsPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
@@ -17,9 +14,6 @@ import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -28,7 +22,6 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Robot;
 import frc.robot.util.Log;
-import org.littletonrobotics.junction.AutoLog;
 import org.littletonrobotics.junction.Logger;
 
 // Motion Magic for Kraken has some code at
@@ -36,7 +29,6 @@ import org.littletonrobotics.junction.Logger;
 
 public class MotorKraken extends SubsystemBase {
   private boolean myLogging = false;
-  private boolean testMode = false;
   private String name = "";
   private final TalonFX motor;
   private int numberCyclesForDisplay = 1000000;
@@ -49,17 +41,17 @@ public class MotorKraken extends SubsystemBase {
   // Start at position 0, use slot 2 for position motion magic
   private final VoltageOut voltage = new VoltageOut(0);
 
-  private MotorKrakenInputsAutoLogged inputs = new MotorKrakenInputsAutoLogged();
+  // private MotorKrakenInputsAutoLogged inputs = new MotorKrakenInputsAutoLogged();
   private final SysIdRoutine sysId;
 
-  @AutoLog
-  public static class MotorKrakenInputs {
-    public Angle position = Radians.zero();
-    public AngularVelocity velocity = RadiansPerSecond.zero();
-    public Voltage appliedVolts = Volts.zero();
-    public Current currentSupplyAmps = Amps.zero();
-    public Current currentStatorAmps = Amps.zero();
-  }
+  // @AutoLog
+  // public static class MotorKrakenInputs {
+  //   public Angle position = Radians.zero();
+  //   public AngularVelocity velocity = RadiansPerSecond.zero();
+  //   public Voltage appliedVolts = Volts.zero();
+  //   public Current currentSupplyAmps = Amps.zero();
+  //   public Current currentStatorAmps = Amps.zero();
+  // }
 
   public MotorKraken(String name, int id, int followId, boolean logging) {
     this.name = name;
@@ -133,10 +125,6 @@ public class MotorKraken extends SubsystemBase {
     myLogging = value;
   }
 
-  public void setTestMode(boolean value) {
-    testMode = value;
-  }
-
   public void setBrakeMode(boolean mode) {
     motor.setNeutralMode(NeutralModeValue.Brake);
   }
@@ -155,14 +143,12 @@ public class MotorKraken extends SubsystemBase {
     motor.setControl(positionVoltage.withPosition(value));
   }
 
-  // public g
-
   // Set the postion of the motor to a value using Magic Motion
-  private void setPositionMotionMagic(double value) {
+  public void setPositionMotionMagic(double value) {
     motor.setControl(smartPositionVoltage.withPosition(value).withSlot(2));
   }
 
-  private void setVelocity(double value) {
+  public void setVelocity(double value) {
     /* Use velocity voltage */
     motor.setControl(velocityVoltage.withVelocity(value));
   }

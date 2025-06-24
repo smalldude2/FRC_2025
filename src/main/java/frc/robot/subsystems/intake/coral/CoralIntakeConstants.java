@@ -15,7 +15,6 @@ public class CoralIntakeConstants {
   // The number of encoder counts per output shaft rotation
   // `* 4` is because quad encoders have 4 edges per pulse
   public static final double countsPerRev = 4.0 * 44.4;
-  // TODO: Measure real diameter
   public static final Distance compressedWheelCircumference = Inches.of(2.0).times(Math.PI);
   public static final double positionTolerance = 0.1;
 

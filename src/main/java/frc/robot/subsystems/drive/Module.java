@@ -64,7 +64,7 @@ public class Module {
     state.cosineScale(inputs.turnPosition);
 
     // Apply setpoints
-    // TODO: Check/fix this type.
+    // todo Check/fix this type.
     io.setDriveVelocity(state.speedMetersPerSecond / wheelRadiusMeters.in(Meters));
     io.setTurnPosition(state.angle);
   }
@@ -88,7 +88,7 @@ public class Module {
 
   /** Returns the current drive position of the module in meters. */
   public Distance getPositionMeters() {
-    // TODO: Check/fix this type.
+    // todo Check/fix this type.
     return Meters.of(wheelRadiusMeters.in(Meters) * (inputs.drivePositionRad).in(Radians));
   }
 

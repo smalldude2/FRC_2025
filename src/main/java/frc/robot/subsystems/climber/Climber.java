@@ -94,7 +94,6 @@ public class Climber extends SubsystemDM {
 
       boolean currentLimitHit = currentLimitCycles > ClimberConstants.softCurrentLimitMaxCycles;
       if (currentLimitHit) {
-        // TODO: Is stopping the desired behaivor?
         stop();
         Log.log("Climber hit high current, stopping");
       }

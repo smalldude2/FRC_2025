@@ -482,7 +482,7 @@ public class Drive extends SubsystemDM {
 
   /** Returns the maximum angular speed in radians per sec. */
   public AngularVelocity getMaxAngularSpeedRadPerSec() {
-    // TODO: Properly reconcile these types
+    // todo: Properly reconcile these types
     return RadiansPerSecond.of(
         maxSpeedMetersPerSec.in(MetersPerSecond)
             / driveBaseRadius.in(Meters)

@@ -58,7 +58,7 @@ public interface ModuleIO extends OpenLoopIO {
   public void setTurnOpenLoop(Voltage output);
 
   /** Run the drive motor at the specified velocity. */
-  // TODO: Use units api
+  // todo: Use units api
   public void setDriveVelocity(double velocityRadPerSec);
 
   /** Run the turn motor to the specified rotation. */

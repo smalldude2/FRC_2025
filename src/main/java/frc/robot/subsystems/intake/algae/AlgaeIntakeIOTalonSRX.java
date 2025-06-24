@@ -31,7 +31,7 @@ public class AlgaeIntakeIOTalonSRX implements AlgaeIntakeIO {
         intakeMotor,
         5,
         () -> {
-          // TODO: Consider using configAllSettings() to avoid making multiple calls
+          // todo: Consider using configAllSettings() to avoid making multiple calls
 
           intakeMotor.configFactoryDefault();
           // Do we want to cast like this?
