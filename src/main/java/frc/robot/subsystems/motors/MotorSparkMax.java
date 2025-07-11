@@ -65,7 +65,7 @@ public class MotorSparkMax extends SubsystemBase {
   // private int numberCyclesForDisplay = 1000000;
   private final SysIdRoutine sysId;
 
-  // private MotorKrakenInputsAutoLogged inputs = new MotorKrakenInputsAutoLogged();
+  // private MotorSparkMaxInputsAutoLogged inputs = new MotorSparkMaxInputsAutoLogged();
 
   // private final VoltageOut voltage = new VoltageOut(0);
 
@@ -93,7 +93,7 @@ public class MotorSparkMax extends SubsystemBase {
   }
 
   @AutoLog
-  public static class MotorKrakenInputs {
+  public static class MotorSparkMaxInputs {
     public Angle position = Radians.zero();
     public AngularVelocity velocity = RadiansPerSecond.zero();
     public Voltage appliedVolts = Volts.zero();
@@ -222,7 +222,7 @@ public class MotorSparkMax extends SubsystemBase {
 
   public void setBrakeMode(boolean value) {
     motorConfig.idleMode(value ? IdleMode.kBrake : IdleMode.kCoast);
-    Log.logf("*******Brakemode: %b\n", value);
+    // Log.logf("*******Brakemode: %b\n", value);
 
     SmartDashboard.putBoolean("Brakemode", value);
   }
@@ -311,11 +311,11 @@ public class MotorSparkMax extends SubsystemBase {
   }
 
   public boolean getForwardLimitSwitch() {
-    return forwardSwitch.isPressed();
+    return motor.getForwardLimitSwitch().isPressed();
   }
 
   public boolean getReverseLimitSwitch() {
-    return reverseSwitch.isPressed();
+    return motor.getReverseLimitSwitch().isPressed();
   }
 
   public void logPeriodic() {

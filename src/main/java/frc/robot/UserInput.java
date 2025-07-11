@@ -7,6 +7,7 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.IntakeCoralCommand;
 import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.ClimberConstants;
@@ -54,13 +55,13 @@ public class UserInput {
 
     // Distributed ground intake commands on the drivecontroller for testing purposes (overrid
     // climber commands)
-    driveController
-        .rightTrigger()
-        .whileTrue(
-            rc.groundIntakeCommands.IntakeCoralCommand().alongWith(rc.indexer.IndexCommand()));
+    driveController.rightTrigger().whileTrue(new IntakeCoralCommand(rc.groundIntake, rc.indexer));
 
-    driveController.a().whileTrue(rc.groundIntakeCommands.ExtendIntakeCommand());
-    driveController.b().whileTrue(rc.groundIntakeCommands.GoToZero());
+    driveController.a().whileTrue(rc.groundIntake.ExtendIntakeCommand(15));
+
+    driveController.b().whileTrue(rc.groundIntake.RetractIntakeCommand());
+
+    driveController.y().whileTrue(rc.groundIntake.HomeIntakeCommand());
 
     driveController
         .rightBumper() // human player station

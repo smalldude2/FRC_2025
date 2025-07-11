@@ -10,8 +10,8 @@ public class GroundIntakeConstants {
   public static final double IntakePower = -0.8;
   public static final double EjectPower = 0.8;
 
-  public static final double tiltBack = -0.3;
-  public static final double tiltForward = 0.3;
+  public static final double tiltBack = -0.1;
+  public static final double tiltForward = 0.1;
 
   // public static final Mult<VoltageUnit, TimeUnit> coralOutThreshold =
   // Volts.of(7.2).times(Seconds.of(0.5));

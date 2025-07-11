@@ -12,10 +12,12 @@ public class IndexerConstants {
   public static final double IndexPower = -0.55;
   public static final double EjectPower = 0.55;
 
+  public static final double SlowIndexPower = -0.30;
+
   // Constants for coral presence sensor (this might need to change)
-  public static final int presenceSensorPort = 3;
-  public static final Voltage presenceSensorHighThreshold = Volts.of(2.0);
-  public static final Voltage presenceSensorConnectedThreshold = Volts.of(0.5);
+  public static final int presenceSensorPort = 0;
+  public static final Voltage presenceSensorHighThreshold = Volts.of(2);
+  public static final Voltage presenceSensorConnectedThreshold = Volts.of(0.1);
 
   // Current limits
   public static final Current maxCurrent = Amp.of(30.0);
@@ -27,7 +29,7 @@ public class IndexerConstants {
   public static final int fullyInCurrentLimitMaxCycles = 3;
 
   // CAN IDs
-  public static final int IndexMotorCanId = 22; // Need to change to correct CAN ID
+  public static final int IndexMotorCanId = 22;
 
   // Invert settings
   public static final boolean IndexMotorInverted = false;

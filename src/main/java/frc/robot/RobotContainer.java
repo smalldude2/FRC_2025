@@ -47,7 +47,7 @@ import frc.robot.subsystems.drive.TalonFXConstants;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
-import frc.robot.subsystems.groundIntake.GroundIntakeNew;
+import frc.robot.subsystems.groundIntake.GroundIntake;
 import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
 import frc.robot.subsystems.intake.algae.AlgaeIntakeIO.AlgaeIntakeIONoop;
@@ -113,7 +113,7 @@ public class RobotContainer {
   public CoralIntake coralIntake;
   public EndEffector endEffector;
   public Climber climber;
-  public GroundIntakeNew groundIntakeCommands;
+  public GroundIntake groundIntake;
 
   public Indexer indexer;
   public SiblingElevator siblingElevator;
@@ -261,7 +261,7 @@ public class RobotContainer {
 
     // Ground Intake Subsystem
     // groundIntake = new GroundIntakeOld();
-    groundIntakeCommands = new GroundIntakeNew();
+    groundIntake = new GroundIntake();
 
     // Indexer Subsystem
     indexer = new Indexer();

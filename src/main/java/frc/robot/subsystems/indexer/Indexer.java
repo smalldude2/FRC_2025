@@ -6,7 +6,7 @@ import frc.robot.subsystems.motors.MotorSparkMax;
 import frc.robot.util.SubsystemDM;
 
 public class Indexer extends SubsystemDM {
-  IndexerPresenceSensor presenceSensor = new IndexerPresenceSensor();
+  public IndexerPresenceSensor presenceSensor = new IndexerPresenceSensor();
   MotorSparkMax indexMotor =
       new MotorSparkMax(
           null,
@@ -21,14 +21,18 @@ public class Indexer extends SubsystemDM {
     indexMotor.setSpeed(IndexerConstants.IndexPower);
   }
 
-  public void stopIndexing() {
+  public void slowIndex() {
+    indexMotor.setSpeed(IndexerConstants.SlowIndexPower);
+  }
+
+  public void stopIndex() {
     indexMotor.setSpeed(0);
   }
 
   public void indexCoral() {
     index();
     if (presenceSensor.coralPresent) {
-      stopIndexing();
+      stopIndex();
 
       // Set up log for testing on its own if statement to get connected threshold voltage
     }
@@ -36,11 +40,13 @@ public class Indexer extends SubsystemDM {
 
   @Override
   public void periodic() {
+    presenceSensor.updateInputs(presenceSensor);
     SmartDashboard.putString("Volt", presenceSensor.coralPresenceSensorVoltage.toString());
+    SmartDashboard.putBoolean("CPres", presenceSensor.coralPresent);
   }
 
   public Command IndexCommand() {
-    return startEnd(this::indexCoral, this::stopIndexing).withTimeout(4);
+    return startEnd(this::indexCoral, this::stopIndex).withTimeout(4);
 
     //   return new SequentialCommandGroup(
     //       run(() -> IndexCoral()), new WaitCommand(4), run(() -> stopIndexing()));
