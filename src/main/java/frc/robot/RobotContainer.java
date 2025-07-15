@@ -386,5 +386,6 @@ public class RobotContainer {
 
   public void scheduleHomingSequence() {
     ReefScapeCommands.homeRobotForEnable(elevator, endEffector, climber).schedule();
+    siblingElevator.BeginHome();
   }
 }

@@ -1,7 +1,5 @@
 package frc.robot.subsystems.motors;
 
-import static edu.wpi.first.units.Units.RotationsPerSecond;
-import static edu.wpi.first.units.Units.RotationsPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
@@ -61,7 +59,7 @@ public class MotorKraken extends SubsystemBase {
     configKraken(motor);
 
     /* Make sure we start the encoder at positon 0 */
-    motor.setPosition(0);
+    // motor.setPosition(0);
 
     // Configure SysId
     sysId =
@@ -97,22 +95,33 @@ public class MotorKraken extends SubsystemBase {
     FeedbackConfigs fdb = configs.Feedback;
     fdb.SensorToMechanismRatio = 1; // 1 rotor rotations per mechanism rotation
 
-    // Configure Motion Magic 5 (mechanism) rotations per second cruise
-    configs.MotionMagic.withMotionMagicCruiseVelocity(RotationsPerSecond.of(20));
-    // Take approximately 0.5 seconds to reach max vel
-    configs.MotionMagic.withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(50));
+    // // Configure Motion Magic 5 (mechanism) rotations per second cruise
+    // configs.MotionMagic.withMotionMagicCruiseVelocity(RotationsPerSecond.of(10)); // 50
+    // // Take approximately 0.5 seconds to reach max vel
+    // configs.MotionMagic.withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(10)); // 20
     // Take approximately 0.1 seconds to reach max accel
     // configs.MotionMagic.withMotionMagicJerk(RotationsPerSecondPerSecond.per(Second).of(100));
+    // Configure Motion Magic PID gains
+    configs.Slot2.kP = 0.5; // Proportional gain
+    configs.Slot2.kI = 0.0; // Integral gain
+    configs.Slot2.kD = 0.0; // Derivative gain
+    configs.Slot2.kV = 0.12; // Velocity feedforward
+    configs.MotionMagic.MotionMagicCruiseVelocity = 120; // Max velocity (rotations per second)
+    configs.MotionMagic.MotionMagicAcceleration = 200.0;
+    // Max acceleration (rotations per second squared) 2
 
-    configs.Slot2.kS = 0.25; // Add 0.25 V output to overcome static friction
-    configs.Slot2.kV = 2; // A velocity target of 1 rps results in 0.12 V output
-    configs.Slot2.kA = 2; // An acceleration of 1 rps/s requires 0.01 V output
-    configs.Slot2.kP = .5; // A position error of 0.2 rotations results in 12 V output
-    configs.Slot2.kI = 0; // No output for integrated error
-    configs.Slot2.kD = 0; // A velocity error of 1 rps results in 0.5 V output
-    // configs.MotionMagic.withMotionMagicCruiseVelocity(10.0); // Reduced from 20.0
-    // configs.MotionMagic.withMotionMagicAcceleration(20.0); // Reduced from 40.0
-    // configs.MotionMagic.withMotionMagicJerk(2000.0); // Reduced from 4000.0
+    // Apply the configuration to the motor
+    motor.getConfigurator().apply(configs);
+
+    // configs.Slot2.kS = 0.25; // Add 0.25 V output to overcome static friction
+    // configs.Slot2.kV = 2; // A velocity target of 1 rps results in 0.12 V output
+    // configs.Slot2.kA = 2; // An acceleration of 1 rps/s requires 0.01 V output
+    // configs.Slot2.kP = .4; // A position error of 0.2 rotations results in 12 V output
+    // configs.Slot2.kI = 0; // No output for integrated error
+    // configs.Slot2.kD = .04; // A velocity error of 1 rps results in 0.5 V output
+    // // configs.MotionMagic.withMotionMagicCruiseVelocity(5.0); // Reduced from 20.0 -> 10
+    // // configs.MotionMagic.withMotionMagicAcceleration(5.0); // Reduced from 40.0 ->20
+    // // configs.MotionMagic.withMotionMagicJerk(2000.0); // Reduced from 4000.0
 
     StatusCode status = motor.getConfigurator().apply(configs);
     if (!status.isOK()) {
@@ -165,6 +174,10 @@ public class MotorKraken extends SubsystemBase {
 
   public double getPosition() {
     return motor.getPosition().getValueAsDouble();
+  }
+
+  public double getVelocity() {
+    return motor.getVelocity().getValueAsDouble();
   }
 
   @Override

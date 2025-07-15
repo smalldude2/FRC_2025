@@ -22,12 +22,18 @@ public class SiblingElevator extends SubsystemDM {
     Idle
   }
 
-  private State state = State.Idle; // Initial state is Idle
+  private State state = State.Idle; // Initial state is Homing
   private int homingDuration = 250; // Duration for homing in 20ms increments
   private int settingDuration = 250;
+  private double revToInch = 4.258; // each revolution is not 4.3875
 
   public SiblingElevator() {
     elevatorMotor.setBrakeMode(true); // Set brake mode for the motor
+  }
+
+  public void moveToInches(double inches) {
+    double position = 15 * (inches / revToInch);
+    elevatorMotor.setPositionMotionMagic(position);
   }
 
   public void BeginHome() {
@@ -46,25 +52,29 @@ public class SiblingElevator extends SubsystemDM {
   }
 
   public void MoveToPosition(double position) {
-    elevatorMotor.setPos(position);
-    if (elevatorMotor.getPosition() == position) {
-      state = State.Idle; // Update state to Idle when the position is reached
+    if (state != State.Homed) {
+      return;
+    }
+    moveToInches(position);
+    if (Math.abs(elevatorMotor.getPosition()) >= position) {
       Log.logf("Reached target position: %.3f\n", position);
       settingDuration = 250; // Reset setting duration to 250 (5 seconds at 20ms intervals)
     }
     settingDuration--; // Decrement duration
     if (settingDuration < 0) {
       Log.logf("Could not move to position \n");
-      state = State.FailPosition; // Update state to FailedHome
-      elevatorMotor.setSpeed(0); // Stop the motor
+      // state = State.FailPosition;  Update state to FailedHome
+      // elevatorMotor.setSpeed(0);  Stop the motor
       return;
     }
   }
 
   @Override
   public void periodic() {
-    SmartDashboard.putNumber("Elv Pos", elevatorMotor.getPosition());
+    SmartDashboard.putNumber("Elv Inch", elevatorMotor.getPosition() * this.revToInch / 15);
     SmartDashboard.putString("Elv State", state.toString());
+    SmartDashboard.putBoolean("Lim switch", limitSwitch.get()); // if it is false it is hit
+    SmartDashboard.putNumber("Elv Velocity", elevatorMotor.getVelocity());
     // This method will be called once per scheduler run
     // Implement periodic logic here, such as checking sensors or updating state
     if (state == State.Homing) {
@@ -88,7 +98,13 @@ public class SiblingElevator extends SubsystemDM {
       }
     } else if (state == State.Homed) {
       // check if homed
-
+      if (!limitSwitch.get()) {
+        if (elevatorMotor.getVelocity() < 0) {
+          Log.logf("Homed but moving down \n");
+          elevatorMotor.setSpeed(0); // Stop the motor
+          elevatorMotor.setPosition(0); // Reset position to 0
+        }
+      }
       return;
     } else if (state == State.FailedHome) {
       // make it failed home
@@ -123,6 +139,8 @@ public class SiblingElevator extends SubsystemDM {
     return run(() -> MoveToPosition(position));
   }
 }
+
+// 1 revolution = 4.5 inches
 
 // I wrote some "pseudo code" for homing.. <@1117937192350793819>  your task is to covert it to java
 // and add it to a subsystem for the elevator. Please comment.
