@@ -220,6 +220,39 @@ public class MotorSparkMax extends SubsystemBase {
   // config.openLoopRampRate(motorC.openLoopRampRate);
   // config.closedLoopRampRate(motorC.openLoopRampRate);
 
+  public void setMaxMotionPositionParameters(
+      double inputMaxAcceleration, double inputMaxVelocity, double inputAllowedError) {
+
+    Log.logf("Set max motion position parameters.\n");
+
+    motorConfig
+        .closedLoop
+        .maxMotion
+        // Set MAXMotion parameters for position control in slot 2
+        .maxAcceleration(inputMaxAcceleration, ClosedLoopSlot.kSlot2) // Was 500
+        .maxVelocity(inputMaxVelocity, ClosedLoopSlot.kSlot2)
+        .allowedClosedLoopError(inputAllowedError, ClosedLoopSlot.kSlot2);
+
+    motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+  }
+
+  public void setMaxMotionVelocityParameters(
+      double inputMaxAcceleration, double inputMaxVelocity, double inputAllowedError) {
+
+    Log.logf("Set max motion velocity parameters.\n");
+
+    motorConfig
+        .closedLoop
+        .maxMotion
+
+        // Set MAXMotion parameters for velocity control in slot 3
+        .maxAcceleration(inputMaxAcceleration, ClosedLoopSlot.kSlot3) // Was 500
+        .maxVelocity(inputMaxVelocity, ClosedLoopSlot.kSlot3)
+        .allowedClosedLoopError(inputAllowedError, ClosedLoopSlot.kSlot3);
+
+    motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+  }
+
   public void setBrakeMode(boolean value) {
     motorConfig.idleMode(value ? IdleMode.kBrake : IdleMode.kCoast);
     // Log.logf("*******Brakemode: %b\n", value);

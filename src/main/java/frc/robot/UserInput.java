@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.Radians;
 
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
-import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.IntakeCoralCommand;
 import frc.robot.commands.PathfindingCommands;
@@ -36,7 +35,7 @@ public class UserInput {
             .withName("Drive Joysticks"));
 
     // Switch to X pattern when X button is pressed
-    driveController.x().onTrue(Commands.runOnce(rc.drive::stopWithX, rc.drive));
+    // driveController.x().onTrue(Commands.runOnce(rc.drive::stopWithX, rc.drive));
 
     // Reset gyro to 0deg when B button is pressed
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
@@ -55,13 +54,16 @@ public class UserInput {
 
     // Distributed ground intake commands on the drivecontroller for testing purposes (overrid
     // climber commands)
+
+    // Ground intake test commands
     driveController.rightTrigger().whileTrue(new IntakeCoralCommand(rc.groundIntake, rc.indexer));
-
     driveController.a().whileTrue(rc.groundIntake.ExtendIntakeCommand(15));
+    driveController.b().whileTrue(rc.groundIntake.HomeIntakeCommand());
 
-    driveController.b().whileTrue(rc.groundIntake.RetractIntakeCommand());
-
-    driveController.y().whileTrue(rc.groundIntake.HomeIntakeCommand());
+    // Sibling climber commands
+    driveController.x().whileTrue(rc.siblingClimber.ExtendClimberCommand());
+    driveController.y().whileTrue(rc.siblingClimber.RetractClimberCommand());
+    driveController.leftTrigger().whileTrue(rc.siblingClimber.IntakeClimberCommand());
 
     driveController
         .rightBumper() // human player station

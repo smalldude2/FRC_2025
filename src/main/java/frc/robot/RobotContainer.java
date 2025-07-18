@@ -58,6 +58,7 @@ import frc.robot.subsystems.intake.end_effector.EndEffector;
 import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIO.EndEffectorIONoop;
 import frc.robot.subsystems.intake.end_effector.EndEffectorIOSim;
+import frc.robot.subsystems.siblingClimber.SiblingClimber;
 import frc.robot.subsystems.siblingElevator.SiblingElevator;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
@@ -114,9 +115,9 @@ public class RobotContainer {
   public EndEffector endEffector;
   public Climber climber;
   public GroundIntake groundIntake;
-
   public Indexer indexer;
   public SiblingElevator siblingElevator;
+  public SiblingClimber siblingClimber;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -260,11 +261,13 @@ public class RobotContainer {
     climber = new Climber(new ClimberIONoop());
 
     // Ground Intake Subsystem
-    // groundIntake = new GroundIntakeOld();
     groundIntake = new GroundIntake();
 
     // Indexer Subsystem
     indexer = new Indexer();
+
+    // Sibling climber subsystem
+    siblingClimber = new SiblingClimber();
   }
 
   /**
