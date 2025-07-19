@@ -36,6 +36,7 @@ public class UserInput {
 
     // Switch to X pattern when X button is pressed
     // driveController.x().onTrue(Commands.runOnce(rc.drive::stopWithX, rc.drive));
+    driveController.leftTrigger().whileTrue(rc.coralEffector.intakeCommand());
 
     // Reset gyro to 0deg when B button is pressed
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
@@ -59,18 +60,22 @@ public class UserInput {
     driveController.rightTrigger().whileTrue(new IntakeCoralCommand(rc.groundIntake, rc.indexer));
     driveController.a().whileTrue(rc.groundIntake.ExtendIntakeCommand(15));
     driveController.b().whileTrue(rc.groundIntake.HomeIntakeCommand());
-
+    driveController.rightBumper().whileTrue(rc.coralEffector.reverseCommand());
+    // driveController
+    //     .rightBumper() // human player station
+    //     .whileTrue(
+    //         ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
+    //             rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
     // Sibling climber commands
     driveController.x().whileTrue(rc.siblingClimber.ExtendClimberCommand());
     driveController.y().whileTrue(rc.siblingClimber.RetractClimberCommand());
-    driveController.leftTrigger().whileTrue(rc.siblingClimber.IntakeClimberCommand());
+    //driveController.leftTrigger().whileTrue(rc.siblingClimber.IntakeClimberCommand());
 
     driveController
         .rightBumper() // human player station
         .whileTrue(
             ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
                 rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
-
     var climbNotif = new Elastic.Notification(NotificationLevel.INFO, "Auto Climb Good", "");
     driveController
         .a()

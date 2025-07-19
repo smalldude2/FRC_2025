@@ -260,6 +260,16 @@ public class MotorSparkMax extends SubsystemBase {
     SmartDashboard.putBoolean("Brakemode", value);
   }
 
+  public void setCurrentLimit(int currentLimit) {
+    if (currentLimit < 0) {
+      Log.logf("Current limit must be >= 0, not setting it\n");
+      return;
+    }
+    motorConfig.smartCurrentLimit(currentLimit);
+    motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+    Log.logf("Set current limit to %d\n", currentLimit);
+  }
+
   public void invertMotor(boolean value) {
     SparkMaxConfig motorConfig = new SparkMaxConfig();
     motorConfig.inverted(value);
