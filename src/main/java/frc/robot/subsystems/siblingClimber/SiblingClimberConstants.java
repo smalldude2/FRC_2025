@@ -7,8 +7,8 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
 
 public class SiblingClimberConstants {
-  public static final double IntakePower = -0.3;
-  public static final double EjectPower = 0.3;
+  public static final double IntakePower = 0.3;
+  public static final double EjectPower = -0.3;
 
   public static final double tiltBack = -0.1;
   public static final double tiltForward = 0.1;
@@ -23,7 +23,7 @@ public class SiblingClimberConstants {
   public static final int fullyInCurrentLimitMaxCycles = 3;
 
   // CAN IDs
-  public static final int intakeMotorCanID = 0;
+  public static final int intakeMotorCanID = 40;
   public static final int tiltMotorCanID = 41;
 
   // Inversion Settings

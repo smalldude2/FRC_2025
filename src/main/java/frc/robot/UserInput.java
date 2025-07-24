@@ -6,12 +6,8 @@ import static edu.wpi.first.units.Units.Radians;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.IntakeCoralCommand;
 import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
-import frc.robot.subsystems.climber.ClimberConstants;
-import frc.robot.util.Elastic;
-import frc.robot.util.Elastic.Notification.NotificationLevel;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -57,7 +53,8 @@ public class UserInput {
     // climber commands)
 
     // Ground intake test commands
-    driveController.rightTrigger().whileTrue(new IntakeCoralCommand(rc.groundIntake, rc.indexer));
+    // driveController.rightTrigger().whileTrue(new IntakeCoralCommand(rc.groundIntake,
+    // rc.indexer));
     driveController.a().whileTrue(rc.groundIntake.ExtendIntakeCommand(15));
     driveController.b().whileTrue(rc.groundIntake.HomeIntakeCommand());
     driveController.rightBumper().whileTrue(rc.coralEffector.reverseCommand());
@@ -69,22 +66,22 @@ public class UserInput {
     // Sibling climber commands
     driveController.x().whileTrue(rc.siblingClimber.ExtendClimberCommand());
     driveController.y().whileTrue(rc.siblingClimber.RetractClimberCommand());
-    //driveController.leftTrigger().whileTrue(rc.siblingClimber.IntakeClimberCommand());
+    driveController.rightTrigger().whileTrue(rc.siblingClimber.IntakeClimberCommand());
 
-    driveController
-        .rightBumper() // human player station
-        .whileTrue(
-            ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
-                rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
-    var climbNotif = new Elastic.Notification(NotificationLevel.INFO, "Auto Climb Good", "");
-    driveController
-        .a()
-        .whileTrue(
-            rc.climber
-                .goToCommand(ClimberConstants.climbPosition)
-                .alongWith(rc.endEffector.goToCommand(Radians.of(-0.88)))
-                .finallyDo(() -> Elastic.sendNotification(climbNotif)));
-    driveController.b().onTrue(rc.elevator.homeCommand());
+    // driveController
+    //     .rightBumper() // human player station
+    //     .whileTrue(
+    //         ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
+    //             rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
+    // var climbNotif = new Elastic.Notification(NotificationLevel.INFO, "Auto Climb Good", "");
+    //     driveController
+    //         .a()
+    //         .whileTrue(
+    //             rc.climber
+    //                 .goToCommand(ClimberConstants.climbPosition)
+    //                 .alongWith(rc.endEffector.goToCommand(Radians.of(-0.88)))
+    //                 .finallyDo(() -> Elastic.sendNotification(climbNotif)));
+    //     driveController.b().onTrue(rc.elevator.homeCommand());
   }
 
   public static void configureOperatorButtonBindings(

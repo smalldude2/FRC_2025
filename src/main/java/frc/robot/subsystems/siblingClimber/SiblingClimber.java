@@ -243,6 +243,7 @@ public class SiblingClimber extends SubsystemDM {
 
   public void finishIntaking() {
     isIntaking = false;
+    stopIntake();
   }
 
   public Command ExtendClimberCommand() {

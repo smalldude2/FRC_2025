@@ -11,7 +11,7 @@ public class CoralEffector extends SubsystemDM {
   // This class should contain methods and properties specific to the Coral
   // Effector subsystem
   private MotorSparkMax effectorIntakeMotor =
-      new MotorSparkMax("coralEffectorMotor", 31, -1, null, false, true);
+      new MotorSparkMax("coralEffectorMotor", 34, -1, null, false, true);
   // private MotorKraken effectorTiltMotor = new MotorKraken("elevatorMotor", 32, -1, true);
   DigitalInput limitSwitch = new DigitalInput(1);
   private static final double intake_speed = 0.5; // Default intake speed (0 to 1)

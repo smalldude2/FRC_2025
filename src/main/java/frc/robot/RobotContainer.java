@@ -121,7 +121,6 @@ public class RobotContainer {
   public CoralEffector coralEffector;
   public SiblingClimber siblingClimber;
 
-
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Initialize the subsystems depending on our current mode
