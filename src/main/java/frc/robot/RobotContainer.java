@@ -157,7 +157,7 @@ public class RobotContainer {
     // Configure the button bindings
     UserInput.configureDriverButtonBindings(this, driveController);
     UserInput.configureOperatorButtonBindings(this, operatorController);
-   // UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
+    // UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     DashboardCommands.registerDashboardCommands(this);
 

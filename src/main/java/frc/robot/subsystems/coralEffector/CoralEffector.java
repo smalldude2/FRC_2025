@@ -11,8 +11,9 @@ public class CoralEffector extends SubsystemDM {
   // This class should contain methods and properties specific to the Coral
   // Effector subsystem
   private MotorSparkMax effectorIntakeMotor =
-    new MotorSparkMax("coralEffectorMotor", 37, -1, null, false, true);
-  // private MotorKraken effectorTiltMotor = new MotorKraken("elevatorMotor", 32, -1, true);
+      new MotorSparkMax("coralEffectorMotor", 37, -1, null, false, true);
+  // private MotorKraken effectorTiltMotor = new MotorKraken("elevatorMotor", 32,
+  // -1, true);
   DigitalInput limitSwitch = new DigitalInput(1);
   private static final double intake_speed = 0.5; // Default intake speed (0 to 1)
   private static final double holding_speed = -0.4; // Default intake speed (0 to 1)
@@ -100,13 +101,13 @@ public class CoralEffector extends SubsystemDM {
       if (homingDuration < 0) {
         Log.logf("Homing sibling elevator failed \n");
         state = State.FailedHome; // Update state to FailedHome
-        //   effectorTiltMotor.setSpeed(0); // Stop the motor
+        // effectorTiltMotor.setSpeed(0); // Stop the motor
         return;
       }
     } else if (state == State.Homed) {
       // check if homed
       if (!limitSwitch.get()) {
-        //  if (effectorTiltMotor.getVelocity() < 0) {
+        // if (effectorTiltMotor.getVelocity() < 0) {
         // Log.logf("Homed but moving down \n");
         // effectorTiltMotor.setSpeed(0); // Stop the motor
         // effectorTiltMotor.setPosition(0); // Reset position to 0
