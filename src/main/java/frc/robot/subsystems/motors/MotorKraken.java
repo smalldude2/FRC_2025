@@ -38,9 +38,10 @@ public class MotorKraken extends SubsystemBase {
   private final MotionMagicVoltage smartPositionVoltage = new MotionMagicVoltage(0).withSlot(2);
   // Start at position 0, use slot 2 for position motion magic
   private final VoltageOut voltage = new VoltageOut(0);
-
   // private MotorKrakenInputsAutoLogged inputs = new MotorKrakenInputsAutoLogged();
   private final SysIdRoutine sysId;
+  // allows configs to be used everywhere in the class
+  public TalonFXConfiguration configs;
 
   // @AutoLog
   // public static class MotorKrakenInputs {
@@ -73,7 +74,7 @@ public class MotorKraken extends SubsystemBase {
   }
 
   private void configKraken(TalonFX motor) {
-    TalonFXConfiguration configs = new TalonFXConfiguration();
+    configs = new TalonFXConfiguration();
 
     // Set slot 0 for position PID
     configs.Slot0.kP = 2.4; // An error of 1 rotation results in 2.4 V output
@@ -102,14 +103,13 @@ public class MotorKraken extends SubsystemBase {
     // Take approximately 0.1 seconds to reach max accel
     // configs.MotionMagic.withMotionMagicJerk(RotationsPerSecondPerSecond.per(Second).of(100));
     // Configure Motion Magic PID gains
-    configs.Slot2.kP = 0.5; // Proportional gain
+    configs.Slot2.kP = 0.5; // Elevator is 0.5
     configs.Slot2.kI = 0.0; // Integral gain
     configs.Slot2.kD = 0.0; // Derivative gain
     configs.Slot2.kV = 0.12; // Velocity feedforward
     configs.MotionMagic.MotionMagicCruiseVelocity = 120; // Max velocity (rotations per second)
     configs.MotionMagic.MotionMagicAcceleration = 200.0;
     // Max acceleration (rotations per second squared) 2
-
     // Apply the configuration to the motor
     motor.getConfigurator().apply(configs);
 
@@ -128,6 +128,25 @@ public class MotorKraken extends SubsystemBase {
       Log.logf("Unable to set status for Kraken motor:%s\n", name);
       return;
     }
+  }
+
+  public void setMotionMagicParameters(double inputCruiseVelocity, double inputAcceleration) {
+    configs.MotionMagic.MotionMagicCruiseVelocity =
+        inputCruiseVelocity; // Max velocity (rotations per second)
+    configs.MotionMagic.MotionMagicAcceleration = inputAcceleration;
+    // configs.MotionMagic.withMotionMagicJerk(RotationsPerSecondPerSecond.per(Seconds).of(inputJerk));
+
+    StatusCode status = motor.getConfigurator().apply(configs);
+    if (!status.isOK()) {
+      Log.logf("Unable to set Motion Magic parameters for Kraken motor:%s\n", name);
+    }
+  }
+
+  public void setMotorPID(double p, double i, double d, double v) {
+    configs.Slot2.kP = p; // Elevator is 0.5
+    configs.Slot2.kI = i; // Integral gain
+    configs.Slot2.kD = d; // Derivative gain
+    configs.Slot2.kV = v; // Velocity feedforward
   }
 
   public void setLogging(boolean value) {

@@ -35,7 +35,8 @@ import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
-import frc.robot.subsystems.coralEffector.CoralEffector;
+import frc.robot.subsystems.coralEffector.CoralEffectorGrabber;
+import frc.robot.subsystems.coralEffector.CoralEffectorTilt;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.GyroIO.GyroIONoop;
@@ -119,7 +120,8 @@ public class RobotContainer {
   public GroundIntake groundIntake;
   public Indexer indexer;
   public SiblingElevator siblingElevator;
-  public CoralEffector coralEffector;
+  public CoralEffectorGrabber coralEffectorGrabber;
+  public CoralEffectorTilt coralEffectorTilt;
   public SiblingClimber siblingClimber;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -216,7 +218,8 @@ public class RobotContainer {
             new ModuleIOTalonFX(3, TalonFXConstants.BackRight),
             (pose) -> {});
     siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
-    coralEffector = new CoralEffector(); // Initialize the coral effector subsystem
+    coralEffectorGrabber = new CoralEffectorGrabber(); // Initialize the coral effector subsystem
+    coralEffectorTilt = new CoralEffectorTilt(); // Initialize the coral effector tilt subsystem
 
     //  Vision Subsystem
     vision =
@@ -394,6 +397,7 @@ public class RobotContainer {
   public void scheduleHomingSequence() {
     ReefScapeCommands.homeRobotForEnable(elevator, endEffector, climber).schedule();
     siblingElevator.BeginHome();
-    coralEffector.stopMoving();
+    coralEffectorGrabber.stopMoving();
+    coralEffectorTilt.zeroCoralEffector();
   }
 }

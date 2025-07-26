@@ -242,6 +242,7 @@ public class SiblingClimber extends SubsystemDM {
   }
 
   public void finishIntaking() {
+    state = State.IDLE;
     isIntaking = false;
     stopIntake();
   }

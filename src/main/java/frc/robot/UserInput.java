@@ -3,6 +3,7 @@ package frc.robot;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.IntakeCoralCommand;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -30,24 +31,30 @@ public class UserInput {
     // Reset gyro to 0deg when B button is pressed
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.start().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
+    driveController.a().onTrue(rc.indexer.IndexCommand());
+    driveController.leftTrigger().whileTrue(rc.siblingClimber.ExtendClimberCommand());
+    driveController.rightTrigger().whileTrue(rc.siblingClimber.RetractClimberCommand());
+    driveController.rightBumper().whileTrue(rc.siblingClimber.IntakeClimberCommand());
   }
 
   public static void configureOperatorButtonBindings(
       RobotContainer rc, SmartHID operatorController) {
     // Ground Intake Commands
-    operatorController.button(1).whileTrue(rc.groundIntake.ExtendIntakeCommand(15));
-    operatorController.button(2).whileTrue(rc.groundIntake.IntakeCoralCommand());
-    operatorController.button(3).whileTrue(rc.groundIntake.HomeIntakeCommand());
-    // Elevator Intake
+    operatorController.button(1).whileTrue(rc.groundIntake.HomeIntakeCommand());
+    operatorController.button(2).whileTrue(rc.groundIntake.ExtendIntakeCommand(30));
+    operatorController.button(3).whileTrue(new IntakeCoralCommand(rc.groundIntake, rc.indexer));
+
     operatorController.button(5).whileTrue(rc.siblingElevator.homingCommand());
     operatorController.button(6).whileTrue(rc.siblingElevator.moveToPosition(5));
     operatorController.button(7).whileTrue(rc.siblingElevator.moveToPosition(10));
     operatorController.button(8).whileTrue(rc.siblingElevator.moveToPosition(15));
     // End Effector
-    operatorController.button(9).whileTrue(rc.coralEffector.intakeCommand());
-    operatorController.button(10).whileTrue(rc.coralEffector.reverseCommand());
-    operatorController.button(11).whileTrue(rc.coralEffector.moveToCommand(5));
-    operatorController.button(12).whileTrue(rc.coralEffector.moveToCommand(10));
+    operatorController
+        .button(9)
+        .whileTrue(rc.coralEffectorGrabber.intakeCommand()); // check intake motor ID
+    operatorController.button(10).whileTrue(rc.coralEffectorGrabber.reverseCommand());
+    operatorController.button(11).whileTrue(rc.coralEffectorTilt.ScoreCoralCommand(30));
+    operatorController.button(12).whileTrue(rc.coralEffectorTilt.ZeroCoralEffector());
     // Climber stuff
     operatorController.button(13).whileTrue(rc.siblingClimber.ExtendClimberCommand());
     operatorController.button(14).whileTrue(rc.siblingClimber.RetractClimberCommand());

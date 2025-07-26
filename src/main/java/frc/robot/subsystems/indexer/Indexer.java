@@ -33,7 +33,6 @@ public class Indexer extends SubsystemDM {
     index();
     if (presenceSensor.coralPresent) {
       stopIndex();
-
       // Set up log for testing on its own if statement to get connected threshold voltage
     }
   }
@@ -46,7 +45,7 @@ public class Indexer extends SubsystemDM {
   }
 
   public Command IndexCommand() {
-    return startEnd(this::indexCoral, this::stopIndex).withTimeout(4);
+    return startEnd(this::index, this::stopIndex).withTimeout(4);
 
     //   return new SequentialCommandGroup(
     //       run(() -> IndexCoral()), new WaitCommand(4), run(() -> stopIndexing()));
