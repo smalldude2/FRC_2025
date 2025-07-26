@@ -11,11 +11,11 @@ public class CoralEffector extends SubsystemDM {
   // This class should contain methods and properties specific to the Coral
   // Effector subsystem
   private MotorSparkMax effectorIntakeMotor =
-      new MotorSparkMax("coralEffectorMotor", 34, -1, null, false, true);
+    new MotorSparkMax("coralEffectorMotor", 37, -1, null, false, true);
   // private MotorKraken effectorTiltMotor = new MotorKraken("elevatorMotor", 32, -1, true);
   DigitalInput limitSwitch = new DigitalInput(1);
   private static final double intake_speed = 0.5; // Default intake speed (0 to 1)
-  private static final double holding_speed = 0.1; // Default intake speed (0 to 1)
+  private static final double holding_speed = -0.4; // Default intake speed (0 to 1)
   private static final int current_limit = 30; // Current limit in amps (e.g., 40A)
   private static final int max_current = 40; // Current limit in amps (e.g., 40A)
   private State state = State.Idle; // Initial state is Idle
@@ -41,7 +41,7 @@ public class CoralEffector extends SubsystemDM {
   public void startIntaking() {
     // Method to start the intake process
     state = State.Intaking; // Change state to Intaking
-    effectorIntakeMotor.setSpeed(intake_speed); // Set motor speed for intake
+    effectorIntakeMotor.setSpeed(-intake_speed); // Set motor speed for intake
   }
 
   public void stopMoving() {
@@ -51,7 +51,7 @@ public class CoralEffector extends SubsystemDM {
 
   public void startReversing() {
     state = State.Reverse;
-    effectorIntakeMotor.setSpeed(-intake_speed);
+    effectorIntakeMotor.setSpeed(intake_speed);
   }
 
   public void MoveToPosition(double position) {
@@ -77,7 +77,7 @@ public class CoralEffector extends SubsystemDM {
     SmartDashboard.putNumber("Eff Current", effectorIntakeMotor.getMotorCurrent());
     if (state == State.Intaking) {
       if (effectorIntakeMotor.getMotorCurrent() >= current_limit) {
-        effectorIntakeMotor.setSpeed(holding_speed); // Stopintake if current exceeds limit
+        effectorIntakeMotor.setSpeed(holding_speed); // Stopintake if current exceeds limit.
         state = State.Idle; // Change state to Idle
         return;
       }

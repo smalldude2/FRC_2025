@@ -66,7 +66,7 @@ public class UserInput {
     // Sibling climber commands
     driveController.x().whileTrue(rc.siblingClimber.ExtendClimberCommand());
     driveController.y().whileTrue(rc.siblingClimber.RetractClimberCommand());
-    driveController.rightTrigger().whileTrue(rc.siblingClimber.IntakeClimberCommand());
+    // driveController.leftTrigger().whileTrue(rc.siblingClimber.IntakeClimberCommand());
 
     // driveController
     //     .rightBumper() // human player station
@@ -74,14 +74,14 @@ public class UserInput {
     //         ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
     //             rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
     // var climbNotif = new Elastic.Notification(NotificationLevel.INFO, "Auto Climb Good", "");
-    //     driveController
-    //         .a()
-    //         .whileTrue(
-    //             rc.climber
-    //                 .goToCommand(ClimberConstants.climbPosition)
-    //                 .alongWith(rc.endEffector.goToCommand(Radians.of(-0.88)))
-    //                 .finallyDo(() -> Elastic.sendNotification(climbNotif)));
-    //     driveController.b().onTrue(rc.elevator.homeCommand());
+    // driveController
+    //     .a()
+    //     .whileTrue(
+    //         rc.climber
+    //             .goToCommand(ClimberConstants.climbPosition)
+    //             .alongWith(rc.endEffector.goToCommand(Radians.of(-0.88)))
+    //             .finallyDo(() -> Elastic.sendNotification(climbNotif)));
+    // driveController.b().onTrue(rc.elevator.homeCommand());
   }
 
   public static void configureOperatorButtonBindings(
