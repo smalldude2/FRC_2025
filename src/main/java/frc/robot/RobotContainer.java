@@ -63,6 +63,7 @@ import frc.robot.subsystems.siblingClimber.SiblingClimber;
 import frc.robot.subsystems.siblingElevator.SiblingElevator;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO.VisionIONoop;
+import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.MotorTest;
 import frc.robot.util.SubsystemDM;
@@ -156,7 +157,7 @@ public class RobotContainer {
     // Configure the button bindings
     UserInput.configureDriverButtonBindings(this, driveController);
     UserInput.configureOperatorButtonBindings(this, operatorController);
-    UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
+   // UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     DashboardCommands.registerDashboardCommands(this);
 
@@ -217,12 +218,12 @@ public class RobotContainer {
     siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
     coralEffector = new CoralEffector(); // Initialize the coral effector subsystem
 
-    // // Vision Subsystem
-    // vision =
-    //     new Vision(
-    //         drive::addVisionMeasurement,
-    //         new VisionIOLimelight(camera0Name, drive::getRotation),
-    //         new VisionIOLimelight(camera1Name, drive::getRotation));
+    //  Vision Subsystem
+    vision =
+        new Vision(
+            drive::addVisionMeasurement,
+            new VisionIOLimelight(camera0Name, drive::getRotation),
+            new VisionIOLimelight(camera1Name, drive::getRotation));
 
     // // Elevator Subsystem
     // elevator = new Elevator(new ElevatorIOTalonFX());
