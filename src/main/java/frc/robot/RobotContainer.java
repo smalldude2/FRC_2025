@@ -35,8 +35,6 @@ import frc.robot.commands.PathfindingCommands;
 import frc.robot.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
-import frc.robot.subsystems.coralEffector.CoralEffectorGrabber;
-import frc.robot.subsystems.coralEffector.CoralEffectorTilt;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.drive.GyroIO.GyroIONoop;
@@ -49,6 +47,8 @@ import frc.robot.subsystems.drive.TalonFXConstants;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO.ElevatorIONoop;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
+import frc.robot.subsystems.endEffector.arm.EndEffectorArm;
+import frc.robot.subsystems.endEffector.intake.EndEffectorIntake;
 import frc.robot.subsystems.groundIntake.GroundIntake;
 import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.intake.algae.AlgaeIntake;
@@ -120,8 +120,8 @@ public class RobotContainer {
   public GroundIntake groundIntake;
   public Indexer indexer;
   public SiblingElevator siblingElevator;
-  public CoralEffectorGrabber coralEffectorGrabber;
-  public CoralEffectorTilt coralEffectorTilt;
+  public EndEffectorIntake endEffectorIntake;
+  public EndEffectorArm endEffectorArm;
   public SiblingClimber siblingClimber;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -218,8 +218,8 @@ public class RobotContainer {
             new ModuleIOTalonFX(3, TalonFXConstants.BackRight),
             (pose) -> {});
     siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
-    coralEffectorGrabber = new CoralEffectorGrabber(); // Initialize the coral effector subsystem
-    coralEffectorTilt = new CoralEffectorTilt(); // Initialize the coral effector tilt subsystem
+    endEffectorIntake = new EndEffectorIntake(); // Initialize the coral effector subsystem
+    endEffectorArm = new EndEffectorArm(); // Initialize the coral effector tilt subsystem
 
     //  Vision Subsystem
     vision =
@@ -397,7 +397,7 @@ public class RobotContainer {
   public void scheduleHomingSequence() {
     ReefScapeCommands.homeRobotForEnable(elevator, endEffector, climber).schedule();
     siblingElevator.BeginHome();
-    coralEffectorGrabber.stopMoving();
-    coralEffectorTilt.zeroCoralEffector();
+    endEffectorIntake.stopMoving();
+    endEffectorArm.zeroCoralEffector();
   }
 }
