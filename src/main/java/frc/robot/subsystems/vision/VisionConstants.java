@@ -17,6 +17,7 @@ import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.geometry.Translation3d;
 
 /** This file exports all the constants related to the vision subsystem */
 public class VisionConstants {
@@ -24,9 +25,13 @@ public class VisionConstants {
   public static AprilTagFieldLayout aprilTagLayout =
       AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
 
+  public static Translation3d centerOfField =
+      new Translation3d(
+          aprilTagLayout.getFieldLength() / 2.0, aprilTagLayout.getFieldWidth() / 2.0, 0.0);
+
   // Camera names, must match names configured on coprocessor
-  public static String camera0Name = "limelight-high";
-  public static String camera1Name = "limelight";
+  public static String camera0Name = "limelight";
+  public static String camera1Name = "limelight-high";
 
   // Robot to camera transforms
   // (Not used by Limelight, configure in web UI instead)

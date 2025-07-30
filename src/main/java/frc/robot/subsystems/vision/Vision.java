@@ -18,6 +18,7 @@ import static frc.robot.subsystems.vision.VisionConstants.angularStdDevMegatag2F
 import static frc.robot.subsystems.vision.VisionConstants.aprilTagLayout;
 import static frc.robot.subsystems.vision.VisionConstants.cameraStdDevFactorsAngle;
 import static frc.robot.subsystems.vision.VisionConstants.cameraStdDevFactorsTranslate;
+import static frc.robot.subsystems.vision.VisionConstants.centerOfField;
 import static frc.robot.subsystems.vision.VisionConstants.linearStdDevBaseline;
 import static frc.robot.subsystems.vision.VisionConstants.linearStdDevMegatag2Factor;
 import static frc.robot.subsystems.vision.VisionConstants.maxAmbiguity;
@@ -112,7 +113,12 @@ public class Vision extends SubsystemDM {
                 || observation.pose().getX() < 0.0
                 || observation.pose().getX() > aprilTagLayout.getFieldLength()
                 || observation.pose().getY() < 0.0
-                || observation.pose().getY() > aprilTagLayout.getFieldWidth();
+                || observation.pose().getY() > aprilTagLayout.getFieldWidth()
+
+                // Megatag2 does a thing where it defaults to the center of the field if it doesn't
+                // know where you are
+                || (observation.pose().getTranslation().getDistance(centerOfField) < 0.001
+                    && observation.type() == PoseObservationType.MEGATAG_2);
 
         // Add pose to log
         robotPoses.add(observation.pose());

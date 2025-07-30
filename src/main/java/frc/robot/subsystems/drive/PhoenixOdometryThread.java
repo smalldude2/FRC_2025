@@ -31,6 +31,8 @@ import java.util.function.DoubleSupplier;
  * time synchronization.
  */
 public class PhoenixOdometryThread extends Thread {
+  public static boolean STARTED = false;
+
   private final Lock signalsLock =
       new ReentrantLock(); // Prevents conflicts when registering signals
   private BaseStatusSignal[] phoenixSignals = new BaseStatusSignal[0];
@@ -57,9 +59,10 @@ public class PhoenixOdometryThread extends Thread {
 
   @Override
   public void start() {
-    if (timestampQueues.size() > 0) {
-      super.start();
-    }
+    // if (timestampQueues.size() > 0) {
+    super.start();
+    // }
+    STARTED = true;
   }
 
   /** Registers a Phoenix signal to be read from the thread. */

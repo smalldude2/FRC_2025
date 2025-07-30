@@ -13,8 +13,22 @@
 
 package frc.robot.subsystems.drive;
 
-import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.drive.DriveConstants.*;
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.RadiansPerSecond;
+import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.Volts;
+import static frc.robot.subsystems.drive.DriveConstants.angularSpeedLimitFraction;
+import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
+import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
+import static frc.robot.subsystems.drive.DriveConstants.maxSwerveRotationRate;
+import static frc.robot.subsystems.drive.DriveConstants.moduleTranslations;
+import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseAngle;
+import static frc.robot.subsystems.drive.DriveConstants.odometryNoiseTranslate;
+import static frc.robot.subsystems.drive.DriveConstants.poseController;
+import static frc.robot.subsystems.drive.DriveConstants.ppConfig;
+import static frc.robot.subsystems.drive.DriveConstants.useSwerveSetpointGenerator;
+import static frc.robot.subsystems.drive.DriveConstants.visionNoise;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.pathfinding.Pathfinding;
@@ -137,7 +151,11 @@ public class Drive extends SubsystemDM {
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
 
     // Start odometry thread
-    SparkOdometryThread.getInstance().start();
+    if (flModuleIO instanceof ModuleIOSpark) {
+      SparkOdometryThread.getInstance().start();
+    } else if (flModuleIO instanceof ModuleIOTalonFX) {
+      PhoenixOdometryThread.getInstance().start();
+    }
 
     setupPathPlanner();
     setupDashboard();
@@ -265,6 +283,9 @@ public class Drive extends SubsystemDM {
     double[] sampleTimestamps =
         modules[0].getOdometryTimestamps(); // All signals are sampled together
     int sampleCount = sampleTimestamps.length;
+
+    // NOTE: mixing spark and phenonix devices is unsupported and will result in an array index out
+    // of bounds error here
     for (int i = 0; i < sampleCount; i++) {
       // Read wheel positions and deltas from each module
       SwerveModulePosition[] modulePositions = new SwerveModulePosition[4];
@@ -287,6 +308,10 @@ public class Drive extends SubsystemDM {
 
       // Update gyro angle
       if (gyroInputs.connected) {
+        // Time stamp queue for gyro isnt available on the first loop cycle
+        if (gyroInputs.odometryYawPositions.length == 0) {
+          break;
+        }
         // Use the real gyro angle
         rawGyroRotation = gyroInputs.odometryYawPositions[i];
       } else {

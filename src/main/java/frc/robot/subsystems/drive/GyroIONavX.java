@@ -26,16 +26,32 @@ import java.util.Queue;
 /** IO implementation for NavX. */
 public class GyroIONavX implements GyroIO {
   private final AHRS navX = new AHRS(NavXComType.kMXP_SPI, (byte) odometryFrequency.in(Hertz));
-  private final Queue<Double> yawPositionQueue;
-  private final Queue<Double> yawTimestampQueue;
+
+  private Queue<Double> yawPositionQueue;
+  private Queue<Double> yawTimestampQueue;
 
   public GyroIONavX() {
-    yawTimestampQueue = SparkOdometryThread.getInstance().makeTimestampQueue();
-    yawPositionQueue = SparkOdometryThread.getInstance().registerSignal(navX::getAngle);
+    // yawTimestampQueue = SparkOdometryThread.getInstance().makeTimestampQueue();
+    // yawPositionQueue = SparkOdometryThread.getInstance().registerSignal(navX::getAngle);
   }
 
   @Override
   public void updateInputs(GyroIOInputs inputs) {
+    // Lazy init yawPositionQueue and yawTimestampQueue depending on which odometry threads are
+    // running
+    if (yawTimestampQueue == null || yawPositionQueue == null) {
+      if (SparkOdometryThread.STARTED && !PhoenixOdometryThread.STARTED) {
+        yawTimestampQueue = SparkOdometryThread.getInstance().makeTimestampQueue();
+        yawPositionQueue = SparkOdometryThread.getInstance().registerSignal(navX::getAngle);
+      } else if (PhoenixOdometryThread.STARTED && !SparkOdometryThread.STARTED) {
+        yawTimestampQueue = PhoenixOdometryThread.getInstance().makeTimestampQueue();
+        yawPositionQueue = PhoenixOdometryThread.getInstance().registerSignal(navX::getAngle);
+      } else {
+        throw new RuntimeException(
+            "Unable to determine which odometry thread backend to use for navx");
+      }
+    }
+
     inputs.connected = navX.isConnected();
     inputs.yawPosition = Rotation2d.fromDegrees(-navX.getAngle() * (navxInverted ? -1.0 : 1.0));
     inputs.yawVelocityRadPerSec =

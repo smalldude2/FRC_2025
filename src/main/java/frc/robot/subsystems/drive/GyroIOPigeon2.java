@@ -30,9 +30,10 @@ import java.util.Queue;
 public class GyroIOPigeon2 implements GyroIO {
   private final Pigeon2 pigeon = new Pigeon2(pigeonCanId);
   private final StatusSignal<Angle> yaw = pigeon.getYaw();
-  private final Queue<Double> yawPositionQueue;
-  private final Queue<Double> yawTimestampQueue;
   private final StatusSignal<AngularVelocity> yawVelocity = pigeon.getAngularVelocityZWorld();
+
+  private Queue<Double> yawPositionQueue;
+  private Queue<Double> yawTimestampQueue;
 
   public GyroIOPigeon2() {
     pigeon.getConfigurator().apply(new Pigeon2Configuration());
@@ -40,12 +41,25 @@ public class GyroIOPigeon2 implements GyroIO {
     yaw.setUpdateFrequency(odometryFrequency);
     yawVelocity.setUpdateFrequency(50.0);
     pigeon.optimizeBusUtilization();
-    yawTimestampQueue = SparkOdometryThread.getInstance().makeTimestampQueue();
-    yawPositionQueue = SparkOdometryThread.getInstance().registerSignal(yaw::getValueAsDouble);
   }
 
   @Override
   public void updateInputs(GyroIOInputs inputs) {
+    // Lazy init yawPositionQueue and yawTimestampQueue depending on which odometry threads are
+    // running
+    if (yawTimestampQueue == null || yawPositionQueue == null) {
+      if (SparkOdometryThread.STARTED && !PhoenixOdometryThread.STARTED) {
+        yawTimestampQueue = SparkOdometryThread.getInstance().makeTimestampQueue();
+        yawPositionQueue = SparkOdometryThread.getInstance().registerSignal(yaw::getValueAsDouble);
+      } else if (PhoenixOdometryThread.STARTED && !SparkOdometryThread.STARTED) {
+        yawTimestampQueue = PhoenixOdometryThread.getInstance().makeTimestampQueue();
+        yawPositionQueue = PhoenixOdometryThread.getInstance().registerSignal(yaw);
+      } else {
+        throw new RuntimeException(
+            "Unable to determine which odometry thread backend to use for pigeon2");
+      }
+    }
+
     inputs.connected = BaseStatusSignal.refreshAll(yaw, yawVelocity).equals(StatusCode.OK);
     inputs.yawPosition = Rotation2d.fromDegrees(yaw.getValueAsDouble());
     inputs.yawVelocityRadPerSec = DegreesPerSecond.of(yawVelocity.getValueAsDouble());

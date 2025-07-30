@@ -32,6 +32,8 @@ import java.util.function.DoubleSupplier;
  * all measurements in the sample are valid.
  */
 public class SparkOdometryThread {
+  public static boolean STARTED = false;
+
   private final List<SparkBase> sparks = new ArrayList<>();
   private final List<DoubleSupplier> sparkSignals = new ArrayList<>();
   private final List<DoubleSupplier> genericSignals = new ArrayList<>();
@@ -54,9 +56,10 @@ public class SparkOdometryThread {
   }
 
   public void start() {
-    if (timestampQueues.size() > 0) {
-      notifier.startPeriodic(DriveConstants.odometryFrequency.asPeriod().in(Seconds));
-    }
+    // if (timestampQueues.size() > 0) {
+    notifier.startPeriodic(DriveConstants.odometryFrequency.asPeriod().in(Seconds));
+    // }
+    STARTED = true;
   }
 
   /** Registers a Spark signal to be read from the thread. */

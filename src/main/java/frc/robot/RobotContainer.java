@@ -221,6 +221,15 @@ public class RobotContainer {
     endEffectorIntake = new EndEffectorIntake(); // Initialize the coral effector subsystem
     endEffectorArm = new EndEffectorArm(); // Initialize the coral effector tilt subsystem
 
+    // Ground Intake Subsystem
+    groundIntake = new GroundIntake();
+
+    // Indexer Subsystem
+    indexer = new Indexer();
+
+    // Sibling climber subsystem
+    siblingClimber = new SiblingClimber();
+
     //  Vision Subsystem
     vision =
         new Vision(
@@ -250,7 +259,7 @@ public class RobotContainer {
     // climber = new Climber(new ClimberIOFalcon());
 
     // Vision Subsystem
-    vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
+    // vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
 
     // Elevator Subsystem
     elevator = new Elevator(new ElevatorIONoop());
@@ -266,15 +275,6 @@ public class RobotContainer {
     // End Effector Subsystem
     endEffector = new EndEffector(new EndEffectorIONoop());
     climber = new Climber(new ClimberIONoop());
-
-    // Ground Intake Subsystem
-    groundIntake = new GroundIntake();
-
-    // Indexer Subsystem
-    indexer = new Indexer();
-
-    // Sibling climber subsystem
-    siblingClimber = new SiblingClimber();
   }
 
   /**
