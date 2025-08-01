@@ -299,6 +299,19 @@ public class RobotContainer {
             new ModuleIOSim(driveSimulation.getModules()[3]),
             driveSimulation::setSimulationWorldPose);
 
+    siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
+    endEffectorIntake = new EndEffectorIntake(); // Initialize the coral effector subsystem
+    endEffectorArm = new EndEffectorArm(); // Initialize the coral effector tilt subsystem
+
+    // Ground Intake Subsystem
+    groundIntake = new GroundIntake();
+
+    // Indexer Subsystem
+    indexer = new Indexer();
+
+    // Sibling climber subsystem
+    siblingClimber = new SiblingClimber();
+
     // Vision Subsystem, maple-sim hooks into the photon vision sim infrastructure
     vision =
         new Vision(

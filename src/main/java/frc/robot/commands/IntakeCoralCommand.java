@@ -41,7 +41,7 @@ public class IntakeCoralCommand extends Command {
   @Override
   public void initialize() {
     intakeWaitCount = 150;
-    indexWaitCount = 15;
+    indexWaitCount = 20;
     finished = false;
     state = State.IDLE;
   }
