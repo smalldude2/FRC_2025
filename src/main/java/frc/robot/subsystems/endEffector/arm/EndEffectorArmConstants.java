@@ -19,4 +19,7 @@ public class EndEffectorArmConstants {
 
   // Inversion Settings
   public static final boolean effectorTiltMotorInverted = false;
+
+  // 3 degrees, please switch to measure api again :(
+  public static final double homeTolerance = 0.2;
 }

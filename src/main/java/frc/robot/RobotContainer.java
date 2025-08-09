@@ -219,7 +219,9 @@ public class RobotContainer {
             (pose) -> {});
     siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
     endEffectorIntake = new EndEffectorIntake(); // Initialize the coral effector subsystem
-    endEffectorArm = new EndEffectorArm(); // Initialize the coral effector tilt subsystem
+    endEffectorArm =
+        new EndEffectorArm(
+            siblingElevator::getPositionInInches); // Initialize the coral effector tilt subsystem
 
     // Ground Intake Subsystem
     groundIntake = new GroundIntake();
@@ -301,7 +303,9 @@ public class RobotContainer {
 
     siblingElevator = new SiblingElevator(); // Initialize the sibling elevator subsystem
     endEffectorIntake = new EndEffectorIntake(); // Initialize the coral effector subsystem
-    endEffectorArm = new EndEffectorArm(); // Initialize the coral effector tilt subsystem
+    endEffectorArm =
+        new EndEffectorArm(
+            siblingElevator::getPositionInInches); // Initialize the coral effector tilt subsystem
 
     // Ground Intake Subsystem
     groundIntake = new GroundIntake();
@@ -411,6 +415,6 @@ public class RobotContainer {
     ReefScapeCommands.homeRobotForEnable(elevator, endEffector, climber).schedule();
     siblingElevator.BeginHome();
     endEffectorIntake.stopMoving();
-    endEffectorArm.zeroCoralEffector();
+    endEffectorArm.markHomeCoralEffector();
   }
 }

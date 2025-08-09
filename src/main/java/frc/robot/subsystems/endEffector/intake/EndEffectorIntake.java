@@ -7,6 +7,8 @@ import frc.robot.util.SubsystemDM;
 
 public class EndEffectorIntake extends SubsystemDM {
 
+  public boolean isCoralPresent = false;
+
   private MotorSparkMax effectorIntakeMotor =
       new MotorSparkMax(
           "coralEffectorMotor",
@@ -23,12 +25,18 @@ public class EndEffectorIntake extends SubsystemDM {
 
   public EndEffectorIntake() {
     effectorIntakeMotor.setBrakeMode(true);
-    effectorIntakeMotor.setCurrentLimit(EndEffectorIntakeConstants.max_current);
+    effectorIntakeMotor.setCurrentLimit(EndEffectorIntakeConstants.MAX_CURRENT_CORAL);
   }
 
-  public void startIntaking() {
-    state = State.INTAKING;
-    effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.intake_speed);
+  public void startIntakingCoral() {
+    state = State.INTAKING_CORAL;
+    effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.INTAKE_SPEED_CORAL);
+    isCoralPresent = false;
+  }
+
+  public void startIntakingAlgae() {
+    state = State.INTAKING_ALGAE;
+    effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.INTAKE_SPEED_ALGAE);
   }
 
   public void stopMoving() {
@@ -36,16 +44,22 @@ public class EndEffectorIntake extends SubsystemDM {
     effectorIntakeMotor.setSpeed(0);
   }
 
-  public void startReversing() {
-    state = State.REVERSE;
-    effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.reverse_speed);
+  public void startReversingCoral() {
+    state = State.REVERSE_CORAL;
+    effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.REVERSE_SPEED_CORAL);
+  }
+  public void startReversingAlgae() {
+    state = State.REVERSE_CORAL;
+    effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.REVERSE_SPEED_ALGAE);
   }
 
   private enum State {
-    INTAKING,
+    INTAKING_CORAL,
+    INTAKING_ALGAE,
     IDLE,
-    REVERSE,
-    REVERSED,
+    REVERSE_CORAL,
+    REVERSE_ALGAE,
+    
   }
 
   // public void MoveToPosition(double position) {
@@ -62,65 +76,59 @@ public class EndEffectorIntake extends SubsystemDM {
   public void periodic() {
     SmartDashboard.putNumber("Eff Current", effectorIntakeMotor.getMotorCurrent());
 
-    if (state == State.INTAKING) {
-      if (effectorIntakeMotor.getMotorCurrent() >= EndEffectorIntakeConstants.current_limit) {
-        effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.holding_speed);
+    if (state == State.INTAKING_CORAL) {
+      if (effectorIntakeMotor.getMotorCurrent() >= EndEffectorIntakeConstants.CURRENT_LIMIT_CORAL) {
+        effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_CORAL);
+        state = State.IDLE;
+        return;
+      }
+    }
+
+    if (state == State.INTAKING_ALGAE) {
+      if (effectorIntakeMotor.getMotorCurrent() >= EndEffectorIntakeConstants.CURRENT_LIMIT_ALGAE) {
+        effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_ALGAE);
         state = State.IDLE;
         return;
       }
 
-    } else if (state == State.REVERSE) {
-      return;
-    } else if (state == State.REVERSED) {
+    } else if (state == State.REVERSE_CORAL) {
       return;
 
-      // else if (state == State.Homing) {
-      //   if (!limitSwitch.get()) {
-      //     Log.logf("hit limit switch\n");
-      //     // effectorTiltMotor.setSpeed(0); // Stop the motor
-      //     state = State.Homed; // Update state to Homed
-      //     // effectorTiltMotor.setPosition(0); // Reset position to 0
-      //     return;
-      //   }
-      //   homingDuration--; // Decrement duration
-      //   Log.logf("Time for the homing sequence %d/n", homingDuration);
-      //   if (homingDuration < 0) {
-      //     Log.logf("Homing sibling elevator failed \n");
-      //     state = State.FailedHome; // Update state to FailedHome
-      //     // effectorTiltMotor.setSpeed(0); // Stop the motor
-      //     return;
-      //   }
-      // } else if (state == State.Homed) {
-      //   // check if homed
-      //   if (!limitSwitch.get()) {
-      //     // if (effectorTiltMotor.getVelocity() < 0) {
-      //     // Log.logf("Homed but moving down \n");
-      //     // effectorTiltMotor.setSpeed(0); // Stop the motor
-      //     // effectorTiltMotor.setPosition(0); // Reset position to 0
-      //     // }
-      //   }
-      //   return;
-      // } else if (state == State.FailedHome) {
-      //   return;
+    } else if (state == State.REVERSE_ALGAE) {
+      return;
+
+    } else if (state == State.INTAKING_ALGAE) {
+      if (effectorIntakeMotor.getMotorCurrent() >= EndEffectorIntakeConstants.CURRENT_LIMIT_ALGAE) {
+        effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_ALGAE);
+        state = State.IDLE;
+        return;
+      }
+   
+
 
     } else if (state == State.IDLE) {
-      return;
+      return; 
     }
   }
 
-  public Command IntakeCommand() {
-    return run(() -> startIntaking());
+  public Command IntakeCommandCoral() {
+    return startEnd(this::startIntakingCoral, this::stopMoving).until(() -> state == State.IDLE);
   }
 
-  // public Command moveToCommand(double position) {
-  //   return run(() -> MoveToPosition(position));
-  // }
+  public Command IntakeAlgaeCommand() {
+    return startEnd(this::startIntakingAlgae, this::stopMoving).until(() -> state == State.IDLE);
+  }
 
   public Command stopMovingCommand() {
-    return run(() -> stopMoving());
+    return runOnce(this::stopMoving);
   }
 
-  public Command ReverseCommand() {
-    return startEnd(this::startReversing, this::stopMoving).withTimeout(5);
+  public Command ReverseCommandCoral() {
+    return startEnd(this::startReversingCoral, this::stopMoving).withTimeout(.75);
+  }
+
+  public Command ReverseCommandAlgae() {
+    return startEnd(this::startReversingAlgae, this::stopMoving).withTimeout(.75);
   }
 }
+

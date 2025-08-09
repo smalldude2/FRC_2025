@@ -17,6 +17,11 @@ public class GroundIntake extends SubsystemDM {
 
   public GroundIntake() {
     tiltMotor.setMaxMotionPositionParameters(100, 100, 0.1);
+
+    // Set the intial values for the isExtended and isHomed variables
+    // These variables change later in the state machine
+    isExtended = isForwardLimitSwitchTriggered();
+    isHomed = isReverseLimitSwitchTriggered();
   }
 
   // Drive Motor Methods
@@ -48,16 +53,18 @@ public class GroundIntake extends SubsystemDM {
     // tiltMotor.setPos(0);
   }
 
-  private boolean isForwardLimitSwitchTriggered() {
+  public boolean isForwardLimitSwitchTriggered() {
     return tiltMotor.getForwardLimitSwitch();
     // return true; // For testing purposes
   }
 
-  private boolean isReverseLimitSwitchTriggered() {
+  public boolean isReverseLimitSwitchTriggered() {
     return tiltMotor.getReverseLimitSwitch();
     // return true; // For testing purposes
   }
 
+  // TODO: crash out
+  // TODO: Keep track of past tense states in a different enum, when its not moving we should always be in idle 
   public enum State {
     HOMING,
     HOMED,
@@ -73,12 +80,12 @@ public class GroundIntake extends SubsystemDM {
   private int homingDuration = 400;
   private int extendingDuration = 300;
 
-  public boolean isHomed = false;
-  public boolean isExtended = false;
-
   boolean isHoming = false;
   boolean isExtending = false;
   boolean isRetracting = false;
+
+  public boolean isHomed;
+  public boolean isExtended;
 
   public int targetTiltPosition = 0;
 
@@ -235,22 +242,19 @@ public class GroundIntake extends SubsystemDM {
   }
 
   public Command IntakeCoralCommand() {
-    return startEnd(this::intake, this::stopIntake).withTimeout(4);
+    return startEnd(this::intake, this::stopIntake).withTimeout(1);
   }
 
   public Command HomeIntakeCommand() {
     return startEnd(this::homeGroundIntake, this::finishHoming).withTimeout(4);
-    // return run(() -> HomeGroundIntake());
   }
 
   public Command ExtendIntakeCommand(int inputPosition) {
     targetTiltPosition = inputPosition;
     return startEnd(this::extend, this::finishExtending).withTimeout(4);
-    // return run(() -> Extend());
   }
 
   public Command RetractIntakeCommand() {
     return startEnd(this::retract, this::finishRetracting).withTimeout(4);
-    // return run(() -> zeroIntake());
   }
 }

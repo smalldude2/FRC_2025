@@ -19,6 +19,8 @@ public class DashboardCommands {
         PathfindingCommands.driveToNearestHumanPlayer(rc.drive));
     SmartDashboard.putData(
         "Commands/Drive/NearestProcessor", PathfindingCommands.driveToNearestProcessor(rc.drive));
+    SmartDashboard.putData(
+        "Commands/Drive/NearestBarge", PathfindingCommands.driveToNearestBarge(rc.drive));
 
     SmartDashboard.putData(
         "Commands/Home/HomeRobot", ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));

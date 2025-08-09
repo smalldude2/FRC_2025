@@ -3,7 +3,8 @@ package frc.robot;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.IntakeCoralCommand;
+import frc.robot.commands.PathfindingCommands;
+import frc.robot.commands.SiblingReefscapeCommands;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -43,19 +44,59 @@ public class UserInput {
     // Ground Intake Commands
     operatorController.button(1).whileTrue(rc.groundIntake.HomeIntakeCommand());
     operatorController.button(2).whileTrue(rc.groundIntake.ExtendIntakeCommand(30));
-    operatorController.button(3).whileTrue(new IntakeCoralCommand(rc.groundIntake, rc.indexer));
+    // operatorController
+    // .button(3)
+    // .whileTrue(
+    // new IntakeCoralCommand(
+    // rc.groundIntake,
+    // rc.indexer,
+    // rc.siblingElevator,
+    // rc.endEffectorArm,
+    // rc.endEffectorIntake));
 
+    operatorController
+        .button(3)
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.intakeCoral(
+                rc.indexer, rc.groundIntake, rc.siblingElevator, rc.endEffectorArm));
     // Elevator Commands
-    operatorController.button(5).whileTrue(rc.siblingElevator.HomingCommand());
-    operatorController.button(6).whileTrue(rc.siblingElevator.MoveToPositionCommand(5));
-    operatorController.button(7).whileTrue(rc.siblingElevator.MoveToPositionCommand(10));
-    operatorController.button(8).whileTrue(rc.siblingElevator.MoveToPositionCommand(15));
+    operatorController.button(4).whileTrue(rc.siblingElevator.HomingCommand());
+    operatorController
+        .button(5)
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.positionCoralL1(rc.siblingElevator, rc.endEffectorArm));
+    operatorController
+        .button(6)
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.positionCoralL2(rc.siblingElevator, rc.endEffectorArm));
+    operatorController
+        .button(7)
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.positionCoralL3(rc.siblingElevator, rc.endEffectorArm));
+    operatorController
+        .button(8)
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.positionCoralL4(rc.siblingElevator, rc.endEffectorArm));
+    // operatorController
+    // .button(7)
+    // .whileTrue(new CoralScoringPositionCommand(rc.siblingElevator,
+    // rc.endEffectorArm, "L4"));
+    // operatorController
+    // .button(8)
+    // .whileTrue(new HomeElevatorAndEffectorCommand(rc.siblingElevator,
+    // rc.endEffectorArm));
+    // operatorController.button(6).whileTrue(rc.siblingElevator.MoveToPositionCommand(5));
+    // operatorController.button(7).whileTrue(rc.siblingElevator.MoveToPositionCommand(10));
+    // operatorController.button(8).whileTrue(rc.siblingElevator.MoveToPositionCommand(15));
 
     // End Effector Commands
-    operatorController.button(9).whileTrue(rc.endEffectorIntake.IntakeCommand());
-    operatorController.button(10).whileTrue(rc.endEffectorIntake.ReverseCommand());
-    operatorController.button(11).whileTrue(rc.endEffectorArm.ScoreCoralCommand(30));
-    operatorController.button(12).whileTrue(rc.endEffectorArm.HomeEndEffectorCommand());
+
+    // operatorController.button(9).whileTrue(rc.endEffectorIntake.IntakeCommand());
+
+    // operatorController.button(10).whileTrue(rc.endEffectorIntake.ReverseCommand());
+    operatorController.button(9).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
+    operatorController.button(11).whileTrue(rc.endEffectorArm.MoveToPositionCommand(30));
+    operatorController.button(12).whileTrue(rc.endEffectorArm.MarkHomeEndEffectorCommand());
 
     // Climber Commands
     operatorController.button(13).whileTrue(rc.siblingClimber.ExtendClimberCommand());
@@ -65,23 +106,23 @@ public class UserInput {
     // rc.indexer));
     // Coral scoring positions
     // operatorController
-    //     .button(9)
-    //     .whileTrue(
-    //         ReefScapeCommands.Coral.scoreCoralLevel4(rc.elevator, rc.endEffector,
+    // .button(9)
+    // .whileTrue(
+    // ReefScapeCommands.Coral.scoreCoralLevel4(rc.elevator, rc.endEffector,
     // rc.coralIntake));
     // operatorController
-    //     .button(8)
-    //     .whileTrue(
-    //         ReefScapeCommands.Coral.scoreCoralLevel3(rc.elevator, rc.endEffector,
+    // .button(8)
+    // .whileTrue(
+    // ReefScapeCommands.Coral.scoreCoralLevel3(rc.elevator, rc.endEffector,
     // rc.coralIntake));
     // operatorController
-    //     .button(7)
-    //     .whileTrue(
-    //         ReefScapeCommands.Coral.scoreCoralLevel2(rc.elevator, rc.endEffector,
+    // .button(7)
+    // .whileTrue(
+    // ReefScapeCommands.Coral.scoreCoralLevel2(rc.elevator, rc.endEffector,
     // rc.coralIntake));
     // operatorController
-    //     .button(6)
-    //     .whileTrue(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));
+    // .button(6)
+    // .whileTrue(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));
 
     // // Drive to coral reef position
     // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
@@ -89,70 +130,70 @@ public class UserInput {
 
     // // Pickup coral from human player station
     // operatorController
-    //     .button(3)
-    //     .whileTrue(
-    //         ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
-    //             rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
+    // .button(3)
+    // .whileTrue(
+    // ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
+    // rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
 
     // // Remove algae
     // operatorController
-    //     .button(2)
-    //     .whileTrue(
-    //         ReefScapeCommands.Algae.loadAlgaeLevel3(
-    //             rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+    // .button(2)
+    // .whileTrue(
+    // ReefScapeCommands.Algae.loadAlgaeLevel3(
+    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
     // operatorController
-    //     .button(1)
-    //     .whileTrue(
-    //         ReefScapeCommands.Algae.loadAlgaeLevel2(
-    //             rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+    // .button(1)
+    // .whileTrue(
+    // ReefScapeCommands.Algae.loadAlgaeLevel2(
+    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
 
     // // Remove algae after coral score
     // operatorController
-    //     .button(11)
-    //     .whileTrue(
-    //         ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
-    //             rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+    // .button(11)
+    // .whileTrue(
+    // ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
+    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
     // operatorController
-    //     .button(10)
-    //     .whileTrue(
-    //         ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
-    //             rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
+    // .button(10)
+    // .whileTrue(
+    // ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
+    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
   }
 
-  //   public static void configureOperatorOverrideButtonBindings(
-  //       RobotContainer rc, SmartHID operatorOverrideController) {
+  // public static void configureOperatorOverrideButtonBindings(
+  // RobotContainer rc, SmartHID operatorOverrideController) {
 
-  //     // Intake overrides
-  //     operatorOverrideController.button(3).whileTrue(rc.algaeIntake.intakeCommand());
-  //     operatorOverrideController.button(4).whileTrue(rc.algaeIntake.ejectCommand());
-  //     operatorOverrideController.button(1).whileTrue(rc.coralIntake.intakeCommand());
-  //     operatorOverrideController.button(2).whileTrue(rc.coralIntake.ejectCommand());
+  // // Intake overrides
+  // operatorOverrideController.button(3).whileTrue(rc.algaeIntake.intakeCommand());
+  // operatorOverrideController.button(4).whileTrue(rc.algaeIntake.ejectCommand());
+  // operatorOverrideController.button(1).whileTrue(rc.coralIntake.intakeCommand());
+  // operatorOverrideController.button(2).whileTrue(rc.coralIntake.ejectCommand());
 
-  //     // Elevator Overrides
+  // // Elevator Overrides
   //
   // operatorOverrideController.button(9).whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.1)));
-  //     operatorOverrideController
-  //         .button(10)
-  //         .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.1)));
-  //     operatorOverrideController
-  //         .button(5)
-  //         .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.01)));
-  //     operatorOverrideController
-  //         .button(6)
-  //         .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.01)));
+  // operatorOverrideController
+  // .button(10)
+  // .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.1)));
+  // operatorOverrideController
+  // .button(5)
+  // .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(0.01)));
+  // operatorOverrideController
+  // .button(6)
+  // .whileTrue(rc.elevator.advanceWhileCommand(Meters.of(-0.01)));
 
-  //     // EndEffector Overrides
-  //     operatorOverrideController
-  //         .button(12)
-  //         .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.1)));
-  //     operatorOverrideController
-  //         .button(11)
-  //         .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.1)));
-  //     operatorOverrideController
-  //         .button(8)
-  //         .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.01)));
-  //     operatorOverrideController
-  //         .button(7)
-  //         .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.01)));
-  //   }
+  // // EndEffector Overrides
+  // operatorOverrideController
+  // .button(12)
+  // .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.1)));
+  // operatorOverrideController
+  // .button(11)
+  // .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.1)));
+  // operatorOverrideController
+  // .button(8)
+  // .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(0.01)));
+  // operatorOverrideController
+  // .button(7)
+  // .whileTrue(rc.endEffector.advanceWhileCommand(Radians.of(-0.01)));
+  // }
 }

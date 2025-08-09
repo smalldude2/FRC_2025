@@ -5,14 +5,24 @@ public class EndEffectorIntakeConstants {
   // CAN ID
   public static final int effectorIntakeMotorCanId = 34;
 
-  // Intake Speed Settings
-  public static final double intake_speed = 0.5;
-  public static final double reverse_speed = -0.5;
-  public static final double holding_speed = 0.1;
+  // Intake Coral Speed Settings
+  public static final double INTAKE_SPEED_CORAL = -0.5;
+  public static final double REVERSE_SPEED_CORAL = 0.5;
+  public static final double HOLDING_SPEED_CORAL = -0.1;
 
-  // Current limit settings
-  public static final int current_limit = 30; // Current limit in amps (e.g., 40A)
-  public static final int max_current = 40; // Current limit in amps (e.g., 40A)
+  // Intake ALgae Speed Settings
+  public static final double INTAKE_SPEED_ALGAE = -.5;
+  public static final double REVERSE_SPEED_ALGAE = .5;
+  public static final double HOLDING_SPEED_ALGAE = -.1;
+
+  // Current Coral limit settings
+  public static final int CURRENT_LIMIT_CORAL = 30; // Current limit in amps (e.g., 40A)
+  public static final int MAX_CURRENT_CORAL = 40; // Current limit in amps (e.g., 40A)
+
+  // Current Algae Limit Settings
+
+  public static final int CURRENT_LIMIT_ALGAE = 30; // Current limit in amps (e.g., 40A)
+  public static final int MAX_CURRENT_ALGAE = 40; // Current limit in amps (e.g., 40A)
 
   // Inversion Settings
   public static final boolean effectorIntakeMotorInverted = false;

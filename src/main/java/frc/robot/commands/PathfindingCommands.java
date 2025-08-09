@@ -54,7 +54,9 @@ public class PathfindingCommands {
   public static final List<PathData> BLUE_HUMAN_PLAYER_POSES_LEFT =
       buildCoralChutePositions(Meters.of(-0.08), Meters.of(0.0), 13);
   public static final List<PathData> BLUE_PROCESSOR_POSES =
-      buildProcessorPositions(Meters.of(.40), Meters.of(0), 16);
+      buildAprilTagRelativePositions(Meters.of(.40), Meters.of(0), 16);
+  public static final List<PathData> BLUE_BARGE_POSES =
+      buildAprilTagRelativePositions(Meters.of(1.0), Meters.of(0), 14);
 
   public record PathData(PathPlannerPath path, Pose2d start, Pose2d end) {}
   ;
@@ -94,6 +96,13 @@ public class PathfindingCommands {
             .flatMap(
                 (path) -> path.path().getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
             .toArray(Translation2d[]::new));
+
+    Logger.recordOutput(
+        "AlignmentPaths/NearestBarge",
+        BLUE_BARGE_POSES.stream()
+            .flatMap(
+                (path) -> path.path().getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
+            .toArray(Translation2d[]::new));
   }
 
   public static Command driveToNearestCoralRight(Drive drive) {
@@ -114,6 +123,10 @@ public class PathfindingCommands {
 
   public static Command driveToNearestProcessor(Drive drive) {
     return driveToNearest(drive, BLUE_PROCESSOR_POSES).withName("driveToNearestProcessor");
+  }
+
+  public static Command driveToNearestBarge(Drive drive) {
+    return driveToNearest(drive, BLUE_BARGE_POSES).withName("driveToNearestBarge");
   }
 
   public static Command driveToNearest(Drive drive, List<PathData> canidatePaths) {
@@ -290,7 +303,7 @@ public class PathfindingCommands {
   }
 
   /** Builds a list of paths to points in front of the processor */
-  private static List<PathData> buildProcessorPositions(
+  private static List<PathData> buildAprilTagRelativePositions(
       Distance xoffset, Distance yoffset, int... aprilTags) {
     List<PathData> list = new ArrayList<>();
 

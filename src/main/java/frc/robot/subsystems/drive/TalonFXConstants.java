@@ -136,7 +136,7 @@ public class TalonFXConstants {
   public static final int kFrontLeftDriveMotorId = 4;
   public static final int kFrontLeftSteerMotorId = 6;
   public static final int kFrontLeftEncoderId = 5;
-  public static final Angle kFrontLeftEncoderOffset = Rotations.of(0.118896484375);
+  public static final Angle kFrontLeftEncoderOffset = Rotations.of(0.618896484375);
   public static final boolean kFrontLeftSteerMotorInverted = true;
   public static final boolean kFrontLeftEncoderInverted = false;
 
@@ -147,7 +147,7 @@ public class TalonFXConstants {
   public static final int kFrontRightDriveMotorId = 1;
   public static final int kFrontRightSteerMotorId = 3;
   public static final int kFrontRightEncoderId = 2;
-  public static final Angle kFrontRightEncoderOffset = Rotations.of(0.108642578125);
+  public static final Angle kFrontRightEncoderOffset = Rotations.of(0.608642578125);
   public static final boolean kFrontRightSteerMotorInverted = true;
   public static final boolean kFrontRightEncoderInverted = false;
 
@@ -158,7 +158,7 @@ public class TalonFXConstants {
   public static final int kBackLeftDriveMotorId = 9;
   public static final int kBackLeftSteerMotorId = 7;
   public static final int kBackLeftEncoderId = 8;
-  public static final Angle kBackLeftEncoderOffset = Rotations.of(-0.185791);
+  public static final Angle kBackLeftEncoderOffset = Rotations.of(0.314209);
   public static final boolean kBackLeftSteerMotorInverted = true;
   public static final boolean kBackLeftEncoderInverted = false;
 
@@ -169,7 +169,7 @@ public class TalonFXConstants {
   public static final int kBackRightDriveMotorId = 10;
   public static final int kBackRightSteerMotorId = 12;
   public static final int kBackRightEncoderId = 11;
-  public static final Angle kBackRightEncoderOffset = Rotations.of(-0.058105);
+  public static final Angle kBackRightEncoderOffset = Rotations.of(0.441895);
   public static final boolean kBackRightSteerMotorInverted = true;
   public static final boolean kBackRightEncoderInverted = false;
 
