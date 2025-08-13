@@ -16,12 +16,12 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.RobotController;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.robot.Robot;
 import frc.robot.util.Log;
 import org.littletonrobotics.junction.Logger;
 
@@ -252,7 +252,8 @@ public class MotorFlex extends SubsystemBase {
 
   public void setSpeedAbsolute(double speed) {}
 
-  // public void setVelocityPID(PID pid, int slot, FeedbackDevice feedbackDevice) {
+  // public void setVelocityPID(PID pid, int slot, FeedbackDevice feedbackDevice)
+  // {
   // }
 
   // public void PIDToMotor(PID pid, int slot, int timeout) {
@@ -371,10 +372,10 @@ public class MotorFlex extends SubsystemBase {
       lastPos = pos;
       if (myLogging) {
         // if (followId > 0) {
-        //     logMotorVCS();
-        //     logMotorVCS(followMotor);
+        // logMotorVCS();
+        // logMotorVCS(followMotor);
         // } else {
-        //     logMotorVCS();
+        // logMotorVCS();
         // }
       }
     }
@@ -387,7 +388,8 @@ public class MotorFlex extends SubsystemBase {
 
   @Override
   public void periodic() {
-    if (Robot.count % numberCyclesForDisplay == 0) {
+    int timer = (int) (Timer.getFPGATimestamp());
+    if (timer % numberCyclesForDisplay == 0) {
       SmartDashboard.putNumber("Pos", getPos());
       SmartDashboard.putNumber("Rot", getPos() / positionConversionFactor);
       SmartDashboard.putNumber("Cur", round2(motor.getOutputCurrent()));
@@ -472,7 +474,7 @@ public class MotorFlex extends SubsystemBase {
       case SPEED:
         // value = Util.getSpeedFromTriggers(controller);
         // if (Math.abs(value) > 0.05)
-        //     Log.logf("Set Test speed:%.2f\n", value);
+        // Log.logf("Set Test speed:%.2f\n", value);
         // setP = value;
         // setSpeed(value);
         break;

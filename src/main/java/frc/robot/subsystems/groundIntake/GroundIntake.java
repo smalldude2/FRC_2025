@@ -64,7 +64,8 @@ public class GroundIntake extends SubsystemDM {
   }
 
   // TODO: crash out
-  // TODO: Keep track of past tense states in a different enum, when its not moving we should always be in idle 
+  // TODO: Keep track of past tense states in a different enum, when its not moving we should always
+  // be in idle
   public enum State {
     HOMING,
     HOMED,

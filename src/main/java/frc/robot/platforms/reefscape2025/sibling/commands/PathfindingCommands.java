@@ -1,4 +1,4 @@
-package frc.robot.commands;
+package frc.robot.platforms.reefscape2025.sibling.commands;
 
 import static edu.wpi.first.units.Units.Centimeters;
 import static edu.wpi.first.units.Units.Degrees;
@@ -19,8 +19,8 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.Constants;
-import frc.robot.commands.hold_pose.HoldLastPathPlannerPoseCommand;
-import frc.robot.commands.hold_pose.HoldPoseCommand;
+import frc.robot.platforms.reefscape2025.sibling.commands.hold_pose.HoldLastPathPlannerPoseCommand;
+import frc.robot.platforms.reefscape2025.sibling.commands.hold_pose.HoldPoseCommand;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import frc.robot.subsystems.vision.VisionConstants;

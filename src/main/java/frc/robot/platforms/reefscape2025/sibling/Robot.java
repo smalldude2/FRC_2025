@@ -1,17 +1,4 @@
-// Copyright 2021-2025 FRC 6328
-// http://github.com/Mechanical-Advantage
-//
-// This program is free software; you can redistribute it and/or
-// modify it under the terms of the GNU General Public License
-// version 3 as published by the Free Software Foundation or
-// available in the root directory of this project.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-// GNU General Public License for more details.
-
-package frc.robot;
+package frc.robot.platforms.reefscape2025.sibling;
 
 import static edu.wpi.first.units.Units.Meters;
 import static frc.robot.subsystems.vision.VisionConstants.camera0Name;
@@ -28,11 +15,13 @@ import edu.wpi.first.units.DistanceUnit;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.commands.AutonomousCommands;
-import frc.robot.commands.DashboardCommands;
-import frc.robot.commands.ManualAuto;
-import frc.robot.commands.PathfindingCommands;
-import frc.robot.commands.ReefScapeCommands;
+import frc.robot.Constants;
+import frc.robot.platforms.PlatformBase;
+import frc.robot.platforms.reefscape2025.sibling.commands.AutonomousCommands;
+import frc.robot.platforms.reefscape2025.sibling.commands.DashboardCommands;
+import frc.robot.platforms.reefscape2025.sibling.commands.ManualAuto;
+import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands;
+import frc.robot.platforms.reefscape2025.sibling.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
 import frc.robot.subsystems.drive.Drive;
@@ -86,7 +75,7 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and button mappings) should be declared here.
  */
-public class RobotContainer {
+public class Robot extends PlatformBase {
   // Simulation
   private SwerveDriveSimulation driveSimulation = null;
 
@@ -124,8 +113,7 @@ public class RobotContainer {
   public EndEffectorArm endEffectorArm;
   public SiblingClimber siblingClimber;
 
-  /** The container for the robot. Contains subsystems, OI devices, and commands. */
-  public RobotContainer() {
+  public Robot() {
     // Initialize the subsystems depending on our current mode
     switch (Constants.currentMode) {
       case REAL -> setupRealRobot();
@@ -136,7 +124,8 @@ public class RobotContainer {
     buildAssemblies();
 
     // Set up auto routines
-    AutonomousCommands.registerNamedCommands(this);
+    AutonomousCommands.registerNamedCommands(
+        this.drive, this.elevator, this.endEffector, this.coralIntake);
     autoChooser =
         new LoggedDashboardChooser<>(
             "Auto Choices",
@@ -147,7 +136,8 @@ public class RobotContainer {
       autoChooser.addDefaultOption("None", Commands.none());
     }
 
-    ManualAuto.generateManualAutos(this, autoChooser);
+    ManualAuto.generateManualAutos(
+        drive, elevator, endEffector, coralIntake, algaeIntake, autoChooser);
 
     // Set up development auto routines (mainly sysid)
     if (Constants.isDevelopmentBuild) {
@@ -159,7 +149,8 @@ public class RobotContainer {
     // Configure the button bindings
     UserInput.configureDriverButtonBindings(this, driveController);
     UserInput.configureOperatorButtonBindings(this, operatorController);
-    // UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
+    // UserInput.configureOperatorOverrideButtonBindings(this,
+    // operatorOverrideController);
 
     DashboardCommands.registerDashboardCommands(this);
 
@@ -232,7 +223,7 @@ public class RobotContainer {
     // Sibling climber subsystem
     siblingClimber = new SiblingClimber();
 
-    //  Vision Subsystem
+    // Vision Subsystem
     vision =
         new Vision(
             drive::addVisionMeasurement,
@@ -244,16 +235,16 @@ public class RobotContainer {
 
     // // Algae Subsystem
     // algaeIntake =
-    //     new AlgaeIntake(
-    //         new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Top),
-    //         new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Bottom));
+    // new AlgaeIntake(
+    // new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Top),
+    // new AlgaeIntakeIOTalonSRX(AlgaeIntakeConstants.Position.Bottom));
 
     // // Coral Subsystem
     // coralIntake =
-    //     new CoralIntake(
-    //         new CoralPresenceSensorIOAnalogue(),
-    //         new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Right),
-    //         new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Left));
+    // new CoralIntake(
+    // new CoralPresenceSensorIOAnalogue(),
+    // new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Right),
+    // new CoralIntakeIOTalonSRX(CoralIntakeConstants.Position.Left));
 
     // // End Effector Subsystem
     // endEffector = new EndEffector(new EndEffectorIOTalonFX());
@@ -261,7 +252,8 @@ public class RobotContainer {
     // climber = new Climber(new ClimberIOFalcon());
 
     // Vision Subsystem
-    // vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new VisionIONoop());
+    // vision = new Vision(drive::addVisionMeasurement, new VisionIONoop(), new
+    // VisionIONoop());
 
     // Elevator Subsystem
     elevator = new Elevator(new ElevatorIONoop());

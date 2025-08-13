@@ -29,6 +29,16 @@ public final class Main {
    * <p>If you change your main robot class, change the parameter type.
    */
   public static void main(String... args) {
-    RobotBase.startRobot(Robot::new);
+    RobotBase.startRobot(Main::getRobotBuilder);
+  }
+
+  private static RobotBase getRobotBuilder() {
+    return switch (Constants.robotPlatform) {
+      // case REEFSCAPE_2025_COMPETITION -> new
+      // frc.robot.platforms.reefscape2025.competition.Robot();
+      case REEFSCAPE_2025_SIBLING -> new frc.robot.platforms.reefscape2025.sibling.Robot();
+      // Add other platforms here as needed
+      default -> new frc.robot.platforms.reefscape2025.sibling.Robot();
+    };
   }
 }

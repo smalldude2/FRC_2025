@@ -1,4 +1,4 @@
-package frc.robot.commands.hold_pose;
+package frc.robot.platforms.reefscape2025.sibling.commands.hold_pose;
 
 import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
 import frc.robot.subsystems.drive.Drive;

@@ -27,6 +27,8 @@ public final class Constants {
   public static final Mode simMode = Mode.SIM;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
+  public static final RobotPlatform robotPlatform = RobotPlatform.REEFSCAPE_2025_SIBLING;
+
   public static final int powerDistributionCanId = 9;
 
   public static enum Mode {
@@ -38,5 +40,10 @@ public final class Constants {
 
     /** Replaying from a log file. */
     REPLAY
+  }
+
+  public static enum RobotPlatform {
+    REEFSCAPE_2025_SIBLING,
+    REEFSCAPE_2025_COMPETITION,
   }
 }

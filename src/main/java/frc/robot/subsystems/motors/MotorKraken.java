@@ -14,11 +14,11 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.robot.Robot;
 import frc.robot.util.Log;
 import org.littletonrobotics.junction.Logger;
 
@@ -38,18 +38,19 @@ public class MotorKraken extends SubsystemBase {
   private final MotionMagicVoltage smartPositionVoltage = new MotionMagicVoltage(0).withSlot(2);
   // Start at position 0, use slot 2 for position motion magic
   private final VoltageOut voltage = new VoltageOut(0);
-  // private MotorKrakenInputsAutoLogged inputs = new MotorKrakenInputsAutoLogged();
+  // private MotorKrakenInputsAutoLogged inputs = new
+  // MotorKrakenInputsAutoLogged();
   private final SysIdRoutine sysId;
   // allows configs to be used everywhere in the class
   public TalonFXConfiguration configs;
 
   // @AutoLog
   // public static class MotorKrakenInputs {
-  //   public Angle position = Radians.zero();
-  //   public AngularVelocity velocity = RadiansPerSecond.zero();
-  //   public Voltage appliedVolts = Volts.zero();
-  //   public Current currentSupplyAmps = Amps.zero();
-  //   public Current currentStatorAmps = Amps.zero();
+  // public Angle position = Radians.zero();
+  // public AngularVelocity velocity = RadiansPerSecond.zero();
+  // public Voltage appliedVolts = Volts.zero();
+  // public Current currentSupplyAmps = Amps.zero();
+  // public Current currentStatorAmps = Amps.zero();
   // }
 
   public MotorKraken(String name, int id, int followId, boolean logging) {
@@ -97,9 +98,11 @@ public class MotorKraken extends SubsystemBase {
     fdb.SensorToMechanismRatio = 1; // 1 rotor rotations per mechanism rotation
 
     // // Configure Motion Magic 5 (mechanism) rotations per second cruise
-    // configs.MotionMagic.withMotionMagicCruiseVelocity(RotationsPerSecond.of(10)); // 50
+    // configs.MotionMagic.withMotionMagicCruiseVelocity(RotationsPerSecond.of(10));
+    // // 50
     // // Take approximately 0.5 seconds to reach max vel
-    // configs.MotionMagic.withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(10)); // 20
+    // configs.MotionMagic.withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(10));
+    // // 20
     // Take approximately 0.1 seconds to reach max accel
     // configs.MotionMagic.withMotionMagicJerk(RotationsPerSecondPerSecond.per(Second).of(100));
     // Configure Motion Magic PID gains
@@ -116,11 +119,14 @@ public class MotorKraken extends SubsystemBase {
     // configs.Slot2.kS = 0.25; // Add 0.25 V output to overcome static friction
     // configs.Slot2.kV = 2; // A velocity target of 1 rps results in 0.12 V output
     // configs.Slot2.kA = 2; // An acceleration of 1 rps/s requires 0.01 V output
-    // configs.Slot2.kP = .4; // A position error of 0.2 rotations results in 12 V output
+    // configs.Slot2.kP = .4; // A position error of 0.2 rotations results in 12 V
+    // output
     // configs.Slot2.kI = 0; // No output for integrated error
     // configs.Slot2.kD = .04; // A velocity error of 1 rps results in 0.5 V output
-    // // configs.MotionMagic.withMotionMagicCruiseVelocity(5.0); // Reduced from 20.0 -> 10
-    // // configs.MotionMagic.withMotionMagicAcceleration(5.0); // Reduced from 40.0 ->20
+    // // configs.MotionMagic.withMotionMagicCruiseVelocity(5.0); // Reduced from
+    // 20.0 -> 10
+    // // configs.MotionMagic.withMotionMagicAcceleration(5.0); // Reduced from 40.0
+    // ->20
     // // configs.MotionMagic.withMotionMagicJerk(2000.0); // Reduced from 4000.0
 
     StatusCode status = motor.getConfigurator().apply(configs);
@@ -201,11 +207,12 @@ public class MotorKraken extends SubsystemBase {
 
   @Override
   public void periodic() {
+    int timer = (int) (Timer.getFPGATimestamp());
     double err = motor.getClosedLoopError().getValueAsDouble();
     double pos = motor.getPosition().getValueAsDouble();
     double velocity = motor.getVelocity().getValueAsDouble();
     double current = motor.getStatorCurrent().getValueAsDouble();
-    if (Robot.count % numberCyclesForDisplay == 0) {
+    if (timer % numberCyclesForDisplay == 0) {
       SmartDashboard.putNumber("Err", err);
       SmartDashboard.putNumber("Pos", pos);
       SmartDashboard.putNumber("Vel", velocity);
@@ -214,7 +221,7 @@ public class MotorKraken extends SubsystemBase {
       SmartDashboard.putNumber("SetP", setP);
       SmartDashboard.putString("Mode", mode.toString());
     }
-    if (Math.abs(velocity) > 0.05 && myLogging && Robot.count % 20 == 0) {
+    if (Math.abs(velocity) > 0.05 && myLogging && timer % 20 == 0) {
       Log.logf(
           "%s vel:%.2f RPM:%.2f cur:%.2f pos:%.2f err:%.2f\n",
           name, velocity, velocity * 60.0, current, pos, err);
@@ -246,53 +253,54 @@ public class MotorKraken extends SubsystemBase {
   double setP = 0;
 
   // void testCases() {
-  //   CommandXboxController driveController = RobotContainer.
-  //   double value;
-  //   // Hiting the start button moves to the next control method
-  //   boolean start = driveController.start().getAsBoolean();
-  //   if (start && !lastStart) {
-  //     setSpeed(0);
-  //     motor.setPosition(0);
-  //     mode = mode.next(); // Get the next mode
-  //     Log.logf("***** Mode:%s for %s\n", mode, name);
-  //   }
-  //   lastStart = start;
-  //   switch (mode) {
-  //     case POSITION:
-  //       value = driveController.getHID().getPOV() / 10.0;
-  //       if (value >= 0.0) {
-  //         if (setP != value) Log.logf("%s set position:%.2f\n", name, value);
-  //         setPos(value);
-  //         setP = value;
-  //       }
-  //       break;
-  //     case VELOCITY:
-  //       // POV 270 degrees is 100
-  //       value = driveController.getHID().getPOV() / (270.0 / 100.0);
-  //       if (value >= 0) {
-  //         if (setP != value) Log.logf("%s set velocity:%.2f\n", name, value);
-  //         setP = value;
-  //         setVelocity(value);
-  //       }
-  //       break;
-  //     case MOTIONMAGIC:
-  //       value = driveController.getHID().getPOV() / 2.0;
-  //       if (value >= 0) {
-  //         if (setP != value) Log.logf("%s set magic motion position:%.2f\n", name, value);
-  //         setP = value;
-  //         setPositionMotionMagic(value);
-  //       }
-  //       break;
-  //     case SPEED:
-  //       value = robotContainer.getSpeedFromTriggers();
-  //       if (Math.abs(value) > 0.05) {
-  //         if (setP != value) Log.logf("Set Test speed:%.2f\n", value);
-  //         setP = value;
-  //       }
-  //       setSpeed(value);
-  //       break;
-  //   }
-  //   RobotContainer.setLedsForTestMode(mode.ordinal(), Modes.values().length);
+  // CommandXboxController driveController = RobotContainer.
+  // double value;
+  // // Hiting the start button moves to the next control method
+  // boolean start = driveController.start().getAsBoolean();
+  // if (start && !lastStart) {
+  // setSpeed(0);
+  // motor.setPosition(0);
+  // mode = mode.next(); // Get the next mode
+  // Log.logf("***** Mode:%s for %s\n", mode, name);
+  // }
+  // lastStart = start;
+  // switch (mode) {
+  // case POSITION:
+  // value = driveController.getHID().getPOV() / 10.0;
+  // if (value >= 0.0) {
+  // if (setP != value) Log.logf("%s set position:%.2f\n", name, value);
+  // setPos(value);
+  // setP = value;
+  // }
+  // break;
+  // case VELOCITY:
+  // // POV 270 degrees is 100
+  // value = driveController.getHID().getPOV() / (270.0 / 100.0);
+  // if (value >= 0) {
+  // if (setP != value) Log.logf("%s set velocity:%.2f\n", name, value);
+  // setP = value;
+  // setVelocity(value);
+  // }
+  // break;
+  // case MOTIONMAGIC:
+  // value = driveController.getHID().getPOV() / 2.0;
+  // if (value >= 0) {
+  // if (setP != value) Log.logf("%s set magic motion position:%.2f\n", name,
+  // value);
+  // setP = value;
+  // setPositionMotionMagic(value);
+  // }
+  // break;
+  // case SPEED:
+  // value = robotContainer.getSpeedFromTriggers();
+  // if (Math.abs(value) > 0.05) {
+  // if (setP != value) Log.logf("Set Test speed:%.2f\n", value);
+  // setP = value;
+  // }
+  // setSpeed(value);
+  // break;
+  // }
+  // RobotContainer.setLedsForTestMode(mode.ordinal(), Modes.values().length);
   // }
 
   /** Returns a command to run a quasistatic test in the specified direction. */

@@ -1,20 +1,12 @@
-package frc.robot.commands;
+package frc.robot.platforms.reefscape2025.sibling.commands;
 
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.commands.hold_pose.HoldLastPathPlannerPoseCommand;
 import frc.robot.subsystems.drive.Drive;
-import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.endEffector.arm.EndEffectorArm;
 import frc.robot.subsystems.endEffector.intake.EndEffectorIntake;
 import frc.robot.subsystems.groundIntake.GroundIntake;
 import frc.robot.subsystems.indexer.Indexer;
-import frc.robot.subsystems.intake.algae.AlgaeIntake;
-import frc.robot.subsystems.intake.end_effector.EndEffector;
-import frc.robot.subsystems.intake.end_effector.EndEffectorConstants;
 import frc.robot.subsystems.siblingElevator.SiblingElevator;
 
 public class SiblingReefscapeCommands {
@@ -75,9 +67,9 @@ public class SiblingReefscapeCommands {
         Indexer indexer, GroundIntake groundIntake, SiblingElevator elevator, EndEffectorArm arm) {
 
       return Commands.sequence(
-          adjustmentCommand(elevator, arm)
-              .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
-          indexer.IndexCommand().alongWith(groundIntake.IntakeCoralCommand()))
+              adjustmentCommand(elevator, arm)
+                  .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
+              indexer.IndexCommand().alongWith(groundIntake.IntakeCoralCommand()))
           .withName("IntakeCoral");
     }
   }
@@ -85,7 +77,11 @@ public class SiblingReefscapeCommands {
   public static class Algae {
 
     private static Command collectAlgae(
-        SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive, double elevatorHeight) {
+        SiblingElevator elevator,
+        EndEffectorArm arm,
+        EndEffectorIntake intake,
+        Drive drive,
+        double elevatorHeight) {
 
       // TODO: Maybe make it so that if either the lvl 2 or 3 algae collection fails
       // it runs again?
@@ -95,10 +91,10 @@ public class SiblingReefscapeCommands {
           arm.MoveToPositionCommand(0.0)
               .andThen(elevator.MoveToPositionCommand(0.0))
               .onlyIf(() -> !elevator.isHomed || !arm.isNearHome()),
-
           PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES)
-              .alongWith(elevator.MoveToPositionCommand(elevatorHeight) // elevator goes to lvl 3 reef
-                  .andThen(arm.MoveToPositionCommand(90))), // angle of arm to collect algae
+              .alongWith(
+                  elevator.MoveToPositionCommand(elevatorHeight) // elevator goes to lvl 3 reef
+                      .andThen(arm.MoveToPositionCommand(90))), // angle of arm to collect algae
           PathfindingCommands.driveToEndOf(drive, PathfindingCommands.BLUE_ALGAE_POSES),
           intake.IntakeAlgaeCommand(), // intake algae
           arm.MoveToPositionCommand(225) // rotate arm over ground intake to hold algae
@@ -109,28 +105,21 @@ public class SiblingReefscapeCommands {
         SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
 
       return Commands.sequence(
-           
-            PathfindingCommands.driveToNearestBarge(drive)
-            .alongWith( elevator.MoveToPositionCommand(15).andThen(arm.MoveToPositionCommand(30))),
-            intake.ReverseCommandAlgae())
+              PathfindingCommands.driveToNearestBarge(drive)
+                  .alongWith(
+                      elevator.MoveToPositionCommand(15).andThen(arm.MoveToPositionCommand(30))),
+              intake.ReverseCommandAlgae())
           .withName("ScoreBarge");
     }
   }
 
   public static Command collectAlgaeL2(
-    SiblingElevator elevator, 
-    EndEffectorArm arm, 
-    EndEffectorIntake intake, 
-    Drive drive) {
-      return Algae.collectAlgae(elevator, arm, intake, drive, 6);
+      SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
+    return Algae.collectAlgae(elevator, arm, intake, drive, 6);
   }
 
   public static Command collectAlgaeL3(
-    SiblingElevator elevator, 
-    EndEffectorArm arm, 
-    EndEffectorIntake intake, 
-    Drive drive) {
-      return Algae.collectAlgae(elevator, arm, intake, drive, 8);
+      SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
+    return Algae.collectAlgae(elevator, arm, intake, drive, 8);
   }
-
 }

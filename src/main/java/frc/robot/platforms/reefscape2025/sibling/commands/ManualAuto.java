@@ -1,4 +1,4 @@
-package frc.robot.commands;
+package frc.robot.platforms.reefscape2025.sibling.commands;
 
 import static edu.wpi.first.units.Units.Centimeters;
 
@@ -9,22 +9,35 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.RobotContainer;
-import frc.robot.commands.PathfindingCommands.PathData;
-import frc.robot.commands.hold_pose.HoldAdvancePoseCommand;
-import frc.robot.commands.hold_pose.HoldLastPathPlannerPoseCommand;
+import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands.PathData;
+import frc.robot.platforms.reefscape2025.sibling.commands.hold_pose.HoldAdvancePoseCommand;
+import frc.robot.platforms.reefscape2025.sibling.commands.hold_pose.HoldLastPathPlannerPoseCommand;
+import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.intake.algae.AlgaeIntake;
+import frc.robot.subsystems.intake.coral.CoralIntake;
+import frc.robot.subsystems.intake.end_effector.EndEffector;
 import java.util.List;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 public class ManualAuto {
 
   public static void generateManualAutos(
-      RobotContainer rc, LoggedDashboardChooser<Command> autoChooser) {
+      Drive drive,
+      Elevator elevator,
+      EndEffector endEffector,
+      CoralIntake coralIntake,
+      AlgaeIntake algaeIntake,
+      LoggedDashboardChooser<Command> autoChooser) {
 
     autoChooser.addOption(
         "Manual S3_C2L4_C0L4",
         coralAuto(
-            rc,
+            drive,
+            elevator,
+            endEffector,
+            coralIntake,
+            algaeIntake,
             new AutoNode(2, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
             new AutoNode(0, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
             new AutoNode(0, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false)));
@@ -32,7 +45,11 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S1_C4L4_C0L4",
         coralAuto(
-            rc,
+            drive,
+            elevator,
+            endEffector,
+            coralIntake,
+            algaeIntake,
             new AutoNode(4, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
             new AutoNode(0, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
             new AutoNode(0, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false)));
@@ -40,11 +57,15 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S3_Push_C2L2_C0L4",
         new HoldAdvancePoseCommand(
-                rc.drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
+                drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
             .withTimeout(1.0)
             .andThen(
                 coralAuto(
-                    rc,
+                    drive,
+                    elevator,
+                    endEffector,
+                    coralIntake,
+                    algaeIntake,
                     new AutoNode(2, Side.Left, 2, HumanPlayer.Right, PrePosition.NearEnd, false),
                     new AutoNode(0, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
                     new AutoNode(0, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false))));
@@ -52,12 +73,15 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S1_Push_C4L2_C0L4",
         new HoldAdvancePoseCommand(
-                rc.drive,
-                new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
+                drive, new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
             .withTimeout(1.0)
             .andThen(
                 coralAuto(
-                    rc,
+                    drive,
+                    elevator,
+                    endEffector,
+                    coralIntake,
+                    algaeIntake,
                     new AutoNode(4, Side.Right, 2, HumanPlayer.Left, PrePosition.NearEnd, false),
                     new AutoNode(0, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
                     new AutoNode(0, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false))));
@@ -65,7 +89,11 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S3_C2L4_C1L4",
         coralAuto(
-            rc,
+            drive,
+            elevator,
+            endEffector,
+            coralIntake,
+            algaeIntake,
             new AutoNode(2, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
             new AutoNode(1, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
             new AutoNode(1, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false)));
@@ -73,7 +101,11 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S1_C4L4_C5L4",
         coralAuto(
-            rc,
+            drive,
+            elevator,
+            endEffector,
+            coralIntake,
+            algaeIntake,
             new AutoNode(4, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
             new AutoNode(5, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
             new AutoNode(5, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false)));
@@ -81,11 +113,15 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S3_Push_C2L2_C1L4",
         new HoldAdvancePoseCommand(
-                rc.drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
+                drive, new Transform2d(Centimeters.zero(), Centimeters.of(40), Rotation2d.kZero))
             .withTimeout(1.0)
             .andThen(
                 coralAuto(
-                    rc,
+                    drive,
+                    elevator,
+                    endEffector,
+                    coralIntake,
+                    algaeIntake,
                     new AutoNode(2, Side.Left, 2, HumanPlayer.Right, PrePosition.NearEnd, false),
                     new AutoNode(1, Side.Right, 4, HumanPlayer.Right, PrePosition.NearEnd, false),
                     new AutoNode(1, Side.Left, 4, HumanPlayer.Right, PrePosition.NearEnd, false))));
@@ -93,12 +129,15 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S1_Push_C4L2_C5L4",
         new HoldAdvancePoseCommand(
-                rc.drive,
-                new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
+                drive, new Transform2d(Centimeters.zero(), Centimeters.of(-40), Rotation2d.kZero))
             .withTimeout(1.0)
             .andThen(
                 coralAuto(
-                    rc,
+                    drive,
+                    elevator,
+                    endEffector,
+                    coralIntake,
+                    algaeIntake,
                     new AutoNode(4, Side.Right, 2, HumanPlayer.Left, PrePosition.NearEnd, false),
                     new AutoNode(5, Side.Left, 4, HumanPlayer.Left, PrePosition.NearEnd, false),
                     new AutoNode(5, Side.Right, 4, HumanPlayer.Left, PrePosition.NearEnd, false))));
@@ -106,17 +145,30 @@ public class ManualAuto {
     autoChooser.addOption(
         "Manual S2_C3L4",
         coralAuto(
-            rc, new AutoNode(3, Side.Right, 4, HumanPlayer.DontPickup, PrePosition.NearEnd, true)));
+            drive,
+            elevator,
+            endEffector,
+            coralIntake,
+            algaeIntake,
+            new AutoNode(3, Side.Right, 4, HumanPlayer.DontPickup, PrePosition.NearEnd, true)));
     autoChooser.addOption(
         "Manual S2_C3L4_A2",
         coralAuto(
-            rc,
+            drive,
+            elevator,
+            endEffector,
+            coralIntake,
+            algaeIntake,
             new AutoNode(3, Side.Right, 4, HumanPlayer.DontPickup, PrePosition.NearEnd, true),
             new AutoNode(2, Side.Algae, -1, HumanPlayer.DontPickup, PrePosition.None, false)));
     autoChooser.addOption(
         "Manual S2_C3L4_A4",
         coralAuto(
-            rc,
+            drive,
+            elevator,
+            endEffector,
+            coralIntake,
+            algaeIntake,
             new AutoNode(3, Side.Right, 4, HumanPlayer.DontPickup, PrePosition.NearEnd, true),
             new AutoNode(4, Side.Algae, -1, HumanPlayer.DontPickup, PrePosition.None, false)));
   }
@@ -148,7 +200,13 @@ public class ManualAuto {
       boolean removeAlgae) {}
   ;
 
-  public static Command coralAuto(RobotContainer rc, AutoNode... nodes) {
+  public static Command coralAuto(
+      Drive drive,
+      Elevator elevator,
+      EndEffector endEffector,
+      CoralIntake coralIntake,
+      AlgaeIntake algaeIntake,
+      AutoNode... nodes) {
     Command cmd = Commands.none();
 
     for (AutoNode node : nodes) {
@@ -166,28 +224,25 @@ public class ManualAuto {
         Command score =
             switch (node.level()) {
               case 2 ->
-                  ReefScapeCommands.Coral.scoreCoralLevel2(
-                      rc.elevator, rc.endEffector, rc.coralIntake);
+                  ReefScapeCommands.Coral.scoreCoralLevel2(elevator, endEffector, coralIntake);
               case 3 ->
-                  ReefScapeCommands.Coral.scoreCoralLevel3(
-                      rc.elevator, rc.endEffector, rc.coralIntake);
+                  ReefScapeCommands.Coral.scoreCoralLevel3(elevator, endEffector, coralIntake);
               case 4 ->
-                  ReefScapeCommands.Coral.scoreCoralLevel4(
-                      rc.elevator, rc.endEffector, rc.coralIntake);
+                  ReefScapeCommands.Coral.scoreCoralLevel4(elevator, endEffector, coralIntake);
               default -> throw new RuntimeException("No coral level " + node.level());
             };
-        score = new HoldLastPathPlannerPoseCommand(rc.drive).withDeadline(score);
+        score = new HoldLastPathPlannerPoseCommand(drive).withDeadline(score);
 
         // Preposition coral command
         Command preScore =
             switch (node.level()) {
-              case 2 -> ReefScapeCommands.Coral.positionCoralLevel2(rc.elevator, rc.endEffector);
-              case 3 -> ReefScapeCommands.Coral.positionCoralLevel3(rc.elevator, rc.endEffector);
-              case 4 -> ReefScapeCommands.Coral.positionCoralLevel4(rc.elevator, rc.endEffector);
+              case 2 -> ReefScapeCommands.Coral.positionCoralLevel2(elevator, endEffector);
+              case 3 -> ReefScapeCommands.Coral.positionCoralLevel3(elevator, endEffector);
+              case 4 -> ReefScapeCommands.Coral.positionCoralLevel4(elevator, endEffector);
               default -> throw new RuntimeException("No coral level " + node.level());
             };
 
-        Command driveCommand = PathfindingCommands.commandForPath(rc.drive, drivePath);
+        Command driveCommand = PathfindingCommands.commandForPath(drive, drivePath);
 
         // Modify drive command for prepositioning
         switch (node.prePosition()) {
@@ -206,7 +261,7 @@ public class ManualAuto {
                                 targetPose = FlippingUtil.flipFieldPose(targetPose);
                               }
 
-                              return rc.drive
+                              return drive
                                       .getPose()
                                       .getTranslation()
                                       .getDistance(targetPose.getTranslation())
@@ -230,7 +285,7 @@ public class ManualAuto {
 
             removeAlgae =
                 ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
-                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+                    drive, elevator, endEffector, algaeIntake);
           } else {
             if (node.level() < 3) {
               throw new RuntimeException("Can not pickup L2 algae from level " + node.level());
@@ -238,7 +293,7 @@ public class ManualAuto {
 
             removeAlgae =
                 ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
-                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+                    drive, elevator, endEffector, algaeIntake);
           }
 
           // Add remove algae command to auto
@@ -260,10 +315,10 @@ public class ManualAuto {
 
         // Add command to go to human player station
         Command pickup =
-            PathfindingCommands.driveToNearest(rc.drive, hpPaths)
-                .andThen(new HoldLastPathPlannerPoseCommand(rc.drive))
+            PathfindingCommands.driveToNearest(drive, hpPaths)
+                .andThen(new HoldLastPathPlannerPoseCommand(drive))
                 .withDeadline(
-                    ReefScapeCommands.Coral.loadCoral(rc.elevator, rc.endEffector, rc.coralIntake));
+                    ReefScapeCommands.Coral.loadCoral(elevator, endEffector, coralIntake));
 
         cmd = cmd.andThen(pickup);
       } else if (node.side() == Side.Algae) {
@@ -272,10 +327,9 @@ public class ManualAuto {
 
         Command removeAlgae =
             node.position() % 2 == 0
-                ? ReefScapeCommands.Algae.loadAlgaeLevel3(
-                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake)
+                ? ReefScapeCommands.Algae.loadAlgaeLevel3(drive, elevator, endEffector, algaeIntake)
                 : ReefScapeCommands.Algae.loadAlgaeLevel2(
-                    rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake);
+                    drive, elevator, endEffector, algaeIntake);
 
         // Add drive to algae and remove commands to auto
         cmd = cmd.andThen(driveCommand, removeAlgae);

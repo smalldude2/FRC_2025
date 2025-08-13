@@ -1,11 +1,11 @@
-package frc.robot.commands;
+package frc.robot.platforms.reefscape2025.sibling.commands;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.RobotContainer;
+import frc.robot.platforms.reefscape2025.sibling.Robot;
 
 public class DashboardCommands {
-  public static void registerDashboardCommands(RobotContainer rc) {
+  public static void registerDashboardCommands(Robot rc) {
     SmartDashboard.putData("Command Scheduler", CommandScheduler.getInstance());
 
     SmartDashboard.putData(

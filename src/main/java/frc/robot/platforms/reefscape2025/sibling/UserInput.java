@@ -1,10 +1,10 @@
-package frc.robot;
+package frc.robot.platforms.reefscape2025.sibling;
 
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
-import frc.robot.commands.DriveCommands;
-import frc.robot.commands.PathfindingCommands;
-import frc.robot.commands.SiblingReefscapeCommands;
+import frc.robot.platforms.reefscape2025.sibling.commands.DriveCommands;
+import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands;
+import frc.robot.platforms.reefscape2025.sibling.commands.SiblingReefscapeCommands;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -15,8 +15,7 @@ public class UserInput {
    * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing it to a {@link
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
-  public static void configureDriverButtonBindings(
-      RobotContainer rc, SmartHIDXbox driveController) {
+  public static void configureDriverButtonBindings(Robot rc, SmartHIDXbox driveController) {
     // Default command, normal field-relative drive
     rc.drive.setDefaultCommand(
         DriveCommands.joystickDrive(
@@ -38,8 +37,7 @@ public class UserInput {
     driveController.rightBumper().whileTrue(rc.siblingClimber.IntakeClimberCommand());
   }
 
-  public static void configureOperatorButtonBindings(
-      RobotContainer rc, SmartHID operatorController) {
+  public static void configureOperatorButtonBindings(Robot rc, SmartHID operatorController) {
 
     // Ground Intake Commands
     operatorController.button(1).whileTrue(rc.groundIntake.HomeIntakeCommand());
