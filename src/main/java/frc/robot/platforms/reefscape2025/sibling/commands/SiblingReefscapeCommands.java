@@ -11,6 +11,15 @@ import frc.robot.subsystems.siblingElevator.SiblingElevator;
 
 public class SiblingReefscapeCommands {
   public static class Coral {
+
+    public static Command rotateShoulder(EndEffectorArm arm, Double angle) {
+      return arm.MoveToPositionCommand(angle);
+    }
+
+    public static Command moveElevator(SiblingElevator elevator, Double height) {
+      return elevator.MoveToPositionCommand(height);
+    }
+
     public static Command scoreCoral(SiblingElevator elevator, EndEffectorArm arm) {
       // TODO:
       return arm.MoveToPositionCommand(0.0) // Start homing the end effector
@@ -64,12 +73,18 @@ public class SiblingReefscapeCommands {
     }
 
     public static Command intakeCoral(
-        Indexer indexer, GroundIntake groundIntake, SiblingElevator elevator, EndEffectorArm arm) {
+        Indexer indexer,
+        GroundIntake groundIntake,
+        SiblingElevator elevator,
+        EndEffectorArm arm,
+        EndEffectorIntake endEffector) {
 
       return Commands.sequence(
               adjustmentCommand(elevator, arm)
                   .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
-              indexer.IndexCommand().alongWith(groundIntake.IntakeCoralCommand()))
+              groundIntake.IntakeCoralCommand().withDeadline(indexer.IndexCommand()),
+              endEffector.IntakeCommandCoral().alongWith(elevator.MoveToPositionCommand(0)),
+              elevator.MoveToPositionCommand(14))
           .withName("IntakeCoral");
     }
   }

@@ -76,7 +76,7 @@ public class SiblingElevator extends SubsystemDM {
   }
 
   public void MoveToPosition(double position) {
-    if (state != State.Homed) {
+    if (!isHomed) {
       return;
     }
     moveToInches(position);
@@ -84,13 +84,13 @@ public class SiblingElevator extends SubsystemDM {
       Log.logf("Reached target position: %.3f\n", position);
       settingDuration = 250;
       isRaised = true;
-      isHomed = false;
+      // isHomed = false;
     }
     settingDuration--;
     if (settingDuration < 0) {
       Log.logf("Could not move to position \n");
-      // state = State.FailPosition;  Update state to FailedHome
-      // elevatorMotor.setSpeed(0);  Stop the motor
+      // state = State.FailPosition; Update state to FailedHome
+      // elevatorMotor.setSpeed(0); Stop the motor
       return;
     }
   }
@@ -125,7 +125,7 @@ public class SiblingElevator extends SubsystemDM {
       // check if homed
       if (!limitSwitch.get()) {
         isHomed = true;
-        isRaised = false;
+        // isRaised = false;
         if (elevatorMotor.getVelocity() < 0) {
           Log.logf("Homed but moving down \n");
           elevatorMotor.setSpeed(0); // Stop the motor
@@ -136,7 +136,7 @@ public class SiblingElevator extends SubsystemDM {
 
     } else if (state == State.FailedHome) {
       isHomed = false;
-      isRaised = true;
+      // isRaised = true;
       // make it failed home
       // check if its homed
       // if its homed
@@ -152,7 +152,7 @@ public class SiblingElevator extends SubsystemDM {
       // make it reverse
       // check if its homed
       // if its homed
-      isHomed = false;
+      // isHomed = false;
       Log.logf(" homing reverse \n");
       elevatorMotor.setSpeed(SiblingElevatorConstants.ReverseSpeed);
 

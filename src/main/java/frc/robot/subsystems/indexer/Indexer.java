@@ -2,6 +2,7 @@ package frc.robot.subsystems.indexer;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.motors.MotorSparkMax;
 import frc.robot.util.SubsystemDM;
 
@@ -17,25 +18,26 @@ public class Indexer extends SubsystemDM {
           IndexerConstants.IndexMotorInverted);
 
   // Basic methods
-  public void index() {
+  private void index() {
     indexMotor.setSpeed(IndexerConstants.IndexPower);
   }
 
-  public void slowIndex() {
+  private void slowIndex() {
     indexMotor.setSpeed(IndexerConstants.SlowIndexPower);
   }
 
-  public void stopIndex() {
+  private void stopIndex() {
     indexMotor.setSpeed(0);
   }
 
-  public void indexCoral() {
-    index();
-    if (presenceSensor.coralPresent) {
-      stopIndex();
-      // Set up log for testing on its own if statement to get connected threshold voltage
-    }
-  }
+  // public void indexCoral() {
+  // index();
+  // if (presenceSensor.coralPresent) {
+  // stopIndex();
+  // // Set up log for testing on its own if statement to get connected threshold
+  // // voltage
+  // }
+  // }
 
   @Override
   public void periodic() {
@@ -45,10 +47,10 @@ public class Indexer extends SubsystemDM {
   }
 
   public Command IndexCommand() {
-    return startEnd(this::index, this::stopIndex).withTimeout(4);
-
-    //   return new SequentialCommandGroup(
-    //       run(() -> IndexCoral()), new WaitCommand(4), run(() -> stopIndexing()));
-    // }
+    return startEnd(this::index, this::stopIndex)
+        .withDeadline(
+            Commands.waitUntil(() -> presenceSensor.coralPresent)
+                .andThen(Commands.runOnce(this::slowIndex))
+                .andThen(Commands.waitSeconds(0.5)));
   }
 }

@@ -8,8 +8,9 @@ import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 
 public class SiblingClimber extends SubsystemDM {
-  // DigitalInput limitSwitch = new DigitalInput(SiblingClimberConstants.limitSwitchPort);
-  ClimberPresenceSensor presenceSensor = ClimberPresenceSensor.getInstance();
+  // DigitalInput limitSwitch = new
+  // DigitalInput(SiblingClimberConstants.limitSwitchPort);
+  ClimberPresenceSensor presenceSensor = new ClimberPresenceSensor();
 
   MotorSparkMax intakeMotor =
       new MotorSparkMax(getName(), SiblingClimberConstants.intakeMotorCanID, 0, null, true, false);
@@ -59,8 +60,8 @@ public class SiblingClimber extends SubsystemDM {
   }
 
   // public boolean isLimitSwitchTriggered() {
-  //   return limitSwitch.get();
-  //   // Use this if using a port intead of connecting to motor
+  // return limitSwitch.get();
+  // // Use this if using a port intead of connecting to motor
   // }
 
   public enum State {
@@ -93,7 +94,7 @@ public class SiblingClimber extends SubsystemDM {
   public State state = State.IDLE;
 
   public void periodic() {
-    presenceSensor.updateInputs(presenceSensor);
+    presenceSensor.updateInputs();
     SmartDashboard.putString("Clm State", state.toString());
 
     switch (state) {

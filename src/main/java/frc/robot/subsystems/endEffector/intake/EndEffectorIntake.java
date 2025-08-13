@@ -3,11 +3,14 @@ package frc.robot.subsystems.endEffector.intake;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.motors.MotorSparkMax;
+import frc.robot.util.RunningAverage;
 import frc.robot.util.SubsystemDM;
 
 public class EndEffectorIntake extends SubsystemDM {
 
   public boolean isCoralPresent = false;
+
+  private final RunningAverage currentAvg = new RunningAverage(3);
 
   private MotorSparkMax effectorIntakeMotor =
       new MotorSparkMax(
@@ -63,21 +66,24 @@ public class EndEffectorIntake extends SubsystemDM {
   }
 
   // public void MoveToPosition(double position) {
-  //   Log.logf("Reached target position: %.3f\n", position);
-  //   settingDuration = 250;
-  //   settingDuration--;
-  //   if (settingDuration < 0) {
-  //     Log.logf("Could not move to position \n");
-  //     return;
-  //   }
+  // Log.logf("Reached target position: %.3f\n", position);
+  // settingDuration = 250;
+  // settingDuration--;
+  // if (settingDuration < 0) {
+  // Log.logf("Could not move to position \n");
+  // return;
+  // }
   // }
 
   @Override
   public void periodic() {
+    currentAvg.addMeasurement(effectorIntakeMotor.getMotorCurrent());
+
     SmartDashboard.putNumber("Eff Current", effectorIntakeMotor.getMotorCurrent());
+    SmartDashboard.putNumber("Avg Current", currentAvg.getAverage());
 
     if (state == State.INTAKING_CORAL) {
-      if (effectorIntakeMotor.getMotorCurrent() >= EndEffectorIntakeConstants.CURRENT_LIMIT_CORAL) {
+      if (currentAvg.getAverage() >= EndEffectorIntakeConstants.CURRENT_LIMIT_CORAL) {
         effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_CORAL);
         state = State.IDLE;
         return;
@@ -85,7 +91,8 @@ public class EndEffectorIntake extends SubsystemDM {
     }
 
     if (state == State.INTAKING_ALGAE) {
-      if (effectorIntakeMotor.getMotorCurrent() >= EndEffectorIntakeConstants.CURRENT_LIMIT_ALGAE) {
+
+      if (currentAvg.getAverage() >= EndEffectorIntakeConstants.CURRENT_LIMIT_ALGAE) {
         effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_ALGAE);
         state = State.IDLE;
         return;
@@ -98,7 +105,7 @@ public class EndEffectorIntake extends SubsystemDM {
       return;
 
     } else if (state == State.INTAKING_ALGAE) {
-      if (effectorIntakeMotor.getMotorCurrent() >= EndEffectorIntakeConstants.CURRENT_LIMIT_ALGAE) {
+      if (currentAvg.getAverage() >= EndEffectorIntakeConstants.CURRENT_LIMIT_ALGAE) {
         effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_ALGAE);
         state = State.IDLE;
         return;

@@ -56,25 +56,45 @@ public class UserInput {
         .button(3)
         .whileTrue(
             SiblingReefscapeCommands.Coral.intakeCoral(
-                rc.indexer, rc.groundIntake, rc.siblingElevator, rc.endEffectorArm));
+                rc.indexer,
+                rc.groundIntake,
+                rc.siblingElevator,
+                rc.endEffectorArm,
+                rc.endEffectorIntake));
     // Elevator Commands
     operatorController.button(4).whileTrue(rc.siblingElevator.HomingCommand());
     operatorController
         .button(5)
-        .whileTrue(
-            SiblingReefscapeCommands.Coral.positionCoralL1(rc.siblingElevator, rc.endEffectorArm));
+        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 0.0));
     operatorController
         .button(6)
-        .whileTrue(
-            SiblingReefscapeCommands.Coral.positionCoralL2(rc.siblingElevator, rc.endEffectorArm));
+        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 180.0));
     operatorController
         .button(7)
-        .whileTrue(
-            SiblingReefscapeCommands.Coral.positionCoralL3(rc.siblingElevator, rc.endEffectorArm));
+        .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 0.0));
     operatorController
         .button(8)
-        .whileTrue(
-            SiblingReefscapeCommands.Coral.positionCoralL4(rc.siblingElevator, rc.endEffectorArm));
+        .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 14.0));
+    // operatorController
+    // .button(5)
+    // .whileTrue(
+    // SiblingReefscapeCommands.Coral.positionCoralL1(rc.siblingElevator,
+    // rc.endEffectorArm));
+    // operatorController
+    // .button(6)
+    // .whileTrue(
+    // SiblingReefscapeCommands.Coral.positionCoralL2(rc.siblingElevator,
+    // rc.endEffectorArm));
+    // operatorController
+    // .button(7)
+    // .whileTrue(
+    // SiblingReefscapeCommands.Coral.positionCoralL3(rc.siblingElevator,
+    // rc.endEffectorArm));
+    // operatorController
+    // .button(8)
+    // .whileTrue(
+    // SiblingReefscapeCommands.Coral.positionCoralL4(rc.siblingElevator,
+    // rc.endEffectorArm));
     // operatorController
     // .button(7)
     // .whileTrue(new CoralScoringPositionCommand(rc.siblingElevator,

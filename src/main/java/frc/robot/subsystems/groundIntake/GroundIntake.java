@@ -64,7 +64,8 @@ public class GroundIntake extends SubsystemDM {
   }
 
   // TODO: crash out
-  // TODO: Keep track of past tense states in a different enum, when its not moving we should always
+  // TODO: Keep track of past tense states in a different enum, when its not
+  // moving we should always
   // be in idle
   public enum State {
     HOMING,
@@ -143,9 +144,9 @@ public class GroundIntake extends SubsystemDM {
         state = State.EXTENDED;
 
         // } else if (extendingDuration <= 0) {
-        //   stopTilt();
-        //   System.out.println("Extending end.");
-        //   state = State.EXTENDED;
+        // stopTilt();
+        // System.out.println("Extending end.");
+        // state = State.EXTENDED;
 
       } else if (extendingDuration <= 0) {
         stopTilt();
@@ -243,7 +244,7 @@ public class GroundIntake extends SubsystemDM {
   }
 
   public Command IntakeCoralCommand() {
-    return startEnd(this::intake, this::stopIntake).withTimeout(1);
+    return startEnd(this::intake, this::stopIntake);
   }
 
   public Command HomeIntakeCommand() {
