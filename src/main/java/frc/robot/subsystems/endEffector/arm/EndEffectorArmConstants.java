@@ -12,7 +12,7 @@ public class EndEffectorArmConstants {
   public static final int tiltGearRatio = 23;
 
   // PID values
-  public static final double tiltP = 0.5;
+  public static final double tiltP = 2;
   public static final double tiltI = 0.0;
   public static final double tiltD = 0.0;
   public static final double tiltV = 0.12;
@@ -21,5 +21,6 @@ public class EndEffectorArmConstants {
   public static final boolean effectorTiltMotorInverted = false;
 
   // 3 degrees, please switch to measure api again :(
-  public static final double homeTolerance = 0.2;
+  public static final double homeTolerance = 2;
+  public static final double movementTolerance = 2;
 }

@@ -105,7 +105,7 @@ public class SiblingReefscapeCommands {
           // Make sure assemblies are homed
           arm.MoveToPositionCommand(0.0)
               .andThen(elevator.MoveToPositionCommand(0.0))
-              .onlyIf(() -> !elevator.isHomed || !arm.isNearHome()),
+              .onlyIf(() -> !elevator.isNearHome() || !arm.isNearHome()),
           PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES)
               .alongWith(
                   elevator.MoveToPositionCommand(elevatorHeight) // elevator goes to lvl 3 reef

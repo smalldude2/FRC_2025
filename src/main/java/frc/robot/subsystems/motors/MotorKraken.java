@@ -153,6 +153,8 @@ public class MotorKraken extends SubsystemBase {
     configs.Slot2.kI = i; // Integral gain
     configs.Slot2.kD = d; // Derivative gain
     configs.Slot2.kV = v; // Velocity feedforward
+
+    motor.getConfigurator().apply(configs);
   }
 
   public void setLogging(boolean value) {
@@ -168,7 +170,7 @@ public class MotorKraken extends SubsystemBase {
     motor.set(value);
   } // bklhjkcj
 
-  public void setPosition(double position) {
+  public void setEncoderPosition(double position) {
     motor.setPosition(position);
   }
 

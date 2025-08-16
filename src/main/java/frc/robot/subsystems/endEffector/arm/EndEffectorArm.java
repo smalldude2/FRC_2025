@@ -3,6 +3,7 @@ package frc.robot.subsystems.endEffector.arm;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.motors.MotorKraken;
+import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import java.util.function.DoubleSupplier;
 
@@ -13,18 +14,20 @@ public class EndEffectorArm extends SubsystemDM {
       new MotorKraken(
           "endEffectorTiltMotor", EndEffectorArmConstants.effectorTiltMotorCanId, -1, true);
 
-  // private DigitalInput limitSwitch = new DigitalInput(EndEffectorArmConstants.limitSwitchPort);
+  // private DigitalInput limitSwitch = new
+  // DigitalInput(EndEffectorArmConstants.limitSwitchPort);
 
   private enum State {
     Idle,
     Moving,
+    Homing
   }
 
   private State state = State.Idle;
   private double lastTargetPosition = 0.0;
 
   public EndEffectorArm(DoubleSupplier elevatorPosition) {
-    effectorTiltMotor.setMotionMagicParameters(50, 100);
+    effectorTiltMotor.setMotionMagicParameters(20, 20);
     effectorTiltMotor.setBrakeMode(true);
     effectorTiltMotor.setMotorPID(
         EndEffectorArmConstants.tiltP,
@@ -44,34 +47,64 @@ public class EndEffectorArm extends SubsystemDM {
 
   public void markHomeCoralEffector() {
     // Reset encoder position to 0
-    effectorTiltMotor.setPosition(0);
+    effectorTiltMotor.setEncoderPosition(0);
     effectorTiltMotor.setPositionMotionMagic(0);
     lastTargetPosition = 0.0;
     state = State.Idle;
   }
 
   public boolean MoveToPosition(double degrees) {
-    double position = (degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
 
-    if (elevatorPosition.getAsDouble() < 12) {
+    if (elevatorPosition.getAsDouble() < 7) {
       return false;
     }
 
+    if (!nearTarget()) {
+      state = State.Moving;
+    }
+    double position = (degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
+    Log.logf("effPosition %.2f", position);
     effectorTiltMotor.setPositionMotionMagic(position);
     lastTargetPosition = position;
-    state = State.Moving;
-
     return true;
+  }
+
+  public double getEndEffectorAngle() {
+    double angle =
+        (effectorTiltMotor.getPosition() / EndEffectorArmConstants.tiltGearRatio) * 360.0;
+    return angle;
+  }
+
+  public double getEndEffectorTarget() {
+    double angle = (lastTargetPosition / EndEffectorArmConstants.tiltGearRatio) * 360.0;
+    return angle;
+  }
+
+  private boolean nearTarget() {
+    return Math.abs(effectorTiltMotor.getPosition() - lastTargetPosition)
+        < EndEffectorArmConstants.movementTolerance;
   }
 
   @Override
   public void periodic() {
     // TODO: Use advantage kit
-    SmartDashboard.putNumber("EffTilt", effectorTiltMotor.getPosition());
-    SmartDashboard.putNumber("EffTiltTar", lastTargetPosition);
+    SmartDashboard.putNumber("EffTilt", getEndEffectorAngle());
+    SmartDashboard.putNumber("EffTiltTar", getEndEffectorTarget());
+    SmartDashboard.putString("EffState", state.toString());
+    // Log.logf(
+    // "Get position %.2f, Last target position %.2f\n",
+    // effectorTiltMotor.getPosition(), lastTargetPosition);
 
-    if (Math.abs(effectorTiltMotor.getPosition() - lastTargetPosition) < 0.2) {
-      state = State.Idle;
+    if (state == State.Moving) {
+      if (nearTarget()) {
+        state = State.Idle;
+      }
+    }
+
+    if (state == State.Homing) {
+      if (isNearHome()) {
+        state = State.Idle;
+      }
     }
   }
 

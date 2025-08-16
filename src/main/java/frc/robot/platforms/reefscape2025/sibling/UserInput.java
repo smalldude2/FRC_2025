@@ -41,7 +41,7 @@ public class UserInput {
 
     // Ground Intake Commands
     operatorController.button(1).whileTrue(rc.groundIntake.HomeIntakeCommand());
-    operatorController.button(2).whileTrue(rc.groundIntake.ExtendIntakeCommand(30));
+    operatorController.button(2).whileTrue(rc.groundIntake.ExtendIntakeCommand());
     // operatorController
     // .button(3)
     // .whileTrue(
@@ -63,18 +63,20 @@ public class UserInput {
                 rc.endEffectorIntake));
     // Elevator Commands
     operatorController.button(4).whileTrue(rc.siblingElevator.HomingCommand());
+
     operatorController
         .button(5)
         .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 0.0));
     operatorController
         .button(6)
-        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 180.0));
+        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 150.0));
+
     operatorController
         .button(7)
-        .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 0.0));
+        .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 15.0));
     operatorController
         .button(8)
-        .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 14.0));
+        .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 8.0));
     // operatorController
     // .button(5)
     // .whileTrue(
@@ -112,9 +114,11 @@ public class UserInput {
     // operatorController.button(9).whileTrue(rc.endEffectorIntake.IntakeCommand());
 
     // operatorController.button(10).whileTrue(rc.endEffectorIntake.ReverseCommand());
+
     operatorController.button(9).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
-    operatorController.button(11).whileTrue(rc.endEffectorArm.MoveToPositionCommand(30));
-    operatorController.button(12).whileTrue(rc.endEffectorArm.MarkHomeEndEffectorCommand());
+
+    operatorController.button(11).whileTrue(rc.endEffectorIntake.IntakeCommandCoral());
+    operatorController.button(12).whileTrue(rc.endEffectorIntake.ReverseCommandCoral());
 
     // Climber Commands
     operatorController.button(13).whileTrue(rc.siblingClimber.ExtendClimberCommand());

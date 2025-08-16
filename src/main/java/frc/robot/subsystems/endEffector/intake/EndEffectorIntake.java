@@ -48,12 +48,12 @@ public class EndEffectorIntake extends SubsystemDM {
   }
 
   public void startReversingCoral() {
-    state = State.REVERSE_CORAL;
+    state = State.REVERSE;
     effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.REVERSE_SPEED_CORAL);
   }
 
   public void startReversingAlgae() {
-    state = State.REVERSE_CORAL;
+    state = State.REVERSE;
     effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.REVERSE_SPEED_ALGAE);
   }
 
@@ -61,8 +61,7 @@ public class EndEffectorIntake extends SubsystemDM {
     INTAKING_CORAL,
     INTAKING_ALGAE,
     IDLE,
-    REVERSE_CORAL,
-    REVERSE_ALGAE,
+    REVERSE,
   }
 
   // public void MoveToPosition(double position) {
@@ -98,18 +97,15 @@ public class EndEffectorIntake extends SubsystemDM {
         return;
       }
 
-    } else if (state == State.REVERSE_CORAL) {
-      return;
-
-    } else if (state == State.REVERSE_ALGAE) {
-      return;
-
     } else if (state == State.INTAKING_ALGAE) {
       if (currentAvg.getAverage() >= EndEffectorIntakeConstants.CURRENT_LIMIT_ALGAE) {
         effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_ALGAE);
         state = State.IDLE;
         return;
       }
+
+    } else if (state == State.REVERSE) {
+      return;
 
     } else if (state == State.IDLE) {
       return;
