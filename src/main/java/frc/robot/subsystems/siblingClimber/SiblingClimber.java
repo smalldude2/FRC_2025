@@ -11,29 +11,15 @@ public class SiblingClimber extends SubsystemDM {
   // DigitalInput(SiblingClimberConstants.limitSwitchPort);
   ClimberPresenceSensor presenceSensor = new ClimberPresenceSensor();
 
-  MotorSparkMax intakeMotor =
-      new MotorSparkMax(getName(), SiblingClimberConstants.intakeMotorCanID, 0, null, true, false);
-  MotorSparkMax tiltMotor =
-      new MotorSparkMax(getName(), SiblingClimberConstants.tiltMotorCanID, 0, null, true, false);
+  MotorSparkMax intakeMotor = new MotorSparkMax(getName(), SiblingClimberConstants.intakeMotorCanID, 0, null, true,
+      false);
+  MotorSparkMax tiltMotor = new MotorSparkMax(getName(), SiblingClimberConstants.tiltMotorCanID, 0, null, true, false);
 
   public SiblingClimber() {
     tiltMotor.setMaxMotionPositionParameters(100, 100, 0.1);
-    intakeMotor.setBrakeMode(true);
-    tiltMotor.setBrakeMode(true);
-  }
+    // intakeMotor.setBrakeMode(true); // doesn't work overwrite
+    // tiltMotor.setBrakeMode(true); // doesn't work
 
-  private void extend() {
-    tiltMotor.setSpeed(SiblingClimberConstants.tiltForward);
-    // tiltMotor.setPosMotionMagic(0); adjust this value
-  }
-
-  private void retract() {
-    tiltMotor.setSpeed(SiblingClimberConstants.tiltBack);
-    // tiltMotor.setPosMotionMagic(0); adjust this value
-  }
-
-  private void intake() {
-    intakeMotor.setSpeed(SiblingClimberConstants.IntakePower);
   }
 
   private void stopMotor(MotorSparkMax motor) {
@@ -98,20 +84,20 @@ public class SiblingClimber extends SubsystemDM {
   }
 
   public void extendClimber() {
-    extend();
-
+    state = State.EXTENDING;
+    tiltMotor.setSpeed(SiblingClimberConstants.tiltForward);
     state = State.EXTENDING;
   }
 
   public void retractClimber() {
-    retract();
-
+    state = State.RETRACTING;
+    tiltMotor.setSpeed(SiblingClimberConstants.tiltBack);
     state = State.RETRACTING;
   }
 
   public void intakeClimber() {
-    intake();
-
+    state = State.INTAKING;
+    intakeMotor.setSpeed(SiblingClimberConstants.IntakePower);
     state = State.INTAKING;
   }
 

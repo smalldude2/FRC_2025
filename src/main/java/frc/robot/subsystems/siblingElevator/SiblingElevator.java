@@ -27,7 +27,8 @@ public class SiblingElevator extends SubsystemDM {
   public double inches;
 
   public SiblingElevator() {
-    elevatorMotor.setBrakeMode(true); // Set brake mode for the motor
+    // elevatorMotor.setBrakeMode(true); TODO: doesnt work // Set brake mode for the
+    // motor
     elevatorMotor.setMotorPID(
         SiblingElevatorConstants.tiltP,
         SiblingElevatorConstants.tiltI,

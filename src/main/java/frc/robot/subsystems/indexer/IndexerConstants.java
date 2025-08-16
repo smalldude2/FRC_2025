@@ -12,7 +12,7 @@ public class IndexerConstants {
   public static final double IndexPower = -0.55;
   public static final double EjectPower = 0.55;
 
-  public static final double SlowIndexPower = -0.30;
+  public static final double SlowIndexPower = -0.25;
 
   // Constants for coral presence sensor (this might need to change)
   public static final int presenceSensorPort = 0;

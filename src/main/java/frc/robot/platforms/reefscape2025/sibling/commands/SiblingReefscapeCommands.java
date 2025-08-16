@@ -12,7 +12,7 @@ import frc.robot.subsystems.siblingElevator.SiblingElevator;
 public class SiblingReefscapeCommands {
   public static class Coral {
 
-    public static Command rotateShoulder(EndEffectorArm arm, Double angle) {
+    public static Command rotateShoulder(EndEffectorArm arm, Integer angle) {
       return arm.MoveToPositionCommand(angle);
     }
 

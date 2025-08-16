@@ -12,9 +12,9 @@ public class EndEffectorArmConstants {
   public static final int tiltGearRatio = 23;
 
   // PID values
-  public static final double tiltP = 2;
-  public static final double tiltI = 0.0;
-  public static final double tiltD = 0.0;
+  public static final double tiltP = 3;
+  public static final double tiltI = 0.3;
+  public static final double tiltD = 0.1;
   public static final double tiltV = 0.12;
 
   // Inversion Settings
