@@ -66,7 +66,9 @@ public class UserInput {
 
     operatorController
         .button(5)
-        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 0.0));
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.positionCoralL4(
+                rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
     operatorController
         .button(6)
         .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 150.0));

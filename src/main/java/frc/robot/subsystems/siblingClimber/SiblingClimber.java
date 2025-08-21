@@ -11,9 +11,10 @@ public class SiblingClimber extends SubsystemDM {
   // DigitalInput(SiblingClimberConstants.limitSwitchPort);
   ClimberPresenceSensor presenceSensor = new ClimberPresenceSensor();
 
-  MotorSparkMax intakeMotor = new MotorSparkMax(getName(), SiblingClimberConstants.intakeMotorCanID, 0, null, true,
-      false);
-  MotorSparkMax tiltMotor = new MotorSparkMax(getName(), SiblingClimberConstants.tiltMotorCanID, 0, null, true, false);
+  MotorSparkMax intakeMotor =
+      new MotorSparkMax(getName(), SiblingClimberConstants.intakeMotorCanID, 0, null, true, false);
+  MotorSparkMax tiltMotor =
+      new MotorSparkMax(getName(), SiblingClimberConstants.tiltMotorCanID, 0, null, true, false);
 
   public SiblingClimber() {
     tiltMotor.setMaxMotionPositionParameters(100, 100, 0.1);

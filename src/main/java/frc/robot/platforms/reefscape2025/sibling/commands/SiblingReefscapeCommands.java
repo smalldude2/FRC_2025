@@ -7,12 +7,48 @@ import frc.robot.subsystems.endEffector.arm.EndEffectorArm;
 import frc.robot.subsystems.endEffector.intake.EndEffectorIntake;
 import frc.robot.subsystems.groundIntake.GroundIntake;
 import frc.robot.subsystems.indexer.Indexer;
+import frc.robot.subsystems.siblingClimber.SiblingClimber;
 import frc.robot.subsystems.siblingElevator.SiblingElevator;
 
 public class SiblingReefscapeCommands {
-  public static class Coral {
+  public static final int safeElevator = 8;
+  public static final int safeShoulder = 5;
+  public static final int safeClimber = 70;
 
-    public static Command rotateShoulder(EndEffectorArm arm, Integer angle) {
+  public static class Coral {
+    public static Command isElevatorSafe(SiblingElevator elevator) {
+      return elevator.MoveToPositionCommand(safeElevator)
+          .unless(() -> elevator.getPositionInInches() < safeElevator)
+          .withName("safe elevator");
+    }
+
+    public static Command isArmSafe(EndEffectorArm arm) {
+      return arm.MoveToPositionCommand(safeShoulder)
+          .unless(() -> arm.getEndEffectorAngle() < safeShoulder)
+          .withName("safe shoulder");
+    }
+
+    public static Command isGroundSafe(GroundIntake groundIntake) {
+      return groundIntake
+          .ExtendIntakeCommand()
+          .unless(() -> groundIntake.isGroundIntakeExtended())
+          .withName("safe ground");
+    }
+
+    public static Command scoreAdjustmentCommand(
+        EndEffectorArm arm,
+        SiblingElevator elevator,
+        SiblingClimber climber,
+        GroundIntake groundIntake) {
+      return Commands.sequence(
+              isElevatorSafe(elevator),
+              isElevatorSafe(elevator),
+              isArmSafe(arm),
+              isGroundSafe(groundIntake))
+          .withName("ScoreAdjustment");
+    }
+
+    public static Command rotateShoulder(EndEffectorArm arm, Double angle) {
       return arm.MoveToPositionCommand(angle);
     }
 
@@ -20,37 +56,49 @@ public class SiblingReefscapeCommands {
       return elevator.MoveToPositionCommand(height);
     }
 
-    public static Command scoreCoral(SiblingElevator elevator, EndEffectorArm arm) {
-      // TODO:
-      return arm.MoveToPositionCommand(0.0) // Start homing the end effector
-          .andThen(elevator.HomingCommand())
-          .withName("CoralLevel"); // TODO test how many seconds the wait command needs to be before
-      // homing elv
-    }
-
-    public static Command positionCoralL1(SiblingElevator elevator, EndEffectorArm arm) {
-      return elevator.MoveToPositionCommand(5)
+    public static Command positionCoralL1(
+        SiblingElevator elevator,
+        EndEffectorArm arm,
+        SiblingClimber climber,
+        GroundIntake groundIntake) {
+      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+          .andThen(elevator.MoveToPositionCommand(5))
 
           // .andThen(arm.ScoreCoralCommand(35)))
           .withName("SibCoralLevelL1");
     }
 
-    public static Command positionCoralL2(SiblingElevator elevator, EndEffectorArm arm) {
-      return elevator.MoveToPositionCommand(7)
+    public static Command positionCoralL2(
+        SiblingElevator elevator,
+        EndEffectorArm arm,
+        SiblingClimber climber,
+        GroundIntake groundIntake) {
+      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+          .andThen(elevator.MoveToPositionCommand(7))
 
           // .andThen(arm.ScoreCoralCommand(35)))
           .withName("SibCoralLevelL2");
     }
 
-    public static Command positionCoralL3(SiblingElevator elevator, EndEffectorArm arm) {
-      return elevator.MoveToPositionCommand(9)
+    public static Command positionCoralL3(
+        SiblingElevator elevator,
+        EndEffectorArm arm,
+        SiblingClimber climber,
+        GroundIntake groundIntake) {
+      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+          .andThen(elevator.MoveToPositionCommand(9))
 
           // .andThen(arm.ScoreCoralCommand(35)))
           .withName("SibCoralLevelL3");
     }
 
-    public static Command positionCoralL4(SiblingElevator elevator, EndEffectorArm arm) {
-      return elevator.MoveToPositionCommand(9)
+    public static Command positionCoralL4(
+        SiblingElevator elevator,
+        EndEffectorArm arm,
+        SiblingClimber climber,
+        GroundIntake groundIntake) {
+      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+          .andThen(elevator.MoveToPositionCommand(15))
 
           // .andThen(arm.ScoreCoralCommand(20)))
           .withName("SibCoralLevelL4");
@@ -68,7 +116,7 @@ public class SiblingReefscapeCommands {
           .withName("CoralScoreRight");
     }
 
-    public static Command adjustmentCommand(SiblingElevator elevator, EndEffectorArm arm) {
+    public static Command intakeAdjustmentCommand(SiblingElevator elevator, EndEffectorArm arm) {
       return elevator.MoveToPositionCommand(8).andThen(arm.MoveToPositionCommand(0));
     }
 
@@ -80,7 +128,7 @@ public class SiblingReefscapeCommands {
         EndEffectorIntake endEffector) {
 
       return Commands.sequence(
-              adjustmentCommand(elevator, arm)
+              intakeAdjustmentCommand(elevator, arm)
                   .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
               groundIntake.IntakeCoralCommand().withDeadline(indexer.IndexCommand()),
               endEffector.IntakeCommandCoral().alongWith(elevator.MoveToPositionCommand(0)),

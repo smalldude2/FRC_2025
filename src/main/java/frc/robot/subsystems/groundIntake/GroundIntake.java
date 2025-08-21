@@ -109,14 +109,12 @@ public class GroundIntake extends SubsystemDM {
     if (!isReverseLimitSwitchTriggered()) {
       tiltMotor.setBrakeMode(true);
       tiltMotor.setSpeed(GroundIntakeConstants.HOME_SPEED);
-      state = State.HOMING;
     }
   }
 
   public void extendGroundIntake() {
     tiltMotor.setBrakeMode(true);
     tiltMotor.setSpeed(GroundIntakeConstants.EXTEND_SPEED);
-    state = State.EXTENDING;
   }
 
   public void retractGroundIntake() {
@@ -133,10 +131,12 @@ public class GroundIntake extends SubsystemDM {
   }
 
   public Command HomeIntakeCommand() {
+    state = State.HOMING;
     return run(() -> homeGroundIntake()).until(() -> state == State.IDLE);
   }
 
   public Command ExtendIntakeCommand() {
+    state = State.EXTENDING;
     return run(() -> extendGroundIntake()).until(() -> state == State.IDLE);
   }
 }
