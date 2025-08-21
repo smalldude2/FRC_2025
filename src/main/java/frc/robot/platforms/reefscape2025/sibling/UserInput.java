@@ -32,6 +32,7 @@ public class UserInput {
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.start().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.a().onTrue(rc.indexer.IndexCommand());
+
     driveController.leftTrigger().whileTrue(rc.siblingClimber.ExtendClimberCommand());
     driveController.rightTrigger().whileTrue(rc.siblingClimber.RetractClimberCommand());
     driveController.rightBumper().whileTrue(rc.siblingClimber.IntakeClimberCommand());
@@ -66,13 +67,13 @@ public class UserInput {
 
     operatorController
         .button(5)
-        .whileTrue(
-            SiblingReefscapeCommands.Coral.positionCoralL4(
-                rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
+        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 0.0));
+
     operatorController
         .button(6)
-        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 150.0));
-
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.rotateShoulderReverse(
+                rc.endEffectorArm, 150, rc.groundIntake, rc.siblingElevator));
     operatorController
         .button(7)
         .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 15.0));
@@ -118,9 +119,8 @@ public class UserInput {
     // operatorController.button(10).whileTrue(rc.endEffectorIntake.ReverseCommand());
 
     operatorController.button(9).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
-
-    operatorController.button(11).whileTrue(rc.endEffectorIntake.IntakeCommandCoral());
-    operatorController.button(12).whileTrue(rc.endEffectorIntake.ReverseCommandCoral());
+    operatorController.button(10).whileTrue(rc.endEffectorIntake.IntakeCommandCoral());
+    operatorController.button(11).whileTrue(rc.endEffectorIntake.ReverseCommandCoral());
 
     // Climber Commands
     operatorController.button(13).whileTrue(rc.siblingClimber.ExtendClimberCommand());

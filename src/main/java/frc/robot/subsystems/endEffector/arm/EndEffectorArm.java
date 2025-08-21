@@ -28,7 +28,7 @@ public class EndEffectorArm extends SubsystemDM {
 
   public EndEffectorArm(DoubleSupplier elevatorPosition) {
     effectorTiltMotor.setMotionMagicParameters(20, 20);
-    effectorTiltMotor.setBrakeMode(true);
+    // effectorTiltMotor.setBrakeMode(true);
     effectorTiltMotor.setMotorPID(
         EndEffectorArmConstants.tiltP,
         EndEffectorArmConstants.tiltI,
@@ -55,15 +55,26 @@ public class EndEffectorArm extends SubsystemDM {
 
   public boolean MoveToPosition(double degrees) {
 
-    if (elevatorPosition.getAsDouble() < 7) {
-      return false;
+    if (!nearTarget()) {
+      state = State.Moving;
     }
+
+    double position = (degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
+    Log.logf("TargetPosition %.2f", position);
+    effectorTiltMotor.setPositionMotionMagic(position);
+    lastTargetPosition = position;
+    return true;
+  }
+
+  public boolean MoveToPositionReverse(double degrees) {
 
     if (!nearTarget()) {
       state = State.Moving;
     }
-    double position = (degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
-    Log.logf("effPosition %.2f", position);
+
+    double reverseDegrees = 360.0 - degrees;
+    double position = -(reverseDegrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
+    Log.logf("ReverseTargetPosition %.2f", position);
     effectorTiltMotor.setPositionMotionMagic(position);
     lastTargetPosition = position;
     return true;
@@ -110,6 +121,10 @@ public class EndEffectorArm extends SubsystemDM {
 
   public Command MoveToPositionCommand(double degrees) {
     return run(() -> MoveToPosition(degrees)).until(() -> state == State.Idle);
+  }
+
+  public Command MoveToPositionCommandReverse(double degrees) {
+    return run(() -> MoveToPositionReverse(degrees)).until(() -> state == State.Idle);
   }
 
   public Command MarkHomeEndEffectorCommand() {

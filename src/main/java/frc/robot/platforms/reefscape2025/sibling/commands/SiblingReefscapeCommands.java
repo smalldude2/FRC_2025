@@ -52,6 +52,17 @@ public class SiblingReefscapeCommands {
       return arm.MoveToPositionCommand(angle);
     }
 
+    public static Command rotateShoulderReverse(
+        EndEffectorArm arm, Integer angle, GroundIntake groundIntake, SiblingElevator elevator) {
+      return Commands.sequence(
+          groundIntake
+              .ExtendIntakeCommand()
+              .unless(() -> groundIntake.isGroundIntakeExtended())
+              .andThen(elevator.MoveToPositionCommand(15))
+              .unless(() -> elevator.getPositionInInches() >= 7.5)
+              .andThen(arm.MoveToPositionCommandReverse(angle)));
+    }
+
     public static Command moveElevator(SiblingElevator elevator, Double height) {
       return elevator.MoveToPositionCommand(height);
     }
