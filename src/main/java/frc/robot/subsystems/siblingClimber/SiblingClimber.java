@@ -1,116 +1,182 @@
 package frc.robot.subsystems.siblingClimber;
 
+import static frc.robot.util.Log.logf;
+
+import com.ctre.phoenix6.hardware.CANcoder;
+import edu.wpi.first.wpilibj.Servo;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-// import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
+import frc.robot.subsystems.motors.MotorFlex;
 import frc.robot.subsystems.motors.MotorSparkMax;
+// import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 
 public class SiblingClimber extends SubsystemDM {
-  // DigitalInput limitSwitch = new
-  // DigitalInput(SiblingClimberConstants.limitSwitchPort);
-  ClimberPresenceSensor presenceSensor = new ClimberPresenceSensor();
 
   MotorSparkMax intakeMotor =
-      new MotorSparkMax(getName(), SiblingClimberConstants.intakeMotorCanID, 0, null, true, false);
-  MotorSparkMax tiltMotor =
-      new MotorSparkMax(getName(), SiblingClimberConstants.tiltMotorCanID, 0, null, true, false);
+      new MotorSparkMax(
+          getName(), SiblingClimberConstants.INTAKE_MOTOR_CANID, 0, null, true, false);
+  MotorFlex tiltMotor =
+      new MotorFlex("tiltMotor", SiblingClimberConstants.TILT_MOTOR_CANID, -1, null, false);
+  CANcoder tiltEncoder = new CANcoder(50);
+
+  public double encoderPosition = tiltEncoder.getAbsolutePosition().getValueAsDouble();
+  public double targetPos = 0.0;
+  ClimberPresenceSensor presenceSensor = new ClimberPresenceSensor();
+
+  private boolean direction = true; // true == etending false = retracting
+  private int count = 0;
+  private boolean ratchetLocked = false;
+  private final double lockedAngle = 40;
+  private final double unlockedAngle = 60;
+  private final Servo servo = new Servo(8);
+  private double servoAngle = 135;
+
+  private enum LATCH {
+    LOCKED,
+    UNLOCKED
+  };
 
   public SiblingClimber() {
-    tiltMotor.setMaxMotionPositionParameters(100, 100, 0.1);
-    // intakeMotor.setBrakeMode(true); // doesn't work overwrite
-    // tiltMotor.setBrakeMode(true); // doesn't work
-
+    tiltMotor.setMaxMotionPositionParameters(50, 600, .1);
+    setLatch(LATCH.LOCKED);
   }
-
-  private void stopMotor(MotorSparkMax motor) {
-    motor.setSpeed(0);
-  }
-
-  private boolean isForwardLimitSwitchTriggered() {
-    return tiltMotor.getForwardLimitSwitch();
-    // return true; // For testing purposes
-  }
-
-  private boolean isReverseLimitSwitchTriggered() {
-    return tiltMotor.getReverseLimitSwitch();
-    // return true; // For testing purposes
-  }
-
-  // public boolean isLimitSwitchTriggered() {
-  // return limitSwitch.get();
-  // // Use this if using a port intead of connecting to motor
-  // }
 
   public enum State {
     EXTENDING,
-    INTAKING,
     RETRACTING,
+    INTAKING,
     IDLE
   }
-
-  public int targetTiltPosition = 0;
 
   public State state = State.IDLE;
 
   public void periodic() {
-    presenceSensor.updateInputs();
-    SmartDashboard.putString("Clm State", state.toString());
+    // presenceSensor.updateInputs();
+    count++;
+    encoderPosition = tiltEncoder.getAbsolutePosition().getValueAsDouble();
+    if (count % 20 == 0) {
+      SmartDashboard.putNumber("Clm Encoder", encoderPosition);
+      SmartDashboard.putBoolean("Clm Dir", direction);
+      SmartDashboard.putNumber("Clm Motor", tiltMotor.getPos());
+      SmartDashboard.putString("Clm State", state.toString());
+      SmartDashboard.putBoolean("Clm Lock", ratchetLocked);
 
-    switch (state) {
-      case EXTENDING:
-        if (isForwardLimitSwitchTriggered()) {
-          stopMotor(tiltMotor);
-          state = State.IDLE;
-        }
-        break;
-
-      case RETRACTING:
-        if (isReverseLimitSwitchTriggered()) {
-          stopMotor(tiltMotor);
-          state = State.IDLE;
-        }
-        break;
-
-      case INTAKING:
-        if (presenceSensor.cagePresent) {
-          stopMotor(intakeMotor);
-          state = State.IDLE;
-        }
-        break;
-
-      case IDLE:
-        break;
+      if (state != State.IDLE) {
+        logf(
+            "DIR:%b enc:%.2f req:%.2f state:%s lock:%b",
+            direction, encoderPosition, targetPos, state.toString(), ratchetLocked);
+      }
+    }
+    if ((direction && (encoderPosition >= targetPos))
+        || (!direction && (encoderPosition <= targetPos))) {
+      tiltMotor.setSpeed(0);
+      if (state == State.EXTENDING) {
+        setLatch(LATCH.LOCKED);
+      }
+      state = State.IDLE;
     }
   }
 
+  public void intakeClimber() {
+    intakeMotor.setSpeed(SiblingClimberConstants.INTAKE_POWER);
+  }
+
   public void extendClimber() {
-    state = State.EXTENDING;
-    tiltMotor.setSpeed(SiblingClimberConstants.tiltForward);
-    state = State.EXTENDING;
+    tiltMotor.setSpeed(SiblingClimberConstants.TILT_FORWARD);
   }
 
   public void retractClimber() {
-    state = State.RETRACTING;
-    tiltMotor.setSpeed(SiblingClimberConstants.tiltBack);
-    state = State.RETRACTING;
+    tiltMotor.setSpeed(SiblingClimberConstants.TILT_BACK);
   }
 
-  public void intakeClimber() {
-    state = State.INTAKING;
-    intakeMotor.setSpeed(SiblingClimberConstants.IntakePower);
-    state = State.INTAKING;
+  public void stopClimberIntake() {
+    intakeMotor.setSpeed(0);
   }
 
-  public Command ExtendClimberCommand() {
+  public Command ExtendClimberCommand(double inputEncoderTargetPos) {
+    targetPos = inputEncoderTargetPos;
+    direction = true;
+    state = State.EXTENDING;
+    logf("***extend");
+    // return run(() -> extendClimber()).until(() -> true);
     return run(() -> extendClimber()).until(() -> state == State.IDLE);
   }
 
-  public Command RetractClimberCommand() {
+  public Command Retract(double inputEncoderTargetPos) {
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            targetPos = inputEncoderTargetPos;
+            direction = false;
+            state = State.RETRACTING;
+            logf("***retract");
+            retractClimber();
+            setLatch(LATCH.LOCKED);
+          }
+        });
+  }
+
+  public Command SetUnLock() {
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            logf("***Unlock Climber");
+            setLatch(LATCH.UNLOCKED);
+          }
+        });
+  }
+
+  public Command Extend(double inputEncoderTargetPos) {
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            targetPos = inputEncoderTargetPos;
+            direction = true;
+            state = State.EXTENDING;
+            logf("***extend");
+            extendClimber();
+            setLatch(LATCH.UNLOCKED);
+          }
+        });
+  }
+
+  public Command RetractClimberCommand(double inputEncoderTargetPos) {
+    targetPos = inputEncoderTargetPos;
+    direction = false;
+    state = State.RETRACTING;
+    System.out.println("***retract");
+    // return run(() -> retractClimber()).until(() -> true);
     return run(() -> retractClimber()).until(() -> state == State.IDLE);
   }
 
   public Command IntakeClimberCommand() {
-    return run(() -> intakeClimber()).until(() -> state == State.IDLE);
+    state = State.INTAKING;
+    // return run(() -> intakeClimber()).until(() -> state == State.IDLE);
+    return startEnd(this::intakeClimber, this::stopClimberIntake).until(() -> state == State.IDLE);
+  }
+
+  private void setLatch(LATCH latch) {
+    int mSeconds = 0;
+    switch (latch) {
+      case LOCKED:
+        servoAngle = 120;
+        mSeconds = 1300;
+        ratchetLocked = true;
+        break;
+      case UNLOCKED:
+        servoAngle = 150;
+        mSeconds = 1700;
+        ratchetLocked = false;
+        break;
+    }
+    logf("Latch %s angle:%.0f", latch, servoAngle);
+    try {
+      // servo.setAngle(servoAngle);
+      servo.setPulseTimeMicroseconds(mSeconds);
+    } catch (Exception e) {
+      logf("Unable to set servo angle", e.toString());
+    }
   }
 }

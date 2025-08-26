@@ -1,7 +1,12 @@
 package frc.robot.platforms.reefscape2025.sibling;
 
+import static frc.robot.util.Log.logf;
+
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.platforms.reefscape2025.sibling.commands.DriveCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.SiblingReefscapeCommands;
@@ -16,6 +21,8 @@ public class UserInput {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   public static void configureDriverButtonBindings(Robot rc, SmartHIDXbox driveController) {
+    // public static void configureDriverButtonBindings(Robot rc,
+    // CommandXboxController driveController) {
     // Default command, normal field-relative drive
     rc.drive.setDefaultCommand(
         DriveCommands.joystickDrive(
@@ -32,10 +39,16 @@ public class UserInput {
     driveController.back().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.start().onTrue(DriveCommands.resetOdometryYaw(rc.drive));
     driveController.a().onTrue(rc.indexer.IndexCommand());
-
-    driveController.leftTrigger().whileTrue(rc.siblingClimber.ExtendClimberCommand());
-    driveController.rightTrigger().whileTrue(rc.siblingClimber.RetractClimberCommand());
-    driveController.rightBumper().whileTrue(rc.siblingClimber.IntakeClimberCommand());
+    // driveController.povUp().whileTrue(rc.siblingClimber.ExtendClimberCommand(.25));
+    // driveController.povDown().whileTrue(rc.siblingClimber.RetractClimberCommand1(0));
+    driveController
+        .povUp()
+        .whileTrue(
+            rc.siblingClimber
+                .SetUnLock()
+                .andThen(new WaitCommand(0.1))
+                .andThen(rc.siblingClimber.Extend(.25)));
+    driveController.povDown().whileTrue(rc.siblingClimber.Retract(0));
   }
 
   public static void configureOperatorButtonBindings(Robot rc, SmartHID operatorController) {
@@ -43,15 +56,6 @@ public class UserInput {
     // Ground Intake Commands
     operatorController.button(1).whileTrue(rc.groundIntake.HomeIntakeCommand());
     operatorController.button(2).whileTrue(rc.groundIntake.ExtendIntakeCommand());
-    // operatorController
-    // .button(3)
-    // .whileTrue(
-    // new IntakeCoralCommand(
-    // rc.groundIntake,
-    // rc.indexer,
-    // rc.siblingElevator,
-    // rc.endEffectorArm,
-    // rc.endEffectorIntake));
 
     operatorController
         .button(3)
@@ -80,52 +84,61 @@ public class UserInput {
     operatorController
         .button(8)
         .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 8.0));
-    // operatorController
-    // .button(5)
-    // .whileTrue(
-    // SiblingReefscapeCommands.Coral.positionCoralL1(rc.siblingElevator,
-    // rc.endEffectorArm));
-    // operatorController
-    // .button(6)
-    // .whileTrue(
-    // SiblingReefscapeCommands.Coral.positionCoralL2(rc.siblingElevator,
-    // rc.endEffectorArm));
-    // operatorController
-    // .button(7)
-    // .whileTrue(
-    // SiblingReefscapeCommands.Coral.positionCoralL3(rc.siblingElevator,
-    // rc.endEffectorArm));
-    // operatorController
-    // .button(8)
-    // .whileTrue(
-    // SiblingReefscapeCommands.Coral.positionCoralL4(rc.siblingElevator,
-    // rc.endEffectorArm));
-    // operatorController
-    // .button(7)
-    // .whileTrue(new CoralScoringPositionCommand(rc.siblingElevator,
-    // rc.endEffectorArm, "L4"));
-    // operatorController
-    // .button(8)
-    // .whileTrue(new HomeElevatorAndEffectorCommand(rc.siblingElevator,
-    // rc.endEffectorArm));
-    // operatorController.button(6).whileTrue(rc.siblingElevator.MoveToPositionCommand(5));
-    // operatorController.button(7).whileTrue(rc.siblingElevator.MoveToPositionCommand(10));
-    // operatorController.button(8).whileTrue(rc.siblingElevator.MoveToPositionCommand(15));
-
-    // End Effector Commands
-
-    // operatorController.button(9).whileTrue(rc.endEffectorIntake.IntakeCommand());
-
-    // operatorController.button(10).whileTrue(rc.endEffectorIntake.ReverseCommand());
 
     operatorController.button(9).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
-    operatorController.button(10).whileTrue(rc.endEffectorIntake.IntakeCommandCoral());
-    operatorController.button(11).whileTrue(rc.endEffectorIntake.ReverseCommandCoral());
+    // operatorController.button(10).whileTrue(rc.endEffectorIntake.IntakeCommandCoral());
+    // operatorController.button(11).whileTrue(rc.endEffectorIntake.ReverseCommandCoral());
 
-    // Climber Commands
-    operatorController.button(13).whileTrue(rc.siblingClimber.ExtendClimberCommand());
-    operatorController.button(14).whileTrue(rc.siblingClimber.RetractClimberCommand());
-    operatorController.button(15).whileTrue(rc.siblingClimber.IntakeClimberCommand());
+    // Climber Commands for new controller
+    // operatorController.button(10).whileTrue(rc.siblingClimber.ExtendClimberCommand(.25));
+    // operatorController.button(11).whileTrue(rc.siblingClimber.RetractClimberCommand(0));
+
+    operatorController
+        .axisGreaterThan(1, .8)
+        .onTrue(
+            new InstantCommand(
+                new Runnable() {
+                  public void run() {
+                    logf("Hit Axis 1");
+                  }
+                }));
+
+    operatorController
+        .axisLessThan(1, -.8)
+        .onTrue(
+            new InstantCommand(
+                new Runnable() {
+                  public void run() {
+                    logf("Hit Axis -1");
+                  }
+                }));
+
+    operatorController
+        .axisGreaterThan(0, .8)
+        .onTrue(
+            new InstantCommand(
+                new Runnable() {
+                  public void run() {
+                    logf("Hit Axis 0");
+                  }
+                }));
+
+    operatorController
+        .axisLessThan(0, -.8)
+        .onTrue(
+            new InstantCommand(
+                new Runnable() {
+                  public void run() {
+                    logf("Hit Axis -0");
+                  }
+                }));
+    // operatorController.povRight().whileTrue(rc.siblingClimber.IntakeClimberCommand());
+
+    // Climber commands for old controller (uncomment if using old operator
+    // controller)
+    // operatorController.button(13).whileTrue(rc.siblingClimber.ExtendClimberCommand(.25));
+    // operatorController.button(14).whileTrue(rc.siblingClimber.RetractClimberCommand(0));
+    // operatorController.button(15).whileTrue(rc.siblingClimber.IntakeClimberCommand());
 
     // rc.indexer));
     // Coral scoring positions
@@ -184,8 +197,31 @@ public class UserInput {
     // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
   }
 
-  // public static void configureOperatorOverrideButtonBindings(
-  // RobotContainer rc, SmartHID operatorOverrideController) {
+  public static void configureOperatorOverrideButtonBindings(
+      Robot rc, SmartHID operatorOverrideController) {
+
+    operatorOverrideController.button(2).onTrue(Increment());
+
+    operatorOverrideController
+        .povUp()
+        .onTrue(
+            new InstantCommand(
+                new Runnable() {
+                  public void run() {
+                    logf("Hit Axis 0");
+                  }
+                }));
+  }
+
+  public static Command Increment() {
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            logf("Increment");
+          }
+        });
+  }
+  ;
 
   // // Intake overrides
   // operatorOverrideController.button(3).whileTrue(rc.algaeIntake.intakeCommand());

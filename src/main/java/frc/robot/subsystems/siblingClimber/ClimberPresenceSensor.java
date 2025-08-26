@@ -9,7 +9,7 @@ public class ClimberPresenceSensor {
   private final AnalogInput input;
 
   public ClimberPresenceSensor() {
-    input = new AnalogInput(SiblingClimberConstants.presenceSensorPort);
+    input = new AnalogInput(SiblingClimberConstants.PRESENCE_SENSOR_PORT);
   }
 
   private boolean connected = false;
@@ -19,8 +19,8 @@ public class ClimberPresenceSensor {
   public void updateInputs() {
     double voltage = input.getVoltage();
 
-    connected = voltage > SiblingClimberConstants.presenceSensorConnectedThreshold.in(Volts);
-    cagePresent = voltage > SiblingClimberConstants.presenceSensorHighThreshold.in(Volts);
+    connected = voltage > SiblingClimberConstants.PRESENCE_SENSOR_CONNECTED_THRESHOLD.in(Volts);
+    cagePresent = voltage > SiblingClimberConstants.PRESENCE_SENSOR_HIGH_THRESHOLD.in(Volts);
     climberPresenceSensorVoltage = Volts.of(voltage);
   }
 }

@@ -65,7 +65,8 @@ public class MotorSparkMax extends SubsystemBase {
   // private int numberCyclesForDisplay = 1000000;
   private final SysIdRoutine sysId;
 
-  // private MotorSparkMaxInputsAutoLogged inputs = new MotorSparkMaxInputsAutoLogged();
+  // private MotorSparkMaxInputsAutoLogged inputs = new
+  // MotorSparkMaxInputsAutoLogged();
 
   // private final VoltageOut voltage = new VoltageOut(0);
 
@@ -297,8 +298,9 @@ public class MotorSparkMax extends SubsystemBase {
   }
 
   // public void setPos(double position, ControlType controlType) {
-  //   lastDesiredPosition = position;
-  //   motor.getClosedLoopController().setReference(position, controlType, ClosedLoopSlot.kSlot0);
+  // lastDesiredPosition = position;
+  // motor.getClosedLoopController().setReference(position, controlType,
+  // ClosedLoopSlot.kSlot0);
   // }
 
   public void setVelocity(double velocity) {
@@ -376,12 +378,13 @@ public class MotorSparkMax extends SubsystemBase {
 
   public void periodic() {
     // if (Robot.count % numberCyclesForDisplay == 0) {
-    //   SmartDashboard.putNumber("Pos", getPos());
-    //   SmartDashboard.putNumber("Cur", round2(motor.getOutputCurrent()));
-    //   SmartDashboard.putNumber("Vel", round2(getSpeed()));
-    //   SmartDashboard.putString("Mode", mode.toString());
-    //   SmartDashboard.putNumber("RPM", round2(getSpeed() / velocityConversionFactor / 60));
-    //   SmartDashboard.putNumber("Err", getError());
+    // SmartDashboard.putNumber("Pos", getPos());
+    // SmartDashboard.putNumber("Cur", round2(motor.getOutputCurrent()));
+    // SmartDashboard.putNumber("Vel", round2(getSpeed()));
+    // SmartDashboard.putString("Mode", mode.toString());
+    // SmartDashboard.putNumber("RPM", round2(getSpeed() / velocityConversionFactor
+    // / 60));
+    // SmartDashboard.putNumber("Err", getError());
     // }
 
     // inputs.position = Rotations.of(getPos());
@@ -436,8 +439,9 @@ public class MotorSparkMax extends SubsystemBase {
   }
 
   // public void setSmartTicks(int numberLoopsForDisplay) {
-  //   if (numberLoopsForDisplay <= 0) this.numberCyclesForDisplay = Integer.MAX_VALUE;
-  //   else this.numberCyclesForDisplay = numberLoopsForDisplay;
+  // if (numberLoopsForDisplay <= 0) this.numberCyclesForDisplay =
+  // Integer.MAX_VALUE;
+  // else this.numberCyclesForDisplay = numberLoopsForDisplay;
   // }
 
   private void setVoltage(Voltage value) {

@@ -213,6 +213,18 @@ public class MotorFlex extends SubsystemBase {
     motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
   }
 
+  public void setMotorPID(double p, double i, double d) {
+    motorConfig
+        .closedLoop
+        // Set PID values for Magic motion position control in slot 2
+        .p(p, ClosedLoopSlot.kSlot2)
+        .i(i, ClosedLoopSlot.kSlot2)
+        .d(d, ClosedLoopSlot.kSlot2)
+        .outputRange(-1, 1, ClosedLoopSlot.kSlot2);
+
+    motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+  }
+
   public void setBrakeMode(boolean value) {
     motorConfig.idleMode(value ? IdleMode.kBrake : IdleMode.kCoast);
   }
