@@ -12,19 +12,23 @@ import frc.robot.subsystems.siblingElevator.SiblingElevator;
 
 public class SiblingReefscapeCommands {
   public static final int safeElevator = 8;
-  public static final int safeShoulder = 5;
+  public static final int safeShoulderUpper = 5;
+  public static final int safeShoulderLower = -5;
+  public static final int safeShoulder = 0;
   public static final int safeClimber = 70;
 
   public static class Coral {
     public static Command isElevatorSafe(SiblingElevator elevator) {
       return elevator.MoveToPositionCommand(safeElevator)
-          .unless(() -> elevator.getPositionInInches() < safeElevator)
+          .unless(() -> elevator.getPositionInInches() > safeElevator)
           .withName("safe elevator");
     }
 
     public static Command isArmSafe(EndEffectorArm arm) {
       return arm.MoveToPositionCommand(safeShoulder)
-          .unless(() -> arm.getEndEffectorAngle() < safeShoulder)
+          .unless(
+              () -> arm.getEndEffectorAngle() < safeShoulderUpper
+                  && arm.getEndEffectorAngle() > safeShoulderLower)
           .withName("safe shoulder");
     }
 
@@ -41,26 +45,27 @@ public class SiblingReefscapeCommands {
         SiblingClimber climber,
         GroundIntake groundIntake) {
       return Commands.sequence(
-              isElevatorSafe(elevator),
-              isElevatorSafe(elevator),
-              isArmSafe(arm),
-              isGroundSafe(groundIntake))
+          isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)), isArmSafe(arm))
           .withName("ScoreAdjustment");
     }
 
-    public static Command rotateShoulder(EndEffectorArm arm, Double angle) {
-      return arm.MoveToPositionCommand(angle);
+    public static Command rotateShoulder(EndEffectorArm arm,
+        Double angle,
+        GroundIntake groundIntake,
+        SiblingClimber climber,
+        SiblingElevator elevator) {
+      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+          .andThen(arm.MoveToPositionCommand(angle));
     }
 
     public static Command rotateShoulderReverse(
-        EndEffectorArm arm, Integer angle, GroundIntake groundIntake, SiblingElevator elevator) {
-      return Commands.sequence(
-          groundIntake
-              .ExtendIntakeCommand()
-              .unless(() -> groundIntake.isGroundIntakeExtended())
-              .andThen(elevator.MoveToPositionCommand(15))
-              .unless(() -> elevator.getPositionInInches() >= 7.5)
-              .andThen(arm.MoveToPositionCommandReverse(angle)));
+        EndEffectorArm arm,
+        Integer angle,
+        GroundIntake groundIntake,
+        SiblingClimber climber,
+        SiblingElevator elevator) {
+      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+          .andThen(arm.MoveToPositionCommandReverse(angle));
     }
 
     public static Command moveElevator(SiblingElevator elevator, Double height) {
@@ -139,11 +144,11 @@ public class SiblingReefscapeCommands {
         EndEffectorIntake endEffector) {
 
       return Commands.sequence(
-              intakeAdjustmentCommand(elevator, arm)
-                  .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
-              groundIntake.IntakeCoralCommand().withDeadline(indexer.IndexCommand()),
-              endEffector.IntakeCommandCoral().alongWith(elevator.MoveToPositionCommand(0)),
-              elevator.MoveToPositionCommand(14))
+          intakeAdjustmentCommand(elevator, arm)
+              .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
+          groundIntake.IntakeCoralCommand().withDeadline(indexer.IndexCommand()),
+          endEffector.IntakeCommandCoral().alongWith(elevator.MoveToPositionCommand(0)),
+          elevator.MoveToPositionCommand(14))
           .withName("IntakeCoral");
     }
   }
@@ -179,10 +184,10 @@ public class SiblingReefscapeCommands {
         SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
 
       return Commands.sequence(
-              PathfindingCommands.driveToNearestBarge(drive)
-                  .alongWith(
-                      elevator.MoveToPositionCommand(15).andThen(arm.MoveToPositionCommand(30))),
-              intake.ReverseCommandAlgae())
+          PathfindingCommands.driveToNearestBarge(drive)
+              .alongWith(
+                  elevator.MoveToPositionCommand(15).andThen(arm.MoveToPositionCommand(30))),
+          intake.ReverseCommandAlgae())
           .withName("ScoreBarge");
     }
   }

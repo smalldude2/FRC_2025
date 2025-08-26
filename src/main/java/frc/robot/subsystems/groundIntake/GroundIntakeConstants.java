@@ -12,8 +12,8 @@ public class GroundIntakeConstants {
   public static final double INTAKE_POWER = -0.8;
   public static final double EJECT_POWER = 0.8;
 
-  public static final double HOME_SPEED = -0.1;
-  public static final double EXTEND_SPEED = 0.1;
+  public static final double HOME_SPEED = -0.15;
+  public static final double EXTEND_SPEED = 0.2;
 
   // Constants for coral presence sensor
   public static final int CORAL_PRESENCE_SENSOR_PORT = 0;
