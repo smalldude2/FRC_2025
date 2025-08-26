@@ -18,17 +18,23 @@ public class SiblingReefscapeCommands {
   public static final int safeClimber = 70;
 
   public static class Coral {
+
+    public static Command isClimberSafe(SiblingClimber climber) {
+      return climber.ExtendClimberCommand(safeClimber)
+            .unless(() -> climber.getPositionInInches() >= safeClimber).withName("safe climber");
+    }
+
     public static Command isElevatorSafe(SiblingElevator elevator) {
       return elevator.MoveToPositionCommand(safeElevator)
-          .unless(() -> elevator.getPositionInInches() > safeElevator)
+          .unless(() -> elevator.getPositionInInches() >= safeElevator)
           .withName("safe elevator");
     }
 
     public static Command isArmSafe(EndEffectorArm arm) {
       return arm.MoveToPositionCommand(safeShoulder)
           .unless(
-              () -> arm.getEndEffectorAngle() < safeShoulderUpper
-                  && arm.getEndEffectorAngle() > safeShoulderLower)
+              () -> arm.getEndEffectorAngle() <= safeShoulderUpper
+                  && arm.getEndEffectorAngle() >= safeShoulderLower)
           .withName("safe shoulder");
     }
 
@@ -45,7 +51,7 @@ public class SiblingReefscapeCommands {
         SiblingClimber climber,
         GroundIntake groundIntake) {
       return Commands.sequence(
-          isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)), isArmSafe(arm))
+          isGroundSafe(groundIntake), (isElevatorSafe(elevator)), isArmSafe(arm), isClimberSafe(climber))
           .withName("ScoreAdjustment");
     }
 

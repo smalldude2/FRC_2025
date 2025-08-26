@@ -9,6 +9,8 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import frc.robot.subsystems.motors.MotorFlex;
 import frc.robot.subsystems.motors.MotorSparkMax;
+import frc.robot.subsystems.siblingElevator.SiblingElevatorConstants;
+import frc.robot.util.Log;
 // import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 
@@ -93,6 +95,12 @@ public class SiblingClimber extends SubsystemDM {
 
   public void stopClimberIntake() {
     intakeMotor.setSpeed(0);
+  }
+
+    public double getPositionInInches() {
+    double position = tiltMotor.getPos() * SiblingElevatorConstants.revToInch / 15;
+    Log.logf("Elevator position in inches: %.3f\n", position);
+    return position;
   }
 
   public Command ExtendClimberCommand(double inputEncoderTargetPos) {
