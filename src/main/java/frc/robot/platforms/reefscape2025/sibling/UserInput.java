@@ -44,10 +44,7 @@ public class UserInput {
     driveController
         .povUp()
         .whileTrue(
-            rc.siblingClimber
-                .SetUnLock()
-                .andThen(new WaitCommand(0.1))
-                .andThen(rc.siblingClimber.Extend(.25)));
+            SiblingReefscapeCommands.CommandUtility.extendClimber(rc.siblingClimber, .25));
     driveController.povDown().whileTrue(rc.siblingClimber.Retract(0));
   }
 
@@ -71,7 +68,9 @@ public class UserInput {
 
     operatorController
         .button(5)
-        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 0.0, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.rotateShoulder(
+                rc.endEffectorArm, 0.0, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
 
     operatorController
         .button(6)
@@ -86,12 +85,18 @@ public class UserInput {
         .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 8.0));
 
     operatorController.button(9).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
-    // operatorController.button(10).whileTrue(rc.endEffectorIntake.IntakeCommandCoral());
-    // operatorController.button(11).whileTrue(rc.endEffectorIntake.ReverseCommandCoral());
-
-    // Climber Commands for new controller
-    // operatorController.button(10).whileTrue(rc.siblingClimber.ExtendClimberCommand(.25));
-    // operatorController.button(11).whileTrue(rc.siblingClimber.RetractClimberCommand(0));
+    operatorController
+        .button(10)
+        .whileTrue(
+            rc.siblingClimber
+                .SetUnLock()
+                .andThen(new WaitCommand(0.1))
+                .andThen(SiblingReefscapeCommands.CommandUtility.isClimberSafe(rc.siblingClimber)));
+    operatorController
+        .button(11)
+        .whileTrue(
+            SiblingReefscapeCommands.CommandUtility.scoreAdjustmentCommand(
+                rc.endEffectorArm, rc.siblingElevator, rc.siblingClimber, rc.groundIntake));
 
     operatorController
         .axisGreaterThan(1, .8)
@@ -132,69 +137,6 @@ public class UserInput {
                     logf("Hit Axis -0");
                   }
                 }));
-    // operatorController.povRight().whileTrue(rc.siblingClimber.IntakeClimberCommand());
-
-    // Climber commands for old controller (uncomment if using old operator
-    // controller)
-    // operatorController.button(13).whileTrue(rc.siblingClimber.ExtendClimberCommand(.25));
-    // operatorController.button(14).whileTrue(rc.siblingClimber.RetractClimberCommand(0));
-    // operatorController.button(15).whileTrue(rc.siblingClimber.IntakeClimberCommand());
-
-    // rc.indexer));
-    // Coral scoring positions
-    // operatorController
-    // .button(9)
-    // .whileTrue(
-    // ReefScapeCommands.Coral.scoreCoralLevel4(rc.elevator, rc.endEffector,
-    // rc.coralIntake));
-    // operatorController
-    // .button(8)
-    // .whileTrue(
-    // ReefScapeCommands.Coral.scoreCoralLevel3(rc.elevator, rc.endEffector,
-    // rc.coralIntake));
-    // operatorController
-    // .button(7)
-    // .whileTrue(
-    // ReefScapeCommands.Coral.scoreCoralLevel2(rc.elevator, rc.endEffector,
-    // rc.coralIntake));
-    // operatorController
-    // .button(6)
-    // .whileTrue(ReefScapeCommands.homeRobot(rc.elevator, rc.endEffector));
-
-    // // Drive to coral reef position
-    // operatorController.button(4).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
-    // operatorController.button(5).whileTrue(PathfindingCommands.driveToNearestCoralLeft(rc.drive));
-
-    // // Pickup coral from human player station
-    // operatorController
-    // .button(3)
-    // .whileTrue(
-    // ReefScapeCommands.Coral.goToHumanPlayerAndIntake(
-    // rc.drive, rc.elevator, rc.endEffector, rc.coralIntake));
-
-    // // Remove algae
-    // operatorController
-    // .button(2)
-    // .whileTrue(
-    // ReefScapeCommands.Algae.loadAlgaeLevel3(
-    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
-    // operatorController
-    // .button(1)
-    // .whileTrue(
-    // ReefScapeCommands.Algae.loadAlgaeLevel2(
-    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
-
-    // // Remove algae after coral score
-    // operatorController
-    // .button(11)
-    // .whileTrue(
-    // ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel3(
-    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
-    // operatorController
-    // .button(10)
-    // .whileTrue(
-    // ReefScapeCommands.Algae.loadAlgaeAfterCoralLevel2(
-    // rc.drive, rc.elevator, rc.endEffector, rc.algaeIntake));
   }
 
   public static void configureOperatorOverrideButtonBindings(

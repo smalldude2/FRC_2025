@@ -9,8 +9,6 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import frc.robot.subsystems.motors.MotorFlex;
 import frc.robot.subsystems.motors.MotorSparkMax;
-import frc.robot.subsystems.siblingElevator.SiblingElevatorConstants;
-import frc.robot.util.Log;
 // import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 
@@ -97,20 +95,18 @@ public class SiblingClimber extends SubsystemDM {
     intakeMotor.setSpeed(0);
   }
 
-    public double getPositionInInches() {
-    double position = tiltMotor.getPos() * SiblingElevatorConstants.revToInch / 15;
-    Log.logf("Elevator position in inches: %.3f\n", position);
-    return position;
+  public double getAbsoluteEncoderPosition() {
+    return tiltEncoder.getAbsolutePosition().getValueAsDouble();
   }
 
-  public Command ExtendClimberCommand(double inputEncoderTargetPos) {
-    targetPos = inputEncoderTargetPos;
-    direction = true;
-    state = State.EXTENDING;
-    logf("***extend");
-    // return run(() -> extendClimber()).until(() -> true);
-    return run(() -> extendClimber()).until(() -> state == State.IDLE);
-  }
+  // public Command ExtendClimberCommand(double inputEncoderTargetPos) {
+  //   targetPos = inputEncoderTargetPos;
+  //   direction = true;
+  //   state = State.EXTENDING;
+  //   logf("***extend");
+  //   // return run(() -> extendClimber()).until(() -> true);
+  //   return run(() -> extendClimber()).until(() -> state == State.IDLE);
+  // }
 
   public Command Retract(double inputEncoderTargetPos) {
     return new InstantCommand(
@@ -150,14 +146,14 @@ public class SiblingClimber extends SubsystemDM {
         });
   }
 
-  public Command RetractClimberCommand(double inputEncoderTargetPos) {
-    targetPos = inputEncoderTargetPos;
-    direction = false;
-    state = State.RETRACTING;
-    System.out.println("***retract");
-    // return run(() -> retractClimber()).until(() -> true);
-    return run(() -> retractClimber()).until(() -> state == State.IDLE);
-  }
+  // public Command RetractClimberCommand(double inputEncoderTargetPos) {
+  //   targetPos = inputEncoderTargetPos;
+  //   direction = false;
+  //   state = State.RETRACTING;
+  //   System.out.println("***retract");
+  //   // return run(() -> retractClimber()).until(() -> true);
+  //   return run(() -> retractClimber()).until(() -> state == State.IDLE);
+  // }
 
   public Command IntakeClimberCommand() {
     state = State.INTAKING;
