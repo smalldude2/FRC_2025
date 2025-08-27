@@ -177,22 +177,22 @@ public class SiblingReefscapeCommands {
     }
     
 
-    public static Command scoreCoralL4(
-        Drive drive, 
-        SiblingClimber climber, 
-        SiblingElevator elevator, 
-        GroundIntake groundIntake, 
-        EndEffectorArm arm, 
-        EndEffectorIntake effectorIntake,
-        BooleanSupplier whichSide) { //true is left, false is right
+    // public static Command scoreCoralL4(
+    //     Drive drive, 
+    //     SiblingClimber climber, 
+    //     SiblingElevator elevator, 
+    //     GroundIntake groundIntake, 
+    //     EndEffectorArm arm, 
+    //     EndEffectorIntake effectorIntake,
+    //     BooleanSupplier whichSide) { //true is left, false is right
 
-          return Commands.sequence(Commands.either(
-            scoreCoralCommandLeft(effectorIntake, drive), 
-            scoreCoralCommandRight(effectorIntake, drive), whichSide)
+    //       return Commands.sequence(Commands.either(
+    //         scoreCoralCommandLeft(effectorIntake, drive), 
+    //         scoreCoralCommandRight(effectorIntake, drive), whichSide)
 
-          )
+    //       )
 
-    }
+    // }
 
   }
 
