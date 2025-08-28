@@ -16,7 +16,10 @@ public class SiblingElevatorConstants {
   public static final boolean elevatorMotorInverted = false;
 
   // Conversion stuff
-  public static final double revToInch = 4.258;
+  private static final double revPerInch = 4.258;
+  private static final double gearRatio = 15;
+
+  public static final double revToInch = revPerInch / gearRatio;
 
   // PID values
   public static final double tiltP = 0.5;
