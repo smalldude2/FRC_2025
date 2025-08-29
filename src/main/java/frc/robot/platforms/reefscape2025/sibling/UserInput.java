@@ -71,7 +71,9 @@ public class UserInput {
 
     operatorController
         .button(5)
-        .whileTrue(SiblingReefscapeCommands.Coral.rotateShoulder(rc.endEffectorArm, 0.0, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
+        .whileTrue(
+            SiblingReefscapeCommands.Coral.rotateShoulder(
+                rc.endEffectorArm, 0.0, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
 
     operatorController
         .button(6)
@@ -86,6 +88,9 @@ public class UserInput {
         .whileTrue(SiblingReefscapeCommands.Coral.moveElevator(rc.siblingElevator, 8.0));
 
     operatorController.button(9).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
+
+    operatorController.button(12).whileTrue(rc.siblingClimber.IntakeClimberCommand());
+    operatorController.button(11).whileTrue(rc.siblingClimber.stopClimberCommand());
     // operatorController.button(10).whileTrue(rc.endEffectorIntake.IntakeCommandCoral());
     // operatorController.button(11).whileTrue(rc.endEffectorIntake.ReverseCommandCoral());
 

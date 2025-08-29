@@ -114,10 +114,11 @@ public class MotorKraken extends SubsystemBase {
     configs.MotionMagic.MotionMagicAcceleration = 200.0;
     // Max acceleration (rotations per second squared) 2
     // Apply the configuration to the motor
+    configs.MotorOutput.NeutralMode = NeutralModeValue.Brake;
     motor.getConfigurator().apply(configs);
 
     // configs.Slot2.kS = 0.25; // Add 0.25 V output to overcome static friction
-    // configs.Slot2.kV = 2; // A velocity target of 1 rps results in 0.12 V output
+    // configs.Slot2.kV = 2; // A velocity target= of 1 rps results in 0.12 V output
     // configs.Slot2.kA = 2; // An acceleration of 1 rps/s requires 0.01 V output
     // configs.Slot2.kP = .4; // A position error of 0.2 rotations results in 12 V
     // output

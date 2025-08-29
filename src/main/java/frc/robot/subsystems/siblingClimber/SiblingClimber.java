@@ -152,9 +152,37 @@ public class SiblingClimber extends SubsystemDM {
   }
 
   public Command IntakeClimberCommand() {
-    state = State.INTAKING;
+    // state = State.INTAKING;
     // return run(() -> intakeClimber()).until(() -> state == State.IDLE);
-    return startEnd(this::intakeClimber, this::stopClimberIntake).until(() -> state == State.IDLE);
+    // return startEnd(this::intakeClimber, this::stopClimberIntake).until(() -> state ==
+    // State.IDLE);
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            logf("intake on");
+            intakeClimber();
+          }
+        });
+    //     .andThen(new WaitCommand(5))
+    //     .andThen(
+    //         new InstantCommand(
+    //             new Runnable() {
+    //               public void run() {
+    //                 logf("stop intake");
+    //                 stopClimberIntake();
+    //               }
+    //             }));
+    // };
+  }
+
+  public Command stopClimberCommand() {
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            logf("stop Intake");
+            stopClimberIntake();
+          }
+        });
   }
 
   private void setLatch(LATCH latch) {

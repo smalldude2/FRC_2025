@@ -27,8 +27,9 @@ public class SiblingReefscapeCommands {
     public static Command isArmSafe(EndEffectorArm arm) {
       return arm.MoveToPositionCommand(safeShoulder)
           .unless(
-              () -> arm.getEndEffectorAngle() < safeShoulderUpper
-                  && arm.getEndEffectorAngle() > safeShoulderLower)
+              () ->
+                  arm.getEndEffectorAngle() < safeShoulderUpper
+                      && arm.getEndEffectorAngle() > safeShoulderLower)
           .withName("safe shoulder");
     }
 
@@ -45,11 +46,12 @@ public class SiblingReefscapeCommands {
         SiblingClimber climber,
         GroundIntake groundIntake) {
       return Commands.sequence(
-          isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)), isArmSafe(arm))
+              isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)), isArmSafe(arm))
           .withName("ScoreAdjustment");
     }
 
-    public static Command rotateShoulder(EndEffectorArm arm,
+    public static Command rotateShoulder(
+        EndEffectorArm arm,
         Double angle,
         GroundIntake groundIntake,
         SiblingClimber climber,
@@ -144,11 +146,11 @@ public class SiblingReefscapeCommands {
         EndEffectorIntake endEffector) {
 
       return Commands.sequence(
-          intakeAdjustmentCommand(elevator, arm)
-              .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
-          groundIntake.IntakeCoralCommand().withDeadline(indexer.IndexCommand()),
-          endEffector.IntakeCommandCoral().alongWith(elevator.MoveToPositionCommand(0)),
-          elevator.MoveToPositionCommand(14))
+              intakeAdjustmentCommand(elevator, arm)
+                  .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
+              groundIntake.IntakeCoralCommand().withDeadline(indexer.IndexCommand()),
+              endEffector.IntakeCommandCoral().alongWith(elevator.MoveToPositionCommand(0)),
+              elevator.MoveToPositionCommand(14))
           .withName("IntakeCoral");
     }
   }
@@ -184,10 +186,10 @@ public class SiblingReefscapeCommands {
         SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
 
       return Commands.sequence(
-          PathfindingCommands.driveToNearestBarge(drive)
-              .alongWith(
-                  elevator.MoveToPositionCommand(15).andThen(arm.MoveToPositionCommand(30))),
-          intake.ReverseCommandAlgae())
+              PathfindingCommands.driveToNearestBarge(drive)
+                  .alongWith(
+                      elevator.MoveToPositionCommand(15).andThen(arm.MoveToPositionCommand(30))),
+              intake.ReverseCommandAlgae())
           .withName("ScoreBarge");
     }
   }
