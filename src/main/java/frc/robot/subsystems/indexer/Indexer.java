@@ -42,8 +42,8 @@ public class Indexer extends SubsystemDM {
   @Override
   public void periodic() {
     presenceSensor.updateInputs();
-    SmartDashboard.putString("Volt", presenceSensor.coralPresenceSensorVoltage.toString());
-    SmartDashboard.putBoolean("CPres", presenceSensor.coralPresent);
+    SmartDashboard.putString("IndexVolt", presenceSensor.coralPresenceSensorVoltage.toString());
+    SmartDashboard.putBoolean("CoralPres", presenceSensor.coralPresent);
   }
 
   public Command IndexCommand() {

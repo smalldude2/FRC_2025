@@ -152,7 +152,7 @@ public class Robot extends PlatformBase {
     // UserInput.configureOperatorOverrideButtonBindings(this,
     // operatorOverrideController);
 
-    DashboardCommands.registerDashboardCommands(this);
+    //DashboardCommands.registerDashboardCommands(this);
 
     PathfindingCommands.addPathsToTelemetry();
 

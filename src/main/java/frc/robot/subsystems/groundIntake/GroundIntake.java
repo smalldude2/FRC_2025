@@ -63,10 +63,10 @@ public class GroundIntake extends SubsystemDM {
 
   @Override
   public void periodic() {
-    SmartDashboard.putString("Inst", state.toString());
-    SmartDashboard.putNumber("Inenc", tiltMotor.getPos());
-    SmartDashboard.putBoolean("Forward", tiltMotor.getForwardLimitSwitch());
-    SmartDashboard.putBoolean("Backward", tiltMotor.getReverseLimitSwitch());
+    SmartDashboard.putString("GIState", state.toString());
+    SmartDashboard.putNumber("GIPosition", tiltMotor.getPos());
+    SmartDashboard.putBoolean("GIForward", tiltMotor.getForwardLimitSwitch());
+    SmartDashboard.putBoolean("GIBackward", tiltMotor.getReverseLimitSwitch());
 
     if (state == State.HOMING) {
       if (isReverseLimitSwitchTriggered()) {
