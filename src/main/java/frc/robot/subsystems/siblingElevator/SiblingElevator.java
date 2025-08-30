@@ -3,6 +3,7 @@ package frc.robot.subsystems.siblingElevator;
 import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import frc.robot.subsystems.motors.MotorKraken;
 import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
@@ -27,8 +28,6 @@ public class SiblingElevator extends SubsystemDM {
   public double inches;
 
   public SiblingElevator() {
-    // elevatorMotor.setBrakeMode(true); TODO: doesnt work // Set brake mode for the
-    // motor
     elevatorMotor.setMotorPID(
         SiblingElevatorConstants.tiltP,
         SiblingElevatorConstants.tiltI,
@@ -42,18 +41,20 @@ public class SiblingElevator extends SubsystemDM {
   }
 
   public void moveToInches(double inches) {
-    double position = 15 * (inches / SiblingElevatorConstants.revToInch);
+    double position = inches / SiblingElevatorConstants.revToInch;
     elevatorMotor.setPositionMotionMagic(position);
   }
 
   public double getPositionInInches() {
-    double position = elevatorMotor.getPosition() * SiblingElevatorConstants.revToInch / 15;
-    Log.logf("Elevator position in inches: %.3f\n", position);
+    double position = elevatorMotor.getPosition() * SiblingElevatorConstants.revToInch;
+    Log.logf(
+        "Elevator position: %.3f, position in inches: %.3f\n",
+        elevatorMotor.getPosition(), position);
     return position;
   }
 
   public double getElevatorHeight() {
-    inches = (elevatorMotor.getPosition() * SiblingElevatorConstants.revToInch) / 15;
+    inches = (elevatorMotor.getPosition() * SiblingElevatorConstants.revToInch);
     return inches;
   }
 
@@ -97,7 +98,7 @@ public class SiblingElevator extends SubsystemDM {
   @Override
   public void periodic() {
     SmartDashboard.putNumber(
-        "Elv Inch", elevatorMotor.getPosition() * SiblingElevatorConstants.revToInch / 15);
+        "Elv Inch", elevatorMotor.getPosition() * SiblingElevatorConstants.revToInch);
     SmartDashboard.putString("Elv State", state.toString());
     SmartDashboard.putBoolean("Lim switch", limitSwitch.get()); // if it is false it is hit
     SmartDashboard.putNumber("Elv Velocity", elevatorMotor.getVelocity());
@@ -131,6 +132,54 @@ public class SiblingElevator extends SubsystemDM {
 
   public Command HomingCommand() {
     return run(() -> BeginHome()).until(() -> state == State.Idle || state == State.Homed);
+  }
+
+  public Command MoveUp(double inches) {
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            double pos = getPositionInInches();
+            double target = pos + inches;
+            if (target > 24) {
+              Log.log("Tried to move to max height");
+              return;
+            }
+            Log.logf("Move Up Target %.2f, Position, %.2f Inches %.2f", target, pos, inches);
+            MoveToPosition(target);
+          }
+        });
+  }
+
+  public Command MoveDown(double inches) {
+    return new InstantCommand(
+        new Runnable() {
+          public void run() {
+            double pos = getPositionInInches();
+            double target = pos - inches;
+            if (target < 0.1) {
+              Log.log("Tried to move below home");
+              return;
+            }
+            Log.logf("Move Down Target %.2f, Position, %.2f Inches %.2f", target, pos, inches);
+            MoveToPosition(target);
+          }
+        });
+  }
+
+  public Command MoveUpBad(double inches) {
+    double pos = getPositionInInches();
+    double target = pos + inches;
+    Log.logf("Move Up Target %.2f, Position, %.2f Inches %.2f", target, pos, inches);
+    return runOnce(() -> MoveToPosition(target))
+        .until(() -> Math.abs(getPositionInInches() - target) < 0.5);
+  }
+
+  public Command MoveDownBad(double inches) {
+    double pos = getPositionInInches();
+    double target = pos - inches;
+    Log.logf("Move Down Target %.2f, Position, %.2f Inches %.2f", target, pos, inches);
+    return runOnce(() -> MoveToPosition(target))
+        .until(() -> Math.abs(getPositionInInches() - target) < 0.5);
   }
 
   public Command MoveToPositionCommand(double position) {

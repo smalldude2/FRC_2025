@@ -9,7 +9,6 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
@@ -43,8 +42,8 @@ public class MotorFlex extends SubsystemBase {
   private String name;
   private int followId;
   private double lastSpeed;
-  private SparkLimitSwitch forwardSwitch;
-  private SparkLimitSwitch reverseSwitch;
+  // private SparkLimitSwitch forwardSwitch;
+  // private SparkLimitSwitch reverseSwitch;
   private boolean myLogging = true;
   private double lastDesiredPosition;
   private RelativeEncoder relEncoder;

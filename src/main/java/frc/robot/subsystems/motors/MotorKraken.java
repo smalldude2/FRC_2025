@@ -112,10 +112,10 @@ public class MotorKraken extends SubsystemBase {
     configs.Slot2.kV = 0.12; // Velocity feedforward
     configs.MotionMagic.MotionMagicCruiseVelocity = 120; // Max velocity (rotations per second)
     configs.MotionMagic.MotionMagicAcceleration = 200.0;
+    configs.MotorOutput.NeutralMode = NeutralModeValue.Brake;
     // Max acceleration (rotations per second squared) 2
     // Apply the configuration to the motor
-    configs.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-    motor.getConfigurator().apply(configs);
+    // motor.getConfigurator().apply(configs);
 
     // configs.Slot2.kS = 0.25; // Add 0.25 V output to overcome static friction
     // configs.Slot2.kV = 2; // A velocity target= of 1 rps results in 0.12 V output
@@ -154,7 +154,6 @@ public class MotorKraken extends SubsystemBase {
     configs.Slot2.kI = i; // Integral gain
     configs.Slot2.kD = d; // Derivative gain
     configs.Slot2.kV = v; // Velocity feedforward
-
     motor.getConfigurator().apply(configs);
   }
 

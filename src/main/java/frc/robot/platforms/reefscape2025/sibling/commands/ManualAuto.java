@@ -212,9 +212,9 @@ public class ManualAuto {
     for (AutoNode node : nodes) {
       List<PathData> paths =
           switch (node.side()) {
-            case Right -> PathfindingCommands.BLUE_CORAL_POSES_RIGHT;
+            case Right -> PathfindingCommands.BLUE_CORAL_POSES_RIGHT_L4;
             case Algae -> PathfindingCommands.BLUE_ALGAE_POSES;
-            case Left -> PathfindingCommands.BLUE_CORAL_POSES_LEFT;
+            case Left -> PathfindingCommands.BLUE_CORAL_POSES_LEFT_L4;
           };
 
       PathData drivePath = paths.get(node.position());

@@ -43,16 +43,27 @@ public class PathfindingCommands {
   // changed, was 0.07 to get closer
   public static final List<PathData> BLUE_ALGAE_POSES =
       buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
-  public static final List<PathData> BLUE_CORAL_POSES_RIGHT =
-      buildReefPositions(Meters.of(0.25), Inches.of(13.0 / 2.0));
-  public static final List<PathData> BLUE_CORAL_POSES_LEFT =
-      buildReefPositions(Meters.of(0.25), Inches.of(-13.0 / 2.0));
+
+  public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L4 =
+      buildReefPositions(Inches.of(0.0), Inches.of(6));
+  public static final List<PathData> BLUE_CORAL_POSES_LEFT_L4 =
+      buildReefPositions(Inches.of(0.0), Inches.of(-6));
+
+  public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L3 =
+      buildReefPositions(Inches.of(9.25), Meters.of(6));
+  public static final List<PathData> BLUE_CORAL_POSES_LEFT_L3 =
+      buildReefPositions(Inches.of(9.25), Meters.of(-6));
+
+  public static final List<PathData> BLUE_CORAL_POSES_L1 =
+      buildReefPositions(Inches.of(0), Inches.of(0));
+
   public static final List<PathData> BLUE_HUMAN_PLAYER_POSES =
       buildCoralChutePositions(Meters.of(-0.08), Meters.of(0.0), 12, 13);
   public static final List<PathData> BLUE_HUMAN_PLAYER_POSES_RIGHT =
       buildCoralChutePositions(Meters.of(-0.08), Meters.of(0.0), 12);
   public static final List<PathData> BLUE_HUMAN_PLAYER_POSES_LEFT =
       buildCoralChutePositions(Meters.of(-0.08), Meters.of(0.0), 13);
+
   public static final List<PathData> BLUE_PROCESSOR_POSES =
       buildAprilTagRelativePositions(Meters.of(.40), Meters.of(0), 16);
   public static final List<PathData> BLUE_BARGE_POSES =
@@ -71,14 +82,14 @@ public class PathfindingCommands {
 
     Logger.recordOutput(
         "AlignmentPaths/NearestCoralRight",
-        BLUE_CORAL_POSES_RIGHT.stream()
+        BLUE_CORAL_POSES_RIGHT_L4.stream()
             .flatMap(
                 (path) -> path.path().getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
             .toArray(Translation2d[]::new));
 
     Logger.recordOutput(
         "AlignmentPaths/NearestCoralLeft",
-        BLUE_CORAL_POSES_LEFT.stream()
+        BLUE_CORAL_POSES_LEFT_L4.stream()
             .flatMap(
                 (path) -> path.path().getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
             .toArray(Translation2d[]::new));
@@ -105,12 +116,24 @@ public class PathfindingCommands {
             .toArray(Translation2d[]::new));
   }
 
-  public static Command driveToNearestCoralRight(Drive drive) {
-    return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT).withName("driveToNearestCoralRight");
+  public static Command driveToNearestCoralRightL4(Drive drive) {
+    return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT_L4).withName("driveToNearestCoralRight");
   }
 
-  public static Command driveToNearestCoralLeft(Drive drive) {
-    return driveToNearest(drive, BLUE_CORAL_POSES_LEFT).withName("driveToNearestCoralLeft");
+  public static Command driveToNearestCoralLeftL4(Drive drive) {
+    return driveToNearest(drive, BLUE_CORAL_POSES_LEFT_L4).withName("driveToNearestCoralLeft");
+  }
+
+  public static Command driveToNearestCoralRightL3(Drive drive) {
+    return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT_L3).withName("driveToNearestCoralRight");
+  }
+
+  public static Command driveToNearestCoralLeftL3(Drive drive) {
+    return driveToNearest(drive, BLUE_CORAL_POSES_LEFT_L3).withName("driveToNearestCoralLeft");
+  }
+
+  public static Command driveToNearestL1(Drive drive) {
+    return driveToNearest(drive, BLUE_CORAL_POSES_L1).withName("driveToNearestCoralLeft");
   }
 
   public static Command driveToNearestAlgae(Drive drive) {

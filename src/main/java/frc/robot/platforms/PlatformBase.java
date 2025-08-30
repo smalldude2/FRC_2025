@@ -23,6 +23,8 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.littletonrobotics.urcl.URCL;
 
 public class PlatformBase extends LoggedRobot {
+  public static int count = 0;
+
   public PlatformBase() {
     super();
     logBuildInfo();
@@ -43,6 +45,7 @@ public class PlatformBase extends LoggedRobot {
 
   @Override
   public void robotPeriodic() {
+    count++;
     // Switch thread to high priority to improve loop timing
     Threads.setCurrentThreadPriority(true, 99);
 

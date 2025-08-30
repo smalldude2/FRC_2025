@@ -10,7 +10,8 @@ public class HomeElevatorAndEffectorCommand extends Command {
   private final SiblingElevator elevator;
   private final EndEffectorArm arm;
   private Command homingSequence;
-  private boolean finished = false;
+
+  // private boolean finished = false;
 
   public HomeElevatorAndEffectorCommand(SiblingElevator elevator, EndEffectorArm arm) {
     this.elevator = elevator;
@@ -25,7 +26,6 @@ public class HomeElevatorAndEffectorCommand extends Command {
   // This allows the end effector to be ready before the elevator starts homing
   @Override
   public void initialize() {
-    finished = false;
     // Create the homing sequence: start end effector homing immediately,
     // then wait 20 seconds before starting elevator homing
     homingSequence =
@@ -50,7 +50,6 @@ public class HomeElevatorAndEffectorCommand extends Command {
       homingSequence.cancel(); // Cancel the sequence if interrupted
     }
     SmartDashboard.putString("HomeCommandStatus", interrupted ? "Interrupted" : "Finished");
-    finished = true;
   }
 
   @Override

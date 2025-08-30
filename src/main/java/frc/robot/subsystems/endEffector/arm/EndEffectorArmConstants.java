@@ -9,7 +9,7 @@ public class EndEffectorArmConstants {
   public static final int limitSwitchPort = 1;
 
   // Gear Ratio
-  public static final int tiltGearRatio = 23;
+  public static final int tiltGearRatio = 115;
 
   // PID values
   public static final double tiltP = 3;

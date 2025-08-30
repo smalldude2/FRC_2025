@@ -93,7 +93,7 @@ public class Robot extends PlatformBase {
   private final SmartHID operatorController =
       new SmartHID("Operator Controller", Set.of("Generic USB Joystick"));
   private final SmartHID operatorOverrideController =
-      new SmartHID("Operator Override Controller", Set.of("GAMEPAD SJJX"));
+      new SmartHID("Operator Override Controller", Set.of("Controller (ZERO-Pi Fighting Board)"));
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -149,8 +149,7 @@ public class Robot extends PlatformBase {
     // Configure the button bindings
     UserInput.configureDriverButtonBindings(this, driveController);
     UserInput.configureOperatorButtonBindings(this, operatorController);
-    // UserInput.configureOperatorOverrideButtonBindings(this,
-    // operatorOverrideController);
+    UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
 
     DashboardCommands.registerDashboardCommands(this);
 

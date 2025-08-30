@@ -28,8 +28,6 @@ public class SiblingClimber extends SubsystemDM {
   private boolean direction = true; // true == etending false = retracting
   private int count = 0;
   private boolean ratchetLocked = false;
-  private final double lockedAngle = 40;
-  private final double unlockedAngle = 60;
   private final Servo servo = new Servo(8);
   private double servoAngle = 135;
 
@@ -95,7 +93,7 @@ public class SiblingClimber extends SubsystemDM {
     intakeMotor.setSpeed(0);
   }
 
-  public Command ExtendClimberCommand(double inputEncoderTargetPos) {
+  public Command ExtendClimberCommandBad(double inputEncoderTargetPos) {
     targetPos = inputEncoderTargetPos;
     direction = true;
     state = State.EXTENDING;
@@ -142,7 +140,11 @@ public class SiblingClimber extends SubsystemDM {
         });
   }
 
-  public Command RetractClimberCommand(double inputEncoderTargetPos) {
+  public Command ActivateIntake() {
+    return startEnd(this::intakeClimber, this::stopClimberIntake).withTimeout(1);
+  }
+
+  public Command RetractClimberCommandBad(double inputEncoderTargetPos) {
     targetPos = inputEncoderTargetPos;
     direction = false;
     state = State.RETRACTING;
@@ -151,8 +153,8 @@ public class SiblingClimber extends SubsystemDM {
     return run(() -> retractClimber()).until(() -> state == State.IDLE);
   }
 
-  public Command IntakeClimberCommand() {
-    // state = State.INTAKING;
+  public Command IntakeClimberCommandBad() {
+    state = State.INTAKING;
     // return run(() -> intakeClimber()).until(() -> state == State.IDLE);
     // return startEnd(this::intakeClimber, this::stopClimberIntake).until(() -> state ==
     // State.IDLE);

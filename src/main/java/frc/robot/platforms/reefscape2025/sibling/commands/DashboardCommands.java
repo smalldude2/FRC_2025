@@ -9,9 +9,10 @@ public class DashboardCommands {
     SmartDashboard.putData("Command Scheduler", CommandScheduler.getInstance());
 
     SmartDashboard.putData(
-        "Commands/Drive/NearestCoralRight", PathfindingCommands.driveToNearestCoralRight(rc.drive));
+        "Commands/Drive/NearestCoralRight",
+        PathfindingCommands.driveToNearestCoralRightL4(rc.drive));
     SmartDashboard.putData(
-        "Commands/Drive/NearestCoralLeft", PathfindingCommands.driveToNearestCoralLeft(rc.drive));
+        "Commands/Drive/NearestCoralLeft", PathfindingCommands.driveToNearestCoralLeftL4(rc.drive));
     SmartDashboard.putData(
         "Commands/Drive/NearestAlgae", PathfindingCommands.driveToNearestAlgae(rc.drive));
     SmartDashboard.putData(

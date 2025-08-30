@@ -17,7 +17,7 @@ public class SiblingReefscapeCommands {
   public static final int safeShoulder = 0;
   public static final int safeClimber = 70;
 
-  public static class Coral {
+  public static class CommandUtility {
     public static Command isElevatorSafe(SiblingElevator elevator) {
       return elevator.MoveToPositionCommand(safeElevator)
           .unless(() -> elevator.getPositionInInches() > safeElevator)
@@ -40,6 +40,10 @@ public class SiblingReefscapeCommands {
           .withName("safe ground");
     }
 
+    public static Command intakeAdjustmentCommand(SiblingElevator elevator, EndEffectorArm arm) {
+      return elevator.MoveToPositionCommand(8).andThen(arm.MoveToPositionCommandReverse(0));
+    }
+
     public static Command scoreAdjustmentCommand(
         EndEffectorArm arm,
         SiblingElevator elevator,
@@ -49,14 +53,16 @@ public class SiblingReefscapeCommands {
               isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)), isArmSafe(arm))
           .withName("ScoreAdjustment");
     }
+  }
 
+  public static class Coral {
     public static Command rotateShoulder(
         EndEffectorArm arm,
         Double angle,
         GroundIntake groundIntake,
         SiblingClimber climber,
         SiblingElevator elevator) {
-      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+      return CommandUtility.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
           .andThen(arm.MoveToPositionCommand(angle));
     }
 
@@ -66,7 +72,7 @@ public class SiblingReefscapeCommands {
         GroundIntake groundIntake,
         SiblingClimber climber,
         SiblingElevator elevator) {
-      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+      return CommandUtility.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
           .andThen(arm.MoveToPositionCommandReverse(angle));
     }
 
@@ -79,63 +85,44 @@ public class SiblingReefscapeCommands {
         EndEffectorArm arm,
         SiblingClimber climber,
         GroundIntake groundIntake) {
-      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
-          .andThen(elevator.MoveToPositionCommand(5))
-
-          // .andThen(arm.ScoreCoralCommand(35)))
+      return CommandUtility.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+          .andThen(elevator.MoveToPositionCommand(8))
+          .andThen(arm.MoveToPositionCommand(310))
           .withName("SibCoralLevelL1");
     }
 
-    public static Command positionCoralL2(
-        SiblingElevator elevator,
-        EndEffectorArm arm,
-        SiblingClimber climber,
-        GroundIntake groundIntake) {
-      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
-          .andThen(elevator.MoveToPositionCommand(7))
-
-          // .andThen(arm.ScoreCoralCommand(35)))
-          .withName("SibCoralLevelL2");
-    }
-
+    // Elevator is 0 inches and arm is 245 degrees
     public static Command positionCoralL3(
         SiblingElevator elevator,
         EndEffectorArm arm,
         SiblingClimber climber,
         GroundIntake groundIntake) {
-      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
-          .andThen(elevator.MoveToPositionCommand(9))
-
-          // .andThen(arm.ScoreCoralCommand(35)))
+      return Commands.sequence(
+              CommandUtility.scoreAdjustmentCommand(arm, elevator, climber, groundIntake),
+              (arm.MoveToPositionCommandReverse(100)),
+              // (elevator.MoveToPositionCommand(0)),
+              (arm.MoveToPositionCommandReverse(245)))
           .withName("SibCoralLevelL3");
     }
 
+    // L4 = Elevator 15 inches and arm is 225 degrees
     public static Command positionCoralL4(
         SiblingElevator elevator,
         EndEffectorArm arm,
         SiblingClimber climber,
         GroundIntake groundIntake) {
-      return scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+      return CommandUtility.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
           .andThen(elevator.MoveToPositionCommand(15))
-
-          // .andThen(arm.ScoreCoralCommand(20)))
+          .andThen(arm.MoveToPositionCommandReverse(225))
           .withName("SibCoralLevelL4");
     }
 
-    public static Command scoreCoralCommandLeft(EndEffectorIntake endEffectorIntake, Drive drive) {
-      return PathfindingCommands.driveToNearestCoralLeft(drive)
-          .andThen(endEffectorIntake.ReverseCommandCoral())
-          .withName("CoralScoreLeft");
+    public static Command IntakeCoralEndEffector(EndEffectorIntake endEffectorIntake) {
+      return endEffectorIntake.IntakeCommandCoral();
     }
 
-    public static Command scoreCoralCommandRight(EndEffectorIntake endEffectorIntake, Drive drive) {
-      return PathfindingCommands.driveToNearestCoralRight(drive)
-          .andThen(endEffectorIntake.ReverseCommandCoral())
-          .withName("CoralScoreRight");
-    }
-
-    public static Command intakeAdjustmentCommand(SiblingElevator elevator, EndEffectorArm arm) {
-      return elevator.MoveToPositionCommand(8).andThen(arm.MoveToPositionCommand(0));
+    public static Command ScoreCoralCommand(EndEffectorIntake endEffectorIntake) {
+      return endEffectorIntake.ReverseCommandCoral();
     }
 
     public static Command intakeCoral(
@@ -146,12 +133,29 @@ public class SiblingReefscapeCommands {
         EndEffectorIntake endEffector) {
 
       return Commands.sequence(
-              intakeAdjustmentCommand(elevator, arm)
+              CommandUtility.intakeAdjustmentCommand(elevator, arm)
                   .unless(() -> elevator.getPositionInInches() >= 8 && !arm.isNearHome()),
               groundIntake.IntakeCoralCommand().withDeadline(indexer.IndexCommand()),
               endEffector.IntakeCommandCoral().alongWith(elevator.MoveToPositionCommand(0)),
-              elevator.MoveToPositionCommand(14))
+              elevator.MoveToPositionCommand(8)) // was 14
           .withName("IntakeCoral");
+    }
+
+    // Drive commands to test the coral scoring + this is not final
+    public static Command driveToCoralL4(Drive drive, boolean goRight) {
+      return goRight
+          ? PathfindingCommands.driveToNearestCoralRightL4(drive)
+          : PathfindingCommands.driveToNearestCoralLeftL4(drive);
+    }
+
+    public static Command driveToCoralL3(Drive drive, boolean goRight) {
+      return goRight
+          ? PathfindingCommands.driveToNearestCoralRightL3(drive)
+          : PathfindingCommands.driveToNearestCoralLeftL3(drive);
+    }
+
+    public static Command drivetoCoralL1(Drive drive) {
+      return PathfindingCommands.driveToNearestL1(drive);
     }
   }
 
@@ -192,15 +196,34 @@ public class SiblingReefscapeCommands {
               intake.ReverseCommandAlgae())
           .withName("ScoreBarge");
     }
+
+    public static Command collectAlgaeL2(
+        SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
+      return Algae.collectAlgae(elevator, arm, intake, drive, 6);
+    }
+
+    public static Command collectAlgaeL3(
+        SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
+      return Algae.collectAlgae(elevator, arm, intake, drive, 8);
+    }
   }
 
-  public static Command collectAlgaeL2(
-      SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
-    return Algae.collectAlgae(elevator, arm, intake, drive, 6);
-  }
+  public static class ReefscapeDriveCommands {
+    // Drive commands to test the coral scoring + this is not final
+    public static Command driveToCoralL4(Drive drive, boolean goRight) {
+      return goRight
+          ? PathfindingCommands.driveToNearestCoralRightL4(drive)
+          : PathfindingCommands.driveToNearestCoralLeftL4(drive);
+    }
 
-  public static Command collectAlgaeL3(
-      SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
-    return Algae.collectAlgae(elevator, arm, intake, drive, 8);
+    public static Command driveToCoralL3(Drive drive, boolean goRight) {
+      return goRight
+          ? PathfindingCommands.driveToNearestCoralRightL3(drive)
+          : PathfindingCommands.driveToNearestCoralLeftL3(drive);
+    }
+
+    public static Command drivetoCoralL1(Drive drive) {
+      return PathfindingCommands.driveToNearestAlgae(drive);
+    }
   }
 }

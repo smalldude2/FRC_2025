@@ -1,14 +1,15 @@
 package frc.robot.subsystems.endEffector.arm;
 
+import static frc.robot.util.Log.logf;
+
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.platforms.PlatformBase;
 import frc.robot.subsystems.motors.MotorKraken;
-import frc.robot.util.Log;
 import frc.robot.util.SubsystemDM;
 import java.util.function.DoubleSupplier;
 
 public class EndEffectorArm extends SubsystemDM {
-  private final DoubleSupplier elevatorPosition;
 
   private MotorKraken effectorTiltMotor =
       new MotorKraken(
@@ -34,9 +35,6 @@ public class EndEffectorArm extends SubsystemDM {
         EndEffectorArmConstants.tiltI,
         EndEffectorArmConstants.tiltD,
         EndEffectorArmConstants.tiltV);
-
-    this.elevatorPosition = elevatorPosition;
-
     markHomeCoralEffector();
   }
 
@@ -54,13 +52,12 @@ public class EndEffectorArm extends SubsystemDM {
   }
 
   public boolean MoveToPosition(double degrees) {
-
     if (!nearTarget()) {
       state = State.Moving;
     }
-
-    double position = (degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
-    Log.logf("TargetPosition %.2f", position);
+    double reverseDegrees = 360.0 - degrees;
+    double position = -(reverseDegrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
+    logf("TargetPosition %.2f", position);
     effectorTiltMotor.setPositionMotionMagic(position);
     lastTargetPosition = position;
     return true;
@@ -68,13 +65,14 @@ public class EndEffectorArm extends SubsystemDM {
 
   public boolean MoveToPositionReverse(double degrees) {
 
+    // double reverseOffset = (180 - degrees) * 2;
+
     if (!nearTarget()) {
       state = State.Moving;
     }
-
-    double reverseDegrees = 360.0 - degrees;
-    double position = -(reverseDegrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
-    Log.logf("ReverseTargetPosition %.2f", position);
+    // double finalDegrees = degrees + reverseOffset;
+    double position = (degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
+    logf("ReverseTargetPosition %.2f", position);
     effectorTiltMotor.setPositionMotionMagic(position);
     lastTargetPosition = position;
     return true;
@@ -98,14 +96,16 @@ public class EndEffectorArm extends SubsystemDM {
 
   @Override
   public void periodic() {
-    // TODO: Use advantage kit
-    SmartDashboard.putNumber("EffTilt", getEndEffectorAngle());
-    SmartDashboard.putNumber("EffTiltTar", getEndEffectorTarget());
-    SmartDashboard.putString("EffState", state.toString());
-    // Log.logf(
-    // "Get position %.2f, Last target position %.2f\n",
-    // effectorTiltMotor.getPosition(), lastTargetPosition);
-
+    if (PlatformBase.count % 20 == 5) {
+      SmartDashboard.putNumber("EffTilt", getEndEffectorAngle());
+      SmartDashboard.putNumber("EffTiltTar", getEndEffectorTarget());
+      SmartDashboard.putString("EffState", state.toString());
+      if (state != State.Idle) {
+        logf(
+            "Get position %.2f, Last target position %.2f\n",
+            effectorTiltMotor.getPosition(), lastTargetPosition);
+      }
+    }
     if (state == State.Moving) {
       if (nearTarget()) {
         state = State.Idle;
@@ -127,8 +127,54 @@ public class EndEffectorArm extends SubsystemDM {
     return run(() -> MoveToPositionReverse(degrees)).until(() -> state == State.Idle);
   }
 
+  public Command MoveUp(double degrees) {
+    return runOnce(() -> MoveToPositionReverse(getEndEffectorAngle() + degrees))
+        .until(() -> state == State.Idle);
+  }
+
+  public Command MoveDown(double degrees) {
+    return runOnce(() -> MoveToPositionReverse(getEndEffectorAngle() - degrees))
+        .until(() -> state == State.Idle);
+  }
+
   public Command MarkHomeEndEffectorCommand() {
     return runOnce(() -> markHomeCoralEffector());
+  }
+
+  public class MoveArm extends Command {
+    double degrees;
+    boolean directionForward;
+
+    public MoveArm(double degrees, boolean directionForward) {
+      // Use addRequirements() here to declare subsystem dependencies.
+      this.degrees = degrees;
+      this.directionForward = directionForward;
+    }
+
+    // Called when the command is initially scheduled.
+    @Override
+    public void initialize() {
+      if (directionForward) {
+        MoveToPositionCommand(degrees);
+      } else {
+        MoveToPositionCommandReverse(degrees);
+      }
+    }
+
+    // Called every time the scheduler runs while the command is scheduled.
+    @Override
+    public void execute() {}
+
+    // Called once the command ends or is interrupted.
+    @Override
+    public void end(boolean interrupted) {
+      logf("Move ARM ended target:%.2d actual:%.2f", degrees, getEndEffectorAngle());
+    }
+
+    @Override
+    public boolean isFinished() {
+      return state == State.Idle;
+    }
   }
 
   public boolean isNearHome() {
