@@ -1,7 +1,5 @@
 package frc.robot.platforms.reefscape2025.sibling.commands;
 
-import java.util.function.BooleanSupplier;
-
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
@@ -64,11 +62,8 @@ public class SiblingReefscapeCommands {
     }
 
     public static Command extendClimber(SiblingClimber climber, double position) {
-         return climber.SetUnLock()
-                .andThen(new WaitCommand(0.1))
-                .andThen(climber.Extend(position));
+      return climber.SetUnLock().andThen(new WaitCommand(0.1)).andThen(climber.Extend(position));
     }
-
   }
 
   public static class Coral {
@@ -146,8 +141,7 @@ public class SiblingReefscapeCommands {
     }
 
     public static Command scoreCoralCommandLeft(EndEffectorIntake endEffectorIntake, Drive drive) {
-      return PathfindingCommands.driveToNearestCoralLeft(drive)
-          .withName("CoralScoreLeft");
+      return PathfindingCommands.driveToNearestCoralLeft(drive).withName("CoralScoreLeft");
     }
 
     public static Command scoreCoralCommandRight(EndEffectorIntake endEffectorIntake, Drive drive) {
@@ -175,19 +169,22 @@ public class SiblingReefscapeCommands {
               elevator.MoveToPositionCommand(14))
           .withName("IntakeCoral");
     }
-    
+
+    public static Command ejectCoralCommand(Indexer indexer, GroundIntake groundIntake) {
+      return indexer.ejectIndexCommand().alongWith(groundIntake.ejectCoralCommand());
+    }
 
     // public static Command scoreCoralL4(
-    //     Drive drive, 
-    //     SiblingClimber climber, 
-    //     SiblingElevator elevator, 
-    //     GroundIntake groundIntake, 
-    //     EndEffectorArm arm, 
+    //     Drive drive,
+    //     SiblingClimber climber,
+    //     SiblingElevator elevator,
+    //     GroundIntake groundIntake,
+    //     EndEffectorArm arm,
     //     EndEffectorIntake effectorIntake,
     //     BooleanSupplier whichSide) { //true is left, false is right
 
     //       return Commands.sequence(Commands.either(
-    //         scoreCoralCommandLeft(effectorIntake, drive), 
+    //         scoreCoralCommandLeft(effectorIntake, drive),
     //         scoreCoralCommandRight(effectorIntake, drive), whichSide)
 
     //       )

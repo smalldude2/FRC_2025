@@ -43,8 +43,7 @@ public class UserInput {
     // driveController.povDown().whileTrue(rc.siblingClimber.RetractClimberCommand1(0));
     driveController
         .povUp()
-        .whileTrue(
-            SiblingReefscapeCommands.CommandUtility.extendClimber(rc.siblingClimber, .25));
+        .whileTrue(SiblingReefscapeCommands.CommandUtility.extendClimber(rc.siblingClimber, .25));
     driveController.povDown().whileTrue(rc.siblingClimber.Retract(0));
   }
 
@@ -143,6 +142,9 @@ public class UserInput {
       Robot rc, SmartHID operatorOverrideController) {
 
     operatorOverrideController.button(2).onTrue(Increment());
+    operatorOverrideController
+        .button(8)
+        .whileTrue(SiblingReefscapeCommands.Coral.ejectCoralCommand(rc.indexer, rc.groundIntake));
 
     operatorOverrideController
         .povUp()
