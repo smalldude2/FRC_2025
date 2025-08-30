@@ -119,11 +119,11 @@ public class UserInput {
 
     operatorController
         .axisLessThan(0, -.8)
-        .whileTrue(SiblingReefscapeCommands.Coral.driveToCoralL4(rc.drive, true));
+        .whileTrue(SiblingReefscapeCommands.Coral.driveToCoralL3(rc.drive, true));
 
     operatorController
         .axisGreaterThan(0, .8)
-        .whileTrue(SiblingReefscapeCommands.Coral.driveToCoralL4(rc.drive, false));
+        .whileTrue(SiblingReefscapeCommands.Coral.driveToCoralL4(rc.drive, true));
   }
 
   public static void configureOperatorOverrideButtonBindings(
