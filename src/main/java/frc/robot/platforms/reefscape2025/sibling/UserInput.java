@@ -6,8 +6,8 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import frc.robot.platforms.reefscape2025.sibling.commands.CoralCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.DriveCommands;
-import frc.robot.platforms.reefscape2025.sibling.commands.SiblingReefscapeCommands;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 
@@ -58,7 +58,7 @@ public class UserInput {
     operatorController
         .button(3)
         .whileTrue(
-            SiblingReefscapeCommands.Coral.intakeCoral(
+            CoralCommands.intakeCoral(
                 rc.indexer,
                 rc.groundIntake,
                 rc.siblingElevator,
@@ -69,35 +69,32 @@ public class UserInput {
     operatorController
         .button(5)
         .whileTrue(
-            SiblingReefscapeCommands.Coral.positionCoralL3(
+            CoralCommands.positionCoralL3(
                 rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
     operatorController
         .button(6)
         .whileTrue(
-            SiblingReefscapeCommands.Coral.positionCoralL4(
+            CoralCommands.positionCoralL4(
                 rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
-    operatorController
-        .button(7)
-        .whileTrue(SiblingReefscapeCommands.ReefscapeDriveCommands.driveToCoralL3(rc.drive, false));
-    operatorController
-        .button(8)
-        .whileTrue(SiblingReefscapeCommands.ReefscapeDriveCommands.driveToCoralL4(rc.drive, false));
+
+    operatorController.button(7).whileTrue(CoralCommands.driveToCoralL3(rc.drive, false));
+    operatorController.button(8).whileTrue(CoralCommands.driveToCoralL4(rc.drive, false));
 
     operatorController
         .button(9)
         .whileTrue(
-            SiblingReefscapeCommands.Coral.rotateShoulderReverse(
+            CoralCommands.rotateShoulderReverse(
                 rc.endEffectorArm, 0, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
 
     operatorController
         .button(10)
         .whileTrue(
-            SiblingReefscapeCommands.Coral.rotateShoulderReverse(
+            CoralCommands.rotateShoulderReverse(
                 rc.endEffectorArm, 300, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
     operatorController
         .button(11)
         .whileTrue(
-            SiblingReefscapeCommands.Coral.rotateShoulderReverse(
+            CoralCommands.rotateShoulderReverse(
                 rc.endEffectorArm, 330, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
 
     // operatorController.button(9).whileTrue(PathfindingCommands.driveToNearestCoralRight(rc.drive));
@@ -111,19 +108,17 @@ public class UserInput {
 
     operatorController
         .axisLessThan(1, -.8)
-        .whileTrue(SiblingReefscapeCommands.Coral.IntakeCoralEndEffector(rc.endEffectorIntake));
+        .whileTrue(CoralCommands.IntakeCoralEndEffector(rc.endEffectorIntake));
 
     operatorController
         .axisGreaterThan(1, .8)
-        .whileTrue(SiblingReefscapeCommands.Coral.ScoreCoralCommand(rc.endEffectorIntake));
-
-    operatorController
-        .axisLessThan(0, -.8)
-        .whileTrue(SiblingReefscapeCommands.Coral.driveToCoralL3(rc.drive, true));
+        .whileTrue(CoralCommands.ScoreCoralCommand(rc.endEffectorIntake));
 
     operatorController
         .axisGreaterThan(0, .8)
-        .whileTrue(SiblingReefscapeCommands.Coral.driveToCoralL4(rc.drive, true));
+        .whileTrue(CoralCommands.driveToCoralL3(rc.drive, true));
+
+    operatorController.axisLessThan(0, -.8).whileTrue(CoralCommands.driveToCoralL4(rc.drive, true));
   }
 
   public static void configureOperatorOverrideButtonBindings(

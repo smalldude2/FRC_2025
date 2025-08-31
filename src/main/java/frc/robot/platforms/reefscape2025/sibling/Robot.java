@@ -17,11 +17,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.Constants;
 import frc.robot.platforms.PlatformBase;
-import frc.robot.platforms.reefscape2025.sibling.commands.AutonomousCommands;
-import frc.robot.platforms.reefscape2025.sibling.commands.DashboardCommands;
-import frc.robot.platforms.reefscape2025.sibling.commands.ManualAuto;
 import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands;
-import frc.robot.platforms.reefscape2025.sibling.commands.ReefScapeCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
 import frc.robot.subsystems.drive.Drive;
@@ -124,8 +120,6 @@ public class Robot extends PlatformBase {
     buildAssemblies();
 
     // Set up auto routines
-    AutonomousCommands.registerNamedCommands(
-        this.drive, this.elevator, this.endEffector, this.coralIntake);
     autoChooser =
         new LoggedDashboardChooser<>(
             "Auto Choices",
@@ -135,9 +129,6 @@ public class Robot extends PlatformBase {
     if (!Constants.loadPathPlannerPaths) {
       autoChooser.addDefaultOption("None", Commands.none());
     }
-
-    ManualAuto.generateManualAutos(
-        drive, elevator, endEffector, coralIntake, algaeIntake, autoChooser);
 
     // Set up development auto routines (mainly sysid)
     if (Constants.isDevelopmentBuild) {
@@ -150,8 +141,6 @@ public class Robot extends PlatformBase {
     UserInput.configureDriverButtonBindings(this, driveController);
     UserInput.configureOperatorButtonBindings(this, operatorController);
     UserInput.configureOperatorOverrideButtonBindings(this, operatorOverrideController);
-
-    DashboardCommands.registerDashboardCommands(this);
 
     PathfindingCommands.addPathsToTelemetry();
 
@@ -403,7 +392,6 @@ public class Robot extends PlatformBase {
   }
 
   public void scheduleHomingSequence() {
-    ReefScapeCommands.homeRobotForEnable(elevator, endEffector, climber).schedule();
     siblingElevator.BeginHome();
     endEffectorIntake.stopMoving();
     endEffectorArm.markHomeCoralEffector();

@@ -41,7 +41,9 @@ public class PathfindingCommands {
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
   // changed, was 0.07 to get closer
-  public static final List<PathData> BLUE_ALGAE_POSES =
+  public static final List<PathData> BLUE_ALGAE_POSES_L3 =
+      buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
+  public static final List<PathData> BLUE_ALGAE_POSES_L2 =
       buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L4 =
@@ -75,7 +77,14 @@ public class PathfindingCommands {
   public static void addPathsToTelemetry() {
     Logger.recordOutput(
         "AlignmentPaths/NearestAlgae",
-        BLUE_ALGAE_POSES.stream()
+        BLUE_ALGAE_POSES_L3.stream()
+            .flatMap(
+                (path) -> path.path().getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
+            .toArray(Translation2d[]::new));
+
+    Logger.recordOutput(
+        "AlignmentPaths/NearestAlgae",
+        BLUE_ALGAE_POSES_L2.stream()
             .flatMap(
                 (path) -> path.path().getWaypoints().stream().map((waypoint) -> waypoint.anchor()))
             .toArray(Translation2d[]::new));
@@ -136,8 +145,12 @@ public class PathfindingCommands {
     return driveToNearest(drive, BLUE_CORAL_POSES_L1).withName("driveToNearestCoralLeft");
   }
 
-  public static Command driveToNearestAlgae(Drive drive) {
-    return driveToNearest(drive, BLUE_ALGAE_POSES).withName("driveToNearestAlgae");
+  public static Command driveToNearestAlgaeL3(Drive drive) {
+    return driveToNearest(drive, BLUE_ALGAE_POSES_L3).withName("driveToNearestAlgae");
+  }
+
+  public static Command driveToNearestAlgaeL2(Drive drive) {
+    return driveToNearest(drive, BLUE_ALGAE_POSES_L2).withName("driveToNearestAlgae");
   }
 
   public static Command driveToNearestHumanPlayer(Drive drive) {
