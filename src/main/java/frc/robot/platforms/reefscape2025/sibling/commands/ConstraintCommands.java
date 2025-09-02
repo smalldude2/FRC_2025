@@ -49,4 +49,13 @@ public class ConstraintCommands {
             isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)), isArmSafe(arm))
         .withName("ScoreAdjustment");
   }
+
+  // Please adjust the groundintake position for testing!!
+  public static Command retractClimberCommand(
+    SiblingClimber siblingClimber, GroundIntake groundIntake, EndEffectorArm arm) {
+    return Commands.sequence(
+        groundIntake.AdjustForClimbCommand(0.2),
+        arm.MoveToPositionCommand(340),
+        siblingClimber.Retract(-0.05));
+  }
 }

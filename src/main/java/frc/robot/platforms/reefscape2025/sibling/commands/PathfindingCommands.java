@@ -37,7 +37,7 @@ public class PathfindingCommands {
       new PathConstraints(3.0, 4.0, 2 * Math.PI, 4 * Math.PI);
   public static final PathConstraints CONSTRAINTS_SLOW =
       new PathConstraints(1.0, 1.0, 2 * Math.PI, 4 * Math.PI);
-  private static final Distance LINEUP_DISTANCE = Centimeters.of(60);
+  private static final Distance LINEUP_DISTANCE = Centimeters.of(0);
   private static final Distance CHUTE_SPACING = Inches.of(8);
 
   // changed, was 0.07 to get closer
@@ -47,14 +47,14 @@ public class PathfindingCommands {
       buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L4 =
-      buildReefPositions(Inches.of(0.0), Inches.of(6));
+      buildReefPositions(Inches.of(0.0), Inches.of(3.5));
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L4 =
-      buildReefPositions(Inches.of(0.0), Inches.of(-6));
+      buildReefPositions(Inches.of(0.0), Inches.of(-3.5));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L3 =
-      buildReefPositions(Inches.of(9.25), Meters.of(6));
+      buildReefPositions(Inches.of(9.25), Meters.of(3.5));
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L3 =
-      buildReefPositions(Inches.of(9.25), Meters.of(-6));
+      buildReefPositions(Inches.of(9.25), Meters.of(-3.5));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L2 =
       buildReefPositions(Inches.of(9.25), Meters.of(0)); // needs correct offsets
@@ -383,8 +383,8 @@ public class PathfindingCommands {
     endPoint =
         new Pose2d(endPoint.getTranslation(), endPoint.getRotation().rotateBy(Rotation2d.k180deg));
 
-    Pose2d startPoint =
-        endPoint.transformBy(new Transform2d(-LINEUP_DISTANCE.in(Meters), 0.0, Rotation2d.kZero));
+    Pose2d startPoint = endPoint; // .transformBy(new Transform2d(-LINEUP_DISTANCE.in(Meters), 0.0,
+    // Rotation2d.kZero));
 
     PathPlannerPath path =
         new PathPlannerPath(

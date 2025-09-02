@@ -16,16 +16,19 @@ public class GroundIntake extends SubsystemDM {
       new MotorFlex(getName(), GroundIntakeConstants.DRIVE_MOTOR_CANID, -2, null, true);
 
   public GroundIntake() {
-    tiltMotor.setMaxMotionPositionParameters(100, 100, 0.1);
+    tiltMotor.setMaxMotionPositionParameters(20, 20, 0.1);
     tiltMotor.setBrakeMode(true);
     driveMotor.setBrakeMode(true);
   }
+
+  public double tiltTargetPosition = 0.0;
 
   public enum State {
     HOMING,
     RETRACTING,
     EXTENDING,
-    IDLE
+    IDLE,
+    CLIMB_ADJUST
   }
 
   // Basic Motor Methods
@@ -100,6 +103,13 @@ public class GroundIntake extends SubsystemDM {
         return;
       }
 
+    } else if (state == State.CLIMB_ADJUST) {
+      if (Math.abs(tiltMotor.getPos() - tiltTargetPosition) <= 0.01) {
+        stopTilt();
+        state = State.IDLE;
+      }
+      return;
+
     } else if (state == State.IDLE) {
       return;
     }
@@ -120,13 +130,18 @@ public class GroundIntake extends SubsystemDM {
   public void retractGroundIntake() {
     if (!isReverseLimitSwitchTriggered()) {
       tiltMotor.setBrakeMode(true);
-      tiltMotor.setMagicPositon(0);
-      state = State.RETRACTING;
+      tiltMotor.setMagicPosition(0);
     }
+  }
+
+  public void adjustGroundIntake(double position) {
+    tiltTargetPosition = position;
+    tiltMotor.setMagicPosition(position);
   }
 
   // All ground intake commands
   public Command IntakeCoralCommand() {
+    state = State.RETRACTING;
     return startEnd(this::intake, this::stopIntake);
   }
 
@@ -138,5 +153,10 @@ public class GroundIntake extends SubsystemDM {
   public Command ExtendIntakeCommand() {
     state = State.EXTENDING;
     return run(() -> extendGroundIntake()).until(() -> state == State.IDLE);
+  }
+
+  public Command AdjustForClimbCommand(double inputPosition) {
+    state = State.CLIMB_ADJUST;
+    return run(() -> adjustGroundIntake(inputPosition)).until(() -> state == State.IDLE);
   }
 }

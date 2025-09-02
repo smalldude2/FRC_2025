@@ -145,7 +145,7 @@ public class DriveConstants {
   // todo: Change the mass
   public static final Mass robotMassKg = Pounds.of(135);
   // todo: Change the moment of inertia
-  public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(7.0);
+  public static final MomentOfInertia robotMOI = KilogramSquareMeters.of(9.0);
   public static final double wheelCOF = 1.2;
   public static final RobotConfig ppConfig =
       new RobotConfig(

@@ -9,29 +9,26 @@ import frc.robot.subsystems.siblingElevator.SiblingElevator;
 
 public class AlgaeCommands {
   private static Command collectAlgae(
-      SiblingElevator elevator,
-      EndEffectorArm arm,
-      EndEffectorIntake intake,
-      Drive drive,
-      double elevatorHeight) {
+    SiblingElevator elevator,
+    EndEffectorArm arm,
+    EndEffectorIntake intake,
+    Drive drive,
+    double elevatorHeight) {
 
-    // TODO: Maybe make it so that if either the lvl 2 or 3 algae collection fails
-    // it runs again?
+  // TODO: Maybe make it so that if either the lvl 2 or 3 algae collection fails
+  // it runs again?
 
-    return Commands.sequence(
-        // Make sure assemblies are homed
-        arm.MoveToPositionCommand(0.0)
-            .andThen(elevator.MoveToPositionCommand(0.0))
-            .onlyIf(() -> !elevator.isNearHome() || !arm.isNearHome()),
-        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L3)
-            .alongWith(
-                elevator.MoveToPositionCommand(elevatorHeight) // elevator goes to lvl 3 reef
-                    .andThen(arm.MoveToPositionCommand(90))), // angle of arm to collect algae
-        PathfindingCommands.driveToEndOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L3),
-        intake.IntakeAlgaeCommand(), // intake algae
-        arm.MoveToPositionCommand(225) // rotate arm over ground intake to hold algae
-            .alongWith(elevator.MoveToPositionCommand(0.0))); // zeros elevator
-  }
+  return Commands.sequence(
+      // Make sure assemblies are homed
+      PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L3)
+          .alongWith(
+              elevator.MoveToPositionCommand(elevatorHeight) // elevator goes to lvl 3 reef
+                  .andThen(arm.MoveToPositionCommand(280))), // angle of arm to collect algae
+      PathfindingCommands.driveToEndOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L3));
+  // intake.IntakeAlgaeCommand(), // intake algae
+  // arm.MoveToPositionCommand(225) // rotate arm over ground intake to hold algae
+  //     .alongWith(elevator.MoveToPositionCommand(0.0))); // zeros elevator
+}
 
   public static Command scoreBarge(
       SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
