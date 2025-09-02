@@ -56,6 +56,11 @@ public class PathfindingCommands {
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L3 =
       buildReefPositions(Inches.of(9.25), Meters.of(-6));
 
+  public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L2 =
+      buildReefPositions(Inches.of(9.25), Meters.of(0)); // needs correct offsets
+  public static final List<PathData> BLUE_CORAL_POSES_LEFT_L2 =
+      buildReefPositions(Inches.of(9.25), Meters.of(0)); // needs correct offsets
+
   public static final List<PathData> BLUE_CORAL_POSES_L1 =
       buildReefPositions(Inches.of(0), Inches.of(0));
 
@@ -139,6 +144,14 @@ public class PathfindingCommands {
 
   public static Command driveToNearestCoralLeftL3(Drive drive) {
     return driveToNearest(drive, BLUE_CORAL_POSES_LEFT_L3).withName("driveToNearestCoralLeft");
+  }
+
+  public static Command driveToNearestCoralRightL2(Drive drive) {
+    return driveToNearest(drive, BLUE_CORAL_POSES_RIGHT_L2).withName("driveToNearestCoralRight");
+  }
+
+  public static Command driveToNearestCoralLeftL2(Drive drive) {
+    return driveToNearest(drive, BLUE_CORAL_POSES_LEFT_L2).withName("driveToNearestCoralLeft");
   }
 
   public static Command driveToNearestL1(Drive drive) {
