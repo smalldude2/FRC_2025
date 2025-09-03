@@ -93,14 +93,18 @@ public class SiblingClimber extends SubsystemDM {
     intakeMotor.setSpeed(0);
   }
 
-  public Command ExtendClimberCommandBad(double inputEncoderTargetPos) {
-    targetPos = inputEncoderTargetPos;
-    direction = true;
-    state = State.EXTENDING;
-    logf("***extend");
-    // return run(() -> extendClimber()).until(() -> true);
-    return run(() -> extendClimber()).until(() -> state == State.IDLE);
+  public double getAbsoluteEncoderPosition() {
+    return tiltEncoder.getAbsolutePosition().getValueAsDouble();
   }
+
+  // public Command ExtendClimberCommandBad(double inputEncoderTargetPos) {
+  //   targetPos = inputEncoderTargetPos;
+  //   direction = true;
+  //   state = State.EXTENDING;
+  //   logf("***extend");
+  //   // return run(() -> extendClimber()).until(() -> true);
+  //   return run(() -> extendClimber()).until(() -> state == State.IDLE);
+  // }
 
   public Command Retract(double inputEncoderTargetPos) {
     return new InstantCommand(

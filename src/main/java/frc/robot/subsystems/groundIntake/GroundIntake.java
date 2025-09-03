@@ -33,6 +33,10 @@ public class GroundIntake extends SubsystemDM {
     driveMotor.setSpeed(GroundIntakeConstants.INTAKE_POWER);
   }
 
+  public void eject() {
+    driveMotor.setSpeed(GroundIntakeConstants.EJECT_POWER);
+  }
+
   public void stopIntake() {
     driveMotor.setSpeed(0);
   }
@@ -63,10 +67,10 @@ public class GroundIntake extends SubsystemDM {
 
   @Override
   public void periodic() {
-    SmartDashboard.putString("Inst", state.toString());
-    SmartDashboard.putNumber("Inenc", tiltMotor.getPos());
-    SmartDashboard.putBoolean("Forward", tiltMotor.getForwardLimitSwitch());
-    SmartDashboard.putBoolean("Backward", tiltMotor.getReverseLimitSwitch());
+    SmartDashboard.putString("GIState", state.toString());
+    SmartDashboard.putNumber("GIPosition", tiltMotor.getPos());
+    SmartDashboard.putBoolean("GIForward", tiltMotor.getForwardLimitSwitch());
+    SmartDashboard.putBoolean("GIBackward", tiltMotor.getReverseLimitSwitch());
 
     if (state == State.HOMING) {
       if (isReverseLimitSwitchTriggered()) {
@@ -138,5 +142,9 @@ public class GroundIntake extends SubsystemDM {
   public Command ExtendIntakeCommand() {
     state = State.EXTENDING;
     return run(() -> extendGroundIntake()).until(() -> state == State.IDLE);
+  }
+
+  public Command ejectCoralCommand() {
+    return startEnd(this::eject, this::stopIntake).withTimeout(5);
   }
 }

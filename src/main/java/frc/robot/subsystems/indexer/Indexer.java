@@ -22,6 +22,10 @@ public class Indexer extends SubsystemDM {
     indexMotor.setSpeed(IndexerConstants.IndexPower);
   }
 
+  private void ejectIndex() {
+    indexMotor.setSpeed(IndexerConstants.EjectIndexPower);
+  }
+
   private void slowIndex() {
     indexMotor.setSpeed(IndexerConstants.SlowIndexPower);
   }
@@ -42,8 +46,8 @@ public class Indexer extends SubsystemDM {
   @Override
   public void periodic() {
     presenceSensor.updateInputs();
-    SmartDashboard.putString("Volt", presenceSensor.coralPresenceSensorVoltage.toString());
-    SmartDashboard.putBoolean("CPres", presenceSensor.coralPresent);
+    SmartDashboard.putString("IndexVolt", presenceSensor.coralPresenceSensorVoltage.toString());
+    SmartDashboard.putBoolean("CoralPres", presenceSensor.coralPresent);
   }
 
   public Command IndexCommand() {
@@ -52,5 +56,9 @@ public class Indexer extends SubsystemDM {
             Commands.waitUntil(() -> presenceSensor.coralPresent)
                 .andThen(Commands.runOnce(this::slowIndex))
                 .andThen(Commands.waitSeconds(0.5)));
+  }
+
+  public Command ejectIndexCommand() {
+    return Commands.startEnd(this::ejectIndex, this::stopIndex).withTimeout(5);
   }
 }

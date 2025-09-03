@@ -10,6 +10,7 @@ import edu.wpi.first.units.measure.Voltage;
 
 public class IndexerConstants {
   public static final double IndexPower = -0.55;
+  public static final double EjectIndexPower = .55;
   public static final double EjectPower = 0.55;
 
   public static final double SlowIndexPower = -0.25;
