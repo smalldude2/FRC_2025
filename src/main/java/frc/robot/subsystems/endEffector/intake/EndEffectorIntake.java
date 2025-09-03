@@ -28,7 +28,7 @@ public class EndEffectorIntake extends SubsystemDM {
 
   public EndEffectorIntake() {
     effectorIntakeMotor.setBrakeMode(true);
-    effectorIntakeMotor.setCurrentLimit(EndEffectorIntakeConstants.MAX_CURRENT_CORAL);
+    effectorIntakeMotor.setCurrentLimit(EndEffectorIntakeConstants.MAX_CURRENT_ALGAE);
   }
 
   public void startIntakingCoral() {

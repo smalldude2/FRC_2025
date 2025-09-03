@@ -60,4 +60,12 @@ public class ConstraintCommands {
   public static Command extendClimber(SiblingClimber climber, double position) {
       return climber.SetUnLock().andThen(new WaitCommand(0.1)).andThen(climber.Extend(position));
   }
+  // Please adjust the groundintake position for testing!!
+  public static Command retractClimberCommand(
+    SiblingClimber siblingClimber, GroundIntake groundIntake, EndEffectorArm arm) {
+    return Commands.sequence(
+        groundIntake.AdjustForClimbCommand(0.2),
+        arm.MoveToPositionCommand(340),
+        siblingClimber.Retract(-0.05));
+  }
 }

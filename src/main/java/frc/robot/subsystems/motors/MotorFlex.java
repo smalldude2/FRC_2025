@@ -318,7 +318,7 @@ public class MotorFlex extends SubsystemBase {
         .setReference(velocity, SparkFlex.ControlType.kVelocity, ClosedLoopSlot.kSlot1);
   }
 
-  public void setMagicPositon(double position) {
+  public void setMagicPosition(double position) {
     // motor.getClosedLoopController().setReference(position,
     // ControlType.kMAXMotionPositionControl, ClosedLoopSlot.kSlot3);
     motor
@@ -469,7 +469,7 @@ public class MotorFlex extends SubsystemBase {
       case POSMAGIC:
         value = controller.getHID().getPOV() / 5.0;
         if (value >= 0) {
-          setMagicPositon(value);
+          setMagicPosition(value);
           setP = value;
           Log.logf("Flex set positon Magic Motion:%.2f\n", value);
         }

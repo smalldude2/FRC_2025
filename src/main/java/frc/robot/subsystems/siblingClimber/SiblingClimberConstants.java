@@ -10,8 +10,8 @@ public class SiblingClimberConstants {
   public static final double INTAKE_POWER = 0.3;
   public static final double EJECT_POWER = -0.3;
 
-  public static final double TILT_BACK = -0.1;
-  public static final double TILT_FORWARD = 0.1;
+  public static final double TILT_BACK = -0.3;
+  public static final double TILT_FORWARD = 0.3;
 
   // Current limits
   public static final Current MAX_CURRENT = Amp.of(30.0);

@@ -28,7 +28,7 @@ public class EndEffectorArm extends SubsystemDM {
   private double lastTargetPosition = 0.0;
 
   public EndEffectorArm(DoubleSupplier elevatorPosition) {
-    effectorTiltMotor.setMotionMagicParameters(20, 20);
+    effectorTiltMotor.setMotionMagicParameters(100, 70);
     // effectorTiltMotor.setBrakeMode(true);
     effectorTiltMotor.setMotorPID(
         EndEffectorArmConstants.tiltP,
