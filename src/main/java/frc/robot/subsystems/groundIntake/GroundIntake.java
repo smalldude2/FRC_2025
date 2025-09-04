@@ -162,6 +162,7 @@ public class GroundIntake extends SubsystemDM {
   public Command ejectCoralCommand() {
     return startEnd(this::eject, this::stopIntake).withTimeout(5);
   }
+
   public Command AdjustForClimbCommand(double inputPosition) {
     state = State.CLIMB_ADJUST;
     return run(() -> adjustGroundIntake(inputPosition)).until(() -> state == State.IDLE);

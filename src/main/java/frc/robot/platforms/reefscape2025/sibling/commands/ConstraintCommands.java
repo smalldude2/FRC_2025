@@ -53,16 +53,19 @@ public class ConstraintCommands {
       SiblingClimber climber,
       GroundIntake groundIntake) {
     return Commands.sequence(
-            isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)), isArmSafe(arm), isClimberSafe(climber))
+            isGroundSafe(groundIntake).alongWith(isElevatorSafe(elevator)),
+            isArmSafe(arm),
+            isClimberSafe(climber))
         .withName("ScoreAdjustment");
   }
 
   public static Command extendClimber(SiblingClimber climber, double position) {
-      return climber.SetUnLock().andThen(new WaitCommand(0.1)).andThen(climber.Extend(position));
+    return climber.SetUnLock().andThen(new WaitCommand(0.1)).andThen(climber.Extend(position));
   }
+
   // Please adjust the groundintake position for testing!!
   public static Command retractClimberCommand(
-    SiblingClimber siblingClimber, GroundIntake groundIntake, EndEffectorArm arm) {
+      SiblingClimber siblingClimber, GroundIntake groundIntake, EndEffectorArm arm) {
     return Commands.sequence(
         groundIntake.AdjustForClimbCommand(0.2),
         arm.MoveToPositionCommand(340),

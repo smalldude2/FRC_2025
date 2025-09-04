@@ -1,10 +1,7 @@
 package frc.robot.platforms.reefscape2025.sibling.commands;
 
-import java.util.function.BooleanSupplier;
-
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.endEffector.arm.EndEffectorArm;
 import frc.robot.subsystems.endEffector.intake.EndEffectorIntake;
@@ -105,7 +102,7 @@ public class CoralCommands {
             elevator.MoveToPositionCommand(8)) // was 14
         .withName("IntakeCoral");
   }
-  
+
   public static Command setCoralLeft() {
     return Commands.runOnce(() -> setLeftOrRight(true));
   }
@@ -124,13 +121,13 @@ public class CoralCommands {
         ? PathfindingCommands.driveToNearestCoralLeftL2(drive)
         : PathfindingCommands.driveToNearestCoralRightL2(drive);
   }
-  
+
   public static Command driveToCoralL3(Drive drive) {
     return driveCoralLeft
         ? PathfindingCommands.driveToNearestCoralRightL3(drive)
         : PathfindingCommands.driveToNearestCoralLeftL3(drive);
   }
-  
+
   public static Command driveToCoralL4(Drive drive) {
     return driveCoralLeft
         ? PathfindingCommands.driveToNearestCoralRightL4(drive)
@@ -143,13 +140,12 @@ public class CoralCommands {
       EndEffectorArm arm,
       EndEffectorIntake endEffector,
       SiblingClimber climber,
-      GroundIntake groundIntake
-  ) {
+      GroundIntake groundIntake) {
     return Commands.sequence(
-      driveToCoralL1(drive)
-      .alongWith(ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)),
-      positionCoralL1(elevator, arm, climber, groundIntake)
-    );
+        driveToCoralL1(drive)
+            .alongWith(
+                ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)),
+        positionCoralL1(elevator, arm, climber, groundIntake));
   }
 
   public static Command scoreCoralL3(
@@ -158,14 +154,13 @@ public class CoralCommands {
       EndEffectorArm arm,
       EndEffectorIntake endEffector,
       SiblingClimber climber,
-      GroundIntake groundIntake
-      
-  ) {
+      GroundIntake groundIntake) {
+
     return Commands.sequence(
-      driveToCoralL3(drive)
-      .alongWith(ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)),
-      positionCoralL3(elevator, arm, climber, groundIntake)
-    );
+        driveToCoralL3(drive)
+            .alongWith(
+                ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)),
+        positionCoralL3(elevator, arm, climber, groundIntake));
   }
 
   public static Command scoreCoralL4(
@@ -174,12 +169,11 @@ public class CoralCommands {
       EndEffectorArm arm,
       EndEffectorIntake endEffector,
       SiblingClimber climber,
-      GroundIntake groundIntake
-  ) {
+      GroundIntake groundIntake) {
     return Commands.sequence(
-      driveToCoralL4(drive)
-      .alongWith(ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)),
-      positionCoralL4(elevator, arm, climber, groundIntake)
-    );
+        driveToCoralL4(drive)
+            .alongWith(
+                ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)),
+        positionCoralL4(elevator, arm, climber, groundIntake));
   }
 }

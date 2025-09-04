@@ -9,58 +9,36 @@ import frc.robot.subsystems.siblingElevator.SiblingElevator;
 
 public class AlgaeCommands {
   private static Command collectAlgae(
-    SiblingElevator elevator,
-    EndEffectorArm arm,
-    EndEffectorIntake intake,
-    Drive drive,
-    double elevatorHeight) {
+      SiblingElevator elevator,
+      EndEffectorArm arm,
+      EndEffectorIntake intake,
+      Drive drive,
+      double elevatorHeight) {
 
-  // TODO: Maybe make it so that if either the lvl 2 or 3 algae collection fails
-  // it runs again?
-
-  return Commands.sequence(
-      // Make sure assemblies are homed
-      PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L3)
-          .alongWith(
-              elevator.MoveToPositionCommand(elevatorHeight) // elevator goes to lvl 3 reef
-                  .andThen(arm.MoveToPositionCommand(280))), // angle of arm to collect algae
-      PathfindingCommands.driveToEndOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L3));
-  // intake.IntakeAlgaeCommand(), // intake algae
-  // arm.MoveToPositionCommand(225) // rotate arm over ground intake to hold algae
-  //     .alongWith(elevator.MoveToPositionCommand(0.0))); // zeros elevator
-}
+    return Commands.sequence(
+        // Make sure assemblies are homed
+        elevator.MoveToPositionCommand(elevatorHeight), // elevator goes to lvl 3 reef
+        (arm.MoveToPositionCommand(280)), // angle of arm to collect algae
+        PathfindingCommands.driveToNearestAlgaeL2(drive)); // drive to nearest algae
+  }
 
   public static Command scoreBarge(
       SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
 
     return Commands.sequence(
-            PathfindingCommands.driveToNearestBarge(drive)
-                .alongWith(
-                    elevator.MoveToPositionCommand(15).andThen(arm.MoveToPositionCommand(30))),
-            intake.ReverseCommandAlgae())
-        .withName("ScoreBarge");
+        // PathfindingCommands.driveToNearestBarge(drive)
+        arm.MoveToPositionCommand(190)
+            .alongWith(elevator.MoveToPositionCommand(22)) // move arm to barge position
+            .withName("ScoreBarge"));
   }
 
   public static Command collectAlgaeL2(
       SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
-    return collectAlgae(elevator, arm, intake, drive, 6);
+    return collectAlgae(elevator, arm, intake, drive, 8);
   }
 
   public static Command collectAlgaeL3(
       SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
     return collectAlgae(elevator, arm, intake, drive, 8);
-  }
-
-  // Drive commands for algae pickup and barge scoring
-  public static Command driveToNearestAlgaeL2(Drive drive) {
-    return PathfindingCommands.driveToNearestAlgaeL2(drive);
-  }
-
-  public static Command driveToNearestAlgaeL3(Drive drive) {
-    return PathfindingCommands.driveToNearestAlgaeL3(drive);
-  }
-
-  public static Command driveToNearestBarge(Drive drive) {
-    return PathfindingCommands.driveToNearestBarge(drive);
   }
 }
