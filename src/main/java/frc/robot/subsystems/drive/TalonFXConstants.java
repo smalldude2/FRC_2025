@@ -18,7 +18,8 @@ import edu.wpi.first.units.measure.*;
 public class TalonFXConstants {
   // Both sets of gains need to be tuned to your individual robot.
 
-  // The steer motor uses any SwerveModule.SteerRequestType control request with the
+  // The steer motor uses any SwerveModule.SteerRequestType control request with
+  // the
   // output type specified by SwerveModuleConstants.SteerMotorClosedLoopOutput
   public static final Slot0Configs steerGains =
       new Slot0Configs()
@@ -31,6 +32,9 @@ public class TalonFXConstants {
           .withStaticFeedforwardSign(StaticFeedforwardSignValue.UseClosedLoopSign);
   // When using closed-loop control, the drive motor uses the control
   // output type specified by SwerveModuleConstants.DriveMotorClosedLoopOutput
+
+  // TODO Code for setting P values
+  // old Slot0Configs().withKP(0.1).withKI(0).withKD(0).withKS(0).withKV(0.124);
   public static final Slot0Configs driveGains =
       new Slot0Configs()
           .withKP(0.0)
@@ -44,7 +48,6 @@ public class TalonFXConstants {
   // The closed-loop output type to use for the drive motors;
   // This affects the PID/FF gains for the drive motors
   public static final ClosedLoopOutputType kDriveClosedLoopOutput = ClosedLoopOutputType.Voltage;
-
   // The type of motor used for the drive motor
   public static final DriveMotorArrangement kDriveMotorType =
       DriveMotorArrangement.TalonFX_Integrated;
@@ -60,14 +63,17 @@ public class TalonFXConstants {
   // This needs to be tuned to your individual robot
   public static final Current kSlipCurrent = Amps.of(120.0);
 
-  // Initial configs for the drive and steer motors and the azimuth encoder; these cannot be null.
-  // Some configs will be overwritten; check the `with*InitialConfigs()` API documentation.
+  // Initial configs for the drive and steer motors and the azimuth encoder; these
+  // cannot be null.
+  // Some configs will be overwritten; check the `with*InitialConfigs()` API
+  // documentation.
   public static final TalonFXConfiguration driveInitialConfigs = new TalonFXConfiguration();
   public static final TalonFXConfiguration steerInitialConfigs =
       new TalonFXConfiguration()
           .withCurrentLimits(
               new CurrentLimitsConfigs()
-                  // Swerve azimuth does not require much torque output, so we can set a relatively
+                  // Swerve azimuth does not require much torque output, so we can set a
+                  // relatively
                   // low
                   // stator current limit to help avoid brownouts without impacting performance.
                   .withStatorCurrentLimit(Amps.of(60))
@@ -82,10 +88,11 @@ public class TalonFXConstants {
 
   // Theoretical free speed (m/s) at 12 V applied output;
   // This needs to be tuned to your individual robot
-  public static final LinearVelocity kSpeedAt12Volts = MetersPerSecond.of(12); // WAS 4.73
+  public static final LinearVelocity kSpeedAt12Volts = MetersPerSecond.of(4.4);
 
   // Every 1 rotation of the azimuth results in kCoupleRatio drive motor turns;
   // This may need to be tuned to your individual robot
+  // TODO KAG understand Couple Ratio
   public static final double kCoupleRatio = 3.5714285714285716;
 
   public static final double kDriveGearRatio = 6.746031746031747;

@@ -18,7 +18,7 @@ import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
-import static frc.robot.subsystems.drive.DriveConstants.angularSpeedLimitFraction;
+import static frc.robot.subsystems.drive.DriveConstants.angularSpeedLimitMultiplier;
 import static frc.robot.subsystems.drive.DriveConstants.driveBaseRadius;
 import static frc.robot.subsystems.drive.DriveConstants.maxSpeedMetersPerSec;
 import static frc.robot.subsystems.drive.DriveConstants.maxSwerveRotationRate;
@@ -355,7 +355,7 @@ public class Drive extends SubsystemDM {
 
     // Send setpoints to modules
     for (int i = 0; i < 4; i++) {
-      modules[i].runSetpoint(setpointStates[i]);
+      modules[i].runSetpoint(setpointStates[i], i);
     }
 
     // Log optimized setpoints (runSetpoint mutates each state)
@@ -512,7 +512,7 @@ public class Drive extends SubsystemDM {
     return RadiansPerSecond.of(
         maxSpeedMetersPerSec.in(MetersPerSecond)
             / driveBaseRadius.in(Meters)
-            * angularSpeedLimitFraction);
+            * angularSpeedLimitMultiplier);
   }
 
   // Set up SysId routines

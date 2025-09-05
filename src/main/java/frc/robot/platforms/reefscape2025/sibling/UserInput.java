@@ -151,7 +151,7 @@ public class UserInput {
 
     // Climber Commands for new controller
     operatorOverrideController.button(6).whileTrue(rc.siblingClimber.Extend(.25));
-    operatorOverrideController.button(5).whileTrue(rc.siblingClimber.Retract(0));
+    operatorOverrideController.button(5).whileTrue(rc.siblingClimber.Retract(-0.05));
     operatorOverrideController.button(7).whileTrue(rc.siblingClimber.ActivateIntake());
 
     operatorOverrideController.povUp().whileTrue(rc.siblingElevator.MoveUp(1));

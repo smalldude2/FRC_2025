@@ -1,0 +1,1017 @@
+20:01:35-927 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:35-928 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:35-929 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:35-931 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:35-932 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-029 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-030 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-031 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-033 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-034 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-131 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-132 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-133 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-135 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-136 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-235 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-236 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-237 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-238 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-239 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-334 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-335 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-337 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-338 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-339 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-436 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-437 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-439 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-440 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-441 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Loop time of 0.02s overrun
+Warning at edu.wpi.first.wpilibj.IterativeRobotBase.printLoopOverrunMessage(IterativeRobotBase.java:436): Loop time of 0.02s overrun
+teleopPeriodic(): 0.000093s
+SmartDashboard.updateValues(): 0.002987s
+robotPeriodic(): 0.017845s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000018s
+Warning at edu.wpi.first.wpilibj.Tracer.lambda$printEpochs$0(Tracer.java:62): teleopPeriodic(): 0.000093s
+SmartDashboard.updateValues(): 0.002987s
+robotPeriodic(): 0.017845s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000018s
+20:01:36-548 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-549 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-551 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-552 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-553 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+20:01:36-649 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-650 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-651 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-653 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-654 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-749 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-751 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-752 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-753 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-754 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-851 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-852 ID:0 Req:-584.65 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-854 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-855 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-856 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:36-951 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:36-952 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:36-954 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:36-955 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:36-956 ID:3 Req:511.02 Act:4.68 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-051 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-052 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-053 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-055 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-056 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-151 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-152 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-154 ID:1 Req:584.64 Act:4.80 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-155 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-156 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-251 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-252 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-254 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-255 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-256 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-351 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-352 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-354 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-355 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-356 ID:3 Req:511.02 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-452 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-453 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-454 ID:1 Req:584.64 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-456 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-457 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-552 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-553 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-554 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-555 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-557 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-651 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-652 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-653 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-654 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-655 ID:3 Req:511.02 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-751 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-752 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-753 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-754 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-755 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Loop time of 0.02s overrun
+Warning at edu.wpi.first.wpilibj.IterativeRobotBase.printLoopOverrunMessage(IterativeRobotBase.java:436): Loop time of 0.02s overrun
+teleopPeriodic(): 0.000130s
+SmartDashboard.updateValues(): 0.000501s
+robotPeriodic(): 0.028994s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000000s
+Warning at edu.wpi.first.wpilibj.Tracer.lambda$printEpochs$0(Tracer.java:62): teleopPeriodic(): 0.000130s
+SmartDashboard.updateValues(): 0.000501s
+robotPeriodic(): 0.028994s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000000s
+20:01:37-871 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-872 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-874 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-875 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-876 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:37-971 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:37-972 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:37-973 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:37-974 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:37-976 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-071 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-072 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-073 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-074 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-075 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-174 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-175 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-176 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-177 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-178 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-281 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-282 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-283 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-284 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-286 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-380 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-381 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-382 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-383 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-384 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-480 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-482 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-483 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-484 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-485 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-581 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-582 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-583 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-584 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-586 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-681 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-682 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-684 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-685 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-686 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-781 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-781 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-783 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-784 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-785 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-880 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-881 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-883 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-884 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-885 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:38-981 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:38-982 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:38-983 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:38-984 ID:2 Req:-511.02 Act:-4.79 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:38-986 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-081 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-082 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-083 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-085 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-086 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-181 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-182 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-184 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-185 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-186 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-280 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-281 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-283 ID:1 Req:584.64 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-284 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-286 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-381 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-382 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-383 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-384 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-385 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-481 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-482 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-483 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-484 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-485 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-581 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-582 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-583 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-584 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-585 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+20:01:39-681 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-682 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-683 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-684 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-686 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-781 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-782 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-783 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-784 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-786 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-880 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-881 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-883 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-884 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-885 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:39-981 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:39-982 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:39-983 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:39-984 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:39-985 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-081 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-082 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-084 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-085 ID:2 Req:-511.02 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-086 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-181 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-182 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-184 ID:1 Req:584.64 Act:4.80 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-185 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-186 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-281 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-282 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-283 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-285 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-286 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-387 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-388 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-389 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-390 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-392 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-488 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-489 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-490 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-491 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-493 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-587 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-588 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-589 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-590 ID:2 Req:-511.02 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-592 ID:3 Req:511.02 Act:4.67 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-687 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-688 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-689 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-690 ID:2 Req:-511.02 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-691 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-789 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-790 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-791 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-792 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-794 ID:3 Req:511.02 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-894 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-896 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-897 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-898 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-899 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:40-995 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:40-996 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:40-997 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:40-998 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:40-999 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-095 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-096 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-097 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-098 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-100 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-195 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-196 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-197 ID:1 Req:584.64 Act:4.64 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-198 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-200 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-298 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-299 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-300 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-301 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-302 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-401 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-402 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-403 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-405 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-406 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-502 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-503 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-504 ID:1 Req:584.64 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-505 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-507 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-601 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-602 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-604 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-605 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-607 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-707 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-708 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-709 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-711 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-712 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-809 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-810 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-812 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-813 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-814 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:41-912 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:41-913 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:41-914 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:41-915 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:41-917 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-010 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-011 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-012 ID:1 Req:584.64 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-013 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-014 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-116 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-117 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-118 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-119 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-120 ID:3 Req:511.02 Act:4.69 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Loop time of 0.02s overrun
+teleopPeriodic(): 0.000093s
+SmartDashboard.updateValues(): 0.000538s
+robotPeriodic(): 0.020071s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000000s
+Warning at edu.wpi.first.wpilibj.IterativeRobotBase.printLoopOverrunMessage(IterativeRobotBase.java:436): Loop time of 0.02s overrun
+Warning at edu.wpi.first.wpilibj.Tracer.lambda$printEpochs$0(Tracer.java:62): teleopPeriodic(): 0.000093s
+SmartDashboard.updateValues(): 0.000538s
+robotPeriodic(): 0.020071s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000000s
+20:01:42-225 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-226 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-228 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-229 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-230 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-325 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-326 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-328 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-329 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-330 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-426 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-427 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-428 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-429 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-430 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-526 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-527 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-529 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-530 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-531 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-626 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-627 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-628 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-630 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-631 ID:3 Req:511.02 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+20:01:42-731 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-732 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-733 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-734 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-735 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-838 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-839 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-841 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-842 ID:2 Req:-511.02 Act:-4.78 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-843 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:42-951 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:42-952 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:42-953 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:42-955 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:42-956 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-051 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-052 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-053 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-054 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-055 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-151 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-152 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-153 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-154 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-155 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Loop time of 0.02s overrun
+Warning at edu.wpi.first.wpilibj.IterativeRobotBase.printLoopOverrunMessage(IterativeRobotBase.java:436): Loop time of 0.02s overrun
+teleopPeriodic(): 0.000130s
+SmartDashboard.updateValues(): 0.000520s
+robotPeriodic(): 0.006993s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000018s
+Warning at edu.wpi.first.wpilibj.Tracer.lambda$printEpochs$0(Tracer.java:62): teleopPeriodic(): 0.000130s
+SmartDashboard.updateValues(): 0.000520s
+robotPeriodic(): 0.006993s
+LiveWindow.updateValues(): 0.000000s
+Shuffleboard.update(): 0.000018s
+20:01:43-256 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-257 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-259 ID:1 Req:584.64 Act:4.83 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-260 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-261 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-356 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-357 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-358 ID:1 Req:584.64 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-360 ID:2 Req:-511.01 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-361 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-456 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-457 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-458 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-459 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-461 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-570 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-572 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-573 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-574 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-575 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-670 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-672 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-673 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-674 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-675 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-772 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-773 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-774 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-776 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-777 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-871 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-872 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-873 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-874 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-876 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:43-970 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:43-971 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:43-973 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:43-974 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:43-975 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+CAN message is stale, data is valid but old. Check the CAN bus wiring, CAN bus utilization, and power to the device.
+20:01:44-071 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-072 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-073 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-074 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-075 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-172 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-173 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-174 ID:1 Req:584.64 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-175 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-176 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-272 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-273 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-274 ID:1 Req:584.64 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-276 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-277 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-378 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-379 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-380 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-382 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-383 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-478 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-479 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-481 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-483 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-484 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-581 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-582 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-583 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-584 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-586 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-681 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-682 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-684 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-685 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-686 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-781 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-782 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-784 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-785 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-786 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-882 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-883 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-884 ID:1 Req:584.64 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-885 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-886 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:44-981 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:44-982 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:44-984 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:44-985 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:44-986 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-082 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-083 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-084 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-085 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-087 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-182 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-183 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-184 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-185 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-186 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-282 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-283 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-284 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-286 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-287 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-382 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-383 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-384 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-385 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-386 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-482 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-483 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-484 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-485 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-486 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-584 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-585 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-587 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-588 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-589 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+20:01:45-687 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-688 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-689 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-690 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-691 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-786 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-787 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-789 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-790 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-791 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-887 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-888 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-889 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-890 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-891 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:45-986 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:45-987 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:45-989 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:45-990 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:45-991 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-087 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-088 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-089 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-090 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-091 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-186 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-187 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-188 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-190 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-191 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-287 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-288 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-289 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-290 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-291 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-386 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-387 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-388 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-389 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-390 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-486 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-487 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-488 ID:1 Req:584.64 Act:4.80 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-490 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-491 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-587 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-587 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-589 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-589 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-590 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-686 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-687 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-688 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-689 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-690 ID:3 Req:511.02 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-787 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-788 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-789 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-790 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-791 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-890 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-892 ID:0 Req:-584.65 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-893 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-894 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-895 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:46-994 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:46-995 ID:0 Req:-584.64 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:46-997 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:46-998 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:46-999 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-094 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-095 ID:0 Req:-584.64 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-097 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-098 ID:2 Req:-511.02 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-099 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-194 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-195 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-196 ID:1 Req:584.65 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-197 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-198 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-295 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-296 ID:0 Req:-584.64 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-297 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-298 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-299 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-395 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-396 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-397 ID:1 Req:584.65 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-398 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-399 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-496 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-497 ID:0 Req:-584.64 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-498 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-499 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-500 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-599 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-600 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-602 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-603 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-604 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-698 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-699 ID:0 Req:-584.65 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-700 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-701 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-702 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-799 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-800 ID:0 Req:-584.64 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-801 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-802 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-803 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-899 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-900 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:47-901 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:47-902 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:47-903 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:47-998 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:47-999 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:48-000 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:48-001 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:48-002 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:48-098 Speed in meters per second 3.98 X:0.87 y:-0.00
+20:01:48-100 ID:0 Req:-528.43 Act:-4.73 SpeedMPS:-3.98 SpeedFPS:-13.05 Angle:-0.00 Gear:6.750000
+20:01:48-101 ID:1 Req:528.43 Act:4.79 SpeedMPS:3.98 SpeedFPS:13.05 Angle:0.50 Gear:6.750000
+20:01:48-102 ID:2 Req:-461.89 Act:-4.74 SpeedMPS:-3.98 SpeedFPS:-13.05 Angle:-0.00 Gear:5.900000
+20:01:48-103 ID:3 Req:461.89 Act:4.72 SpeedMPS:3.98 SpeedFPS:13.05 Angle:0.50 Gear:5.900000
+20:01:48-198 Speed in meters per second 1.88 X:0.15 y:-0.00
+20:01:48-199 ID:0 Req:-249.85 Act:-2.92 SpeedMPS:-1.88 SpeedFPS:-6.17 Angle:-0.00 Gear:6.750000
+20:01:48-200 ID:1 Req:249.85 Act:2.94 SpeedMPS:1.88 SpeedFPS:6.17 Angle:0.50 Gear:6.750000
+20:01:48-201 ID:2 Req:-218.39 Act:-2.84 SpeedMPS:-1.88 SpeedFPS:-6.17 Angle:-0.00 Gear:5.900000
+20:01:48-202 ID:3 Req:218.39 Act:2.88 SpeedMPS:1.88 SpeedFPS:6.17 Angle:0.50 Gear:5.900000
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+20:01:57-802 Speed in meters per second 0.33 X:0.38 y:-0.00
+20:01:57-803 ID:0 Req:-43.86 Act:-0.01 SpeedMPS:-0.33 SpeedFPS:-1.08 Angle:-0.00 Gear:6.750000
+20:01:57-804 ID:1 Req:43.86 Act:0.00 SpeedMPS:0.33 SpeedFPS:1.08 Angle:0.50 Gear:6.750000
+20:01:57-805 ID:2 Req:-38.34 Act:-0.05 SpeedMPS:-0.33 SpeedFPS:-1.08 Angle:-0.00 Gear:5.900000
+20:01:57-806 ID:3 Req:38.34 Act:0.10 SpeedMPS:0.33 SpeedFPS:1.08 Angle:0.50 Gear:5.900000
+20:01:57-909 Speed in meters per second 2.33 X:0.88 y:-0.00
+20:01:57-910 ID:0 Req:-309.80 Act:-1.72 SpeedMPS:-2.33 SpeedFPS:-7.65 Angle:-0.00 Gear:6.750000
+20:01:57-912 ID:1 Req:309.80 Act:1.69 SpeedMPS:2.33 SpeedFPS:7.65 Angle:0.50 Gear:6.750000
+20:01:57-913 ID:2 Req:-270.79 Act:-1.76 SpeedMPS:-2.33 SpeedFPS:-7.65 Angle:-0.00 Gear:5.900000
+20:01:57-914 ID:3 Req:270.79 Act:1.71 SpeedMPS:2.33 SpeedFPS:7.65 Angle:0.50 Gear:5.900000
+20:01:58-010 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-011 ID:0 Req:-584.64 Act:-3.96 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-012 ID:1 Req:584.64 Act:3.89 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-013 ID:2 Req:-511.02 Act:-3.95 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-015 ID:3 Req:511.02 Act:3.95 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-111 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-112 ID:0 Req:-584.65 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-113 ID:1 Req:584.65 Act:4.82 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-114 ID:2 Req:-511.02 Act:-4.79 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-115 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-210 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-211 ID:0 Req:-584.64 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-213 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-214 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-215 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-311 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-312 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-313 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-314 ID:2 Req:-511.02 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-315 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-410 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-411 ID:0 Req:-584.64 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-413 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-414 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-415 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-511 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-512 ID:0 Req:-584.64 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-513 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-514 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-515 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-610 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-611 ID:0 Req:-584.64 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-612 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-614 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-615 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-710 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-711 ID:0 Req:-584.64 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-713 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-714 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-715 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-811 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-812 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-813 ID:1 Req:584.64 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-814 ID:2 Req:-511.02 Act:-4.78 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-816 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:58-911 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:58-912 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:58-913 ID:1 Req:584.64 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:58-914 ID:2 Req:-511.02 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:58-915 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-011 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-012 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-014 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-015 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-016 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Loop time of 0.02s overrun
+Warning at edu.wpi.first.wpilibj.IterativeRobotBase.printLoopOverrunMessage(IterativeRobotBase.java:436): Loop time of 0.02s overrun
+teleopPeriodic(): 0.000389s
+SmartDashboard.updateValues(): 0.000594s
+robotPeriodic(): 0.030162s
+LiveWindow.updateValues(): 0.000019s
+Shuffleboard.update(): 0.000000s
+Warning at edu.wpi.first.wpilibj.Tracer.lambda$printEpochs$0(Tracer.java:62): teleopPeriodic(): 0.000389s
+SmartDashboard.updateValues(): 0.000594s
+robotPeriodic(): 0.030162s
+LiveWindow.updateValues(): 0.000019s
+Shuffleboard.update(): 0.000000s
+20:01:59-135 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-136 ID:0 Req:-584.64 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-137 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-138 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-139 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-235 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-236 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-237 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-238 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-239 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-335 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-336 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-337 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-338 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-340 ID:3 Req:511.02 Act:4.69 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-437 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-438 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-439 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-440 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-441 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-535 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-536 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-537 ID:1 Req:584.64 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-538 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-540 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-635 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-636 ID:0 Req:-584.65 Act:-4.66 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-638 ID:1 Req:584.64 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-639 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-640 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-735 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-736 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-738 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-738 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-739 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-835 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-836 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-837 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-838 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-839 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:01:59-935 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:01:59-936 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:01:59-937 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:01:59-938 ID:2 Req:-511.02 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:01:59-939 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-035 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-036 ID:0 Req:-584.65 Act:-4.68 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-038 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-039 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-040 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-135 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-136 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-137 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-138 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-139 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-235 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-236 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-237 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-238 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-239 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-335 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-336 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-337 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-338 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-339 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-438 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-439 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-440 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-441 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-442 ID:3 Req:511.02 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-539 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-540 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-541 ID:1 Req:584.64 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-542 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-543 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-638 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-639 ID:0 Req:-584.64 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-641 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-642 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-643 ID:3 Req:511.02 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-739 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-740 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-741 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-742 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-743 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+20:02:00-838 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-839 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-840 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-841 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-842 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:00-938 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:00-939 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:00-940 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:00-941 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:00-942 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-038 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-039 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-040 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-041 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-042 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-138 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-139 ID:0 Req:-584.64 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-140 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-142 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-143 ID:3 Req:511.02 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-243 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-244 ID:0 Req:-584.64 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-245 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-246 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-247 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-343 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-344 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-345 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-346 ID:2 Req:-511.02 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-347 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-443 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-444 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-445 ID:1 Req:584.64 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-446 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-447 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-543 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-544 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-545 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-546 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-547 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-643 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-644 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-646 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-647 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-648 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-743 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-743 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-745 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-746 ID:2 Req:-511.02 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-747 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-844 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-845 ID:0 Req:-584.65 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-846 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-847 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-848 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:01-944 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:01-945 ID:0 Req:-584.65 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:01-946 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:01-947 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:01-948 ID:3 Req:511.02 Act:4.69 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-044 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-045 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-047 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-048 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-049 ID:3 Req:511.02 Act:4.79 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-144 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-144 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-146 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-147 ID:2 Req:-511.02 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-148 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-244 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-245 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-246 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-247 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-248 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-344 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-345 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-346 ID:1 Req:584.64 Act:4.72 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-347 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-348 ID:3 Req:511.02 Act:4.78 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-444 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-445 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-446 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-447 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-448 ID:3 Req:511.01 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-544 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-545 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-546 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-547 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-548 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-644 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-645 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-646 ID:1 Req:584.64 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-647 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-649 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-744 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-745 ID:0 Req:-584.65 Act:-4.75 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-747 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-748 ID:2 Req:-511.02 Act:-4.77 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-749 ID:3 Req:511.02 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-853 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-854 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-855 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-856 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-857 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:02-953 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:02-954 ID:0 Req:-584.65 Act:-4.69 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:02-955 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:02-957 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:02-958 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-053 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-054 ID:0 Req:-584.65 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:03-055 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:03-056 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:03-057 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-153 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-154 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:03-155 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:03-156 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:03-157 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-253 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-254 ID:0 Req:-584.65 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:03-255 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:03-256 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:03-257 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-353 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-353 ID:0 Req:-584.65 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:03-355 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:03-356 ID:2 Req:-511.02 Act:-4.76 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:03-357 ID:3 Req:511.02 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-453 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-454 ID:0 Req:-584.65 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:03-455 ID:1 Req:584.64 Act:4.77 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:03-456 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:03-457 ID:3 Req:511.02 Act:4.70 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-552 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-553 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:03-555 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:03-556 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:03-557 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-655 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-656 ID:0 Req:-584.65 Act:-4.71 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:6.750000
+20:02:03-657 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:6.750000
+20:02:03-658 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:-0.00 Gear:5.900000
+20:02:03-659 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:0.50 Gear:5.900000
+20:02:03-754 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-755 ID:0 Req:-584.64 Act:-4.70 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:6.750000
+20:02:03-756 ID:1 Req:584.64 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:6.750000
+20:02:03-758 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:5.900000
+20:02:03-759 ID:3 Req:511.02 Act:4.71 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:5.900000
+Operator Controller is not available
+Warning at frc.robot.util.hid.JoystickProber.warnDisconnected(JoystickProber.java:163): Operator Controller is not available
+20:02:03-854 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-855 ID:0 Req:-584.64 Act:-4.67 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:6.750000
+20:02:03-857 ID:1 Req:584.64 Act:4.76 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:6.750000
+20:02:03-858 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:5.900000
+20:02:03-859 ID:3 Req:511.02 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:5.900000
+20:02:03-954 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:03-955 ID:0 Req:-584.64 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:6.750000
+20:02:03-956 ID:1 Req:584.65 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:6.750000
+20:02:03-957 ID:2 Req:-511.02 Act:-4.73 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:5.900000
+20:02:03-958 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:5.900000
+20:02:04-054 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:04-055 ID:0 Req:-584.64 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:6.750000
+20:02:04-056 ID:1 Req:584.65 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:6.750000
+20:02:04-057 ID:2 Req:-511.02 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:5.900000
+20:02:04-058 ID:3 Req:511.02 Act:4.73 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:5.900000
+20:02:04-154 Speed in meters per second 4.40 X:1.00 y:-0.00
+20:02:04-155 ID:0 Req:-584.64 Act:-4.72 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:6.750000
+20:02:04-156 ID:1 Req:584.64 Act:4.75 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:6.750000
+20:02:04-157 ID:2 Req:-511.02 Act:-4.74 SpeedMPS:-4.40 SpeedFPS:-14.44 Angle:0.00 Gear:5.900000
+20:02:04-158 ID:3 Req:511.02 Act:4.74 SpeedMPS:4.40 SpeedFPS:14.44 Angle:-0.50 Gear:5.900000
+
+Speeds (RPM) for each swerve module:
+Front Right: 886
+Front Left: 876
+Back eLft: 885
+Back Right: 877

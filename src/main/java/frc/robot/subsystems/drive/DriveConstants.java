@@ -44,7 +44,7 @@ public class DriveConstants {
   public static final LinearVelocity maxSpeedMetersPerSec =
       TalonFXConstants.kSpeedAt12Volts; // Mk4n
   // public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
-  public static final double angularSpeedLimitFraction = 1.0;
+  public static final double angularSpeedLimitMultiplier = 0.3;
   public static final Frequency odometryFrequency = Hertz.of(100.0); // Hz
   // public static final Distance trackWidth = Inches.of(24.75);
   // public static final Distance wheelBase = Inches.of(24.75);
@@ -75,6 +75,7 @@ public class DriveConstants {
             TalonFXConstants.BackRight.LocationX, TalonFXConstants.BackRight.LocationY)
       };
 
+  // TODO KAG Differemt Module types MK4I / MK4N
   public static final SwerveModuleType frontLeftType = SwerveModuleType.Mk4iL2;
   public static final SwerveModuleType frontRightType = SwerveModuleType.Mk4iL2;
   public static final SwerveModuleType backLeftType = SwerveModuleType.Mk4nL2;
@@ -83,8 +84,8 @@ public class DriveConstants {
   public static final SwerveModuleType[] moduleTypes =
       new SwerveModuleType[] {frontLeftType, frontRightType, backLeftType, backRightType};
 
-  public static final double slewRateRatioTranslate = 10.5;
-  public static final double slewRateRatioAngle = 4 * Math.PI;
+  public static final double slewRateRatioTranslate = 21;
+  public static final double slewRateRatioAngle = 0.2 * Math.PI;
 
   // Reduction, Bigger = Slower
   // The max speed gets divided by this number

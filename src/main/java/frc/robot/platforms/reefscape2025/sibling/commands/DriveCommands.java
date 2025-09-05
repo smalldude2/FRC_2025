@@ -18,6 +18,7 @@ import static frc.robot.subsystems.drive.DriveConstants.normalPowerRatio;
 import static frc.robot.subsystems.drive.DriveConstants.slewRateRatioAngle;
 import static frc.robot.subsystems.drive.DriveConstants.slewRateRatioTranslate;
 import static frc.robot.subsystems.drive.DriveConstants.slowPowerRatio;
+import static frc.robot.util.Log.logf;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ProfiledPIDController;
@@ -34,6 +35,7 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.platforms.reefscape2025.sibling.Robot;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConstants;
 import java.text.DecimalFormat;
@@ -45,7 +47,7 @@ import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
 public class DriveCommands {
-  private static final double DEADBAND = 0.1;
+  private static final double DEADBAND = 0.15;
   private static final double ANGLE_KP = 5.0;
   private static final double ANGLE_KD = 0.4;
   private static final double ANGLE_MAX_VELOCITY = 8.0;
@@ -73,6 +75,10 @@ public class DriveCommands {
     double speedMeters =
         filter.calculate(
             drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond) * magnitudeSqr / powerRatio);
+    // TODO KAG log speed here -- Should be in meters per second
+    if (Robot.count % 5 == 0 && Math.abs(speedMeters) > .1) {
+      logf("Speed in meters per second %.2f X:%.2f y:%.2f", speedMeters, x, y);
+    }
     Rotation2d direction = new Rotation2d(Math.atan2(y, x));
 
     // Return new linear velocity translation

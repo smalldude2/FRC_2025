@@ -15,12 +15,14 @@ package frc.robot.subsystems.drive;
 
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.drive.DriveConstants.*;
+import static frc.robot.util.Log.logf;
 
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
+import frc.robot.platforms.reefscape2025.sibling.Robot;
 import frc.robot.util.ConnectionAlertHelper;
 import org.littletonrobotics.junction.Logger;
 
@@ -57,15 +59,48 @@ public class Module {
         "Swerve Turn Motor, Module: " + Integer.toString(index), inputs.turnConnected);
   }
 
+  public void runSetpoint(SwerveModuleState state, int i) {
+    // Optimize velocity setpoint
+    state.optimize(getAngle());
+    state.cosineScale(inputs.turnPosition); // TODO What does this do?
+    double gearRatio = DriveConstants.moduleTypes[i].driveReduction;
+    double wheelCircumference = wheelRadiusMeters.in(Meters) * 2 * Math.PI;
+    double radPerRev = 2 * Math.PI;
+    double sp = state.speedMetersPerSecond * (1 / wheelCircumference) * gearRatio * radPerRev;
+    double motorSp = getVelocityMetersPerSec();
+    if ((Robot.count % 5 == 0) && (Math.abs(sp) > .05)) {
+      logf(
+          "ID:%d Req:%.2f Act:%.2f SpeedMPS:%.2f SpeedFPS:%.2f Angle:%.2f Gear:%f",
+          i,
+          sp,
+          motorSp,
+          state.speedMetersPerSecond,
+          state.speedMetersPerSecond * 3.281,
+          state.angle.getRotations(),
+          gearRatio);
+    }
+    io.setDriveVelocity(sp);
+    io.setTurnPosition(state.angle);
+  }
+
   /** Runs the module with the specified setpoint state. Mutates the state to optimize it. */
-  public void runSetpoint(SwerveModuleState state) {
+  public void runSetpointTestVersion(SwerveModuleState state, int i) {
     // Optimize velocity setpoint
     state.optimize(getAngle());
     state.cosineScale(inputs.turnPosition);
 
     // Apply setpoints
     // todo Check/fix this type.
-    io.setDriveVelocity(state.speedMetersPerSecond / wheelRadiusMeters.in(Meters));
+    double sp = state.speedMetersPerSecond / wheelRadiusMeters.in(Meters);
+    sp *= 10.5;
+    if ((Robot.count % 20 == 9) && (Math.abs(sp) > .05)) {
+      // TODO KAG LOG -- motor parameters to each drive wheel
+      double gearRatio = DriveConstants.moduleTypes[i].driveReduction;
+      logf(
+          "M:%d RAD per Sec:%.2f meter per sec:%.2f angle:%.2f gear ratio:%f",
+          i, sp, state.speedMetersPerSecond, state.angle, gearRatio);
+    }
+    io.setDriveVelocity(sp);
     io.setTurnPosition(state.angle);
   }
 
