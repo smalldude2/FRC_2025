@@ -76,7 +76,7 @@ public class DriveCommands {
         filter.calculate(
             drive.getMaxLinearSpeedMetersPerSec().in(MetersPerSecond) * magnitudeSqr / powerRatio);
     // TODO KAG log speed here -- Should be in meters per second
-    if (Robot.count % 5 == 0 && Math.abs(speedMeters) > .1) {
+    if (Robot.count % 5 == 0 && Math.abs(speedMeters) > .05) {
       logf("Speed in meters per second %.2f X:%.2f y:%.2f", speedMeters, x, y);
     }
     Rotation2d direction = new Rotation2d(Math.atan2(y, x));

@@ -78,6 +78,24 @@ public class EndEffectorArm extends SubsystemDM {
     return true;
   }
 
+  public boolean AdjustPosition(double degrees) {
+
+    // double reverseOffset = (180 - degrees) * 2;
+
+    if (!nearTarget()) {
+      state = State.Moving;
+    }
+    // double finalDegrees = degrees + reverseOffset;
+    // double position = (degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
+    double position =
+        effectorTiltMotor.getPosition()
+            + ((degrees / 360.0) * EndEffectorArmConstants.tiltGearRatio);
+    logf("ReverseTargetPosition %.2f", position);
+    effectorTiltMotor.setPositionMotionMagic(position);
+    lastTargetPosition = position;
+    return true;
+  }
+
   public double getEndEffectorAngle() {
     double angle =
         (effectorTiltMotor.getPosition() / EndEffectorArmConstants.tiltGearRatio) * 360.0;
@@ -89,7 +107,7 @@ public class EndEffectorArm extends SubsystemDM {
     return angle;
   }
 
-  private boolean nearTarget() {
+  public boolean nearTarget() {
     return Math.abs(effectorTiltMotor.getPosition() - lastTargetPosition)
         < EndEffectorArmConstants.movementTolerance;
   }
@@ -127,14 +145,12 @@ public class EndEffectorArm extends SubsystemDM {
     return run(() -> MoveToPositionReverse(degrees)).until(() -> state == State.Idle);
   }
 
-  public Command MoveUp(double degrees) {
-    return runOnce(() -> MoveToPositionReverse(getEndEffectorAngle() + degrees))
-        .until(() -> state == State.Idle);
+  public Command MoveClockwise(double degrees) {
+    return runOnce(() -> AdjustPosition(degrees)).until(() -> state == State.Idle);
   }
 
-  public Command MoveDown(double degrees) {
-    return runOnce(() -> MoveToPositionReverse(getEndEffectorAngle() - degrees))
-        .until(() -> state == State.Idle);
+  public Command MoveCounterClockwise(double degrees) {
+    return runOnce(() -> AdjustPosition(degrees)).until(() -> state == State.Idle);
   }
 
   public Command MarkHomeEndEffectorCommand() {

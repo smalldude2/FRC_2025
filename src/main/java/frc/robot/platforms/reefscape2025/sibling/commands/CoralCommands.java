@@ -1,7 +1,11 @@
 package frc.robot.platforms.reefscape2025.sibling.commands;
 
+import static frc.robot.util.Log.logf;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.ConditionalCommand;
+import frc.robot.platforms.PlatformBase;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.endEffector.arm.EndEffectorArm;
 import frc.robot.subsystems.endEffector.intake.EndEffectorIntake;
@@ -12,10 +16,9 @@ import frc.robot.subsystems.siblingElevator.SiblingElevator;
 
 public class CoralCommands {
 
-  private static boolean driveCoralLeft = false; // which side the robot scores coral on
-
-  private static void setLeftOrRight(boolean left) {
-    driveCoralLeft = left;
+  private static void setLeftOrRight(boolean value) {
+    PlatformBase.driveCoralLeft = value;
+    logf("Set drive Coral %b", value);
   }
 
   public static Command rotateShoulder(
@@ -47,8 +50,7 @@ public class CoralCommands {
       EndEffectorArm arm,
       SiblingClimber climber,
       GroundIntake groundIntake) {
-    return ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
-        .andThen(elevator.MoveToPositionCommand(8))
+    return elevator.MoveToPositionCommand(8)
         .andThen(arm.MoveToPositionCommand(310))
         .withName("SibCoralLevelL1");
   }
@@ -59,11 +61,10 @@ public class CoralCommands {
       EndEffectorArm arm,
       SiblingClimber climber,
       GroundIntake groundIntake) {
-    return Commands.sequence(
-            ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake),
-            (arm.MoveToPositionCommandReverse(100)),
-            // (elevator.MoveToPositionCommand(0)),
-            (arm.MoveToPositionCommandReverse(245)))
+    return arm.MoveToPositionCommandReverse(100)
+        .andThen(
+            Commands.waitUntil(() -> arm.nearTarget()).andThen(elevator.MoveToPositionCommand(0)))
+        .andThen(arm.MoveToPositionCommandReverse(245))
         .withName("SibCoralLevelL3");
   }
 
@@ -73,8 +74,7 @@ public class CoralCommands {
       EndEffectorArm arm,
       SiblingClimber climber,
       GroundIntake groundIntake) {
-    return ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
-        .andThen(elevator.MoveToPositionCommand(15))
+    return elevator.MoveToPositionCommand(14)
         .andThen(arm.MoveToPositionCommandReverse(225))
         .withName("SibCoralLevelL4");
   }
@@ -103,6 +103,14 @@ public class CoralCommands {
         .withName("IntakeCoral");
   }
 
+  public static Command ejectIntake(Indexer indexer, GroundIntake groundIntake) {
+
+    return groundIntake
+        .ejectCoralCommand()
+        .alongWith(indexer.ejectIndexCommand())
+        .withName("IntakeCoral");
+  }
+
   public static Command setCoralLeft() {
     return Commands.runOnce(() -> setLeftOrRight(true));
   }
@@ -113,25 +121,48 @@ public class CoralCommands {
 
   // Drive commands to test the coralscoring
   public static Command driveToCoralL1(Drive drive) {
-    return PathfindingCommands.driveToNearestL1(drive);
+    return PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_CORAL_POSES_L1)
+        .andThen(
+            PathfindingCommands.lineupToNearest(drive, PathfindingCommands.BLUE_CORAL_POSES_L1));
   }
 
   public static Command driveToCoralL2(Drive drive) {
-    return driveCoralLeft
-        ? PathfindingCommands.driveToNearestCoralLeftL2(drive)
-        : PathfindingCommands.driveToNearestCoralRightL2(drive);
+    return new ConditionalCommand(
+        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_CORAL_POSES_LEFT_L2)
+            .andThen(
+                PathfindingCommands.lineupToNearest(
+                    drive, PathfindingCommands.BLUE_CORAL_POSES_LEFT_L2)),
+        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_CORAL_POSES_RIGHT_L2)
+            .andThen(
+                PathfindingCommands.lineupToNearest(
+                    drive, PathfindingCommands.BLUE_CORAL_POSES_RIGHT_L2)),
+        () -> PlatformBase.driveCoralLeft);
   }
 
   public static Command driveToCoralL3(Drive drive) {
-    return driveCoralLeft
-        ? PathfindingCommands.driveToNearestCoralRightL3(drive)
-        : PathfindingCommands.driveToNearestCoralLeftL3(drive);
+    return new ConditionalCommand(
+        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_CORAL_POSES_LEFT_L3)
+            .andThen(
+                PathfindingCommands.lineupToNearest(
+                    drive, PathfindingCommands.BLUE_CORAL_POSES_LEFT_L3)),
+        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_CORAL_POSES_RIGHT_L3)
+            .andThen(
+                PathfindingCommands.lineupToNearest(
+                    drive, PathfindingCommands.BLUE_CORAL_POSES_RIGHT_L3)),
+        () -> PlatformBase.driveCoralLeft);
   }
 
   public static Command driveToCoralL4(Drive drive) {
-    return driveCoralLeft
-        ? PathfindingCommands.driveToNearestCoralRightL4(drive)
-        : PathfindingCommands.driveToNearestCoralLeftL4(drive);
+    return new ConditionalCommand(
+        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_CORAL_POSES_LEFT_L4)
+            .andThen(
+                PathfindingCommands.lineupToNearest(
+                    drive, PathfindingCommands.BLUE_CORAL_POSES_LEFT_L4)),
+        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_CORAL_POSES_RIGHT_L4)
+            .andThen(
+                PathfindingCommands.lineupToNearest(
+                    drive, PathfindingCommands.BLUE_CORAL_POSES_RIGHT_L4)),
+        () -> PlatformBase.driveCoralLeft);
   }
 
   public static Command scoreCoralL1(

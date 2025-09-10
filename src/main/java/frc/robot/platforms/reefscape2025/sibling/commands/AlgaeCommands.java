@@ -13,12 +13,13 @@ public class AlgaeCommands {
       EndEffectorArm arm,
       EndEffectorIntake intake,
       Drive drive,
+      double angle,
       double elevatorHeight) {
 
     return Commands.sequence(
         // Make sure assemblies are homed
         elevator.MoveToPositionCommand(elevatorHeight), // elevator goes to lvl 3 reef
-        (arm.MoveToPositionCommand(280)), // angle of arm to collect algae
+        (arm.MoveToPositionCommand(angle)), // angle of arm to collect algae
         PathfindingCommands.driveToNearestAlgaeL2(drive)); // drive to nearest algae
   }
 
@@ -30,15 +31,5 @@ public class AlgaeCommands {
         arm.MoveToPositionCommand(190)
             .alongWith(elevator.MoveToPositionCommand(22)) // move arm to barge position
             .withName("ScoreBarge"));
-  }
-
-  public static Command collectAlgaeL2(
-      SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
-    return collectAlgae(elevator, arm, intake, drive, 8);
-  }
-
-  public static Command collectAlgaeL3(
-      SiblingElevator elevator, EndEffectorArm arm, EndEffectorIntake intake, Drive drive) {
-    return collectAlgae(elevator, arm, intake, drive, 8);
   }
 }

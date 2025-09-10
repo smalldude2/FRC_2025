@@ -84,8 +84,8 @@ public class DriveConstants {
   public static final SwerveModuleType[] moduleTypes =
       new SwerveModuleType[] {frontLeftType, frontRightType, backLeftType, backRightType};
 
-  public static final double slewRateRatioTranslate = 21;
-  public static final double slewRateRatioAngle = 0.2 * Math.PI;
+  public static final double slewRateRatioTranslate = 17;
+  public static final double slewRateRatioAngle = 4 * Math.PI;
 
   // Reduction, Bigger = Slower
   // The max speed gets divided by this number

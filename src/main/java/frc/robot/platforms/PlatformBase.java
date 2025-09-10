@@ -24,6 +24,7 @@ import org.littletonrobotics.urcl.URCL;
 
 public class PlatformBase extends LoggedRobot {
   public static int count = 0;
+  public static boolean driveCoralLeft = false;
 
   public PlatformBase() {
     super();

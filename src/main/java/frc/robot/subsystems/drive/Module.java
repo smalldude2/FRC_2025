@@ -68,15 +68,17 @@ public class Module {
     double radPerRev = 2 * Math.PI;
     double sp = state.speedMetersPerSecond * (1 / wheelCircumference) * gearRatio * radPerRev;
     double motorSp = getVelocityMetersPerSec();
+    double motorAngle = getAngle().getRotations();
     if ((Robot.count % 5 == 0) && (Math.abs(sp) > .05)) {
       logf(
-          "ID:%d Req:%.2f Act:%.2f SpeedMPS:%.2f SpeedFPS:%.2f Angle:%.2f Gear:%f",
+          "ID:%d CalRPS:%.4f MotMPS:%.4f ReqMPS:%.4f ReqFPS:%.4f RotAng:%.4f RotMotAng:%.4f Gear:%f",
           i,
           sp,
           motorSp,
           state.speedMetersPerSecond,
           state.speedMetersPerSecond * 3.281,
           state.angle.getRotations(),
+          motorAngle,
           gearRatio);
     }
     io.setDriveVelocity(sp);
@@ -84,25 +86,25 @@ public class Module {
   }
 
   /** Runs the module with the specified setpoint state. Mutates the state to optimize it. */
-  public void runSetpointTestVersion(SwerveModuleState state, int i) {
-    // Optimize velocity setpoint
-    state.optimize(getAngle());
-    state.cosineScale(inputs.turnPosition);
+  // public void runSetpointTestVersion(SwerveModuleState state, int i) {
+  //   // Optimize velocity setpoint
+  //   state.optimize(getAngle());
+  //   state.cosineScale(inputs.turnPosition);
 
-    // Apply setpoints
-    // todo Check/fix this type.
-    double sp = state.speedMetersPerSecond / wheelRadiusMeters.in(Meters);
-    sp *= 10.5;
-    if ((Robot.count % 20 == 9) && (Math.abs(sp) > .05)) {
-      // TODO KAG LOG -- motor parameters to each drive wheel
-      double gearRatio = DriveConstants.moduleTypes[i].driveReduction;
-      logf(
-          "M:%d RAD per Sec:%.2f meter per sec:%.2f angle:%.2f gear ratio:%f",
-          i, sp, state.speedMetersPerSecond, state.angle, gearRatio);
-    }
-    io.setDriveVelocity(sp);
-    io.setTurnPosition(state.angle);
-  }
+  //   // Apply setpoints
+  //   // todo Check/fix this type.
+  //   double sp = state.speedMetersPerSecond / wheelRadiusMeters.in(Meters);
+  //   sp *= 10.5;
+  //   if ((Robot.count % 20 == 9) && (Math.abs(sp) > .05)) {
+  //     // TODO KAG LOG -- motor parameters to each drive wheel
+  //     double gearRatio = DriveConstants.moduleTypes[i].driveReduction;
+  //     logf(
+  //         "M:%d Calc RADps:%.2f meterps:%.2f angle:%.2f gear ratio:%f",
+  //         i, sp, state.speedMetersPerSecond, state.angle, gearRatio);
+  //   }
+  //   io.setDriveVelocity(sp);
+  //   io.setTurnPosition(state.angle);
+  // }
 
   /** Runs the module with the specified output while controlling to zero degrees. */
   public void runCharacterization(Voltage output) {

@@ -4,6 +4,7 @@ import static edu.wpi.first.units.Units.Centimeters;
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.Meters;
+import static frc.robot.util.Log.logf;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.path.GoalEndState;
@@ -47,19 +48,19 @@ public class PathfindingCommands {
       buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L4 =
-      buildReefPositions(Inches.of(0.0), Inches.of(3.5));
+      buildReefPositions(Inches.of(2.5), Inches.of(4)); // was around 4
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L4 =
-      buildReefPositions(Inches.of(0.0), Inches.of(-3.5));
+      buildReefPositions(Inches.of(2.5), Inches.of(-4));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L3 =
-      buildReefPositions(Inches.of(9.25), Meters.of(3.5));
+      buildReefPositions(Inches.of(9.25), Inches.of(3.5));
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L3 =
-      buildReefPositions(Inches.of(9.25), Meters.of(-3.5));
+      buildReefPositions(Inches.of(9.25), Inches.of(-3.5));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L2 =
-      buildReefPositions(Inches.of(9.25), Meters.of(0)); // needs correct offsets
+      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs correct offsets
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L2 =
-      buildReefPositions(Inches.of(9.25), Meters.of(0)); // needs correct offsets
+      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs correct offsets
 
   public static final List<PathData> BLUE_CORAL_POSES_L1 =
       buildReefPositions(Inches.of(0), Inches.of(0));
@@ -179,10 +180,10 @@ public class PathfindingCommands {
   }
 
   public static Command driveToNearest(Drive drive, List<PathData> canidatePaths) {
+    logf("Drive Condition: %d", canidatePaths);
     return Commands.defer(
             () -> {
               Pose2d currentPose = drive.getPose();
-
               // Flip the current pose onto the blue alliance
               if (AutoBuilder.shouldFlip()) {
                 currentPose = FlippingUtil.flipFieldPose(currentPose);

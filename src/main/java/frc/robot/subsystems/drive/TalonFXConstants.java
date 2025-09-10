@@ -88,7 +88,7 @@ public class TalonFXConstants {
 
   // Theoretical free speed (m/s) at 12 V applied output;
   // This needs to be tuned to your individual robot
-  public static final LinearVelocity kSpeedAt12Volts = MetersPerSecond.of(4.4);
+  public static final LinearVelocity kSpeedAt12Volts = MetersPerSecond.of(4.4); // was at 4.4
 
   // Every 1 rotation of the azimuth results in kCoupleRatio drive motor turns;
   // This may need to be tuned to your individual robot
@@ -99,8 +99,10 @@ public class TalonFXConstants {
   public static final double kSteerGearRatio = 21.428571428571427;
   public static final Distance kWheelRadius = Inches.of(2);
   // switched the true and false values
-  public static final boolean kInvertLeftSide = true;
-  public static final boolean kInvertRightSide = false;
+  public static final boolean kInvertBackRightDrive = true;
+  public static final boolean kInvertFrontRightDrive = false;
+  public static final boolean kInvertBackLeftDrive = true;
+  public static final boolean kInvertFrontLeftDrive = true;
 
   public static final int kPigeonId = 0;
 
@@ -169,7 +171,7 @@ public class TalonFXConstants {
   public static final int kBackLeftDriveMotorId = 9;
   public static final int kBackLeftSteerMotorId = 7;
   public static final int kBackLeftEncoderId = 8;
-  public static final Angle kBackLeftEncoderOffset = Rotations.of(0.314209);
+  public static final Angle kBackLeftEncoderOffset = Rotations.of(0.314208984375);
   public static final boolean kBackLeftSteerMotorInverted = true;
   public static final boolean kBackLeftEncoderInverted = false;
 
@@ -180,7 +182,7 @@ public class TalonFXConstants {
   public static final int kBackRightDriveMotorId = 10;
   public static final int kBackRightSteerMotorId = 12;
   public static final int kBackRightEncoderId = 11;
-  public static final Angle kBackRightEncoderOffset = Rotations.of(0.441895);
+  public static final Angle kBackRightEncoderOffset = Rotations.of(-0.041748);
   public static final boolean kBackRightSteerMotorInverted = true;
   public static final boolean kBackRightEncoderInverted = false;
 
@@ -197,7 +199,7 @@ public class TalonFXConstants {
               kFrontLeftEncoderOffset,
               kFrontLeftXPos,
               kFrontLeftYPos,
-              kInvertLeftSide,
+              kInvertFrontLeftDrive,
               kFrontLeftSteerMotorInverted,
               kFrontLeftEncoderInverted);
   public static final SwerveModuleConstants<
@@ -210,7 +212,7 @@ public class TalonFXConstants {
               kFrontRightEncoderOffset,
               kFrontRightXPos,
               kFrontRightYPos,
-              kInvertRightSide,
+              kInvertFrontRightDrive,
               kFrontRightSteerMotorInverted,
               kFrontRightEncoderInverted);
   public static final SwerveModuleConstants<
@@ -223,7 +225,7 @@ public class TalonFXConstants {
               kBackLeftEncoderOffset,
               kBackLeftXPos,
               kBackLeftYPos,
-              kInvertLeftSide,
+              kInvertBackLeftDrive,
               kBackLeftSteerMotorInverted,
               kBackLeftEncoderInverted);
   public static final SwerveModuleConstants<
@@ -236,7 +238,7 @@ public class TalonFXConstants {
               kBackRightEncoderOffset,
               kBackRightXPos,
               kBackRightYPos,
-              kInvertRightSide,
+              kInvertBackRightDrive,
               kBackRightSteerMotorInverted,
               kBackRightEncoderInverted);
 
