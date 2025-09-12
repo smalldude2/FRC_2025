@@ -6,6 +6,7 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import frc.robot.platforms.reefscape2025.sibling.commands.AlgaeCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.CoralCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.DriveCommands;
 import frc.robot.util.hid.SmartHID;
@@ -13,9 +14,11 @@ import frc.robot.util.hid.SmartHIDXbox;
 
 public class UserInput {
   /**
-   * Use this method to define your button->command mappings. Buttons can be created by
+   * Use this method to define your button->command mappings. Buttons can be
+   * created by
    * instantiating a {@link GenericHID} or one of its subclasses ({@link
-   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing it to a {@link
+   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing
+   * it to a {@link
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   public static void configureDriverButtonBindings(Robot rc, SmartHIDXbox driveController) {
@@ -24,11 +27,11 @@ public class UserInput {
     // Default command, normal field-relative drive
     rc.drive.setDefaultCommand(
         DriveCommands.joystickDrive(
-                rc.drive,
-                () -> -driveController.getLeftY(),
-                () -> -driveController.getLeftX(),
-                () -> -driveController.getRightX(),
-                () -> driveController.leftBumper().getAsBoolean())
+            rc.drive,
+            () -> -driveController.getLeftY(),
+            () -> -driveController.getLeftX(),
+            () -> -driveController.getRightX(),
+            () -> driveController.leftBumper().getAsBoolean())
             .withName("Drive Joysticks"));
 
     // Switch to X pattern when X button is pressed
@@ -74,7 +77,7 @@ public class UserInput {
                 rc.groundIntake));
 
     operatorController
-        .button(9)
+        .button(8)
         .whileTrue(
             CoralCommands.scoreCoralL3(
                 rc.drive,
@@ -85,7 +88,7 @@ public class UserInput {
                 rc.groundIntake));
 
     operatorController
-        .button(10)
+        .button(9)
         .whileTrue(
             CoralCommands.scoreCoralL4(
                 rc.drive,
@@ -95,7 +98,40 @@ public class UserInput {
                 rc.siblingClimber,
                 rc.groundIntake));
 
-    operatorController.button(11).whileTrue(CoralCommands.ejectIntake(rc.indexer, rc.groundIntake));
+    operatorController
+        .button(10)
+        .whileTrue(
+            AlgaeCommands.collectAlgae( // Collect algae L2
+                rc.siblingElevator,
+                rc.endEffectorArm,
+                rc.drive,
+                rc.siblingClimber,
+                rc.groundIntake,
+                285,
+                8));
+
+    operatorController
+        .button(10)
+        .whileTrue(
+            AlgaeCommands.collectAlgae( // Collect algae L3
+                rc.siblingElevator,
+                rc.endEffectorArm,
+                rc.drive,
+                rc.siblingClimber,
+                rc.groundIntake,
+                290,
+                10));
+
+    operatorController
+        .button(12)
+        .whileTrue(
+            AlgaeCommands.scoreBarge(
+                rc.siblingElevator,
+                rc.endEffectorArm,
+                rc.endEffectorIntake,
+                rc.drive,
+                rc.siblingClimber,
+                rc.groundIntake));
     // operatorController
     // .button(5)
     // .whileTrue(
@@ -162,20 +198,23 @@ public class UserInput {
     operatorOverrideController.button(5).whileTrue(rc.siblingClimber.Retract(-0.05));
     operatorOverrideController.button(7).whileTrue(rc.siblingClimber.ActivateIntake());
     // operatorOverrideController
-    //     .button(8)
-    //     .whileTrue(
-    //         CoralCommands.positionCoralL3(
-    //             rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
+    // .button(8)
+    // .whileTrue(
+    // CoralCommands.positionCoralL3(
+    // rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
+    operatorOverrideController
+        .button(8)
+        .whileTrue(CoralCommands.ejectIntake(rc.indexer, rc.groundIntake));
     operatorOverrideController
         .button(9)
         .whileTrue(
             CoralCommands.rotateShoulderReverse(
                 rc.endEffectorArm, 0, rc.groundIntake, rc.siblingClimber, rc.siblingElevator));
     // operatorOverrideController
-    //     .button(10)
-    //     .whileTrue(
-    //         CoralCommands.positionCoralL4(
-    //             rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
+    // .button(10)
+    // .whileTrue(
+    // CoralCommands.positionCoralL4(
+    // rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
 
     operatorOverrideController.povUp().whileTrue(rc.siblingElevator.MoveUp(1));
     operatorOverrideController.povDown().whileTrue(rc.siblingElevator.MoveDown(1));
@@ -190,6 +229,5 @@ public class UserInput {
             logf("Increment");
           }
         });
-  }
-  ;
+  };
 }

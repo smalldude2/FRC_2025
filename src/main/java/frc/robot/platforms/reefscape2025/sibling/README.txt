@@ -12,10 +12,10 @@ Operator Controller
 4 - Home Elevator
 5 - left (drivetoleftcoral)
 6 - right (drivetorightcoral)
-7 - score coral l1
-8 - n/A
-9 - score coral l3
-10 - score coral l4
+7 - score coral L1
+8 - score coral L3
+9 - score coral L4
+10 - n/A
 11 - n/A
 12 - n/A
 13 - endeffector in coral
@@ -29,7 +29,7 @@ Operator Override Controller
 5 - Climber In
 6 - Cliber out
 7 - Climber Intake
-8 - n/A
+8 - eject coral from ground intake
 9 - arm 0
 10 - n/A
 11 - n/A

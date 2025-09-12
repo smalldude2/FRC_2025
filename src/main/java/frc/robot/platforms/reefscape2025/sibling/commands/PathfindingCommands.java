@@ -45,10 +45,12 @@ public class PathfindingCommands {
   public static final List<PathData> BLUE_ALGAE_POSES_L3 =
       buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
   public static final List<PathData> BLUE_ALGAE_POSES_L2 =
-      buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
+      buildReefPositions(Meters.of(.3), Meters.of(0));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L4 =
-      buildReefPositions(Inches.of(2.5), Inches.of(4)); // was around 4
+      buildReefPositions(Inches.of(2.5), Inches.of(4)); // was
+  // around
+  // 4
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L4 =
       buildReefPositions(Inches.of(2.5), Inches.of(-4));
 
@@ -58,9 +60,13 @@ public class PathfindingCommands {
       buildReefPositions(Inches.of(9.25), Inches.of(-3.5));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L2 =
-      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs correct offsets
+      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs
+  // correct
+  // offsets
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L2 =
-      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs correct offsets
+      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs
+  // correct
+  // offsets
 
   public static final List<PathData> BLUE_CORAL_POSES_L1 =
       buildReefPositions(Inches.of(0), Inches.of(0));
