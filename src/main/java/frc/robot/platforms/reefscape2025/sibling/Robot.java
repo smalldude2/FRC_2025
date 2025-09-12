@@ -7,6 +7,7 @@ import static frc.robot.subsystems.vision.VisionConstants.robotToCamera0;
 import static frc.robot.subsystems.vision.VisionConstants.robotToCamera1;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -17,6 +18,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.Constants;
 import frc.robot.platforms.PlatformBase;
+import frc.robot.platforms.reefscape2025.sibling.commands.CoralCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands;
 import frc.robot.subsystems.climber.Climber;
 import frc.robot.subsystems.climber.ClimberIO.ClimberIONoop;
@@ -146,6 +148,8 @@ public class Robot extends PlatformBase {
 
     // Helper for debugging motors in test mode
     motorTest = new MotorTest(driveController);
+
+    setupNamedCommands();
   }
 
   private void buildAssemblies() {
@@ -395,5 +399,23 @@ public class Robot extends PlatformBase {
     siblingElevator.BeginHome();
     endEffectorIntake.stopMoving();
     endEffectorArm.markHomeCoralEffector();
+  }
+
+  private void setupNamedCommands() {
+    NamedCommands.registerCommand(
+        "CoralPositionL1",
+        CoralCommands.positionCoralL1(
+            siblingElevator, endEffectorArm, siblingClimber, groundIntake));
+    NamedCommands.registerCommand(
+        "CoralPositionL3",
+        CoralCommands.positionCoralL3(
+            siblingElevator, endEffectorArm, siblingClimber, groundIntake));
+    NamedCommands.registerCommand(
+        "CoralPositionL4",
+        CoralCommands.positionCoralL4(
+            siblingElevator, endEffectorArm, siblingClimber, groundIntake));
+    NamedCommands.registerCommand(
+        "CoralIntake", CoralCommands.IntakeCoralEndEffector(endEffectorIntake));
+    NamedCommands.registerCommand("CoralScore", CoralCommands.ScoreCoralCommand(endEffectorIntake));
   }
 }
