@@ -18,6 +18,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.Constants;
 import frc.robot.platforms.PlatformBase;
+import frc.robot.platforms.reefscape2025.sibling.commands.AlgaeCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.CoralCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands;
 import frc.robot.subsystems.climber.Climber;
@@ -415,7 +416,9 @@ public class Robot extends PlatformBase {
         CoralCommands.positionCoralL4(
             siblingElevator, endEffectorArm, siblingClimber, groundIntake));
     NamedCommands.registerCommand(
-        "CoralIntake", CoralCommands.IntakeCoralEndEffector(endEffectorIntake));
+        "CoralIntake", CoralCommands.intakeCoral(indexer, groundIntake, siblingElevator, endEffectorArm, endEffectorIntake));
     NamedCommands.registerCommand("CoralScore", CoralCommands.ScoreCoralCommand(endEffectorIntake));
+    NamedCommands.registerCommand(
+        "Collect Algae",AlgaeCommands.collectAlgae(siblingElevator, endEffectorArm, drive, siblingClimber, groundIntake, 285, 8));
   }
 }
