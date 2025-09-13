@@ -10,7 +10,7 @@ public class EndEffectorIntake extends SubsystemDM {
 
   public boolean isCoralPresent = false;
 
-  private final RunningAverage currentAvg = new RunningAverage(3);
+  private final RunningAverage currentAvg = new RunningAverage(7);
 
   private MotorSparkMax effectorIntakeMotor =
       new MotorSparkMax(
@@ -83,7 +83,8 @@ public class EndEffectorIntake extends SubsystemDM {
 
     if (state == State.INTAKING_CORAL) {
       if (currentAvg.getAverage() >= EndEffectorIntakeConstants.CURRENT_LIMIT_CORAL) {
-        effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_CORAL);
+        effectorIntakeMotor.setSpeed(0);
+        // effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_CORAL);
         state = State.IDLE;
         return;
       }

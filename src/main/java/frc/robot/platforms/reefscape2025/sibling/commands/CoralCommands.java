@@ -5,6 +5,7 @@ import static frc.robot.util.Log.logf;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.ConditionalCommand;
+import edu.wpi.first.wpilibj2.command.PrintCommand;
 import frc.robot.platforms.PlatformBase;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.endEffector.arm.EndEffectorArm;
@@ -74,9 +75,11 @@ public class CoralCommands {
       EndEffectorArm arm,
       SiblingClimber climber,
       GroundIntake groundIntake) {
-    return elevator.MoveToPositionCommand(14)
-        .andThen(arm.MoveToPositionCommandReverse(225))
-        .withName("SibCoralLevelL4");
+    return new PrintCommand("*********************SOMETHING IMPORTANT *****************")
+        .alongWith(
+            elevator.MoveToPositionCommand(14)
+                .andThen(arm.MoveToPositionCommandReverse(225))
+                .withName("SibCoralLevelL4"));
   }
 
   public static Command IntakeCoralEndEffector(EndEffectorIntake endEffectorIntake) {

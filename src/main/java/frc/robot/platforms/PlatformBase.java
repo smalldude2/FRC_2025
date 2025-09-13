@@ -9,9 +9,11 @@ import edu.wpi.first.wpilibj.PowerDistribution.ModuleType;
 import edu.wpi.first.wpilibj.Threads;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.event.EventLoop;
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.BuildConstants;
 import frc.robot.Constants;
+import frc.robot.platforms.reefscape2025.sibling.Robot;
 import frc.robot.util.Elastic;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
@@ -25,6 +27,8 @@ import org.littletonrobotics.urcl.URCL;
 public class PlatformBase extends LoggedRobot {
   public static int count = 0;
   public static boolean driveCoralLeft = false;
+  private Robot robot;
+  private Command autonomousCommand;
 
   public PlatformBase() {
     super();
@@ -68,12 +72,12 @@ public class PlatformBase extends LoggedRobot {
     scheduler.cancelAll();
     scheduler.setActiveButtonLoop(new EventLoop());
 
-    // autonomousCommand = robotContainer.getAutonomousCommand();
+    autonomousCommand = robot.getAutonomousCommand();
 
-    // // schedule the autonomous command (example)
-    // if (autonomousCommand != null) {
-    // autonomousCommand.schedule();
-    // }
+    // schedule the autonomous command (example)
+    if (autonomousCommand != null) {
+      autonomousCommand.schedule();
+    }
 
     Elastic.selectTab("Autonomous");
   }
