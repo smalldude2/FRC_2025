@@ -15,6 +15,9 @@ import frc.robot.BuildConstants;
 import frc.robot.Constants;
 import frc.robot.platforms.reefscape2025.sibling.Robot;
 import frc.robot.util.Elastic;
+
+import static frc.robot.util.Log.logf;
+
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
@@ -67,6 +70,7 @@ public class PlatformBase extends LoggedRobot {
 
   @Override
   public void autonomousInit() {
+    logf("********RUNNING AUTO*************", null);
     // Cancels all running commands at the start of teleop mode.
     var scheduler = CommandScheduler.getInstance();
     scheduler.cancelAll();
