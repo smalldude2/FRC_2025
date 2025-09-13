@@ -16,15 +16,13 @@
  "params":{
   "waypoints":[
     {"x":{"exp":"7.202913284301758 m", "val":7.202913284301758}, "y":{"exp":"6.718667984008789 m", "val":6.718667984008789}, "heading":{"exp":"-2.3291744286785936 rad", "val":-2.3291744286785936}, "intervals":54, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"3.8127918243408203 m", "val":3.81279182434082}, "y":{"exp":"5.4258246421813965 m", "val":5.4258246421813965}, "heading":{"exp":"-1.0074795065828628 rad", "val":-1.0074795065828628}, "intervals":60, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"1.0978201627731323 m", "val":1.0978201627731323}, "y":{"exp":"7.077791213989258 m", "val":7.077791213989258}, "heading":{"exp":"2.214297530429741 rad", "val":2.214297530429741}, "intervals":58, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"3.8127918243408203 m", "val":3.81279182434082}, "y":{"exp":"5.4258246421813965 m", "val":5.4258246421813965}, "heading":{"exp":"-1.0074795065828628 rad", "val":-1.0074795065828628}, "intervals":60, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"1.0978201627731323 m", "val":1.0978201627731323}, "y":{"exp":"7.077791213989258 m", "val":7.077791213989258}, "heading":{"exp":"2.214297530429741 rad", "val":2.214297530429741}, "intervals":58, "split":true, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
     {"x":{"exp":"2.8647067546844482 m", "val":2.864706754684448}, "y":{"exp":"4.147346496582031 m", "val":4.147346496582031}, "heading":{"exp":"0 mrad", "val":0.0}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
   "constraints":[
     {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
     {"from":"last", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
-    {"from":"first", "to":"last", "data":{"type":"KeepInRectangle", "props":{"x":{"exp":"0 m", "val":0.0}, "y":{"exp":"0 m", "val":0.0}, "w":{"exp":"17.548 m", "val":17.548}, "h":{"exp":"8.052 m", "val":8.052}}}, "enabled":false},
-    {"from":1, "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
-    {"from":2, "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true}],
+    {"from":"first", "to":"last", "data":{"type":"KeepInRectangle", "props":{"x":{"exp":"0 m", "val":0.0}, "y":{"exp":"0 m", "val":0.0}, "w":{"exp":"17.548 m", "val":17.548}, "h":{"exp":"8.052 m", "val":8.052}}}, "enabled":false}],
   "targetDt":{
    "exp":"0.05 s",
    "val":0.05
