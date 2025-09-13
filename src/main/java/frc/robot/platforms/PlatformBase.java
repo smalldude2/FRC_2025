@@ -13,11 +13,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.BuildConstants;
 import frc.robot.Constants;
-import frc.robot.platforms.reefscape2025.sibling.Robot;
 import frc.robot.util.Elastic;
-
-import static frc.robot.util.Log.logf;
-
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
@@ -30,14 +26,13 @@ import org.littletonrobotics.urcl.URCL;
 public class PlatformBase extends LoggedRobot {
   public static int count = 0;
   public static boolean driveCoralLeft = false;
-  private Robot robot;
   private Command autonomousCommand;
 
   public PlatformBase() {
     super();
     logBuildInfo();
     setupRobotLogging();
-
+    // robot = new Robot();
     CameraServer.startAutomaticCapture();
 
     // We handle our own joysticks warning
@@ -61,7 +56,7 @@ public class PlatformBase extends LoggedRobot {
     // newly-scheduled commands, running already-scheduled commands, removing
     // finished or interrupted commands, and running subsystem periodic() methods.
     // This must be called from the robot's periodic block in order for anything in
-    // the Command-based framework to work.
+    // the Command-fbased framework to work.
     CommandScheduler.getInstance().run();
 
     // Return to normal thread priority
@@ -70,13 +65,12 @@ public class PlatformBase extends LoggedRobot {
 
   @Override
   public void autonomousInit() {
-    logf("********RUNNING AUTO*************", null);
     // Cancels all running commands at the start of teleop mode.
     var scheduler = CommandScheduler.getInstance();
     scheduler.cancelAll();
     scheduler.setActiveButtonLoop(new EventLoop());
 
-    autonomousCommand = robot.getAutonomousCommand();
+    // autonomousCommand = robot.getAutonomousCommand();
 
     // schedule the autonomous command (example)
     if (autonomousCommand != null) {

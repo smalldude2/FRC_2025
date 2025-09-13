@@ -200,10 +200,10 @@ public class UserInput {
     // CoralCommands.positionCoralL4(
     // rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
 
-    operatorOverrideController.povUp().whileTrue(rc.siblingElevator.MoveUp(1));
-    operatorOverrideController.povDown().whileTrue(rc.siblingElevator.MoveDown(1));
-    operatorOverrideController.povRight().whileTrue(rc.endEffectorArm.MoveClockwise(5));
-    operatorOverrideController.povLeft().whileTrue(rc.endEffectorArm.MoveCounterClockwise(5));
+    // operatorOverrideController.povUp().whileTrue(rc.siblingElevator.MoveUp(1));
+    // operatorOverrideController.povDown().whileTrue(rc.siblingElevator.MoveDown(1));
+    // operatorOverrideController.povRight().whileTrue(rc.endEffectorArm.MoveClockwise(5));
+    // operatorOverrideController.povLeft().whileTrue(rc.endEffectorArm.MoveCounterClockwise(5));
   }
 
   public static Command Increment() {
