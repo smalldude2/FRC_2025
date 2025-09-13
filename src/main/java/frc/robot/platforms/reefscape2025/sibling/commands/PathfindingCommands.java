@@ -45,7 +45,7 @@ public class PathfindingCommands {
   public static final List<PathData> BLUE_ALGAE_POSES_L3 =
       buildReefPositions(Meters.of(-0.02), Meters.of(0.0));
   public static final List<PathData> BLUE_ALGAE_POSES_L2 =
-      buildReefPositions(Meters.of(.3), Meters.of(0));
+      buildReefPositions(Meters.of(.4), Meters.of(0));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L4 =
       buildReefPositions(Inches.of(2.5), Inches.of(4)); // was

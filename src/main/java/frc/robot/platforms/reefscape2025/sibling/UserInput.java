@@ -14,11 +14,9 @@ import frc.robot.util.hid.SmartHIDXbox;
 
 public class UserInput {
   /**
-   * Use this method to define your button->command mappings. Buttons can be
-   * created by
+   * Use this method to define your button->command mappings. Buttons can be created by
    * instantiating a {@link GenericHID} or one of its subclasses ({@link
-   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing
-   * it to a {@link
+   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing it to a {@link
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   public static void configureDriverButtonBindings(Robot rc, SmartHIDXbox driveController) {
@@ -27,11 +25,11 @@ public class UserInput {
     // Default command, normal field-relative drive
     rc.drive.setDefaultCommand(
         DriveCommands.joystickDrive(
-            rc.drive,
-            () -> -driveController.getLeftY(),
-            () -> -driveController.getLeftX(),
-            () -> -driveController.getRightX(),
-            () -> driveController.leftBumper().getAsBoolean())
+                rc.drive,
+                () -> -driveController.getLeftY(),
+                () -> -driveController.getLeftX(),
+                () -> -driveController.getRightX(),
+                () -> driveController.leftBumper().getAsBoolean())
             .withName("Drive Joysticks"));
 
     // Switch to X pattern when X button is pressed
@@ -104,10 +102,11 @@ public class UserInput {
             AlgaeCommands.collectAlgae( // Collect algae L2
                 rc.siblingElevator,
                 rc.endEffectorArm,
+                rc.endEffectorIntake,
                 rc.drive,
                 rc.siblingClimber,
                 rc.groundIntake,
-                285,
+                290,
                 8));
 
     operatorController
@@ -116,6 +115,7 @@ public class UserInput {
             AlgaeCommands.collectAlgae( // Collect algae L3
                 rc.siblingElevator,
                 rc.endEffectorArm,
+                rc.endEffectorIntake,
                 rc.drive,
                 rc.siblingClimber,
                 rc.groundIntake,
@@ -189,22 +189,6 @@ public class UserInput {
   public static void configureOperatorOverrideButtonBindings(
       Robot rc, SmartHID operatorOverrideController) {
     operatorOverrideController.button(1).onTrue(rc.siblingElevator.MoveToPositionCommand(0));
-    operatorOverrideController.button(2).onTrue(rc.siblingElevator.MoveToPositionCommand(5));
-    operatorOverrideController.button(3).onTrue(rc.siblingElevator.MoveToPositionCommand(10));
-    operatorOverrideController.button(4).onTrue(rc.siblingElevator.MoveToPositionCommand(15));
-
-    // Climber Commands for new controller
-    operatorOverrideController.button(6).whileTrue(rc.siblingClimber.Extend(.25));
-    operatorOverrideController.button(5).whileTrue(rc.siblingClimber.Retract(-0.05));
-    operatorOverrideController.button(7).whileTrue(rc.siblingClimber.ActivateIntake());
-    // operatorOverrideController
-    // .button(8)
-    // .whileTrue(
-    // CoralCommands.positionCoralL3(
-    // rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
-    operatorOverrideController
-        .button(8)
-        .whileTrue(CoralCommands.ejectIntake(rc.indexer, rc.groundIntake));
     operatorOverrideController
         .button(9)
         .whileTrue(
@@ -229,5 +213,6 @@ public class UserInput {
             logf("Increment");
           }
         });
-  };
+  }
+  ;
 }

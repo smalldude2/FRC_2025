@@ -416,9 +416,20 @@ public class Robot extends PlatformBase {
         CoralCommands.positionCoralL4(
             siblingElevator, endEffectorArm, siblingClimber, groundIntake));
     NamedCommands.registerCommand(
-        "CoralIntake", CoralCommands.intakeCoral(indexer, groundIntake, siblingElevator, endEffectorArm, endEffectorIntake));
+        "CoralIntake",
+        CoralCommands.intakeCoral(
+            indexer, groundIntake, siblingElevator, endEffectorArm, endEffectorIntake));
     NamedCommands.registerCommand("CoralScore", CoralCommands.ScoreCoralCommand(endEffectorIntake));
     NamedCommands.registerCommand(
-        "Collect Algae",AlgaeCommands.collectAlgae(siblingElevator, endEffectorArm, drive, siblingClimber, groundIntake, 285, 8));
+        "Collect Algae",
+        AlgaeCommands.collectAlgae(
+            siblingElevator,
+            endEffectorArm,
+            endEffectorIntake,
+            drive,
+            siblingClimber,
+            groundIntake,
+            285,
+            8));
   }
 }

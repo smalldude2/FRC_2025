@@ -13,6 +13,7 @@ public class AlgaeCommands {
   public static Command collectAlgae(
       SiblingElevator elevator,
       EndEffectorArm arm,
+      EndEffectorIntake intake,
       Drive drive,
       SiblingClimber climber,
       GroundIntake groundIntake,
@@ -24,10 +25,13 @@ public class AlgaeCommands {
         ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake),
         elevator.MoveToPositionCommand(elevatorHeight), // elevator goes to lvl 3 reef
         (arm.MoveToPositionCommand(angle)), // angle of arm to collect algae
-        PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L2)
-            .andThen(
-                PathfindingCommands.lineupToNearest(
-                    drive, PathfindingCommands.BLUE_ALGAE_POSES_L2))); // drive to nearest algae
+        intake.IntakeAlgaeCommand()
+            .alongWith(
+                PathfindingCommands.driveToStartOf(drive, PathfindingCommands.BLUE_ALGAE_POSES_L2)
+                    .andThen(
+                        PathfindingCommands.lineupToNearest(
+                            drive,
+                            PathfindingCommands.BLUE_ALGAE_POSES_L2)))); // drive to nearest algae
   }
 
   public static Command scoreBarge(
