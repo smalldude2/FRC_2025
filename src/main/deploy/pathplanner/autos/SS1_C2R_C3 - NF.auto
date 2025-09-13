@@ -7,31 +7,31 @@
         {
           "type": "path",
           "data": {
-            "pathName": "S3_C3L.0"
+            "pathName": "SS1_C2R_C3.0"
           }
         },
         {
           "type": "named",
           "data": {
-            "name": "CoralLevel4"
+            "name": "CoralPositionL4"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "CoralScore"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "S3_C3L.1"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "Home"
+            "pathName": "SS1_C2R_C3.1"
           }
         }
       ]
     }
   },
-  "resetOdom": false,
+  "resetOdom": true,
   "folder": null,
   "choreoAuto": true
 }

@@ -64,7 +64,6 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.platforms.reefscape2025.sibling.commands.DriveCommands;
-import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.util.ConnectionAlertHelper;
 import frc.robot.util.LocalADStarAK;
 import frc.robot.util.SubsystemDM;
@@ -93,28 +92,27 @@ public class Drive extends SubsystemDM {
   private Rotation2d rawGyroRotation = new Rotation2d();
   private SwerveModulePosition[] lastModulePositions = // For delta tracking
       new SwerveModulePosition[] {
-        new SwerveModulePosition(),
-        new SwerveModulePosition(),
-        new SwerveModulePosition(),
-        new SwerveModulePosition()
+          new SwerveModulePosition(),
+          new SwerveModulePosition(),
+          new SwerveModulePosition(),
+          new SwerveModulePosition()
       };
 
   private final SwerveSetpointGenerator setpointGenerator;
   private SwerveSetpoint previousSetpoint;
 
-  private SwerveDrivePoseEstimator poseEstimator =
-      new SwerveDrivePoseEstimator(
-          kinematics,
-          rawGyroRotation,
-          lastModulePositions,
-          new Pose2d(),
-          VecBuilder.fill(odometryNoiseTranslate, odometryNoiseTranslate, odometryNoiseAngle),
-          VecBuilder.fill(visionNoise, visionNoise, visionNoise));
+  private SwerveDrivePoseEstimator poseEstimator = new SwerveDrivePoseEstimator(
+      kinematics,
+      rawGyroRotation,
+      lastModulePositions,
+      new Pose2d(),
+      VecBuilder.fill(odometryNoiseTranslate, odometryNoiseTranslate, odometryNoiseAngle),
+      VecBuilder.fill(visionNoise, visionNoise, visionNoise));
 
-  private static List<Pose2d> APRIL_TAGS =
-      VisionConstants.aprilTagLayout.getTags().stream()
-          .map((tag) -> tag.pose.toPose2d())
-          .collect(Collectors.toList());
+  // private static List<Pose2d> APRIL_TAGS =
+  // VisionConstants.aprilTagLayout.getTags().stream()
+  // .map((tag) -> tag.pose.toPose2d())
+  // .collect(Collectors.toList());
 
   private final Consumer<Pose2d> resetSimulationPoseCallback;
 
@@ -143,9 +141,8 @@ public class Drive extends SubsystemDM {
     registerTestableModule("Swerve Back Right", brModuleIO, Volts.of(-4.0), Volts.of(4.0));
 
     setpointGenerator = new SwerveSetpointGenerator(ppConfig, maxSwerveRotationRate);
-    previousSetpoint =
-        new SwerveSetpoint(
-            getChassisSpeeds(), getModuleStates(), DriveFeedforwards.zeros(modules.length));
+    previousSetpoint = new SwerveSetpoint(
+        getChassisSpeeds(), getModuleStates(), DriveFeedforwards.zeros(modules.length));
 
     // Usage reporting for swerve template
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
@@ -161,14 +158,13 @@ public class Drive extends SubsystemDM {
     setupDashboard();
 
     // Configure SysId
-    sysId =
-        new SysIdRoutine(
-            new SysIdRoutine.Config(
-                null,
-                null,
-                Seconds.of(5),
-                (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism((voltage) -> runCharacterization(voltage), null, this));
+    sysId = new SysIdRoutine(
+        new SysIdRoutine.Config(
+            null,
+            null,
+            Seconds.of(5),
+            (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
+        new SysIdRoutine.Mechanism((voltage) -> runCharacterization(voltage), null, this));
   }
 
   /** Configure AutoBuilder for PathPlanner */
@@ -280,8 +276,7 @@ public class Drive extends SubsystemDM {
     }
 
     // Update odometry
-    double[] sampleTimestamps =
-        modules[0].getOdometryTimestamps(); // All signals are sampled together
+    double[] sampleTimestamps = modules[0].getOdometryTimestamps(); // All signals are sampled together
     int sampleCount = sampleTimestamps.length;
 
     // NOTE: mixing spark and phenonix devices is unsupported and will result in an
@@ -293,19 +288,18 @@ public class Drive extends SubsystemDM {
       SwerveModulePosition[] moduleDeltas = new SwerveModulePosition[4];
       for (int moduleIndex = 0; moduleIndex < 4; moduleIndex++) {
         modulePositions[moduleIndex] = modules[moduleIndex].getOdometryPositions()[i];
-        moduleDeltas[moduleIndex] =
-            new SwerveModulePosition(
-                modulePositions[moduleIndex].distanceMeters
-                    - lastModulePositions[moduleIndex].distanceMeters,
-                modulePositions[moduleIndex].angle);
+        moduleDeltas[moduleIndex] = new SwerveModulePosition(
+            modulePositions[moduleIndex].distanceMeters
+                - lastModulePositions[moduleIndex].distanceMeters,
+            modulePositions[moduleIndex].angle);
         lastModulePositions[moduleIndex] = modulePositions[moduleIndex];
       }
 
       // Log distance to nearest apriltag
-      Pose2d nearestAprilTag = getPose().nearest(APRIL_TAGS);
-      Distance distance =
-          Meters.of(nearestAprilTag.getTranslation().getDistance(getPose().getTranslation()));
-      Logger.recordOutput("Odometry/DistanceToAprilTag", distance);
+      // Pose2d nearestAprilTag = getPose().nearest(APRIL_TAGS);
+      // Distance distance =
+      // Meters.of(nearestAprilTag.getTranslation().getDistance(getPose().getTranslation()));
+      // Logger.recordOutput("Odometry/DistanceToAprilTag", distance);
 
       // Update gyro angle
       if (gyroInputs.connected) {
@@ -385,7 +379,8 @@ public class Drive extends SubsystemDM {
   /**
    * Creates a command that stops the drive train from moving
    *
-   * <p>The command simply calls {@link #stop()} and ends immediately
+   * <p>
+   * The command simply calls {@link #stop()} and ends immediately
    *
    * @return A command that calls {@link #stop()}
    */
@@ -394,8 +389,10 @@ public class Drive extends SubsystemDM {
   }
 
   /**
-   * Stops the drive and turns the modules to an X arrangement to resist movement. The modules will
-   * return to their normal orientations the next time a nonzero velocity is requested.
+   * Stops the drive and turns the modules to an X arrangement to resist movement.
+   * The modules will
+   * return to their normal orientations the next time a nonzero velocity is
+   * requested.
    */
   public void stopWithX() {
     Rotation2d[] headings = new Rotation2d[4];
@@ -407,10 +404,12 @@ public class Drive extends SubsystemDM {
   }
 
   /**
-   * Creates a command that stops the drive train from moving with the wheels positioned in an X
+   * Creates a command that stops the drive train from moving with the wheels
+   * positioned in an X
    * shape
    *
-   * <p>The command simply calls {@link #stopWithX()} and ends immediately
+   * <p>
+   * The command simply calls {@link #stopWithX()} and ends immediately
    *
    * @return A command that calls {@link #stopWithX()}
    */
@@ -432,7 +431,10 @@ public class Drive extends SubsystemDM {
         .andThen(sysId.dynamic(direction).withTimeout(Seconds.of(3)));
   }
 
-  /** Returns the module states (turn angles and drive velocities) for all of the modules. */
+  /**
+   * Returns the module states (turn angles and drive velocities) for all of the
+   * modules.
+   */
   @AutoLogOutput(key = "SwerveStates/Measured")
   public SwerveModuleState[] getModuleStates() {
     SwerveModuleState[] states = new SwerveModuleState[4];
@@ -442,7 +444,10 @@ public class Drive extends SubsystemDM {
     return states;
   }
 
-  /** Returns the module positions (turn angles and drive positions) for all of the modules. */
+  /**
+   * Returns the module positions (turn angles and drive positions) for all of the
+   * modules.
+   */
   public SwerveModulePosition[] getModulePositions() {
     SwerveModulePosition[] states = new SwerveModulePosition[4];
     for (int i = 0; i < 4; i++) {

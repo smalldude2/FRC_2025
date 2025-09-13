@@ -5,9 +5,15 @@
     "data": {
       "commands": [
         {
-          "type": "sequential",
+          "type": "path",
           "data": {
-            "commands": []
+            "pathName": "SS3_C5L_C4.0"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "Collect Algae"
           }
         }
       ]
