@@ -17,7 +17,7 @@
   "waypoints":[
     {"x":{"exp":"7.202913284301758 m", "val":7.202913284301758}, "y":{"exp":"6.718667984008789 m", "val":6.718667984008789}, "heading":{"exp":"-2.3291744286785936 rad", "val":-2.3291744286785936}, "intervals":38, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
     {"x":{"exp":"5.378567695617676 m", "val":5.378567695617676}, "y":{"exp":"5.382730007171631 m", "val":5.382730007171631}, "heading":{"exp":"-2.0663475499306654 rad", "val":-2.0663475499306654}, "intervals":62, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
-    {"x":{"exp":"1.2660577297210693 m", "val":1.2660577297210691}, "y":{"exp":"6.846420764923096 m", "val":6.846420764923096}, "heading":{"exp":"2.214297530429741 rad", "val":2.214297530429741}, "intervals":60, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
+    {"x":{"exp":"1.2660577297210693 m", "val":1.2660577297210691}, "y":{"exp":"6.846420764923096 m", "val":6.846420764923096}, "heading":{"exp":"-0.9134274824656334 rad", "val":-0.9134274824656334}, "intervals":60, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
   "constraints":[
     {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
     {"from":"last", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
