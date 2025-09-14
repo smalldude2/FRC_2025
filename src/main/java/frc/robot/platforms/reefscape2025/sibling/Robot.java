@@ -4,6 +4,7 @@ import static frc.robot.subsystems.vision.VisionConstants.camera0Name;
 import static frc.robot.subsystems.vision.VisionConstants.camera1Name;
 import static frc.robot.subsystems.vision.VisionConstants.robotToCamera0;
 import static frc.robot.subsystems.vision.VisionConstants.robotToCamera1;
+import static frc.robot.util.Log.logf;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -15,12 +16,13 @@ import edu.wpi.first.wpilibj.Threads;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.event.EventLoop;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.BuildConstants;
 import frc.robot.Constants;
 import frc.robot.platforms.reefscape2025.sibling.commands.AlgaeCommands;
+import frc.robot.platforms.reefscape2025.sibling.commands.ConstraintCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.CoralCommands;
 import frc.robot.platforms.reefscape2025.sibling.commands.PathfindingCommands;
 import frc.robot.subsystems.drive.Drive;
@@ -43,7 +45,6 @@ import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.Elastic;
 import frc.robot.util.MotorTest;
-import frc.robot.util.SubsystemDM;
 import frc.robot.util.hid.SmartHID;
 import frc.robot.util.hid.SmartHIDXbox;
 import java.util.Set;
@@ -53,7 +54,6 @@ import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.inputs.LoggedPowerDistribution;
-import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 import org.littletonrobotics.junction.networktables.NT4Publisher;
 import org.littletonrobotics.junction.wpilog.WPILOGReader;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
@@ -88,7 +88,7 @@ public class Robot extends LoggedRobot {
       new SmartHID("Operator Override Controller", Set.of("Controller (ZERO-Pi Fighting Board)"));
 
   // Dashboard inputs
-  private final LoggedDashboardChooser<Command> autoChooser;
+  private final SendableChooser<Command> autoChooser;
 
   // Subsystems
   public Drive drive;
@@ -110,22 +110,30 @@ public class Robot extends LoggedRobot {
     setupNamedCommands();
 
     // Set up auto routines
-    autoChooser =
-        new LoggedDashboardChooser<>(
-            "Auto Choices",
-            Constants.loadPathPlannerPaths
-                ? AutoBuilder.buildAutoChooser()
-                : new SendableChooser<>());
-    if (!Constants.loadPathPlannerPaths) {
-      autoChooser.addDefaultOption("None", Commands.none());
-    }
+    autoChooser = AutoBuilder.buildAutoChooser();
+    // Constants.loadPathPlannerPaths
+    //  ? AutoBuilder.buildAutoChooser()
+    //   : new SendableChooser<>());
+    // if (!Constants.loadPathPlannerPaths) {
+    // autoChooser.addDefaultOption(
+    //     "testCase",
+    //     ConstraintCommands.scoreAdjustmentCommand(
+    //         endEffectorArm, siblingElevator, siblingClimber, groundIntake));
+    // }
+
+    autoChooser.addOption(
+        "testCase",
+        ConstraintCommands.scoreAdjustmentCommand(
+            endEffectorArm, siblingElevator, siblingClimber, groundIntake));
+
+    logf("auto options: %s", autoChooser.toString());
 
     // Set up development auto routines (mainly sysid)
-    if (Constants.isDevelopmentBuild) {
-      for (SubsystemDM system : SubsystemDM.ALL_SUBSYSTEMS) {
-        system.exportDevelopmentAutonomous(autoChooser);
-      }
-    }
+    // if (Constants.isDevelopmentBuild) {
+    //   for (SubsystemDM system : SubsystemDM.ALL_SUBSYSTEMS) {
+    //     system.exportDevelopmentAutonomous(autoChooser);
+    //   }
+    // }
 
     // Configure the button bindings
     UserInput.configureDriverButtonBindings(this, driveController);
@@ -136,6 +144,8 @@ public class Robot extends LoggedRobot {
 
     // Helper for debugging motors in test mode
     motorTest = new MotorTest(driveController);
+
+    SmartDashboard.putData(autoChooser);
   }
 
   /**
@@ -249,7 +259,9 @@ public class Robot extends LoggedRobot {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    return autoChooser.get();
+    // return ConstraintCommands.scoreAdjustmentCommand(
+    //     endEffectorArm, siblingElevator, siblingClimber, groundIntake);
+    return autoChooser.getSelected();
   }
 
   /** Exports state from maple-sim to the telemetry */
@@ -335,6 +347,8 @@ public class Robot extends LoggedRobot {
     scheduler.setActiveButtonLoop(new EventLoop());
 
     autonomousCommand = getAutonomousCommand();
+    logf("Auto %s", autonomousCommand.toString());
+    logf("auto selected: %s", autoChooser.getSelected().toString());
 
     // schedule the autonomous command (example)
     if (autonomousCommand != null) {

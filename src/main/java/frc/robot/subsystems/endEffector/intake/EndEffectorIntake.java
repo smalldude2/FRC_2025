@@ -9,6 +9,7 @@ import frc.robot.util.SubsystemDM;
 public class EndEffectorIntake extends SubsystemDM {
 
   public boolean isCoralPresent = false;
+  private int cyclesBeforeCountingAvg = 0;
 
   private final RunningAverage currentAvg = new RunningAverage(7);
 
@@ -82,12 +83,15 @@ public class EndEffectorIntake extends SubsystemDM {
     SmartDashboard.putNumber("Avg Current", currentAvg.getAverage());
 
     if (state == State.INTAKING_CORAL) {
-      if (currentAvg.getAverage() >= EndEffectorIntakeConstants.CURRENT_LIMIT_CORAL) {
+      if (cyclesBeforeCountingAvg > 5
+          && currentAvg.getAverage() >= EndEffectorIntakeConstants.CURRENT_LIMIT_CORAL) {
+        cyclesBeforeCountingAvg = 0;
         effectorIntakeMotor.setSpeed(0);
         // effectorIntakeMotor.setSpeed(EndEffectorIntakeConstants.HOLDING_SPEED_CORAL);
         state = State.IDLE;
         return;
       }
+      cyclesBeforeCountingAvg++;
     }
 
     if (state == State.INTAKING_ALGAE) {
@@ -126,7 +130,7 @@ public class EndEffectorIntake extends SubsystemDM {
   }
 
   public Command ReverseCommandCoral() {
-    return startEnd(this::startReversingCoral, this::stopMoving).withTimeout(.75);
+    return startEnd(this::startReversingCoral, this::stopMoving).withTimeout(1.5);
   }
 
   public Command ReverseCommandAlgae() {

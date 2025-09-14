@@ -7,7 +7,7 @@ public class EndEffectorIntakeConstants {
 
   // Intake Coral Speed Settings
   public static final double INTAKE_SPEED_CORAL = -1;
-  public static final double REVERSE_SPEED_CORAL = 0.3;
+  public static final double REVERSE_SPEED_CORAL = 0.4; // was .5
   public static final double HOLDING_SPEED_CORAL = -0.1;
 
   // Intake ALgae Speed Settings

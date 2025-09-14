@@ -48,23 +48,23 @@ public class PathfindingCommands {
       buildReefPositions(Meters.of(.4), Meters.of(0));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L4 =
-      buildReefPositions(Inches.of(2.5), Inches.of(4)); // was
+      buildReefPositions(Inches.of(2.5), Inches.of(5)); // was
   // around
   // 4
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L4 =
-      buildReefPositions(Inches.of(2.5), Inches.of(-4));
+      buildReefPositions(Inches.of(2.5), Inches.of(-6));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L3 =
-      buildReefPositions(Inches.of(9.25), Inches.of(3.5));
+      buildReefPositions(Inches.of(9.25), Inches.of(5.5));
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L3 =
-      buildReefPositions(Inches.of(9.25), Inches.of(-3.5));
+      buildReefPositions(Inches.of(9.25), Inches.of(-5.5));
 
   public static final List<PathData> BLUE_CORAL_POSES_RIGHT_L2 =
-      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs
+      buildReefPositions(Inches.of(9.25), Inches.of(6)); // needs
   // correct
   // offsets
   public static final List<PathData> BLUE_CORAL_POSES_LEFT_L2 =
-      buildReefPositions(Inches.of(9.25), Inches.of(0)); // needs
+      buildReefPositions(Inches.of(11), Inches.of(-6)); // needs
   // correct
   // offsets
 

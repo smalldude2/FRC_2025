@@ -55,12 +55,18 @@ public class EndEffectorArm extends SubsystemDM {
     if (!nearTarget()) {
       state = State.Moving;
     }
-    double reverseDegrees = 360.0 - degrees;
-    double position = -(reverseDegrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
-    logf("TargetPosition %.2f", position);
-    effectorTiltMotor.setPositionMotionMagic(position);
-    lastTargetPosition = position;
-    return true;
+    if (degrees == 0.0) {
+      effectorTiltMotor.setPositionMotionMagic(0);
+      return true;
+    } else {
+      //TODO: Add logic to change reverse or not revers ased on current motor position
+      double reverseDegrees = 360.0 - degrees;
+      double position = -(reverseDegrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
+      logf("TargetPosition %.2f", position);
+      effectorTiltMotor.setPositionMotionMagic(position);
+      lastTargetPosition = position;
+      return true;
+    }
   }
 
   public boolean MoveToPositionReverse(double degrees) {

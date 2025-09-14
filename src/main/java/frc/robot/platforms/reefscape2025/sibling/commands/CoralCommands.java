@@ -22,25 +22,27 @@ public class CoralCommands {
     logf("Set drive Coral %b", value);
   }
 
-  public static Command rotateShoulder(
-      EndEffectorArm arm,
-      Double angle,
-      GroundIntake groundIntake,
-      SiblingClimber climber,
-      SiblingElevator elevator) {
-    return ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
-        .andThen(arm.MoveToPositionCommand(angle));
-  }
+  // public static Command rotateShoulder(
+  // EndEffectorArm arm,
+  // Double angle,
+  // GroundIntake groundIntake,
+  // SiblingClimber climber,
+  // SiblingElevator elevator) {
+  // return ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber,
+  // groundIntake)
+  // .andThen(arm.MoveToPositionCommand(angle));
+  // }
 
-  public static Command rotateShoulderReverse(
-      EndEffectorArm arm,
-      Integer angle,
-      GroundIntake groundIntake,
-      SiblingClimber climber,
-      SiblingElevator elevator) {
-    return ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
-        .andThen(arm.MoveToPositionCommandReverse(angle));
-  }
+  // public static Command rotateShoulderReverse(
+  // EndEffectorArm arm,
+  // Integer angle,
+  // GroundIntake groundIntake,
+  // SiblingClimber climber,
+  // SiblingElevator elevator) {
+  // return ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber,
+  // groundIntake)
+  // .andThen(arm.MoveToPositionCommandReverse(angle));
+  // }
 
   public static Command moveElevator(SiblingElevator elevator, Double height) {
     return elevator.MoveToPositionCommand(height);
@@ -55,6 +57,18 @@ public class CoralCommands {
         .andThen(arm.MoveToPositionCommand(310))
         .withName("SibCoralLevelL1");
   }
+
+  // L4 = Elevator 15 inches and arm is 225 degrees
+  public static Command positionCoralL2(
+      SiblingElevator elevator,
+      EndEffectorArm arm,
+      SiblingClimber climber,
+      GroundIntake groundIntake) {
+    return arm.MoveToPositionCommand(265)
+        .andThen(elevator.MoveToPositionCommand(0))
+        .withName("SibCoralLevelL2");
+  }
+  ;
 
   // Elevator is 0 inches and arm is 245 degrees
   public static Command positionCoralL3(
@@ -180,6 +194,20 @@ public class CoralCommands {
             .alongWith(
                 ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)),
         positionCoralL1(elevator, arm, climber, groundIntake));
+  }
+
+  public static Command scoreCoralL2(
+      Drive drive,
+      SiblingElevator elevator,
+      EndEffectorArm arm,
+      EndEffectorIntake endEffector,
+      SiblingClimber climber,
+      GroundIntake groundIntake) {
+    return Commands.sequence(
+        driveToCoralL2(drive)
+            .alongWith(
+                ConstraintCommands.scoreAdjustmentCommand(arm, elevator, climber, groundIntake)
+                    .andThen(positionCoralL2(elevator, arm, climber, groundIntake))));
   }
 
   public static Command scoreCoralL3(

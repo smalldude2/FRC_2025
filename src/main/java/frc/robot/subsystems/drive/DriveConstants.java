@@ -19,6 +19,7 @@ import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.KilogramSquareMeters;
 import static edu.wpi.first.units.Units.Kilograms;
 import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.Pounds;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
@@ -43,6 +44,7 @@ import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 public class DriveConstants {
   public static final LinearVelocity maxSpeedMetersPerSec =
       TalonFXConstants.kSpeedAt12Volts; // Mk4n
+  public static final LinearVelocity ppMaxSpeedMetersPerSec = MetersPerSecond.of(3.3); // Mk4n
   // public static final double maxSpeedMetersPerSec = 4.8; // Mk4i
   public static final double angularSpeedLimitMultiplier = 0.3;
   public static final Frequency odometryFrequency = Hertz.of(100.0); // Hz
@@ -154,7 +156,7 @@ public class DriveConstants {
           robotMOI.in(KilogramSquareMeters),
           new ModuleConfig(
               wheelRadiusMeters,
-              maxSpeedMetersPerSec,
+              ppMaxSpeedMetersPerSec,
               wheelCOF,
               driveGearbox.withReduction(SwerveModuleType.DEFAULT.driveReduction),
               driveMotorCurrentLimit,
