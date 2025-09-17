@@ -59,7 +59,7 @@ public class EndEffectorArm extends SubsystemDM {
       effectorTiltMotor.setPositionMotionMagic(0);
       return true;
     } else {
-      //TODO: Add logic to change reverse or not revers ased on current motor position
+      // TODO: Add logic to change reverse or not revers ased on current motor position
       double reverseDegrees = 360.0 - degrees;
       double position = -(reverseDegrees / 360.0) * EndEffectorArmConstants.tiltGearRatio;
       logf("TargetPosition %.2f", position);
@@ -156,7 +156,7 @@ public class EndEffectorArm extends SubsystemDM {
   }
 
   public Command MoveCounterClockwise(double degrees) {
-    return runOnce(() -> AdjustPosition(degrees)).until(() -> state == State.Idle);
+    return runOnce(() -> AdjustPosition(-degrees)).until(() -> state == State.Idle);
   }
 
   public Command MarkHomeEndEffectorCommand() {

@@ -70,7 +70,7 @@ public class UserInput {
     operatorController.button(6).whileTrue(CoralCommands.setCoralRight());
 
     operatorController
-        .button(7)
+        .button(10)
         .whileTrue(
             CoralCommands.scoreCoralL1(
                 rc.drive,
@@ -81,7 +81,7 @@ public class UserInput {
                 rc.groundIntake));
 
     operatorController
-        .button(8)
+        .button(9)
         .whileTrue(
             CoralCommands.scoreCoralL2(
                 rc.drive,
@@ -92,7 +92,7 @@ public class UserInput {
                 rc.groundIntake));
 
     operatorController
-        .button(9)
+        .button(8)
         .whileTrue(
             CoralCommands.scoreCoralL3(
                 rc.drive,
@@ -103,7 +103,7 @@ public class UserInput {
                 rc.groundIntake));
 
     operatorController
-        .button(10)
+        .button(7)
         .whileTrue(
             CoralCommands.scoreCoralL4(
                 rc.drive,
@@ -114,32 +114,32 @@ public class UserInput {
                 rc.groundIntake));
 
     // operatorController
-    //     .button(10)
-    //     .whileTrue(
-    //         AlgaeCommands.collectAlgae( // Collect algae L2
-    //             rc.siblingElevator,
-    //             rc.endEffectorArm,
-    //             rc.endEffectorIntake,
-    //             rc.drive,
-    //             rc.siblingClimber,
-    //             rc.groundIntake,
-    //             290,
-    //             8));
+    // .button(10)
+    // .whileTrue(
+    // AlgaeCommands.collectAlgae( // Collect algae L2
+    // rc.siblingElevator,
+    // rc.endEffectorArm,
+    // rc.endEffectorIntake,
+    // rc.drive,
+    // rc.siblingClimber,
+    // rc.groundIntake,
+    // 290,
+    // 8));
 
     operatorController.button(11).whileTrue(rc.groundIntake.ejectCoralCommand());
 
     // operatorController
-    //     .button(10)
-    //     .whileTrue(
-    //         AlgaeCommands.collectAlgae( // Collect algae L3
-    //             rc.siblingElevator,
-    //             rc.endEffectorArm,
-    //             rc.endEffectorIntake,
-    //             rc.drive,
-    //             rc.siblingClimber,
-    //             rc.groundIntake,
-    //             290,
-    //             10));
+    // .button(10)
+    // .whileTrue(
+    // AlgaeCommands.collectAlgae( // Collect algae L3
+    // rc.siblingElevator,
+    // rc.endEffectorArm,
+    // rc.endEffectorIntake,
+    // rc.drive,
+    // rc.siblingClimber,
+    // rc.groundIntake,
+    // 290,
+    // 10));
 
     operatorController
         .button(12)
@@ -151,6 +151,14 @@ public class UserInput {
                 rc.drive,
                 rc.siblingClimber,
                 rc.groundIntake));
+
+    // operatorController.button(15).whileTrue(rc.endEffectorArm.MoveToPositionCommand(0));
+    operatorController
+        .button(16)
+        .whileTrue(
+            ConstraintCommands.scoreAdjustmentCommand(
+                    rc.endEffectorArm, rc.siblingElevator, rc.siblingClimber, rc.groundIntake)
+                .andThen(rc.endEffectorArm.MoveToPositionCommand(0)));
     // operatorController
     // .button(5)
     // .whileTrue(
@@ -188,13 +196,13 @@ public class UserInput {
     // rc.siblingElevator));
     // TODO need to fix on push
 
-    operatorController
-        .axisLessThan(1, -.8)
-        .whileTrue(CoralCommands.IntakeCoralEndEffector(rc.endEffectorIntake));
+    // operatorController
+    // .axisLessThan(1, -.8)
+    // .whileTrue(CoralCommands.IntakeCoralEndEffector(rc.endEffectorIntake));
 
-    operatorController
-        .axisGreaterThan(1, .8)
-        .whileTrue(CoralCommands.ScoreCoralCommand(rc.endEffectorIntake));
+    // operatorController
+    // .axisGreaterThan(1, .8)
+    // .whileTrue(CoralCommands.ScoreCoralCommand(rc.endEffectorIntake));
 
     // operatorController
     // .axisGreaterThan(0, .8)
@@ -208,6 +216,15 @@ public class UserInput {
   public static void configureOperatorOverrideButtonBindings(
       Robot rc, SmartHID operatorOverrideController) {
     operatorOverrideController.button(1).onTrue(rc.siblingElevator.MoveToPositionCommand(0));
+    operatorOverrideController.button(2).onTrue(rc.siblingElevator.MoveToPositionCommand(5));
+    operatorOverrideController.button(3).onTrue(rc.siblingElevator.MoveToPositionCommand(10));
+    operatorOverrideController.button(4).onTrue(rc.siblingElevator.MoveToPositionCommand(15));
+
+    operatorOverrideController.button(5).onTrue(rc.siblingClimber.Retract(-0.05));
+    operatorOverrideController.button(6).onTrue(rc.siblingClimber.Extend(0.25));
+    operatorOverrideController.button(7).onTrue(rc.siblingClimber.ActivateIntake());
+    operatorOverrideController.button(8).onTrue(rc.siblingElevator.HomingCommand());
+
     operatorOverrideController
         .button(9)
         .whileTrue(
@@ -220,10 +237,10 @@ public class UserInput {
     // CoralCommands.positionCoralL4(
     // rc.siblingElevator, rc.endEffectorArm, rc.siblingClimber, rc.groundIntake));
 
-    operatorOverrideController.button(13).whileTrue(rc.siblingElevator.MoveUp(1));
-    operatorOverrideController.button(14).whileTrue(rc.siblingElevator.MoveDown(1));
-    operatorOverrideController.button(15).whileTrue(rc.endEffectorArm.MoveClockwise(5));
-    operatorOverrideController.button(16).whileTrue(rc.endEffectorArm.MoveCounterClockwise(5));
+    operatorOverrideController.povUp().whileTrue(rc.siblingElevator.MoveUp(1));
+    operatorOverrideController.povRight().whileTrue(rc.siblingElevator.MoveDown(1));
+    operatorOverrideController.povDown().whileTrue(rc.endEffectorArm.MoveClockwise(5));
+    operatorOverrideController.povLeft().whileTrue(rc.endEffectorArm.MoveCounterClockwise(5));
   }
 
   public static Command Increment() {

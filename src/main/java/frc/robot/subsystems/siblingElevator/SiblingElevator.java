@@ -67,7 +67,7 @@ public class SiblingElevator extends SubsystemDM {
 
     } else {
       // elevatorMotor.setSpeed(SiblingElevatorConstants.HomingSpeed);
-      elevatorMotor.setPositionMotionMagic(0);
+      elevatorMotor.setSpeed(-.1);
       state = State.Homing;
       Log.logf("start homing \n");
       homingDuration = 250;
